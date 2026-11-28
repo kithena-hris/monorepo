@@ -267,6 +267,7 @@
   "components.assistant.ask_kithena": "Kithena vragen",
   "components.assistant.found_in_your_documents_one": "Ik heb je documenten gelezen en {{count}} gegeven gevonden dat in je dossier ontbreekt. Vink aan wat je wilt opslaan.",
   "components.assistant.found_in_your_documents_other": "Ik heb je documenten gelezen en {{count}} gegevens gevonden die in je dossier ontbreken. Vink aan wat je wilt opslaan.",
+  "components.assistant.kithena_is_answering": "Kithena antwoordt",
   "components.assistant.sorry_i_couldnt_reach_kithena_just": "Sorry, ik kon Kithena nu niet bereiken. Wil je het zo nog eens proberen?",
   "components.assistant.sorry_i_couldnt_read_your_inbox": "Sorry, ik kon je inbox nu niet lezen.",
   "components.company-panel.sign_in_to_your_account": "Meld je aan bij je account.",

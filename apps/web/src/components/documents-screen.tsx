@@ -6,7 +6,7 @@ import { useTransition, type JSX } from 'react';
 import * as actions from '../app/(app)/documents/actions';
 import * as peopleActions from '../app/(app)/people/actions';
 import type { ScreenLoad } from '../lib/people-screens';
-import { FOUND_EVENT } from '../lib/ask-event';
+import { FOUND_EVENT, WORKING_EVENT, type WorkingDetail } from '../lib/ask-event';
 import { AREAS } from '../lib/remotes';
 import type { areaFrame } from '../lib/shell-data';
 import { noteInAddress, withQuery } from '../lib/url-state';
@@ -33,6 +33,17 @@ export interface DocumentsScreenProps {
 const TAB_TILES: Readonly<Record<string, readonly string[]>> = {
   '/documents/envelopes': ['to_sign'],
   '/documents/compliance': ['missing', 'expiring', 'to_delete'],
+};
+
+/** What Kithena found by itself, handed to the assistant: said there, and saved from there. */
+const tellFound = (found: unknown): void => {
+  window.dispatchEvent(new CustomEvent(FOUND_EVENT, { detail: found }));
+};
+
+/** Kithena working on something for a Documents page, or stopping (null). */
+const tellWorking = (what: string | null): void => {
+  const detail: WorkingDetail = { id: 'documents', what };
+  window.dispatchEvent(new CustomEvent(WORKING_EVENT, { detail }));
 };
 
 export function DocumentsScreen({
@@ -131,14 +142,8 @@ export function DocumentsScreen({
           onProposeSplit: actions.proposeSplit,
           onFileSplit: actions.fileSplit,
           ...answers,
-          // What Kithena found by itself is said where it is talked to: the assistant opens with it.
-          ...(people
-            ? {
-                onFound: (found: unknown) => {
-                  window.dispatchEvent(new CustomEvent(FOUND_EVENT, { detail: found }));
-                },
-              }
-            : {}),
+          // What Kithena found by itself waits in the assistant; while it reads, the window's edge says so.
+          ...(people ? { onFound: tellFound, onWorking: tellWorking } : {}),
           onSuggest: actions.suggestFiling,
         };
       case 'DocumentView':

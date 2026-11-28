@@ -26,6 +26,8 @@
   "components.assistant.assistant.minimise": "குறைக்கவும்",
   "components.assistant.assistant.new_conversation": "புதிய உரையாடல்",
   "components.assistant.assistant.open_assistant": "உதவியாளரைத் திறக்கவும்",
+  "components.assistant.assistant.open_with_unread_one": "{{label}}, {{count}} புதிய பதில்",
+  "components.assistant.assistant.open_with_unread_other": "{{label}}, {{count}} புதிய பதில்கள்",
   "components.assistant.assistant.send": "அனுப்பவும்",
   "components.assistant.assistant.sources": "மூலங்கள்",
   "components.assistant.assistant.stop": "நிறுத்தவும்",

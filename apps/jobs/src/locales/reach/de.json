@@ -26,6 +26,8 @@
   "components.assistant.assistant.minimise": "Minimieren",
   "components.assistant.assistant.new_conversation": "Neue Unterhaltung",
   "components.assistant.assistant.open_assistant": "Assistent öffnen",
+  "components.assistant.assistant.open_with_unread_one": "{{label}}, {{count}} neue Antwort",
+  "components.assistant.assistant.open_with_unread_other": "{{label}}, {{count}} neue Antworten",
   "components.assistant.assistant.send": "Senden",
   "components.assistant.assistant.sources": "Quellen",
   "components.assistant.assistant.stop": "Stopp",

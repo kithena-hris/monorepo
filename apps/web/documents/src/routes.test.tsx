@@ -1,7 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import manifest from '../public/routes.json';
+import { forgetReads } from './answers';
 import * as screens from './index';
 import { sentence } from './settings/settings';
 import {
@@ -188,6 +189,37 @@ describe('the library (B1, B2)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
     fireEvent.click(screen.getByRole('button', { name: 'Show every document' }));
     expect(onFilter).toHaveBeenCalledWith({ filter: null });
+  });
+
+  it('tells its host while Kithena reads their documents, and when it stops', async () => {
+    forgetReads();
+    const onWorking = vi.fn();
+    let answer: (read: { ok: true; data: never[] }) => void = () => undefined;
+    render(
+      <screens.Library
+        load={ready({
+          ...adamLibrary(),
+          own: [{ id: 'd-passport', title: 'Passport', updatedAt: '2026-10-25' }],
+        })}
+        onWaitingFor={() =>
+          Promise.resolve([{ key: 'national_id', label: 'National ID', asked: false }])
+        }
+        onLookFor={() =>
+          new Promise((resolve) => {
+            answer = resolve;
+          })
+        }
+        onFound={vi.fn()}
+        onWorking={onWorking}
+      />,
+    );
+    await waitFor(() => {
+      expect(onWorking).toHaveBeenCalledWith('Kithena is reading your documents');
+    });
+    answer({ ok: true, data: [] });
+    await waitFor(() => {
+      expect(onWorking).toHaveBeenLastCalledWith(null);
+    });
   });
 
   it('says why when Documents refused', () => {

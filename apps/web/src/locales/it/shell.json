@@ -279,6 +279,7 @@
   "components.assistant.found_in_your_documents_many": "Ho letto i tuoi documenti e ho trovato {{count}} dati che mancano nella tua scheda. Seleziona cosa salvare.",
   "components.assistant.found_in_your_documents_one": "Ho letto i tuoi documenti e ho trovato {{count}} dato che manca nella tua scheda. Seleziona cosa salvare.",
   "components.assistant.found_in_your_documents_other": "Ho letto i tuoi documenti e ho trovato {{count}} dati che mancano nella tua scheda. Seleziona cosa salvare.",
+  "components.assistant.kithena_is_answering": "Kithena sta rispondendo",
   "components.assistant.sorry_i_couldnt_reach_kithena_just": "Mi dispiace, non sono riuscito a raggiungere Kithena ora. Puoi riprovare tra un momento?",
   "components.assistant.sorry_i_couldnt_read_your_inbox": "Mi dispiace, non sono riuscito a leggere la tua posta in arrivo ora.",
   "components.company-panel.sign_in_to_your_account": "Accedi al tuo account.",

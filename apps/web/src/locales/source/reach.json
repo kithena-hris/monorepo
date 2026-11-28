@@ -111,6 +111,14 @@
     "text": "Open assistant",
     "context": "shared interface components (buttons, tables, pickers, dialogs). components/assistant/assistant.tsx, AssistantLauncher: text built in code."
   },
+  "components.assistant.assistant.open_with_unread_one": {
+    "text": "{{label}}, {{count}} new answer",
+    "context": "shared interface components (buttons, tables, pickers, dialogs). components/assistant/assistant.tsx, AssistantLauncher: the aria-label of <button>. Filled in: {{label}}, {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "components.assistant.assistant.open_with_unread_other": {
+    "text": "{{label}}, {{count}} new answers",
+    "context": "shared interface components (buttons, tables, pickers, dialogs). components/assistant/assistant.tsx, AssistantLauncher: the aria-label of <button>. Filled in: {{label}}, {{count}}. Plural: the words for any other {{count}}."
+  },
   "components.assistant.assistant.send": {
     "text": "Send",
     "context": "shared interface components (buttons, tables, pickers, dialogs). components/assistant/assistant.tsx, AssistantComposer: the aria-label of <Button>."

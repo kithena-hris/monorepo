@@ -863,3 +863,57 @@
     }
   }
 }
+
+/*
+ * The assistant working on something for the whole page (`AssistantActivity`):
+ * light round the edge of the window, a hard line at each edge and a wash
+ * that falls off inward, its colours (the accent, a violet, a blue) drifting
+ * along it for as long as the work runs. The page under it stays usable:
+ * nothing here takes a pointer. The colours ride on a strip twice the
+ * window's width that slides by half of itself, so only a transform moves and
+ * the loop has no seam. Under reduced motion the light stands still; being
+ * there is what it says.
+ */
+@keyframes working-edge {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@utility working-edge {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: clip;
+  pointer-events: none;
+  animation: var(--animate-fade-in);
+  --working-edge-fall: #000 0, #000 2px, rgb(0 0 0 / 0.5) 3px, transparent 2.5rem;
+  mask-image:
+    linear-gradient(to bottom, var(--working-edge-fall)),
+    linear-gradient(to top, var(--working-edge-fall)),
+    linear-gradient(to right, var(--working-edge-fall)),
+    linear-gradient(to left, var(--working-edge-fall));
+  &::before {
+    --working-edge-violet: color-mix(in oklch, var(--color-accent), var(--color-chart-4));
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 200%;
+    background: linear-gradient(
+      90deg,
+      var(--color-accent) 0%,
+      var(--working-edge-violet) 12.5%,
+      var(--color-chart-5) 25%,
+      var(--working-edge-violet) 37.5%,
+      var(--color-accent) 50%,
+      var(--working-edge-violet) 62.5%,
+      var(--color-chart-5) 75%,
+      var(--working-edge-violet) 87.5%,
+      var(--color-accent) 100%
+    );
+    animation: working-edge 4s linear infinite;
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}

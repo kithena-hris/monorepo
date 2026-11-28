@@ -26,6 +26,8 @@
   "components.assistant.assistant.minimise": "छोटा करें",
   "components.assistant.assistant.new_conversation": "नई बातचीत",
   "components.assistant.assistant.open_assistant": "असिस्टेंट खोलें",
+  "components.assistant.assistant.open_with_unread_one": "{{label}}, {{count}} नया जवाब",
+  "components.assistant.assistant.open_with_unread_other": "{{label}}, {{count}} नए जवाब",
   "components.assistant.assistant.send": "भेजें",
   "components.assistant.assistant.sources": "स्रोत",
   "components.assistant.assistant.stop": "रोकें",

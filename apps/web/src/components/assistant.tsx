@@ -1,12 +1,18 @@
 'use client';
 
-import { AssistantLauncher } from '@reach/ui';
+import { AssistantActivity, AssistantLauncher } from '@reach/ui';
 import { usePathname } from 'next/navigation';
 import { lazy, Suspense, useEffect, useRef, useState, type JSX } from 'react';
 
 import { askAssistant } from '../app/assistant/actions';
 import { askInbox } from '../app/(app)/inbox/actions';
-import { ASK_EVENT, FOUND_EVENT, type FoundDetail } from '../lib/ask-event';
+import {
+  ASK_EVENT,
+  FOUND_EVENT,
+  WORKING_EVENT,
+  type FoundDetail,
+  type WorkingDetail,
+} from '../lib/ask-event';
 import { aboutInbox } from '../lib/inbox/ask';
 import type { Turn } from './assistant-panel';
 import { t as tr } from '../lib/t';
@@ -18,7 +24,10 @@ import { t as tr } from '../lib/t';
  * full screen, and no dimming: the page behind keeps working, so a person
  * chip, a scroll or a profile is still a click away while the chat stays put.
  * Minimise folds it back into the launcher and keeps the conversation; Close
- * ends it.
+ * ends it. It opens when somebody opens it: an answer that arrives while it is
+ * shut (one Kithena found by itself, or one asked for and minimised) is
+ * counted on the launcher until it is opened and read. While Kithena works on
+ * something for the page, a light runs round the edge of the window.
  *
  * It asks every module the company has (`lib/assistant.ts`) and answers as the
  * person asking, with only what they could see themselves. The conversation
@@ -36,6 +45,18 @@ export function Assistant(): JSX.Element {
   const [turns, setTurns] = useState<readonly Turn[]>([]);
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
+  // Answers that arrived while it was shut: counted on the launcher until it is opened.
+  const [unread, setUnread] = useState(0);
+  const shut = useRef(true);
+  useEffect(() => {
+    shut.current = !open;
+    if (open) setUnread(0);
+  }, [open]);
+  const arrived = (): void => {
+    if (shut.current) setUnread((n) => n + 1);
+  };
+  // What Kithena is working on for the page by itself, by who said so.
+  const [working, setWorking] = useState<Readonly<Record<string, string>>>({});
   const next = useRef(0);
   // A stopped question's answer is dropped when it arrives: a server action
   // cannot be called back, only ignored.
@@ -70,7 +91,7 @@ export function Assistant(): JSX.Element {
   }, []);
 
   // A screen hands over what Kithena found by itself (Documents, for what a
-  // record lacks): open, with it said as an answer that can be saved from.
+  // record lacks): an answer to save from, waiting behind the launcher's count.
   useEffect(() => {
     const onFound = (event: Event): void => {
       if (!(event instanceof CustomEvent)) return;
@@ -93,11 +114,27 @@ export function Assistant(): JSX.Element {
           found: detail,
         },
       ]);
-      setOpen(true);
+      arrived();
     };
     window.addEventListener(FOUND_EVENT, onFound);
     return () => {
       window.removeEventListener(FOUND_EVENT, onFound);
+    };
+  }, []);
+
+  // A screen says Kithena is working on something for it, and when it stops.
+  useEffect(() => {
+    const onWorking = (event: Event): void => {
+      if (!(event instanceof CustomEvent)) return;
+      const { id, what } = event.detail as WorkingDetail;
+      setWorking((all) => {
+        const rest = Object.fromEntries(Object.entries(all).filter(([who]) => who !== id));
+        return what === null ? rest : { ...rest, [id]: what };
+      });
+    };
+    window.addEventListener(WORKING_EVENT, onWorking);
+    return () => {
+      window.removeEventListener(WORKING_EVENT, onWorking);
     };
   }, []);
 
@@ -144,6 +181,7 @@ export function Assistant(): JSX.Element {
             { id: next.current++, from: 'assistant', text: reply.text, inbox: reply },
           ]);
           setBusy(false);
+          arrived();
         });
       return;
     }
@@ -163,56 +201,72 @@ export function Assistant(): JSX.Element {
           { id: next.current++, from: 'assistant', text: reply.text, people: reply.people },
         ]);
         setBusy(false);
+        arrived();
       });
   };
 
+  // The page's own work first; an answer on its way counts while nobody watches it arrive.
+  const doing =
+    Object.values(working)[0] ??
+    (busy && !open
+      ? tr('components.assistant.kithena_is_answering', 'Kithena is answering')
+      : undefined);
+  const activity = doing === undefined ? null : <AssistantActivity label={doing} />;
+
   if (!open) {
     return (
-      <AssistantLauncher
-        label={tr('components.assistant.ask_kithena', 'Ask Kithena')}
-        shortcut="assistant"
-        onOpen={() => {
-          setOpen(true);
-        }}
-        onPointerEnter={() => {
-          void loadWindow();
-        }}
-        // The corner on a desk; clear of the tab bar under a finger.
-        className="fixed end-6 bottom-6 z-40 touch:end-4 touch:bottom-24"
-      />
+      <>
+        {activity}
+        <AssistantLauncher
+          label={tr('components.assistant.ask_kithena', 'Ask Kithena')}
+          shortcut="assistant"
+          count={unread}
+          onOpen={() => {
+            setOpen(true);
+          }}
+          onPointerEnter={() => {
+            void loadWindow();
+          }}
+          // The corner on a desk; clear of the tab bar under a finger.
+          className="fixed end-6 bottom-6 z-40 touch:end-4 touch:bottom-24"
+        />
+      </>
     );
   }
 
   return (
-    <Suspense fallback={null}>
-      <AssistantWindow
-        turns={turns}
-        draft={draft}
-        busy={busy}
-        onInbox={onInbox}
-        setDraft={setDraft}
-        ask={ask}
-        stop={() => {
-          asked.current += 1;
-          setBusy(false);
-        }}
-        newChat={() => {
-          asked.current += 1;
-          setTurns([]);
-          setBusy(false);
-        }}
-        minimise={() => {
-          setOpen(false);
-        }}
-        close={() => {
-          // Ends the conversation: a stopped answer's reply is dropped when it comes.
-          asked.current += 1;
-          setTurns([]);
-          setBusy(false);
-          setDraft('');
-          setOpen(false);
-        }}
-      />
-    </Suspense>
+    <>
+      {activity}
+      <Suspense fallback={null}>
+        <AssistantWindow
+          turns={turns}
+          draft={draft}
+          busy={busy}
+          onInbox={onInbox}
+          setDraft={setDraft}
+          ask={ask}
+          stop={() => {
+            asked.current += 1;
+            setBusy(false);
+          }}
+          newChat={() => {
+            asked.current += 1;
+            setTurns([]);
+            setBusy(false);
+          }}
+          minimise={() => {
+            setOpen(false);
+          }}
+          close={() => {
+            // Ends the conversation: a stopped answer's reply is dropped when it comes.
+            asked.current += 1;
+            setTurns([]);
+            setBusy(false);
+            setDraft('');
+            setOpen(false);
+          }}
+        />
+      </Suspense>
+    </>
   );
 }
