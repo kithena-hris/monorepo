@@ -1027,6 +1027,18 @@
     "text": "Ask Kithena",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant-panel.tsx, AssistantWindow: the title of <AssistantPanel>."
   },
+  "components.assistant-panel.could_not_save": {
+    "text": "That could not be saved just now. Try again in a moment.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant-panel.tsx, FoundAnswer: the onClick of <Button>."
+  },
+  "components.assistant-panel.found_value": {
+    "text": "{{value}} · p. {{page}}",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant-panel.tsx, FoundAnswer: the description of <ListItem>. Filled in: {{value}}, {{page}}."
+  },
+  "components.assistant-panel.found_value_in": {
+    "text": "{{value}} · {{title}}, p. {{page}}",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant-panel.tsx, FoundAnswer: the description of <ListItem>. Filled in: {{value}}, {{title}}, {{page}}."
+  },
   "components.assistant-panel.from_your_inbox": {
     "text": "From your Inbox",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant-panel.tsx, InboxAnswer: the aria-label of <ChipRow>."
@@ -1034,6 +1046,18 @@
   "components.assistant-panel.hi_ask_me_about_the_people": {
     "text": "Hi! Ask me about the people in your company: who is in a team, who reports to whom, how many people work where, or what is waiting for you.",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant-panel.tsx, AssistantWindow: text inside <p>."
+  },
+  "components.assistant-panel.hr_asked": {
+    "text": "HR asked",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant-panel.tsx, FoundAnswer: the trailing of <Badge>."
+  },
+  "components.assistant-panel.not_in_your_documents": {
+    "text": "Not in your documents: {{list}}.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant-panel.tsx, FoundAnswer: text inside <p>. Filled in: {{list}}."
+  },
+  "components.assistant-panel.not_in_your_documents_more": {
+    "text": "Not in your documents: {{list}}, and {{count}} more.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant-panel.tsx, FoundAnswer: text inside <p>. Filled in: {{list}}, {{count}}."
   },
   "components.assistant-panel.nudged": {
     "text": "Nudged",
@@ -1051,6 +1075,22 @@
     "text": "Read-only. Sees your question and field names, never values.",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant-panel.tsx, AssistantWindow: the disclaimer of <span>."
   },
+  "components.assistant-panel.save_label": {
+    "text": "Save {{label}}",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant-panel.tsx, FoundAnswer: the aria-label of <Checkbox>. Filled in: {{label}}."
+  },
+  "components.assistant-panel.save_to_your_record": {
+    "text": "Save {{count}} to your record",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant-panel.tsx, FoundAnswer: text inside <Button>. Filled in: {{count}}."
+  },
+  "components.assistant-panel.saved_to_your_record": {
+    "text": "Saved to your record.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant-panel.tsx, FoundAnswer: the onClick of <Button>."
+  },
+  "components.assistant-panel.saved_wait_for_hr": {
+    "text": "Saved. {{held}} wait for HR to approve.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant-panel.tsx, FoundAnswer: the onClick of <Button>. Filled in: {{held}}."
+  },
   "components.assistant-panel.text": {
     "text": "{{title}} · {{hint}}",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant-panel.tsx, InboxAnswer: text inside <Link>. Filled in: {{title}}, {{hint}}."
@@ -1062,6 +1102,10 @@
   "components.assistant-panel.what_do_i_need_to_do_this_week": {
     "text": "What do I need to do this week?",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant-panel.tsx: text built in code."
+  },
+  "components.assistant-panel.what_kithena_found": {
+    "text": "What Kithena found",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant-panel.tsx, FoundAnswer: the aria-label of <List>."
   },
   "components.assistant-panel.whats_waiting_for_me": {
     "text": "What’s waiting for me?",
@@ -1078,6 +1122,14 @@
   "components.assistant.ask_kithena": {
     "text": "Ask Kithena",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant.tsx, Assistant: the label of <AssistantLauncher>."
+  },
+  "components.assistant.found_in_your_documents_one": {
+    "text": "I read your documents and found {{count}} detail your record is missing. Tick what to save.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant.tsx, Assistant: a \"text\" value. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "components.assistant.found_in_your_documents_other": {
+    "text": "I read your documents and found {{count}} details your record is missing. Tick what to save.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant.tsx, Assistant: a \"text\" value. Filled in: {{count}}. Plural: the words for any other {{count}}."
   },
   "components.assistant.sorry_i_couldnt_reach_kithena_just": {
     "text": "Sorry, I couldn’t reach Kithena just now. Could you try again in a moment?",

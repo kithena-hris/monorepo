@@ -52,6 +52,7 @@ export function AskBar({
   loading,
   suggestions,
   recent,
+  className = 'max-w-xl',
 }: {
   readonly value: string;
   readonly onValueChange: (value: string) => void;
@@ -60,6 +61,8 @@ export function AskBar({
   readonly loading: boolean;
   readonly suggestions: readonly string[];
   readonly recent: readonly string[];
+  /** The field's box: a width of its own, or a share of the row it sits in. */
+  readonly className?: string;
 }): JSX.Element {
   const [focused, setFocused] = useState(false);
   const panel = useRef<HTMLDivElement | null>(null);
@@ -108,7 +111,7 @@ export function AskBar({
       <PopoverAnchor asChild>
         <div
           ref={field}
-          className="max-w-xl"
+          className={className}
           onKeyDown={(event) => {
             // ↓ from the field walks into what it offers.
             if (event.key === 'ArrowDown' && open) {

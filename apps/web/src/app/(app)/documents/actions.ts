@@ -40,6 +40,18 @@ export async function queuePage(queue: string, after: string): Promise<unknown> 
   return answer.ok ? answer.data : null;
 }
 
+/**
+ * The library's list after `after`, as it scrolls: the same view, search,
+ * conditions, order and grouping its first page was read with.
+ */
+export async function rowsPage(
+  list: Readonly<Record<string, string | boolean | null>>,
+  after: string,
+): Promise<unknown> {
+  const answer = await documents<unknown>('DocumentsRows', { ...list, after });
+  return answer.ok ? answer.data : null;
+}
+
 export interface PresignedPut {
   readonly uploadId: string;
   readonly url: string;

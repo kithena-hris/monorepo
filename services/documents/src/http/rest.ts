@@ -100,6 +100,7 @@ import {
   library,
   personFile,
   queuePage,
+  rowsPage,
   settingsScreen,
 } from '../application/screens.js';
 import {
@@ -107,6 +108,7 @@ import {
   OpenOrClosed,
   PersonFileView,
   QueuePage,
+  RowsPage,
   SettingsView,
 } from '../application/views.js';
 import type { CallerFrom } from './caller.js';
@@ -431,6 +433,13 @@ const V1 = '/v1/documents';
 
 const created = (v: { id: string }) => ({ id: v.id });
 
+/** How the library's list is narrowed, ordered and grouped: read leniently (`listing.ts`). */
+const ListParams = {
+  filter: z.string().max(4000).default(''),
+  sort: z.string().max(40).default(''),
+  group: z.string().max(40).nullable().default(null),
+};
+
 export const ROUTES: readonly Route[] = [
   /* -------------------------------------------------------------- reads -- */
   route({
@@ -443,9 +452,25 @@ export const ROUTES: readonly Route[] = [
       q: z.string().max(200).default(''),
       queue: z.enum(['to_sign', 'expiring', 'missing', 'to_delete']).nullable().default(null),
       deleted: z.boolean().default(false),
+      ...ListParams,
     }),
     answer: LibraryView,
     run: (deps, caller, { params }) => library(deps, caller, params),
+  }),
+  route({
+    name: 'documentsRows',
+    method: 'GET',
+    path: `${V1}/rows`,
+    summary: 'A page of the library’s list after the first, narrowed and ordered as the first was',
+    params: z.object({
+      show: z.string().max(80).default('all'),
+      q: z.string().max(200).default(''),
+      deleted: z.boolean().default(false),
+      ...ListParams,
+      after: z.string().max(12),
+    }),
+    answer: RowsPage,
+    run: (deps, caller, { params }) => rowsPage(deps, caller, params),
   }),
   route({
     name: 'documentsQueue',

@@ -23,15 +23,22 @@ const write = (name: string, field: string, params: string, args: string, answer
 
 export const OPERATIONS = {
   /** B1, B2, B6, H1, H3: the Documents screen, filtered in place */
-  DocumentsLibrary: `query DocumentsLibrary($show: String, $q: String, $queue: String, $deleted: Boolean) {
-    documentsLibrary(show: $show, q: $q, queue: $queue, deleted: $deleted) {
-      viewer { hr name personId askAfterUpload } show q queue deleted
+  DocumentsLibrary: `query DocumentsLibrary($show: String, $q: String, $queue: String, $deleted: Boolean, $filter: String, $sort: String, $group: String) {
+    documentsLibrary(show: $show, q: $q, queue: $queue, deleted: $deleted, filter: $filter, sort: $sort, group: $group) {
+      viewer { hr name personId askAfterUpload } show q queue deleted filter sort group
       sections { id kind name count }
       needsYou { id kind title detail dueOn documentId typeKey }
       tiles { key label count detail }
       queueRows { ${QUEUE_ROW} } queueNext queueTotal
-      rows { ${ROW} } total types { ${TYPE} } people { ${PERSON} }
+      rows { ${ROW} } rowsNext rowsTotal total
+      own { id title updatedAt } templates { id title updatedAt }
+      types { ${TYPE} } people { ${PERSON} }
     }
+  }`,
+
+  /** B1: the library's list after its first page, as it scrolls */
+  DocumentsRows: `query DocumentsRows($show: String, $q: String, $deleted: Boolean, $filter: String, $sort: String, $group: String, $after: String!) {
+    documentsRows(show: $show, q: $q, deleted: $deleted, filter: $filter, sort: $sort, group: $group, after: $after) { rows { ${ROW} } next }
   }`,
 
   /** H1, H3: a queue's page after the first, as the list scrolls */

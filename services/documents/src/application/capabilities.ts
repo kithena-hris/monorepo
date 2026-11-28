@@ -59,7 +59,8 @@ export const waiting =
 export const expiring =
   (deps: Deps) =>
   async (caller: Caller, input: CapabilityInput): Promise<Result<ItemsResult>> => {
-    const own = await library(deps, caller, ALL);
+    // Every row: what expires is looked for across all of them, not the first page.
+    const own = await library(deps, caller, { ...ALL, whole: true });
     if (!own.ok) return own;
     const limit = input.limit ?? ASSISTANT_LIMITS.listed;
     if (own.value.viewer.hr) {

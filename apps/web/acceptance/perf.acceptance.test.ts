@@ -81,10 +81,13 @@ const BUDGET = {
 // the request panel answers its choices without the page, and Time Off's first
 // load measured 562.98 then 563.004 on a change that touched none of its code;
 // its budget went from 563 to 564, as a page varies by about 0.5 KB a run.
+// From 28 Nov 2026, by the owner's choice ("increase the budget of the time
+// off"): Reach's card says when something is worked out over it, and Time Off's
+// first load, 563.86 before it and 0.14 KB under its budget, went from 564 to 566.
 const JS_BUDGET_KB: Readonly<Record<string, number>> = {
   people: 604,
   settings: 602,
-  timeoff: 564,
+  timeoff: 566,
 };
 
 /**

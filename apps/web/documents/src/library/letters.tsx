@@ -25,7 +25,7 @@ import {
 import { useState, type JSX } from 'react';
 
 import { useWrite } from '../shared';
-import type { PersonRef, Read, Row } from '../types';
+import type { PersonRef, Read } from '../types';
 import { t as tr } from '../i18n';
 
 /**
@@ -64,7 +64,7 @@ export function LettersDialog({
 }: {
   readonly open: boolean;
   readonly onOpenChange: (open: boolean) => void;
-  readonly templates: readonly Row[];
+  readonly templates: readonly { readonly id: string; readonly title: string }[];
   readonly people: readonly PersonRef[];
   readonly onDone: (count: number) => void;
 } & LettersProps): JSX.Element {

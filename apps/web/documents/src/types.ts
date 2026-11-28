@@ -118,10 +118,29 @@ export interface LibraryData {
   readonly queueNext?: string | null;
   /** How many the queue holds in all, loaded or not. */
   readonly queueTotal?: number;
+  /** The Filters dialog's conditions in force, JSON; the order (`name:asc`) and the grouping. */
+  readonly filter?: string;
+  readonly sort?: string;
+  readonly group?: string | null;
+  /** The list's first page; `rowsNext` is the cursor to the one after, null at its end. */
   readonly rows: readonly Row[];
+  readonly rowsNext?: string | null;
+  /** How many the list holds in all, loaded or not. */
+  readonly rowsTotal?: number;
   readonly total: number;
+  /** Their own newest documents: where what their record lacks is looked for. */
+  readonly own?: readonly DocumentBrief[];
+  /** The templates letters are made from (HR). */
+  readonly templates?: readonly DocumentBrief[];
   readonly types: readonly TypeOption[];
   readonly people: readonly PersonRef[];
+}
+
+/** A document by name alone. */
+export interface DocumentBrief {
+  readonly id: string;
+  readonly title: string;
+  readonly updatedAt: string;
 }
 
 export interface VersionView {

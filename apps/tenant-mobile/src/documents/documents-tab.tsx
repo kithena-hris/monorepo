@@ -107,6 +107,11 @@ interface Library {
   readonly queueNext?: string | null;
   /** How many the queue holds in all, loaded or not. */
   readonly queueTotal?: number;
+  /** The cursor to the list's next page, and how many it holds in all. */
+  readonly rowsNext?: string | null;
+  readonly rowsTotal?: number;
+  /** Their own newest documents: where what their record lacks is looked for. */
+  readonly own?: readonly { readonly id: string; readonly title: string }[];
   readonly rows: readonly Row[];
   readonly types: readonly TypeOption[];
   readonly people: readonly PersonRef[];
@@ -383,15 +388,42 @@ function Body({
       );
     });
   };
+  // The list's pages after the first, the same way: a press at a time.
+  const [later, setLater] = useState({
+    of: data.rows,
+    rows: [] as Library['rows'],
+    next: data.rowsNext ?? null,
+    loading: false,
+  });
+  if (later.of !== data.rows) {
+    setLater({ of: data.rows, rows: [], next: data.rowsNext ?? null, loading: false });
+  }
+  const rows = later.rows.length === 0 ? data.rows : [...data.rows, ...later.rows];
+  const rowsTotal = Math.max(data.rowsTotal ?? 0, rows.length);
+  const showMoreRows = (): void => {
+    const after = later.next;
+    if (after === null || later.loading) return;
+    setLater((m) => ({ ...m, loading: true }));
+    void askDocuments<{ rows: Library['rows']; next: string | null }>(signed, 'DocumentsRows', {
+      show,
+      after,
+    }).then((page) => {
+      setLater((m) =>
+        m.of !== data.rows || m.next !== after
+          ? m
+          : page.ok
+            ? { ...m, rows: [...m.rows, ...page.data.rows], next: page.data.next, loading: false }
+            : { ...m, loading: false },
+      );
+    });
+  };
+  const own = data.own ?? [];
   return (
     <>
       {queue !== null ? null : (
         <Answers
-          documentIds={data.rows
-            .filter((r) => (r.mine || r.aboutMe) && r.kind !== 'Medical')
-            .slice(0, 5)
-            .map((r) => r.id)}
-          titles={Object.fromEntries(data.rows.map((r) => [r.id, r.title]))}
+          documentIds={own.slice(0, 5).map((d) => d.id)}
+          titles={Object.fromEntries(own.map((d) => [d.id, d.title]))}
         />
       )}
       {data.needsYou.length === 0 ? null : (
@@ -566,7 +598,7 @@ function Body({
               </SelectContent>
             </Select>
           </Field>
-          {data.rows.length === 0 ? (
+          {rows.length === 0 ? (
             <EmptyState
               icon={FolderOpen}
               title={tr('documents.documents-tab.nothing_here_yet', 'Nothing here yet')}
@@ -577,7 +609,7 @@ function Body({
             />
           ) : (
             <List>
-              {data.rows.map((row) => (
+              {rows.map((row) => (
                 <ListItem
                   key={row.id}
                   description={meta(row)}
@@ -602,6 +634,19 @@ function Body({
                 </ListItem>
               ))}
             </List>
+          )}
+          {rows.length >= rowsTotal ? null : (
+            <Text variant="footnote" tone="muted">
+              {tr('documents.documents-tab.showing_of', 'Showing {{shown}} of {{total}}', {
+                shown: String(rows.length),
+                total: String(rowsTotal),
+              })}
+            </Text>
+          )}
+          {later.next === null ? null : (
+            <Button variant="secondary" loading={later.loading} onPress={showMoreRows}>
+              {tr('documents.documents-tab.show_more', 'Show more')}
+            </Button>
           )}
         </>
       )}

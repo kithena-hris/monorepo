@@ -390,6 +390,45 @@ describe('HR’s queues, Deleted and holds (H1, H3)', () => {
     expect(marco.body).toEqual({ rows: [], next: null });
   });
 
+  it('answers the list a page at a time, narrowed and ordered as asked', async () => {
+    type Row = { id: string; title: string; typeKey: string | null };
+    const id = (r: Row) => r.id;
+    const lib = await call('ada', 'GET', '/v1/documents/library');
+    // All of it fits the first page: the count is the list's, and no page follows.
+    expect(lib.body.rowsTotal).toBe(lib.body.rows.length);
+    expect(lib.body.rowsNext).toBeNull();
+    expect(lib.body.sort).toBe('updated:desc');
+    // From any place in it, the same list.
+    const rest = await call('ada', 'GET', '/v1/documents/rows?after=1');
+    expect(rest.status).toBe(200);
+    expect(rest.body.rows.map(id)).toEqual(lib.body.rows.slice(1).map(id));
+    expect(rest.body.next).toBeNull();
+    // By name.
+    const named = await call('ada', 'GET', '/v1/documents/library?sort=name:asc');
+    const titles = named.body.rows.map((r: Row) => r.title);
+    expect(titles).toEqual(
+      titles.toSorted((a: string, b: string) => a.localeCompare(b, 'en', { sensitivity: 'base' })),
+    );
+    // Of one type alone, and grouped: each type's documents together.
+    const typed = lib.body.rows.find((r: Row) => r.typeKey !== null) as Row;
+    const filter = encodeURIComponent(
+      JSON.stringify({
+        match: 'all',
+        conditions: [{ key: 'type', op: 'in', values: [typed.typeKey] }],
+      }),
+    );
+    const only = await call('ada', 'GET', `/v1/documents/library?filter=${filter}`);
+    expect(only.body.rows.length).toBeGreaterThan(0);
+    expect(only.body.rows.every((r: Row) => r.typeKey === typed.typeKey)).toBe(true);
+    expect(only.body.rowsTotal).toBe(only.body.rows.length);
+    const grouped = await call('ada', 'GET', '/v1/documents/library?group=type');
+    const keys = grouped.body.rows.map((r: Row) => r.typeKey);
+    expect(keys.filter((k: string | null, i: number) => k !== keys[i - 1]).length).toBe(
+      new Set(keys).size,
+    );
+    expect(grouped.body.rows).toHaveLength(lib.body.rows.length);
+  });
+
   it('a hold keeps a document out of Deleted', async () => {
     const slip = await call('ada', 'POST', '/v1/documents/d', {
       title: 'Payslip · September 2026',

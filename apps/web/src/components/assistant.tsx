@@ -6,7 +6,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type JSX } from 'react';
 
 import { askAssistant } from '../app/assistant/actions';
 import { askInbox } from '../app/(app)/inbox/actions';
-import { ASK_EVENT } from '../lib/ask-event';
+import { ASK_EVENT, FOUND_EVENT, type FoundDetail } from '../lib/ask-event';
 import { aboutInbox } from '../lib/inbox/ask';
 import type { Turn } from './assistant-panel';
 import { t as tr } from '../lib/t';
@@ -66,6 +66,38 @@ export function Assistant(): JSX.Element {
     window.addEventListener(ASK_EVENT, onAsk);
     return () => {
       window.removeEventListener(ASK_EVENT, onAsk);
+    };
+  }, []);
+
+  // A screen hands over what Kithena found by itself (Documents, for what a
+  // record lacks): open, with it said as an answer that can be saved from.
+  useEffect(() => {
+    const onFound = (event: Event): void => {
+      if (!(event instanceof CustomEvent)) return;
+      const detail = event.detail as FoundDetail | null;
+      if (detail === null || !Array.isArray(detail.found) || detail.found.length === 0) return;
+      setTurns((all) => [
+        ...all,
+        {
+          id: next.current++,
+          from: 'assistant',
+          text: tr(
+            'components.assistant.found_in_your_documents',
+            {
+              one: 'I read your documents and found {{count}} detail your record is missing. Tick what to save.',
+              other:
+                'I read your documents and found {{count}} details your record is missing. Tick what to save.',
+            },
+            { count: detail.found.length },
+          ),
+          found: detail,
+        },
+      ]);
+      setOpen(true);
+    };
+    window.addEventListener(FOUND_EVENT, onFound);
+    return () => {
+      window.removeEventListener(FOUND_EVENT, onFound);
     };
   }, []);
 

@@ -132,6 +132,64 @@ describe('the library (B1, B2)', () => {
     expect(screen.getByText('Work permit · Omar')).toBeTruthy();
   });
 
+  it('loads the list’s next page as its end nears, read with what the first was', async () => {
+    const first = adamLibrary();
+    const row = first.rows[0];
+    if (row === undefined) throw new Error('the fixture has a document');
+    const onLoadMoreRows = vi.fn(() =>
+      Promise.resolve({ rows: [{ ...row, id: 'd-later', title: 'Later document' }], next: null }),
+    );
+    render(
+      <screens.Library
+        load={ready({
+          ...first,
+          rowsNext: '1',
+          rowsTotal: first.rows.length + 1,
+          sort: 'name:asc',
+        })}
+        onLoadMoreRows={onLoadMoreRows}
+      />,
+    );
+    expect(await screen.findByText('Later document')).toBeTruthy();
+    expect(onLoadMoreRows).toHaveBeenCalledExactlyOnceWith(
+      { show: 'all', q: '', deleted: false, filter: '', sort: 'name:asc', group: null },
+      '1',
+    );
+    expect(screen.getByText(row.title)).toBeTruthy();
+  });
+
+  it('shapes the list from one line: conditions in a dialog, an order, a grouping', async () => {
+    const onFilter = vi.fn();
+    render(
+      <screens.Library
+        load={ready({
+          ...adamLibrary(),
+          group: 'type',
+          filter: JSON.stringify({
+            match: 'all',
+            conditions: [{ key: 'access', op: 'in', values: ['shared'] }],
+          }),
+        })}
+        onFilter={onFilter}
+      />,
+    );
+    // Order and grouping are the address's, said on their pickers.
+    expect(screen.getByRole('combobox', { name: 'Sort by' }).textContent).toContain('Newest first');
+    expect(screen.getByRole('combobox', { name: 'Group by' }).textContent).toContain(
+      'By document type',
+    );
+    // Grouped: each type's documents under its name, the untyped under their own.
+    expect(screen.getByText('Policy', { selector: '[role="rowgroup"] *, th *, th' })).toBeTruthy();
+    // The conditions in force are counted on the button; the dialog opens on them.
+    const filters = screen.getByRole('button', { name: /Filters/u });
+    expect(filters.textContent).toContain('1');
+    fireEvent.click(filters);
+    expect(await screen.findByRole('dialog', { name: 'Filter documents' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Show every document' }));
+    expect(onFilter).toHaveBeenCalledWith({ filter: null });
+  });
+
   it('says why when Documents refused', () => {
     render(<screens.Library load={{ status: 'error', message: 'Documents did not answer' }} />);
     expect(screen.getByText('Documents did not answer')).toBeTruthy();

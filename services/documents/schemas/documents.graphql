@@ -45,6 +45,12 @@ type DocumentsAnswerSources {
   title: String!
 }
 
+type DocumentsBrief {
+  id: String!
+  title: String!
+  updatedAt: String!
+}
+
 type DocumentsCampaign {
   documentId: String!
   done: Int!
@@ -307,7 +313,10 @@ type DocumentsLetters {
 
 type DocumentsLibrary {
   deleted: Boolean!
+  filter: String!
+  group: String
   needsYou: [DocumentsNeedsYou!]!
+  own: [DocumentsBrief!]!
   people: [DocumentsPerson!]!
   q: String!
   queue: String
@@ -315,8 +324,12 @@ type DocumentsLibrary {
   queueRows: [DocumentsQueueRow!]!
   queueTotal: Int!
   rows: [DocumentsRow!]!
+  rowsNext: String
+  rowsTotal: Int!
   sections: [DocumentsSection!]!
   show: String!
+  sort: String!
+  templates: [DocumentsBrief!]!
   tiles: [DocumentsTile!]!
   total: Int!
   types: [DocumentsTypeOption!]!
@@ -431,6 +444,11 @@ type DocumentsRowSigning {
   signed: Int!
   status: String!
   waitingOn: [String!]!
+}
+
+type DocumentsRowsPage {
+  next: String
+  rows: [DocumentsRow!]!
 }
 
 type DocumentsSealed {
@@ -969,13 +987,17 @@ type Query {
   """
   The Documents screen: what needs you, the queues, and every document you can open
   """
-  documentsLibrary(deleted: Boolean, q: String, queue: String, show: String): DocumentsLibrary!
+  documentsLibrary(deleted: Boolean, filter: String, group: String, q: String, queue: String, show: String, sort: String): DocumentsLibrary!
   """A person’s file: what their types require, and what they have"""
   documentsPersonFile(personId: String!): DocumentsPersonFile!
   """
   A page of an HR queue after the first: missing, expiring, to delete or to sign
   """
   documentsQueue(after: String!, queue: String!): DocumentsQueuePage!
+  """
+  A page of the library’s list after the first, narrowed and ordered as the first was
+  """
+  documentsRows(after: String!, deleted: Boolean, filter: String, group: String, q: String, show: String, sort: String): DocumentsRowsPage!
   """Settings › Documents: types, sections, access and legal holds"""
   documentsSettings: DocumentsSettings!
 }

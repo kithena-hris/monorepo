@@ -49,6 +49,9 @@ export async function loadScreen(
               ? s['queue']
               : null,
         deleted: s['deleted'] === 'true',
+        filter: s['filter'] ?? '',
+        sort: s['sort'] ?? '',
+        group: s['group'] ?? null,
       });
     case 'DocumentView':
       return read('DocumentsDocument', { documentId: query.params['id'] ?? '' });

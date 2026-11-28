@@ -19,6 +19,7 @@ import type { Envelope } from '../domain/signature/envelope.js';
 import { retentionWords, type DocumentType } from '../domain/type/document-type.js';
 import { aiSwitches } from './ai.js';
 import { contextOf, factsOf, notFound, type Ctx } from './context.js';
+import { arrange, groupOf, parseFilter, sortOf, type Listed } from './listing.js';
 import { accessSettings, retentionDue } from './organise.js';
 import type { Caller, Deps, Member } from './ports.js';
 import type {
@@ -30,6 +31,7 @@ import type {
   PersonFileView,
   QueuePage,
   QueueRow,
+  RowsPage,
   SettingsView,
   Tile,
   TypeOption,
@@ -200,6 +202,147 @@ export interface LibraryParams {
   readonly q: string;
   readonly queue: string | null;
   readonly deleted: boolean;
+  /** The Filters dialog's conditions, JSON as the address holds them; read leniently. */
+  readonly filter?: string;
+  readonly sort?: string;
+  readonly group?: string | null;
+  /** In-process only: every row at once, for a capability that reads across them. */
+  readonly whole?: boolean;
+}
+
+/** How many of the list's rows a read carries: the first with the screen, the rest as it scrolls. */
+export const ROWS_PAGE = 100;
+
+/** How many of their own documents are read for what their record lacks. */
+const OWN = 12;
+
+/**
+ * The library's list as asked for: what this viewer may open, cut to the view,
+ * the search and the conditions, then ordered and grouped. Worked out the same
+ * for the first page and for each one after.
+ */
+async function listOf(
+  ctx: Ctx,
+  caller: Caller,
+  params: Pick<LibraryParams, 'show' | 'q' | 'deleted' | 'filter' | 'sort' | 'group'>,
+) {
+  const tx = ctx.tx;
+  const [types, dir, candidates, sections] = await Promise.all([
+    typesOf(ctx),
+    directory(ctx),
+    tx.documents.candidates(ctx.viewer),
+    tx.sections.visibleTo(caller.accountId),
+  ]);
+  const open = candidates.filter((d) =>
+    canOpen(
+      factsOf(d, d.typeKey === null ? null : (types.get(d.typeKey) ?? null)),
+      ctx.viewer,
+      ctx.today,
+    ),
+  );
+  const entries = await tx.sections.entries(sections.map((s) => s.id));
+  const inSection = new Map<string, string[]>();
+  for (const e of entries)
+    inSection.set(e.documentId, [...(inSection.get(e.documentId) ?? []), e.sectionId]);
+
+  const live = open.filter((d) => d.deletedAt === null);
+  let list = params.deleted ? open.filter((d) => d.deletedAt !== null) : live;
+  const show = params.show || 'all';
+  if (show === 'about-me')
+    list = list.filter(
+      (d) => d.subjectPersonId === ctx.viewer.personId && d.subjectPersonId !== null,
+    );
+  else if (show === 'shared')
+    list = list.filter(
+      (d) => d.ownerAccount !== caller.accountId && d.subjectPersonId !== ctx.viewer.personId,
+    );
+  else if (show === 'mine')
+    list = list.filter((d) => d.ownerAccount === caller.accountId && d.typeKey === null);
+  // Theirs either way, filed by them or about them: what a phone picks a note from.
+  else if (show === 'own')
+    list = list.filter(
+      (d) =>
+        d.ownerAccount === caller.accountId ||
+        (d.subjectPersonId !== null && d.subjectPersonId === ctx.viewer.personId),
+    );
+  else if (show === 'company')
+    list = list.filter((d) => d.typeKey !== null && d.subjectPersonId === null);
+  else if (show === 'people') list = list.filter((d) => d.subjectPersonId !== null);
+  else if (show.startsWith('section:')) {
+    const id = show.slice('section:'.length);
+    list = list.filter((d) => (inSection.get(d.id) ?? []).includes(id));
+  }
+  const says = (d: Document): Document & Listed => ({
+    ...d,
+    typeName: d.typeKey === null ? null : (types.get(d.typeKey)?.name ?? null),
+    subjectName:
+      d.subjectPersonId === null
+        ? null
+        : (dir.byPerson.get(d.subjectPersonId)?.displayName ?? null),
+    updatedAt: d.versionAt,
+  });
+  let said = list.map(says);
+  const q = params.q.trim().toLowerCase();
+  if (q !== '') {
+    said = said.filter((d) =>
+      `${d.title} ${d.subjectName ?? ''} ${d.typeName ?? ''}`.toLowerCase().includes(q),
+    );
+  }
+  const ask = {
+    filter: parseFilter(params.filter),
+    sort: sortOf(params.sort),
+    group: groupOf(params.group),
+  };
+  return { types, dir, sections, inSection, open, live, show, ask, list: arrange(said, ask) };
+}
+
+/** The rows of some of the list: each one's pages and newest signature request read once. */
+async function rowsOf(
+  ctx: Ctx,
+  docs: readonly Document[],
+  types: Types,
+  dir: Directory,
+  inSection: ReadonlyMap<string, readonly string[]>,
+): Promise<DocumentRow[]> {
+  const [pages, signings] = await Promise.all([
+    pagesOf(ctx, docs),
+    ctx.tx.envelopes.latestFor(docs.map((d) => d.id)),
+  ]);
+  return docs.map((d) =>
+    rowOf(ctx, d, types, dir, inSection, pages.get(d.id) ?? null, signings.get(d.id) ?? null),
+  );
+}
+
+/** A place in the list, from a cursor nobody is trusted to have written. */
+const placeOf = (after: string): number => {
+  const from = Number.parseInt(after, 10);
+  return Number.isFinite(from) && from > 0 ? from : 0;
+};
+
+/**
+ * B1: the page of the library's list after `after`, for a list that loads as
+ * it scrolls, narrowed and ordered as its first page was.
+ * ponytail: the whole list is worked out again for each page, and the cursor
+ * is the place in it, so a document filed between two pages moves the next by
+ * one; a cursor on the row's own key when lists change faster than they are read.
+ */
+export async function rowsPage(
+  deps: Deps,
+  caller: Caller,
+  params: Pick<LibraryParams, 'show' | 'q' | 'deleted' | 'filter' | 'sort' | 'group'> & {
+    readonly after: string;
+  },
+): Promise<Result<RowsPage>> {
+  return deps.uow.run(caller.tenantId, async (tx) => {
+    const ctx = await contextOf(deps, tx, caller);
+    const { types, dir, inSection, list } = await listOf(ctx, caller, params);
+    const from = placeOf(params.after);
+    const to = from + ROWS_PAGE;
+    return ok({
+      rows: await rowsOf(ctx, list.slice(from, to), types, dir, inSection),
+      next: to < list.length ? String(to) : null,
+    });
+  });
 }
 
 /** B1, B2, B6, H1, H3, MD1, MH1, MH6: one screen, filtered in place. */
@@ -210,61 +353,30 @@ export async function library(
 ): Promise<Result<LibraryView>> {
   return deps.uow.run(caller.tenantId, async (tx) => {
     const ctx = await contextOf(deps, tx, caller);
-    const [types, dir, candidates, sections] = await Promise.all([
-      typesOf(ctx),
-      directory(ctx),
-      tx.documents.candidates(ctx.viewer),
-      tx.sections.visibleTo(caller.accountId),
-    ]);
-    const open = candidates.filter((d) =>
-      canOpen(
-        factsOf(d, d.typeKey === null ? null : (types.get(d.typeKey) ?? null)),
-        ctx.viewer,
-        ctx.today,
-      ),
-    );
-    const entries = await tx.sections.entries(sections.map((s) => s.id));
-    const inSection = new Map<string, string[]>();
-    for (const e of entries)
-      inSection.set(e.documentId, [...(inSection.get(e.documentId) ?? []), e.sectionId]);
-
-    const live = open.filter((d) => d.deletedAt === null);
-    let list = params.deleted ? open.filter((d) => d.deletedAt !== null) : live;
-    const show = params.show || 'all';
-    if (show === 'about-me')
-      list = list.filter(
-        (d) => d.subjectPersonId === ctx.viewer.personId && d.subjectPersonId !== null,
-      );
-    else if (show === 'shared')
-      list = list.filter(
-        (d) => d.ownerAccount !== caller.accountId && d.subjectPersonId !== ctx.viewer.personId,
-      );
-    else if (show === 'mine')
-      list = list.filter((d) => d.ownerAccount === caller.accountId && d.typeKey === null);
-    else if (show === 'company')
-      list = list.filter((d) => d.typeKey !== null && d.subjectPersonId === null);
-    else if (show === 'people') list = list.filter((d) => d.subjectPersonId !== null);
-    else if (show.startsWith('section:')) {
-      const id = show.slice('section:'.length);
-      list = list.filter((d) => (inSection.get(d.id) ?? []).includes(id));
-    }
-    const q = params.q.trim().toLowerCase();
-    if (q !== '') {
-      list = list.filter((d) => {
-        const subject =
-          d.subjectPersonId === null
-            ? ''
-            : (dir.byPerson.get(d.subjectPersonId)?.displayName ?? '');
-        const type = d.typeKey === null ? '' : (types.get(d.typeKey)?.name ?? '');
-        return `${d.title} ${subject} ${type}`.toLowerCase().includes(q);
-      });
-    }
-    list = list.toSorted((a, b) => b.versionAt.localeCompare(a.versionAt));
-    const pages = await pagesOf(ctx, list);
-    const signings = await ctx.tx.envelopes.latestFor(list.map((d) => d.id));
-    const rows = list.map((d) =>
-      rowOf(ctx, d, types, dir, inSection, pages.get(d.id) ?? null, signings.get(d.id) ?? null),
-    );
+    const {
+      types,
+      dir,
+      sections,
+      inSection,
+      open,
+      live,
+      show,
+      ask: asked,
+      list,
+    } = await listOf(ctx, caller, params);
+    const paged = params.whole !== true && list.length > ROWS_PAGE;
+    const rows = await rowsOf(ctx, paged ? list.slice(0, ROWS_PAGE) : list, types, dir, inSection);
+    const brief = (d: Document) => ({ id: d.id as string, title: d.title, updatedAt: d.versionAt });
+    const own = live
+      .filter(
+        (d) =>
+          d.kind !== 'Medical' &&
+          (d.ownerAccount === caller.accountId ||
+            (d.subjectPersonId !== null && d.subjectPersonId === ctx.viewer.personId)),
+      )
+      .toSorted((a, b) => b.versionAt.localeCompare(a.versionAt))
+      .slice(0, OWN)
+      .map(brief);
 
     const counts = new Map<string, number>();
     for (const d of live)
@@ -370,8 +482,15 @@ export async function library(
       queueRows: queue.rows,
       queueNext: queue.next,
       queueTotal: queue.total,
+      filter: asked.filter.conditions.length === 0 ? '' : JSON.stringify(asked.filter),
+      sort: asked.sort,
+      group: asked.group,
       rows,
+      rowsNext: paged ? String(ROWS_PAGE) : null,
+      rowsTotal: list.length,
       total: live.length,
+      own,
+      templates: ctx.viewer.hr ? live.filter((d) => d.kind === 'Template').map(brief) : [],
       types: typeOptions(types),
       // Names and teams only: who a document could be shared with or filed to.
       people: peopleOf(dir),
@@ -429,11 +548,7 @@ export async function queuePage(
         ),
     );
     const queues = await hrQueues(ctx, types, dir, live);
-    const from = Number.parseInt(params.after, 10);
-    const { rows, next } = pageOf(
-      queues.rows.get(params.queue) ?? [],
-      Number.isFinite(from) && from > 0 ? from : 0,
-    );
+    const { rows, next } = pageOf(queues.rows.get(params.queue) ?? [], placeOf(params.after));
     return ok({ rows, next });
   });
 }

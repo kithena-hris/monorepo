@@ -195,6 +195,32 @@ export const Attention: Story = {
   ),
 };
 
+export const Working: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`working`: something is being worked out over what the card holds, and the card stays usable. A wash of the accent crosses it for as long as the work runs; under reduced motion its accent edge alone says so. The words say what is happening.',
+      },
+    },
+  },
+  render: () => (
+    <Card working className="max-w-md">
+      <CardHeader>
+        <div>
+          <CardTitle>Documents</CardTitle>
+          <CardDescription>Reading your documents for what your record is missing.</CardDescription>
+        </div>
+      </CardHeader>
+      <CardContent>
+        <Button variant="secondary" size="sm">
+          Add a document
+        </Button>
+      </CardContent>
+    </Card>
+  ),
+};
+
 export const StatTile: Story = {
   name: 'Stat tile',
   parameters: {

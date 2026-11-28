@@ -7,6 +7,7 @@ import {
   CardToolbar,
   type DataColumn,
   DataTable,
+  type DataTableSort,
   Dialog,
   DialogBody,
   DialogContent,
@@ -45,6 +46,7 @@ import {
   type VirtualListProps,
   Widget,
   WidgetGrid,
+  dateFormat,
   formatNumber,
 } from '@reach/ui';
 import { useCallback, useMemo, useState, type JSX } from 'react';
@@ -53,7 +55,7 @@ import { useTyped } from '../held';
 import { Loaded, type Loadable } from '../load';
 import { ShareDialog } from '../share';
 import { AccessBadge, DocIcon, StatusBadge, meta, shortDate, useWrite } from '../shared';
-import { Answers, type AnswersProps } from '../answers';
+import { useLibraryRead, type AnswersProps, type FoundInsight } from '../answers';
 import { AcrossAnswer } from '../document/reading';
 import type {
   Answer,
@@ -70,6 +72,7 @@ import type {
 import { ShareQuestion, UploadDialog, type UploadInput, type UploadPreset } from '../upload';
 import { AskBar, useRecentQuestions } from './ask-bar';
 import { DraftDialog, type DraftProps } from './draft';
+import { FiltersDialog, readFilter } from './filters';
 import { LettersDialog, type LettersProps } from './letters';
 import { SplitDialog, type SplitProps } from './split';
 import { t as tr } from '../i18n';
@@ -77,11 +80,13 @@ import { t as tr } from '../i18n';
 /**
  * Documents, on one page, from one read (B1, B2, B6, H1, H3; MD1, MH1, MH6).
  *
- * The header starts everything; under it, one row searches the list or asks
- * Kithena across what this person may open. What needs them and what their
- * record still lacks share a row, and the list follows: one dropdown for what
- * it shows, each document saying who can see it. At a queue's address it is
- * that queue. Every filter is the address; nothing is said twice.
+ * The header starts everything; under it, what needs this person, then the
+ * list, with everything that shapes it on one line at its head: what it shows,
+ * the field that searches it or asks Kithena, its conditions, its order and
+ * its grouping. It loads as it scrolls, a hundred at a time, narrowed and
+ * ordered where the rows are. While Kithena reads their own documents for what
+ * their record lacks, the list says so; what it found is the host's to say.
+ * At a queue's address it is that queue. Every filter is the address.
  */
 
 export interface LibraryProps {
@@ -125,6 +130,13 @@ export interface LibraryProps {
    * scrolls: `{ rows, next }`, or null when it could not be read.
    */
   readonly onLoadMoreQueue?: ((queue: string, after: string) => Promise<unknown>) | undefined;
+  /**
+   * B1: the page of the list after `after`, read with what the first was read
+   * with: `{ rows, next }`, or null when it could not be read.
+   */
+  readonly onLoadMoreRows?:
+    | ((list: Readonly<Record<string, string | boolean | null>>, after: string) => Promise<unknown>)
+    | undefined;
   /** B4: a question across what this person may open. */
   readonly onAskAcross?: ((question: string) => Promise<Read<Answer>>) | undefined;
   /** C1: what an upload looks like it is. */
@@ -133,7 +145,8 @@ export interface LibraryProps {
   /** J2: what the record is waiting for, looked for in your own documents. */
   readonly onWaitingFor?: AnswersProps['onWaitingFor'];
   readonly onLookFor?: AnswersProps['onLookFor'];
-  readonly onAnswer?: AnswersProps['onAnswer'];
+  /** J2: what Kithena found by itself in their documents, for the host to say and save. */
+  readonly onFound?: ((insight: FoundInsight) => void) | undefined;
   /** G3: letters from a template, one per person (HR). */
   readonly onPreviewLetters?: LettersProps['onPreviewLetters'];
   readonly onGenerateLetters?: LettersProps['onGenerateLetters'];
@@ -203,7 +216,14 @@ function Ready({
   );
   const [recent, remember] = useRecentQuestions();
   // The front of Documents: the whole list, unfiltered.
-  const front = data.queue === null && !data.deleted && data.q === '' && data.show === 'all';
+  const front =
+    data.queue === null &&
+    !data.deleted &&
+    data.q === '' &&
+    data.show === 'all' &&
+    (data.filter ?? '') === '';
+  // HR's follow-up, at a queue's address; anywhere else, the list.
+  const queued = data.queue !== null && !data.deleted;
   const askAcross = (asked: string = query): void => {
     const q = asked.trim();
     if (props.onAskAcross === undefined || q === '') return;
@@ -213,11 +233,15 @@ function Ready({
       setAnswer(r.ok ? { q, a: r.data } : { q, a: null, error: r.message });
     });
   };
-  // Their own documents, newest first, for what their record still lacks: never a medical one.
-  const mine = useMemo(
-    () => data.rows.filter((r) => (r.mine || r.aboutMe) && r.kind !== 'Medical').slice(0, LOOK_IN),
-    [data.rows],
-  );
+  // Their own documents are read for what their record still lacks, at the front only.
+  const reading = useLibraryRead({
+    documents: front ? (data.own ?? NO_DOCUMENTS) : NO_DOCUMENTS,
+    onWaitingFor: props.onWaitingFor,
+    onLookFor: props.onLookFor,
+    onFound: props.onFound,
+  });
+  const [filtering, setFiltering] = useState(false);
+  const filter = useMemo(() => readFilter(data.filter), [data.filter]);
   // Held while what they close over holds, so opening a dialog redraws no row.
   const { onNavigate, onRestore, onChangeSection, onRemindSigners } = props;
   const columns = useMemo(
@@ -242,6 +266,38 @@ function Ready({
       ...preset,
     });
   };
+
+  const asking_ = answer !== null && answer.a === null && answer.error === undefined;
+  const ask = (
+    <AskBar
+      value={query}
+      onValueChange={type}
+      // While Kithena reads, for a question or by itself, the field says so.
+      loading={asking_ || reading}
+      suggestions={STARTERS()}
+      recent={recent}
+      {...(queued ? {} : { className: 'min-w-56 flex-1' })}
+      {...(asks
+        ? {
+            onAsk: (asked: string) => {
+              // Cleared, the answer goes with the question; words stay a search.
+              if (asked.trim() === '') setAnswer(null);
+              else if (asksKithena(asked)) askAcross(asked);
+            },
+          }
+        : {})}
+    />
+  );
+  const heard =
+    answer === null ? null : answer.a === null ? (
+      answer.error === undefined ? null : (
+        <Alert tone="danger">{answer.error}</Alert>
+      )
+    ) : (
+      <div className="motion-safe:animate-enter">
+        <AcrossAnswer question={answer.q} answer={answer.a} onNavigate={props.onNavigate} />
+      </div>
+    );
 
   return (
     <>
@@ -336,49 +392,13 @@ function Ready({
         }
       />
 
-      <AskBar
-        value={query}
-        onValueChange={type}
-        loading={answer !== null && answer.a === null && answer.error === undefined}
-        suggestions={STARTERS()}
-        recent={recent}
-        {...(asks
-          ? {
-              onAsk: (asked: string) => {
-                // Cleared, the answer goes with the question; words stay a search.
-                if (asked.trim() === '') setAnswer(null);
-                else if (asksKithena(asked)) askAcross(asked);
-              },
-            }
-          : {})}
-      />
-      {/* While Kithena reads, the field says so itself. */}
-      {answer === null ? null : answer.a === null ? (
-        answer.error === undefined ? null : (
-          <Alert tone="danger">{answer.error}</Alert>
-        )
-      ) : (
-        <div className="motion-safe:animate-enter">
-          <AcrossAnswer question={answer.q} answer={answer.a} onNavigate={props.onNavigate} />
-        </div>
-      )}
+      {queued ? ask : null}
+      {queued ? heard : null}
 
-      {/* What waits on them beside what their record still lacks: half the row each, above the list. */}
-      {front ? (
-        <WidgetGrid className="max-w-none empty:hidden">
-          {data.needsYou.length === 0 ? null : (
-            <NeedsYou data={data} props={props} onUpload={upload} />
-          )}
-          <Answers
-            // Read without being asked: what Kithena found is here when the page is.
-            auto
-            documentIds={mine.map((r) => r.id)}
-            stamp={mine.map((r) => r.updatedAt).join()}
-            titles={Object.fromEntries(data.rows.map((r) => [r.id, r.title]))}
-            onWaitingFor={props.onWaitingFor}
-            onLookFor={props.onLookFor}
-            onAnswer={props.onAnswer}
-          />
+      {/* What waits on them, above the list. */}
+      {front && data.needsYou.length > 0 ? (
+        <WidgetGrid className="max-w-none">
+          <NeedsYou data={data} props={props} onUpload={upload} />
         </WidgetGrid>
       ) : null}
 
@@ -408,9 +428,18 @@ function Ready({
           className="flex flex-col gap-3"
           aria-label={tr('library.library.every_document', 'Every document')}
         >
-          {/* One surface: what narrows the list is the head of the list. */}
-          <Card>
-            <CardToolbar className="flex-row flex-wrap items-center">
+          {heard}
+          {/* One surface: what shapes the list is the head of the list, on one line. */}
+          <Card working={reading}>
+            {reading ? (
+              <p role="status" className="sr-only">
+                {tr(
+                  'library.library.kithena_is_reading_your_documents',
+                  'Kithena is reading your documents',
+                )}
+              </p>
+            ) : null}
+            <CardToolbar className="flex-row flex-wrap items-center gap-2">
               <ShowPicker
                 data={data}
                 onShow={(show) =>
@@ -424,16 +453,79 @@ function Ready({
                   setNewSection(true);
                 }}
               />
+              {ask}
+              <Button
+                variant="secondary"
+                startIcon={<icons.filter aria-hidden />}
+                onClick={() => {
+                  setFiltering(true);
+                }}
+              >
+                {tr('library.library.filters', 'Filters')}
+                {filter.conditions.length === 0 ? null : (
+                  <Badge tone="accent" size="sm">
+                    {filter.conditions.length}
+                  </Badge>
+                )}
+              </Button>
+              <Select
+                value={data.sort ?? SORTS[0]}
+                onValueChange={(sort) =>
+                  props.onFilter?.({ sort: sort === SORTS[0] ? null : sort })
+                }
+              >
+                <SelectTrigger
+                  aria-label={tr('library.library.sort_by', 'Sort by')}
+                  className="w-40 max-w-full"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {SORTS.map((key) => (
+                    <SelectItem key={key} value={key}>
+                      {SORT_LABELS[key]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Select
+                value={data.group ?? UNGROUPED}
+                onValueChange={(group) =>
+                  props.onFilter?.({ group: group === UNGROUPED ? null : group })
+                }
+              >
+                <SelectTrigger
+                  aria-label={tr('library.library.group_by', 'Group by')}
+                  className="w-44 max-w-full"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={UNGROUPED}>
+                    {tr('library.library.no_grouping', 'No grouping')}
+                  </SelectItem>
+                  {GROUPS.map((key) => (
+                    <SelectItem key={key} value={key}>
+                      {GROUP_LABELS[key]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </CardToolbar>
             {data.rows.length === 0 ? (
               <EmptyState
                 icon={<icons.folder />}
                 title={
-                  data.q === ''
-                    ? tr('library.library.nothing_here_yet', 'Nothing here yet')
-                    : tr('library.library.nothing_matches', 'Nothing matches “{{q}}”', {
+                  data.q !== ''
+                    ? tr('library.library.nothing_matches', 'Nothing matches “{{q}}”', {
                         q: data.q,
                       })
+                    : filter.conditions.length > 0
+                      ? tr(
+                          'library.library.nothing_matches_filters',
+                          'Nothing matches these filters',
+                        )
+                      : tr('library.library.nothing_here_yet', 'Nothing here yet')
                 }
                 description={
                   data.deleted
@@ -441,24 +533,53 @@ function Ready({
                         'library.library.nothing_has_been_deleted_in_the',
                         'Nothing has been deleted in the last 30 days.',
                       )
-                    : tr(
-                        'library.library.add_a_document_or_choose_another',
-                        'Add a document, or choose another section.',
-                      )
+                    : filter.conditions.length > 0
+                      ? tr(
+                          'library.library.change_or_clear_the_filters',
+                          'Change the conditions, or clear them to see every document.',
+                        )
+                      : tr(
+                          'library.library.add_a_document_or_choose_another',
+                          'Add a document, or choose another section.',
+                        )
                 }
+                {...(filter.conditions.length === 0
+                  ? {}
+                  : {
+                      action: (
+                        <Button
+                          variant="secondary"
+                          onClick={() => {
+                            props.onFilter?.({ filter: null });
+                          }}
+                        >
+                          {tr('library.library.clear_filters', 'Clear filters')}
+                        </Button>
+                      ),
+                    })}
               />
             ) : (
-              <DataTable<Row>
-                label={tr('library.library.documents', 'Documents')}
-                rows={data.rows}
-                rowId={rowId}
-                describeRow={rowTitle}
-                fill
-                arrive
+              // A list of its own for each way it is asked for: the rows arrive again.
+              <DocumentList
+                key={`${data.show}|${data.q}|${data.filter ?? ''}|${data.sort ?? ''}|${data.group ?? ''}|${String(data.deleted)}`}
+                data={data}
                 columns={columns}
+                onFilter={props.onFilter}
+                onLoadMoreRows={props.onLoadMoreRows}
               />
             )}
           </Card>
+          <FiltersDialog
+            open={filtering}
+            onOpenChange={setFiltering}
+            types={data.types}
+            filter={filter}
+            onApply={(next) =>
+              props.onFilter?.({
+                filter: next.conditions.length === 0 ? null : JSON.stringify(next),
+              })
+            }
+          />
         </section>
       )}
 
@@ -531,7 +652,7 @@ function Ready({
         <LettersDialog
           open
           onOpenChange={setLettering}
-          templates={data.rows.filter((r) => r.kind === 'Template' && r.deletedAt === null)}
+          templates={data.templates ?? []}
           people={data.people}
           onPreviewLetters={props.onPreviewLetters}
           onGenerateLetters={props.onGenerateLetters}
@@ -562,8 +683,121 @@ function Ready({
   );
 }
 
-/** How many of their own documents are read for what their record lacks: the host reads no more. */
-const LOOK_IN = 12;
+const NO_DOCUMENTS: NonNullable<LibraryData['own']> = [];
+
+/** The orders Documents answers, the first its own: newest first. */
+const SORTS = ['updated:desc', 'updated:asc', 'name:asc', 'name:desc'] as const;
+const SORT_LABELS: Record<(typeof SORTS)[number], string> = {
+  get 'updated:desc'(): string {
+    return tr('library.library.newest_first', 'Newest first');
+  },
+  get 'updated:asc'(): string {
+    return tr('library.library.oldest_first', 'Oldest first');
+  },
+  get 'name:asc'(): string {
+    return tr('library.library.name_a_to_z', 'Name, A to Z');
+  },
+  get 'name:desc'(): string {
+    return tr('library.library.name_z_to_a', 'Name, Z to A');
+  },
+};
+
+/** What the list can be grouped by; Documents sends each group's rows together. */
+const GROUPS = ['type', 'person', 'access', 'month'] as const;
+const UNGROUPED = 'none';
+const GROUP_LABELS: Record<(typeof GROUPS)[number], string> = {
+  get type(): string {
+    return tr('library.library.group_by_type', 'By document type');
+  },
+  get person(): string {
+    return tr('library.library.group_by_person', 'By person');
+  },
+  get access(): string {
+    return tr('library.library.group_by_access', 'By access');
+  },
+  get month(): string {
+    return tr('library.library.group_by_month', 'By month updated');
+  },
+};
+
+const MONTH = dateFormat({ month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+/** The heading a row sits under, for each grouping: the same cut Documents ordered them by. */
+const HEADING: Record<(typeof GROUPS)[number], (row: Row) => string> = {
+  type: (row) => row.typeName ?? tr('library.library.no_type', 'No type'),
+  person: (row) =>
+    row.subject?.name ?? tr('library.library.not_about_a_person', 'Not about one person'),
+  access: (row) =>
+    row.confidential
+      ? tr('library.library.confidential', 'Confidential')
+      : row.level === 'shared'
+        ? tr('library.library.shared', 'Shared')
+        : tr('library.library.private', 'Private'),
+  // The month as Documents cut it: the instant's own, not this browser's.
+  month: (row) => MONTH.format(new Date(`${row.updatedAt.slice(0, 7)}-01T00:00:00Z`)),
+};
+
+/**
+ * The list (B1): its first page as the host drew it, each page after as the
+ * reader nears the end, and only the rows near the view drawn. The window
+ * scrolls it, so the count of what is loaded and the way back to the top are
+ * the table's own. A header orders it where the rows are, as the picker does.
+ */
+function DocumentList({
+  data,
+  columns,
+  onFilter,
+  onLoadMoreRows,
+}: {
+  readonly data: LibraryData;
+  readonly columns: readonly DataColumn<Row>[];
+  readonly onFilter: LibraryProps['onFilter'];
+  readonly onLoadMoreRows: LibraryProps['onLoadMoreRows'];
+}): JSX.Element {
+  const { show, q, deleted, filter = '', sort = '', group = null } = data;
+  const more = useCallback(
+    async (after: string) => {
+      const page = (await onLoadMoreRows?.({ show, q, deleted, filter, sort, group }, after)) as {
+        readonly rows: readonly Row[];
+        readonly next: string | null;
+      } | null;
+      return page == null ? null : { items: page.rows, next: page.next };
+    },
+    [onLoadMoreRows, show, q, deleted, filter, sort, group],
+  );
+  const pages = usePages(
+    data.rows,
+    data.rowsNext ?? null,
+    onLoadMoreRows === undefined ? undefined : more,
+  );
+  const [by = 'updated', direction = 'desc'] = (data.sort ?? SORTS[0]).split(':');
+  const heading = (GROUPS as readonly string[]).includes(group ?? '')
+    ? HEADING[group as (typeof GROUPS)[number]]
+    : undefined;
+  return (
+    <DataTable<Row>
+      label={tr('library.library.documents', 'Documents')}
+      rows={pages.items}
+      rowId={rowId}
+      describeRow={rowTitle}
+      fill
+      arrive
+      columns={columns}
+      {...(heading === undefined ? {} : { groupBy: heading })}
+      {...(pages.loadMore === undefined ? {} : { onEndReached: pages.loadMore })}
+      loadingMore={pages.loading}
+      total={Math.max(data.rowsTotal ?? 0, pages.items.length)}
+      sort={{ columnId: by, direction: direction === 'asc' ? 'ascending' : 'descending' }}
+      onSortChange={(next: DataTableSort | null) => {
+        const asked =
+          next === null
+            ? SORTS[0]
+            : `${next.columnId}:${next.direction === 'ascending' ? 'asc' : 'desc'}`;
+        onFilter?.({ sort: asked === SORTS[0] ? null : asked });
+      }}
+    />
+  );
+}
 
 /** How many rows a widget names before it offers the rest. */
 const TOP = 5;
@@ -583,6 +817,8 @@ function NeedsYou({
   return (
     <Widget
       flush
+      // The row's whole width: nothing sits beside it now.
+      span={4}
       className="motion-safe:animate-arrive"
       icon={<icons.inbox aria-hidden />}
       title={tr('library.library.needs_you', 'Needs you')}
@@ -1068,7 +1304,7 @@ function ShowPicker({
         else onShow(v);
       }}
     >
-      <SelectTrigger aria-label={tr('library.library.show', 'Show')} className="w-64 max-w-full">
+      <SelectTrigger aria-label={tr('library.library.show', 'Show')} className="w-52 max-w-full">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -1141,7 +1377,10 @@ interface RowContext {
   readonly onRemindSigners: LibraryProps['onRemindSigners'];
 }
 
-/** Every document this person can open, one row each, virtualised: a company files thousands. */
+/**
+ * Every document this person can open, one row each. Name and Updated order
+ * the list, and Documents does the ordering: a header's `sortBy` only marks it.
+ */
 function documentColumns(ctx: RowContext): readonly DataColumn<Row>[] {
   const open = (id: string) => (event: { preventDefault: () => void }) => {
     if (ctx.onNavigate === undefined) return;
@@ -1177,14 +1416,12 @@ function documentColumns(ctx: RowContext): readonly DataColumn<Row>[] {
       id: 'access',
       header: tr('library.library.access', 'Access'),
       hideOnCard: true,
-      sortBy: (row) => row.level,
       cell: (row) => <AccessBadge row={row} />,
     },
     {
       id: 'who',
       header: tr('library.library.who_can_see_it', 'Who can see it'),
       hideOnCard: true,
-      sortBy: (row) => row.who.label,
       cell: (row) => <span className="text-sm text-fg-muted">{row.who.label}</span>,
     },
     {
@@ -1197,7 +1434,6 @@ function documentColumns(ctx: RowContext): readonly DataColumn<Row>[] {
       id: 'status',
       header: tr('library.library.status', 'Status'),
       cardTrailing: true,
-      sortBy: (row) => row.status?.label ?? '',
       cell: (row) => <RowStatus row={row} />,
     },
     {
