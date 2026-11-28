@@ -134,6 +134,17 @@ export const TypeOption = z
   })
   .meta(Title('DocumentsTypeOption'));
 
+/** A page of the library's list after the first, as it scrolls. */
+export const RowsPage = z
+  .object({ rows: z.array(DocumentRow), next: z.string().nullable() })
+  .meta(Title('DocumentsRowsPage'));
+export type RowsPage = z.infer<typeof RowsPage>;
+
+/** A document by name alone: enough to pick it or to say where something was read. */
+export const DocumentBrief = z
+  .object({ id: z.string(), title: z.string(), updatedAt: z.string() })
+  .meta(Title('DocumentsBrief'));
+
 export const LibraryView = z
   .object({
     viewer: z.object({
@@ -154,8 +165,20 @@ export const LibraryView = z
     queueNext: z.string().nullable(),
     /** How many the queue holds in all, loaded or not. */
     queueTotal: z.int(),
+    /** The conditions, order and grouping in force, as the address holds them. */
+    filter: z.string(),
+    sort: z.string(),
+    group: z.string().nullable(),
+    /** The first page of the list asked for; `rowsNext` is the cursor to the one after it. */
     rows: z.array(DocumentRow),
+    rowsNext: z.string().nullable(),
+    /** How many the list holds in all, loaded or not. */
+    rowsTotal: z.int(),
     total: z.int(),
+    /** Their own newest documents, never a medical one: where their record's missing details are looked for. */
+    own: z.array(DocumentBrief),
+    /** The templates letters are made from (HR). */
+    templates: z.array(DocumentBrief),
     types: z.array(TypeOption),
     people: z.array(PersonRef),
   })

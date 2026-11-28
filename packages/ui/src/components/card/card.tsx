@@ -59,6 +59,24 @@ const card = cva('rounded-lg bg-surface text-fg touch:rounded-[1.375rem]', {
       attention: 'shadow-[inset_0_0_0_1px_var(--reach-color-warning-border)]',
     },
     /**
+     * Something is being worked out over what the card holds, and the card
+     * itself is not waiting on it: a wash of the accent crosses it, end to
+     * end, for as long as the work runs, and its edge takes the accent. For
+     * work in the background of a list or a table that stays usable; a card
+     * with nothing to show yet wants a `Skeleton` instead. The wash is
+     * decoration, so say what is happening in words somewhere too. Under
+     * reduced motion the edge alone says it. Sets `aria-busy`.
+     */
+    working: {
+      true: [
+        'relative shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--color-accent)_45%,transparent)]',
+        'after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit]',
+        'after:bg-[linear-gradient(100deg,transparent_30%,color-mix(in_oklch,var(--color-accent)_12%,transparent)_50%,transparent_70%)]',
+        'after:bg-[length:200%_100%] after:animate-shimmer motion-reduce:after:hidden',
+      ],
+      false: '',
+    },
+    /**
      * The whole card is a target. Only set this when the card really is a
      * button or a link. `asChild` it onto an `<a>`, or put a stretched link
      * inside. A div that lifts on hover and does nothing is a lie.
@@ -88,7 +106,13 @@ const card = cva('rounded-lg bg-surface text-fg touch:rounded-[1.375rem]', {
       ],
     },
   ],
-  defaultVariants: { variant: 'raised', padded: false, interactive: false, tone: 'default' },
+  defaultVariants: {
+    variant: 'raised',
+    padded: false,
+    interactive: false,
+    tone: 'default',
+    working: false,
+  },
 });
 
 export interface CardProps extends ComponentPropsWithoutRef<'div'>, VariantProps<typeof card> {}
@@ -99,14 +123,16 @@ export function Card({
   padded,
   interactive,
   tone,
+  working,
   ...props
 }: CardProps): JSX.Element {
   // A white card is a surface: a `List` inside it is its body, not a card of its own.
   const surface = variant !== 'fill' && variant !== 'sunken' && variant !== 'bare';
   return (
     <div
-      className={cn(card({ variant, padded, interactive, tone }), className)}
+      className={cn(card({ variant, padded, interactive, tone, working }), className)}
       {...(surface ? { 'data-surface': '' } : {})}
+      {...(working === true ? { 'aria-busy': true } : {})}
       {...props}
     />
   );

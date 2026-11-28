@@ -6,6 +6,7 @@ import { useTransition, type JSX } from 'react';
 import * as actions from '../app/(app)/documents/actions';
 import * as peopleActions from '../app/(app)/people/actions';
 import type { ScreenLoad } from '../lib/people-screens';
+import { FOUND_EVENT } from '../lib/ask-event';
 import { AREAS } from '../lib/remotes';
 import type { areaFrame } from '../lib/shell-data';
 import { noteInAddress, withQuery } from '../lib/url-state';
@@ -116,6 +117,7 @@ export function DocumentsScreen({
           onConfirmDeletion: actions.confirmDeletion,
           // A Compliance queue loads as it scrolls; the address opens its first page.
           onLoadMoreQueue: actions.queuePage,
+          onLoadMoreRows: actions.rowsPage,
           onAskAcross: actions.askDocuments,
           ...(people
             ? {
@@ -129,6 +131,14 @@ export function DocumentsScreen({
           onProposeSplit: actions.proposeSplit,
           onFileSplit: actions.fileSplit,
           ...answers,
+          // What Kithena found by itself is said where it is talked to: the assistant opens with it.
+          ...(people
+            ? {
+                onFound: (found: unknown) => {
+                  window.dispatchEvent(new CustomEvent(FOUND_EVENT, { detail: found }));
+                },
+              }
+            : {}),
           onSuggest: actions.suggestFiling,
         };
       case 'DocumentView':

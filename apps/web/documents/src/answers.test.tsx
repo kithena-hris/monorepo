@@ -1,7 +1,8 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import type { JSX } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { Answers, forgetReads } from './answers';
+import { Answers, forgetReads, useLibraryRead, type FoundInsight } from './answers';
 import { axeViolations } from './test/axe';
 
 describe('documents that answer HR (J1, J2, J6)', () => {
@@ -78,63 +79,60 @@ describe('documents that answer HR (J1, J2, J6)', () => {
       },
     ];
 
-    it('reads without a press, lists what it found and names what it did not', async () => {
-      const onLookFor = vi.fn(() => Promise.resolve({ ok: true as const, data: found }));
-      const { container, unmount } = render(
-        <Answers
-          auto
-          documentIds={['d-passport', 'd-contract']}
-          stamp="2026-10-25,2026-10-14"
-          titles={{ 'd-passport': 'Passport' }}
-          onWaitingFor={waiting}
-          onLookFor={onLookFor}
-          onAnswer={vi.fn()}
-        />,
-      );
-      expect(await screen.findByText('X1234567 · Passport, p. 1')).toBeTruthy();
-      expect(screen.getByText('Your record is missing 3 details')).toBeTruthy();
-      expect(screen.getByText('Kithena found 1 of them in your documents.')).toBeTruthy();
-      expect(
-        screen.getByText('Not in your documents: Date of birth and Bank account.'),
-      ).toBeTruthy();
-      expect(screen.queryByRole('button', { name: /Look in/ })).toBeNull();
-      expect(onLookFor).toHaveBeenCalledExactlyOnceWith(['d-passport', 'd-contract']);
-      expect(await axeViolations(container)).toEqual([]);
+    const DOCUMENTS = [
+      { id: 'd-passport', title: 'Passport', updatedAt: '2026-10-25' },
+      { id: 'd-contract', title: 'Contract', updatedAt: '2026-10-14' },
+    ];
+    function Reader(props: {
+      readonly onLookFor: Parameters<typeof useLibraryRead>[0]['onLookFor'];
+      readonly onFound: (insight: FoundInsight) => void;
+    }): JSX.Element {
+      const reading = useLibraryRead({ documents: DOCUMENTS, onWaitingFor: waiting, ...props });
+      return <p>{reading ? 'reading' : 'idle'}</p>;
+    }
 
-      // Left and come back to: the same documents are not read again.
-      unmount();
-      render(
-        <Answers
-          auto
-          documentIds={['d-passport', 'd-contract']}
-          stamp="2026-10-25,2026-10-14"
-          titles={{ 'd-passport': 'Passport' }}
-          onWaitingFor={waiting}
-          onLookFor={onLookFor}
-          onAnswer={vi.fn()}
-        />,
+    it('reads without a press and hands over what it found and what it did not, once', async () => {
+      let answer: (read: { ok: true; data: typeof found }) => void = () => undefined;
+      const onLookFor = vi.fn(
+        () =>
+          new Promise<{ ok: true; data: typeof found }>((resolve) => {
+            answer = resolve;
+          }),
       );
-      expect(await screen.findByText('X1234567 · Passport, p. 1')).toBeTruthy();
+      const onFound = vi.fn();
+      const { unmount } = render(<Reader onLookFor={onLookFor} onFound={onFound} />);
+      // While Kithena reads, it says so.
+      expect(await screen.findByText('reading')).toBeTruthy();
+      answer({ ok: true, data: found });
+      await waitFor(() => {
+        expect(onFound).toHaveBeenCalledTimes(1);
+      });
+      expect(onFound).toHaveBeenCalledWith({
+        found: [{ ...found[0], title: 'Passport' }],
+        missing: ['Date of birth', 'Bank account'],
+        asked: 0,
+      });
+      expect(onLookFor).toHaveBeenCalledExactlyOnceWith(['d-passport', 'd-contract']);
+      expect(await screen.findByText('idle')).toBeTruthy();
+
+      // Left and come back to: the same documents are not read, or said, again.
+      unmount();
+      render(<Reader onLookFor={onLookFor} onFound={onFound} />);
+      await Promise.resolve();
+      await Promise.resolve();
       expect(onLookFor).toHaveBeenCalledTimes(1);
+      expect(onFound).toHaveBeenCalledTimes(1);
     });
 
-    it('stays off the page when the documents say none of it', async () => {
+    it('says nothing when the documents say none of it', async () => {
       const onLookFor = vi.fn(() => Promise.resolve({ ok: true as const, data: [] }));
-      const { container } = render(
-        <Answers
-          auto
-          documentIds={['d-contract']}
-          onWaitingFor={waiting}
-          onLookFor={onLookFor}
-          onAnswer={vi.fn()}
-        />,
-      );
+      const onFound = vi.fn();
+      render(<Reader onLookFor={onLookFor} onFound={onFound} />);
       await waitFor(() => {
         expect(onLookFor).toHaveBeenCalledTimes(1);
       });
-      await waitFor(() => {
-        expect(container.textContent).toBe('');
-      });
+      expect(await screen.findByText('idle')).toBeTruthy();
+      expect(onFound).not.toHaveBeenCalled();
     });
   });
 });

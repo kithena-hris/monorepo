@@ -1,12 +1,4 @@
 {
-  "answers.found_in_your_documents_one": {
-    "text": "Kithena found {{count}} of them in your documents.",
-    "context": "Documents: files, e-signatures, letters. answers.tsx, Answers: text inside <p>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
-  },
-  "answers.found_in_your_documents_other": {
-    "text": "Kithena found {{count}} of them in your documents.",
-    "context": "Documents: files, e-signatures, letters. answers.tsx, Answers: text inside <p>. Filled in: {{count}}. Plural: the words for any other {{count}}."
-  },
   "answers.hr_asked": {
     "text": "HR asked",
     "context": "Documents: files, e-signatures, letters. answers.tsx, Answers: the trailing of <Badge>."
@@ -30,14 +22,6 @@
   "answers.look_in_your_documents": {
     "text": "Look in your documents",
     "context": "Documents: files, e-signatures, letters. answers.tsx, Answers: text inside <Button>."
-  },
-  "answers.not_in_your_documents": {
-    "text": "Not in your documents: {{list}}.",
-    "context": "Documents: files, e-signatures, letters. answers.tsx, Answers: text inside <p>. Filled in: {{list}}."
-  },
-  "answers.not_in_your_documents_more": {
-    "text": "Not in your documents: {{list}}, and {{count}} more.",
-    "context": "Documents: files, e-signatures, letters. answers.tsx, Answers: text inside <p>. Filled in: {{list}}, {{count}}."
   },
   "answers.p": {
     "text": "{{value}} · {{value2}}, p. {{page}}",
@@ -1603,6 +1587,110 @@
     "text": "You",
     "context": "Documents: files, e-signatures, letters. library/draft.tsx, DraftDialog: the author of <ChatMessage>."
   },
+  "library.filters.about": {
+    "text": "About",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx: a \"label\" value."
+  },
+  "library.filters.access": {
+    "text": "Access",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx: a \"label\" value."
+  },
+  "library.filters.apply_one": {
+    "text": "Apply {{count}} condition",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx, FiltersDialog: text inside <Button>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "library.filters.apply_other": {
+    "text": "Apply {{count}} conditions",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx, FiltersDialog: text inside <Button>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "library.filters.cancel": {
+    "text": "Cancel",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx, FiltersDialog: text inside <Button>."
+  },
+  "library.filters.clear": {
+    "text": "Clear",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx, FiltersDialog: text inside <Button>."
+  },
+  "library.filters.combine_conditions": {
+    "text": "Combine conditions on type, person, name, access and dates. Nothing applies until you press Apply.",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx, FiltersDialog: text inside <DialogDescription>."
+  },
+  "library.filters.conditions": {
+    "text": "Conditions",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx, FiltersDialog: the label of <FilterBuilder>."
+  },
+  "library.filters.confidential": {
+    "text": "Confidential",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx: a \"label\" value."
+  },
+  "library.filters.contains": {
+    "text": "contains",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx, TEXT: text built in code."
+  },
+  "library.filters.document_type": {
+    "text": "Document type",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx: a \"label\" value."
+  },
+  "library.filters.expires": {
+    "text": "Expires",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx: a \"label\" value."
+  },
+  "library.filters.filter_documents": {
+    "text": "Filter documents",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx, FiltersDialog: text inside <DialogTitle>."
+  },
+  "library.filters.is_after": {
+    "text": "is after",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx, DATE: text built in code."
+  },
+  "library.filters.is_any_of": {
+    "text": "is any of",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx, CHOICE: text built in code."
+  },
+  "library.filters.is_before": {
+    "text": "is before",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx, DATE: text built in code."
+  },
+  "library.filters.is_between": {
+    "text": "is between",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx, DATE: text built in code."
+  },
+  "library.filters.is_empty": {
+    "text": "is empty",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx, EMPTY: text built in code."
+  },
+  "library.filters.is_exactly": {
+    "text": "is exactly",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx, TEXT: text built in code."
+  },
+  "library.filters.is_none_of": {
+    "text": "is none of",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx, CHOICE: text built in code."
+  },
+  "library.filters.is_not_empty": {
+    "text": "is not empty",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx, EMPTY: text built in code."
+  },
+  "library.filters.name": {
+    "text": "Name",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx: a \"label\" value."
+  },
+  "library.filters.private": {
+    "text": "Private",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx: a \"label\" value."
+  },
+  "library.filters.shared": {
+    "text": "Shared",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx: a \"label\" value."
+  },
+  "library.filters.show_every_document": {
+    "text": "Show every document",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx, FiltersDialog: text inside <Button>."
+  },
+  "library.filters.updated": {
+    "text": "Updated",
+    "context": "Documents: files, e-signatures, letters. library/filters.tsx: a \"label\" value."
+  },
   "library.letters.add_a_document_of_the_template": {
     "text": "Add a document of the Template type first: its text with fields in double braces, such as {{Preferred name}}",
     "context": "Documents: files, e-signatures, letters. library/letters.tsx, LettersDialog: text inside <Alert>."
@@ -1711,6 +1799,14 @@
     "text": "Cancel",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, AskDialog: text inside <Button>."
   },
+  "library.library.change_or_clear_the_filters": {
+    "text": "Change the conditions, or clear them to see every document.",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: the description of <EmptyState>."
+  },
+  "library.library.clear_filters": {
+    "text": "Clear filters",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: text inside <Button>."
+  },
   "library.library.company": {
     "text": "Company",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, ShowPicker: text inside <SelectItem>."
@@ -1722,6 +1818,10 @@
   "library.library.compliance_description": {
     "text": "What is missing from people’s files, expiring soon or due for deletion.",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: the description of <PageHeader>."
+  },
+  "library.library.confidential": {
+    "text": "Confidential",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, HEADING: a \"access\" value."
   },
   "library.library.create": {
     "text": "Create",
@@ -1779,6 +1879,10 @@
     "text": "need you",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: the figures of <PageHeader>."
   },
+  "library.library.filters": {
+    "text": "Filters",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: text inside <Button>."
+  },
   "library.library.for": {
     "text": "For",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, NewSection: text inside <FieldLabel>."
@@ -1795,9 +1899,33 @@
     "text": "Grant",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, AccessDecision: text inside <Button>."
   },
+  "library.library.group_by": {
+    "text": "Group by",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: the aria-label of <SelectTrigger>."
+  },
+  "library.library.group_by_access": {
+    "text": "By access",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, GROUP_LABELS: text built in code."
+  },
+  "library.library.group_by_month": {
+    "text": "By month updated",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, GROUP_LABELS: text built in code."
+  },
+  "library.library.group_by_person": {
+    "text": "By person",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, GROUP_LABELS: text built in code."
+  },
+  "library.library.group_by_type": {
+    "text": "By document type",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, GROUP_LABELS: text built in code."
+  },
   "library.library.hi_we_need_your_a_photo": {
     "text": "Hi {{first}}, we need your {{toLowerCase}}. A photo is fine.",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, AskDialog: text built in code. Filled in: {{first}}, {{toLowerCase}}."
+  },
+  "library.library.kithena_is_reading_your_documents": {
+    "text": "Kithena is reading your documents",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: text inside <p>."
   },
   "library.library.loading_your_documents": {
     "text": "Loading your documents",
@@ -1827,6 +1955,14 @@
     "text": "Name",
     "context": "Documents: files, e-signatures, letters. library/library.tsx: a \"header\" value."
   },
+  "library.library.name_a_to_z": {
+    "text": "Name, A to Z",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, SORT_LABELS: text built in code."
+  },
+  "library.library.name_z_to_a": {
+    "text": "Name, Z to A",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, SORT_LABELS: text built in code."
+  },
   "library.library.needs_you": {
     "text": "Needs you",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, NeedsYou: the title of <Widget>."
@@ -1838,6 +1974,22 @@
   "library.library.new_section_2": {
     "text": "New section…",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, ShowPicker: text inside <SelectItem>."
+  },
+  "library.library.newest_first": {
+    "text": "Newest first",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, SORT_LABELS: text built in code."
+  },
+  "library.library.no_grouping": {
+    "text": "No grouping",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: text inside <SelectItem>."
+  },
+  "library.library.no_type": {
+    "text": "No type",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, HEADING: a \"type\" value."
+  },
+  "library.library.not_about_a_person": {
+    "text": "Not about one person",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, HEADING: a \"person\" value."
   },
   "library.library.not_available_here": {
     "text": "Not available here",
@@ -1871,6 +2023,10 @@
     "text": "Nothing matches “{{q}}”",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: the title of <EmptyState>. Filled in: {{q}}."
   },
+  "library.library.nothing_matches_filters": {
+    "text": "Nothing matches these filters",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: the title of <EmptyState>."
+  },
   "library.library.nothing_needs_you": {
     "text": "Nothing needs you",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, NeedsYou: the title of <EmptyState>."
@@ -1878,6 +2034,10 @@
   "library.library.of_signed_pending": {
     "text": "{{signed}} of {{of}} signed · {{pending}} pending",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, SigningBadge: text inside <Badge>. Filled in: {{signed}}, {{of}}, {{pending}}."
+  },
+  "library.library.oldest_first": {
+    "text": "Oldest first",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, SORT_LABELS: text built in code."
   },
   "library.library.only_me": {
     "text": "Only me",
@@ -1894,6 +2054,10 @@
   "library.library.people_files": {
     "text": "People files",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, ShowPicker: text inside <SelectItem>."
+  },
+  "library.library.private": {
+    "text": "Private",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, HEADING: a \"access\" value."
   },
   "library.library.read_it": {
     "text": "Read it",
@@ -1963,6 +2127,10 @@
     "text": "Share…",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, RowActions: text inside <DropdownMenuItem>."
   },
+  "library.library.shared": {
+    "text": "Shared",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, HEADING: a \"access\" value."
+  },
   "library.library.shared_with_me": {
     "text": "Shared with me",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, ShowPicker: text inside <SelectItem>."
@@ -1990,6 +2158,10 @@
   "library.library.signing_declined": {
     "text": "Signing declined",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, SigningBadge: text inside <Badge>."
+  },
+  "library.library.sort_by": {
+    "text": "Sort by",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: the aria-label of <SelectTrigger>."
   },
   "library.library.split_a_scan": {
     "text": "Split a scan",

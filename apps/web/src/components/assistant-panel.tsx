@@ -5,15 +5,22 @@ import {
   AssistantMessage,
   AssistantPanel,
   Avatar,
+  Badge,
   Button,
+  Checkbox,
   Chip,
   ChipRow,
+  formatList,
   icons,
+  List,
+  ListItem,
 } from '@reach/ui';
 import type { Route } from 'next';
 import { useEffect, useRef, useState, type JSX } from 'react';
 
 import { nudgeItem } from '../app/(app)/inbox/actions';
+import { saveOwnSection } from '../app/(app)/people/actions';
+import type { FoundDetail } from '../lib/ask-event';
 import type { AssistantReply } from '../lib/assistant';
 import type { InboxReply } from '../lib/inbox/ask';
 import { Link } from '../lib/link';
@@ -33,6 +40,8 @@ export interface Turn {
   readonly people?: AssistantReply['people'];
   /** An answer about the Inbox: what to open, and a nudge where one is open (Z4). */
   readonly inbox?: InboxReply;
+  /** What Kithena found by itself in their documents, to tick and save to their record. */
+  readonly found?: FoundDetail;
 }
 
 /** Ask about your people: the two questions a chip offers above the box, every time. */
@@ -159,6 +168,7 @@ export default function AssistantWindow({
           <AssistantMessage key={t.id} from={t.from}>
             {t.from === 'user' ? t.text : <p>{t.text}</p>}
             {t.inbox === undefined ? null : <InboxAnswer reply={t.inbox} onOpen={minimise} />}
+            {t.found === undefined ? null : <FoundAnswer detail={t.found} />}
             {t.people !== undefined && t.people.length > 0 ? (
               <Mentioned people={t.people} onOpen={minimise} />
             ) : null}
@@ -211,6 +221,132 @@ function InboxAnswer({
         </Chip>
       )}
     </ChipRow>
+  );
+}
+
+/** How many details not found are named before the rest are counted. */
+const NAMED = 6;
+
+/**
+ * What Kithena found in their own documents for what their record lacks: each
+ * value with where it was read, ticked to begin with. Nothing reaches the
+ * record until Save, and saving what HR asked for closes the ask.
+ */
+function FoundAnswer({ detail }: { readonly detail: FoundDetail }): JSX.Element {
+  const [ticked, setTicked] = useState<ReadonlySet<string>>(
+    () => new Set(detail.found.map((f) => f.key)),
+  );
+  const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState<string | null>(null);
+  const missing = detail.missing;
+  return (
+    <div className="flex flex-col gap-2.5">
+      <List aria-label={tr('components.assistant-panel.what_kithena_found', 'What Kithena found')}>
+        {detail.found.map((f) => (
+          <ListItem
+            key={f.key}
+            description={
+              f.title === null
+                ? tr('components.assistant-panel.found_value', '{{value}} · p. {{page}}', {
+                    value: f.value,
+                    page: String(f.page),
+                  })
+                : tr(
+                    'components.assistant-panel.found_value_in',
+                    '{{value}} · {{title}}, p. {{page}}',
+                    { value: f.value, title: f.title, page: String(f.page) },
+                  )
+            }
+            leading={
+              <Checkbox
+                aria-label={tr('components.assistant-panel.save_label', 'Save {{label}}', {
+                  label: f.label,
+                })}
+                checked={ticked.has(f.key)}
+                disabled={saved !== null}
+                onCheckedChange={(v) => {
+                  const next = new Set(ticked);
+                  if (v === true) next.add(f.key);
+                  else next.delete(f.key);
+                  setTicked(next);
+                }}
+              />
+            }
+            trailing={
+              f.asked ? (
+                <Badge size="sm" tone="accent">
+                  {tr('components.assistant-panel.hr_asked', 'HR asked')}
+                </Badge>
+              ) : null
+            }
+          >
+            {f.label}
+          </ListItem>
+        ))}
+      </List>
+      {saved === null ? (
+        <Button
+          variant="primary"
+          size="sm"
+          className="self-start"
+          loading={busy}
+          disabled={ticked.size === 0}
+          onClick={() => {
+            setBusy(true);
+            const changed = Object.fromEntries(
+              detail.found.filter((f) => ticked.has(f.key)).map((f) => [f.key, f.value]),
+            );
+            void saveOwnSection('', changed)
+              .catch(() => ({
+                ok: false as const,
+                message: tr(
+                  'components.assistant-panel.could_not_save',
+                  'That could not be saved just now. Try again in a moment.',
+                ),
+              }))
+              .then((r) => {
+                setBusy(false);
+                if (!r.ok) {
+                  setSaved(r.message);
+                  return;
+                }
+                const held =
+                  r.held === undefined ? 0 : typeof r.held === 'number' ? r.held : r.held.length;
+                setSaved(
+                  held === 0
+                    ? tr('components.assistant-panel.saved_to_your_record', 'Saved to your record.')
+                    : tr(
+                        'components.assistant-panel.saved_wait_for_hr',
+                        'Saved. {{held}} wait for HR to approve.',
+                        { held: String(held) },
+                      ),
+                );
+              });
+          }}
+        >
+          {tr('components.assistant-panel.save_to_your_record', 'Save {{count}} to your record', {
+            count: String(ticked.size),
+          })}
+        </Button>
+      ) : (
+        <p role="status">{saved}</p>
+      )}
+      {missing.length === 0 ? null : (
+        <p className="text-sm text-fg-muted">
+          {missing.length <= NAMED
+            ? tr(
+                'components.assistant-panel.not_in_your_documents',
+                'Not in your documents: {{list}}.',
+                { list: formatList(missing) },
+              )
+            : tr(
+                'components.assistant-panel.not_in_your_documents_more',
+                'Not in your documents: {{list}}, and {{count}} more.',
+                { list: missing.slice(0, NAMED).join(', '), count: String(missing.length - NAMED) },
+              )}
+        </p>
+      )}
+    </div>
   );
 }
 

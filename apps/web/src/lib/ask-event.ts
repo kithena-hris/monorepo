@@ -27,3 +27,23 @@ export interface HeldDetail {
   readonly now: string;
   readonly zone: string;
 }
+
+/**
+ * The window event a screen tells the assistant something with: what Kithena
+ * found by itself (details a record lacks, read from the person's own
+ * documents). The assistant opens and says it, with a way to save what is
+ * ticked. Its detail is JSON, as a remote's props are.
+ */
+export const FOUND_EVENT = 'kithena:found';
+export interface FoundDetail {
+  readonly found: readonly {
+    readonly key: string;
+    readonly label: string;
+    readonly value: string;
+    readonly page: number;
+    readonly title: string | null;
+    readonly asked: boolean;
+  }[];
+  /** What the record waits for and the documents do not say. */
+  readonly missing: readonly string[];
+}

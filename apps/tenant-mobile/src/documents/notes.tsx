@@ -61,7 +61,8 @@ export function NoteNeeded({
       const library = await askDocuments<{
         viewer: { personId: string | null };
         rows: readonly Row[];
-      }>(signed, 'DocumentsLibrary', { show: 'all' });
+        // Their own alone: the list comes a page at a time, and a note is one of theirs.
+      }>(signed, 'DocumentsLibrary', { show: 'own' });
       const own =
         !library.ok || personId === undefined || library.data.viewer.personId === personId;
       const file = own

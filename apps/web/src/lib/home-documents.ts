@@ -107,6 +107,8 @@ export function homeDocuments(library: LibraryAnswer): HomeDocuments {
   const kindOf = (r: LibraryAnswer['rows'][number]): string => r.typeName ?? r.kind;
   const about = (r: LibraryAnswer['rows'][number]): { about?: string } =>
     r.subject === null ? {} : { about: r.subject.name };
+  // ponytail: of the list's first page, the hundred most recently updated; a
+  // read of its own when a company has more out for signature than that page shows.
   const out = library.rows.filter((r) => r.signing?.status === 'sent');
   const lists: HomeDocuments['lists'] = [
     {
