@@ -669,23 +669,88 @@ export function AssistantLauncher({
 }
 
 export interface AssistantActivityProps {
-  /** What is being worked out, in words: said to a screen reader, as a status. */
+  /** What is being done, in a few words: "Reading your 4 documents". */
   label: string;
+  /** Why, or for what: "Your record is missing a national ID". Under the label, quieter. */
+  detail?: string | undefined;
+  /** Where the line sits, when the foot of the window is taken: `touch:bottom-24`. */
+  className?: string | undefined;
 }
 
 /**
- * The assistant is working on something for this page, and the page stays
- * usable: a line of light runs round the edge of the window, falling off
- * inward, for as long as the work takes. For work no one part of the page
- * owns (a read in the background, an answer on its way while the panel is
- * shut); a region waiting on its own content wants a `Skeleton`. The light is
- * decoration, so `label` says what is happening. Under reduced motion it
- * stands still. Mount it while the work runs, and nowhere but once a page.
+ * A wave's outline, for a box 2400 wide and 100 tall: crests and troughs
+ * `step` apart at the heights given (0 is the top), smooth through each, and
+ * filled down to the foot. The heights are drawn twice, so the wave can slide
+ * by half its width and look as it did.
  */
-export function AssistantActivity({ label }: AssistantActivityProps): JSX.Element {
+function wave(heights: readonly number[], step: number): string {
+  const all = [...heights, ...heights, heights[0] ?? 50];
+  const lean = step * 0.36;
+  const curves = all
+    .slice(1)
+    .map((y, i) => {
+      const x = (i + 1) * step;
+      return `C${String(x - step + lean)} ${String(all[i] ?? y)} ${String(x - lean)} ${String(y)} ${String(x)} ${String(y)}`;
+    })
+    .join('');
+  return `M0 ${String(all[0] ?? 50)}${curves}V100H0Z`;
+}
+
+/** Back to front: a slow swell, a middle one, and quick short crests. No two alike. */
+const WAVES = [
+  wave([20, 65, 40, 75], 300),
+  wave([25, 70, 40, 85, 15, 60, 35, 80], 150),
+  wave([20, 80, 35, 90, 10, 70, 30, 85, 25, 75, 40, 95], 100),
+];
+
+/**
+ * The assistant is working on something for this page, and the page stays
+ * usable: waves of light run along the foot of the window, rising and falling
+ * for as long as the work takes, and a line over them says what is being done
+ * (`label`) and why (`detail`). Change either as the work moves on and the new
+ * words come in; a screen reader hears them as a status. For work no one part
+ * of the page owns (a read in the background, an answer on its way while the
+ * panel is shut); a region waiting on its own content wants a `Skeleton`.
+ * Under reduced motion the waves stand still. Mount it while the work runs,
+ * and nowhere but once a page.
+ */
+export function AssistantActivity({
+  label,
+  detail,
+  className,
+}: AssistantActivityProps): JSX.Element {
   return (
-    <div role="status" className="working-edge">
-      <span className="sr-only">{label}</span>
+    <div role="status" className="working-wave">
+      {WAVES.map((d) => (
+        <span key={d} aria-hidden>
+          <svg viewBox="0 0 2400 100" preserveAspectRatio="none">
+            <path d={d} />
+          </svg>
+        </span>
+      ))}
+      <p
+        className={cn(
+          'absolute inset-x-0 bottom-3 mx-auto flex w-fit max-w-[min(32rem,calc(100vw-10rem))] items-center gap-2.5',
+          'rounded-full border border-border bg-surface-raised py-1.5 ps-1.5 pe-4 shadow-lg',
+          className,
+        )}
+      >
+        <AssistantMark size="sm" />
+        <span className="flex min-w-0 flex-col">
+          {/* Keyed by what they say, so new words arrive rather than swap. */}
+          <span
+            key={label}
+            className="truncate text-sm font-medium text-fg motion-safe:animate-enter"
+          >
+            {label}
+          </span>
+          {detail === undefined ? null : (
+            <span key={detail} className="truncate text-xs text-fg-muted motion-safe:animate-enter">
+              {detail}
+            </span>
+          )}
+        </span>
+      </p>
     </div>
   );
 }

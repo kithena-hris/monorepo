@@ -6,7 +6,7 @@ import { FOUND_EVENT, WORKING_EVENT } from '../lib/ask-event';
 
 /*
  * Ask Kithena, shut until somebody opens it: what arrives meanwhile is counted
- * on the launcher, and Kithena working on the page lights the window's edge.
+ * on the launcher, and Kithena working on the page is said at the window's foot.
  */
 
 const { saveOwnSection } = vi.hoisted(() => ({
@@ -57,11 +57,19 @@ const FOUND = {
 };
 
 describe('Ask Kithena', () => {
-  it('lights the window’s edge while Kithena works on the page, and stops when it does', () => {
+  it('says what Kithena is doing for the page and why, as it moves on, and stops when it does', () => {
     render(<Assistant />);
     expect(screen.queryByRole('status')).toBeNull();
-    tell(WORKING_EVENT, { id: 'documents', what: 'Kithena is reading your documents' });
-    expect(screen.getByRole('status').textContent).toBe('Kithena is reading your documents');
+    tell(WORKING_EVENT, {
+      id: 'documents',
+      what: 'Reading your 4 documents',
+      why: 'Your record is missing National ID',
+    });
+    const status = screen.getByRole('status');
+    expect(status.textContent).toBe('Reading your 4 documentsYour record is missing National ID');
+    // The next step replaces the last; one line, whoever is working.
+    tell(WORKING_EVENT, { id: 'documents', what: 'Checking what it found' });
+    expect(screen.getByRole('status').textContent).toBe('Checking what it found');
     tell(WORKING_EVENT, { id: 'documents', what: null });
     expect(screen.queryByRole('status')).toBeNull();
   });

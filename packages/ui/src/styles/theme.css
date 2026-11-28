@@ -866,54 +866,100 @@
 
 /*
  * The assistant working on something for the whole page (`AssistantActivity`):
- * light round the edge of the window, a hard line at each edge and a wash
- * that falls off inward, its colours (the accent, a violet, a blue) drifting
- * along it for as long as the work runs. The page under it stays usable:
- * nothing here takes a pointer. The colours ride on a strip twice the
- * window's width that slides by half of itself, so only a transform moves and
- * the loop has no seam. Under reduced motion the light stands still; being
- * there is what it says.
+ * a band along the foot of the window, the one place its light lives, so the
+ * page above it is left alone. Three waves in the accent, a violet and a blue
+ * run along it at their own pace and in their own direction, and each rises
+ * and falls on its own beat, so the band never looks the same twice: it reads
+ * as something being worked out, not as a border. Nothing here takes a
+ * pointer, and it sits under the assistant's own launcher and window (and any
+ * dialog), which stay crisp over it. Each wave is drawn twice the window's width and slides by half of
+ * itself, so only transforms move and no loop has a seam. Under reduced
+ * motion the waves stand still; being there is what they say.
  */
-@keyframes working-edge {
+@keyframes working-wave-run {
   to {
     transform: translateX(-50%);
   }
 }
-@utility working-edge {
+@keyframes working-wave-beat {
+  from {
+    transform: scaleY(var(--working-wave-low, 0.45));
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@utility working-wave {
   position: fixed;
-  inset: 0;
-  z-index: 60;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 35;
+  height: 7rem;
   overflow: clip;
   pointer-events: none;
   animation: var(--animate-fade-in);
-  --working-edge-fall: #000 0, #000 2px, rgb(0 0 0 / 0.5) 3px, transparent 2.5rem;
-  mask-image:
-    linear-gradient(to bottom, var(--working-edge-fall)),
-    linear-gradient(to top, var(--working-edge-fall)),
-    linear-gradient(to right, var(--working-edge-fall)),
-    linear-gradient(to left, var(--working-edge-fall));
-  &::before {
-    --working-edge-violet: color-mix(in oklch, var(--color-accent), var(--color-chart-4));
-    content: '';
+  --working-wave-violet: color-mix(in oklch, var(--color-accent), var(--color-chart-4));
+  /* A wash under the waves, so the band has a floor of light to stand on. */
+  background: linear-gradient(
+    to top,
+    color-mix(in oklch, var(--working-wave-violet) 22%, transparent),
+    transparent 85%
+  );
+  /* One wave: the beat is on the box, the run on the drawing inside it. */
+  & > span {
     position: absolute;
-    inset-block: 0;
-    left: 0;
-    width: 200%;
-    background: linear-gradient(
-      90deg,
-      var(--color-accent) 0%,
-      var(--working-edge-violet) 12.5%,
-      var(--color-chart-5) 25%,
-      var(--working-edge-violet) 37.5%,
-      var(--color-accent) 50%,
-      var(--working-edge-violet) 62.5%,
-      var(--color-chart-5) 75%,
-      var(--working-edge-violet) 87.5%,
-      var(--color-accent) 100%
-    );
-    animation: working-edge 4s linear infinite;
+    inset-inline: 0;
+    bottom: 0;
+    /* The drawing overflows to the right and slides left, whichever way the page reads. */
+    direction: ltr;
+    transform-origin: bottom;
+    animation: working-wave-beat var(--working-wave-beat, 2.4s) ease-in-out infinite alternate;
+    & > svg {
+      display: block;
+      width: 200%;
+      height: 100%;
+      fill: currentColor;
+      /* On the drawing, which only slides: blurred once, not on every beat. */
+      filter: blur(var(--working-wave-blur, 0));
+      animation: working-wave-run var(--working-wave-run, 8s) linear infinite;
+    }
     @media (prefers-reduced-motion: reduce) {
       animation: none;
+      & > svg {
+        animation: none;
+      }
     }
+  }
+  /* The slow swell at the back, the blue: tall, soft, drifting one way. */
+  & > span:nth-of-type(1) {
+    height: 5.5rem;
+    color: var(--color-chart-5);
+    opacity: 0.3;
+    --working-wave-blur: 12px;
+    --working-wave-beat: 3.7s;
+    --working-wave-run: 13s;
+  }
+  /* The violet, between them, running the other way. */
+  & > span:nth-of-type(2) {
+    height: 4rem;
+    color: var(--working-wave-violet);
+    opacity: 0.45;
+    --working-wave-blur: 6px;
+    --working-wave-beat: 2.3s;
+    --working-wave-low: 0.3;
+    --working-wave-run: 9s;
+    & > svg {
+      animation-direction: reverse;
+    }
+  }
+  /* The accent in front: short and quick, the one that reads as a pulse. */
+  & > span:nth-of-type(3) {
+    height: 2.5rem;
+    color: var(--color-accent);
+    opacity: 0.6;
+    --working-wave-blur: 2px;
+    --working-wave-beat: 1.3s;
+    --working-wave-low: 0.25;
+    --working-wave-run: 5s;
   }
 }

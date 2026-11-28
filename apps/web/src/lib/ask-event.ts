@@ -51,12 +51,15 @@ export interface FoundDetail {
 /**
  * The window event a screen says Kithena is working with: something it does
  * by itself for the page (reading documents), from when it starts to when it
- * stops. The shell shows it at the edge of the window, on any page.
+ * stops. The shell shows it along the foot of the window, on any page. Say it
+ * again with new words as the work moves on.
  */
 export const WORKING_EVENT = 'kithena:working';
 export interface WorkingDetail {
   /** Who is working: one light however many say so, gone when the last stops. */
   readonly id: string;
-  /** What is being worked out, in words; null when it has stopped. */
+  /** What is being done, in a few words; null when it has stopped. */
   readonly what: string | null;
+  /** Why, or for what: said under it, quieter. */
+  readonly why?: string | undefined;
 }
