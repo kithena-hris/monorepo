@@ -496,7 +496,8 @@ function Ready({
               >
                 <SelectTrigger
                   aria-label={tr('library.library.group_by', 'Group by')}
-                  className="w-44 max-w-full"
+                  // Wide enough for its longest choice in English, "By document type".
+                  className="w-56 max-w-full"
                 >
                   <SelectValue />
                 </SelectTrigger>
