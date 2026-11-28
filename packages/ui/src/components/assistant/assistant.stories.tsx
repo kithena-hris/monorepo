@@ -191,14 +191,18 @@ export const LauncherWithUnread: Story = {
 };
 
 /**
- * `AssistantActivity`: the assistant is working on something for the page. A
- * line of light runs round the edge of the window while the page stays usable.
+ * `AssistantActivity`: the assistant is working on something for the page.
+ * Waves of light run along the foot of the window while the page stays usable,
+ * and a line over them says what is being done and why.
  */
 export const Activity: Story = {
   render: () => (
     <div className="flex h-80 w-full min-w-80 items-center justify-center">
       <p className="text-sm text-fg-muted">The page stays as it is, and usable.</p>
-      <AssistantActivity label="Reading your documents" />
+      <AssistantActivity
+        label="Reading your 4 documents"
+        detail="Your record is missing National ID and Date of birth"
+      />
     </div>
   ),
 };

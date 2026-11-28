@@ -97,8 +97,9 @@ function useWaiting(onWaitingFor: AnswersProps['onWaitingFor']): readonly Waitin
 /**
  * The library's read, by itself: once what the record waits for is known,
  * their own documents are read for it, and what was found is handed to
- * `onFound` once. True while Kithena reads. Nothing found, or a read that
- * failed, says nothing; with nobody to hand it to, nothing is read.
+ * `onFound` once. While Kithena reads, what it reads for; null otherwise.
+ * Nothing found, or a read that failed, says nothing; with nobody to hand it
+ * to, nothing is read.
  */
 export function useLibraryRead({
   documents,
@@ -115,7 +116,7 @@ export function useLibraryRead({
   readonly onWaitingFor: AnswersProps['onWaitingFor'];
   readonly onLookFor: AnswersProps['onLookFor'];
   readonly onFound: ((insight: FoundInsight) => void) | undefined;
-}): boolean {
+}): readonly Waiting[] | null {
   const waiting = useWaiting(onWaitingFor);
   const [reading, setReading] = useState(false);
   // A new version of a document here is read again: its date is part of where.
@@ -159,7 +160,7 @@ export function useLibraryRead({
     // `documents` is named by `where`; `onLookFor` and `onFound` are the host's and hold still.
   }, [waiting, where]);
 
-  return reading;
+  return reading ? waiting : null;
 }
 
 export function Answers({

@@ -151,7 +151,7 @@ export interface LibraryProps {
    * Kithena is working on something for this page by itself, said in words,
    * or null when it has stopped: the host shows it, wherever it shows work.
    */
-  readonly onWorking?: ((what: string | null) => void) | undefined;
+  readonly onWorking?: ((what: string | null, why?: string) => void) | undefined;
   /** G3: letters from a template, one per person (HR). */
   readonly onPreviewLetters?: LettersProps['onPreviewLetters'];
   readonly onGenerateLetters?: LettersProps['onGenerateLetters'];
@@ -250,15 +250,24 @@ function Ready({
   useEffect(() => {
     working.current = props.onWorking;
   });
+  const own = data.own?.length ?? 0;
   useEffect(() => {
-    if (!reading) return;
+    if (reading === null) return;
+    // What it is doing, and why: how many documents, and what the record lacks.
     working.current?.(
-      tr('library.library.kithena_is_reading_your_documents', 'Kithena is reading your documents'),
+      tr(
+        'library.library.reading_your_documents',
+        { one: 'Reading your document', other: 'Reading your {{count}} documents' },
+        { count: own },
+      ),
+      tr('library.library.your_record_is_missing', 'Your record is missing {{details}}', {
+        details: formatList(reading.map((w) => w.label)),
+      }),
     );
     return () => {
       working.current?.(null);
     };
-  }, [reading]);
+  }, [reading, own]);
   const [filtering, setFiltering] = useState(false);
   const filter = useMemo(() => readFilter(data.filter), [data.filter]);
   // Held while what they close over holds, so opening a dialog redraws no row.
@@ -292,7 +301,7 @@ function Ready({
       value={query}
       onValueChange={type}
       // While Kithena reads, for a question or by itself, the field says so.
-      loading={asking_ || reading}
+      loading={asking_ || reading !== null}
       suggestions={STARTERS()}
       recent={recent}
       {...(queued ? {} : { className: 'min-w-56 flex-1' })}

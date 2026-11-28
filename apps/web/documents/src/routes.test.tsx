@@ -214,7 +214,10 @@ describe('the library (B1, B2)', () => {
       />,
     );
     await waitFor(() => {
-      expect(onWorking).toHaveBeenCalledWith('Kithena is reading your documents');
+      expect(onWorking).toHaveBeenCalledWith(
+        'Reading your document',
+        'Your record is missing National ID',
+      );
     });
     answer({ ok: true, data: [] });
     await waitFor(() => {

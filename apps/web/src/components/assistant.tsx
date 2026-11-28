@@ -27,7 +27,7 @@ import { t as tr } from '../lib/t';
  * ends it. It opens when somebody opens it: an answer that arrives while it is
  * shut (one Kithena found by itself, or one asked for and minimised) is
  * counted on the launcher until it is opened and read. While Kithena works on
- * something for the page, a light runs round the edge of the window.
+ * something for the page, waves of light at the window's foot say what and why.
  *
  * It asks every module the company has (`lib/assistant.ts`) and answers as the
  * person asking, with only what they could see themselves. The conversation
@@ -56,7 +56,9 @@ export function Assistant(): JSX.Element {
     if (shut.current) setUnread((n) => n + 1);
   };
   // What Kithena is working on for the page by itself, by who said so.
-  const [working, setWorking] = useState<Readonly<Record<string, string>>>({});
+  const [working, setWorking] = useState<
+    Readonly<Record<string, { readonly what: string; readonly why?: string | undefined }>>
+  >({});
   const next = useRef(0);
   // A stopped question's answer is dropped when it arrives: a server action
   // cannot be called back, only ignored.
@@ -126,10 +128,10 @@ export function Assistant(): JSX.Element {
   useEffect(() => {
     const onWorking = (event: Event): void => {
       if (!(event instanceof CustomEvent)) return;
-      const { id, what } = event.detail as WorkingDetail;
+      const { id, what, why } = event.detail as WorkingDetail;
       setWorking((all) => {
         const rest = Object.fromEntries(Object.entries(all).filter(([who]) => who !== id));
-        return what === null ? rest : { ...rest, [id]: what };
+        return what === null ? rest : { ...rest, [id]: { what, why } };
       });
     };
     window.addEventListener(WORKING_EVENT, onWorking);
@@ -209,9 +211,17 @@ export function Assistant(): JSX.Element {
   const doing =
     Object.values(working)[0] ??
     (busy && !open
-      ? tr('components.assistant.kithena_is_answering', 'Kithena is answering')
+      ? {
+          what: tr('components.assistant.kithena_is_answering', 'Kithena is answering'),
+          // The question it is answering, as it was asked.
+          why: turns.findLast((t) => t.from === 'user')?.text,
+        }
       : undefined);
-  const activity = doing === undefined ? null : <AssistantActivity label={doing} />;
+  const activity =
+    doing === undefined ? null : (
+      // Clear of the tab bar under a finger, as the launcher is.
+      <AssistantActivity label={doing.what} detail={doing.why} className="touch:bottom-24" />
+    );
 
   if (!open) {
     return (

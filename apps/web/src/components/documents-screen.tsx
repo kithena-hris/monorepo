@@ -41,8 +41,8 @@ const tellFound = (found: unknown): void => {
 };
 
 /** Kithena working on something for a Documents page, or stopping (null). */
-const tellWorking = (what: string | null): void => {
-  const detail: WorkingDetail = { id: 'documents', what };
+const tellWorking = (what: string | null, why?: string): void => {
+  const detail: WorkingDetail = { id: 'documents', what, why };
   window.dispatchEvent(new CustomEvent(WORKING_EVENT, { detail }));
 };
 
@@ -142,7 +142,7 @@ export function DocumentsScreen({
           onProposeSplit: actions.proposeSplit,
           onFileSplit: actions.fileSplit,
           ...answers,
-          // What Kithena found by itself waits in the assistant; while it reads, the window's edge says so.
+          // What Kithena found by itself waits in the assistant; while it reads, the window's foot says so.
           ...(people ? { onFound: tellFound, onWorking: tellWorking } : {}),
           onSuggest: actions.suggestFiling,
         };

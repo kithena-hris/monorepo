@@ -1923,10 +1923,6 @@
     "text": "Hi {{first}}, we need your {{toLowerCase}}. A photo is fine.",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, AskDialog: text built in code. Filled in: {{first}}, {{toLowerCase}}."
   },
-  "library.library.kithena_is_reading_your_documents": {
-    "text": "Kithena is reading your documents",
-    "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: text built in code."
-  },
   "library.library.loading_your_documents": {
     "text": "Loading your documents",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, Library: the label of <Skeleton>."
@@ -2062,6 +2058,14 @@
   "library.library.read_it": {
     "text": "Read it",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, NeedsYou: the trailing of <a>."
+  },
+  "library.library.reading_your_documents_one": {
+    "text": "Reading your document",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: text built in code. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "library.library.reading_your_documents_other": {
+    "text": "Reading your {{count}} documents",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: text built in code. Filled in: {{count}}. Plural: the words for any other {{count}}."
   },
   "library.library.recently_deleted": {
     "text": "Recently deleted",
@@ -2202,6 +2206,10 @@
   "library.library.your_documents": {
     "text": "your documents",
     "context": "Documents: files, e-signatures, letters. library/library.tsx, Library: the what of <Loaded>."
+  },
+  "library.library.your_record_is_missing": {
+    "text": "Your record is missing {{details}}",
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: text built in code. Filled in: {{details}}."
   },
   "library.library.yours_only_you_see_these": {
     "text": "Yours · only you see these",
