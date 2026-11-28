@@ -1131,6 +1131,10 @@
     "text": "I read your documents and found {{count}} details your record is missing. Tick what to save.",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant.tsx, Assistant: a \"text\" value. Filled in: {{count}}. Plural: the words for any other {{count}}."
   },
+  "components.assistant.kithena_is_answering": {
+    "text": "Kithena is answering",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant.tsx, Assistant: text built in code."
+  },
   "components.assistant.sorry_i_couldnt_reach_kithena_just": {
     "text": "Sorry, I couldn’t reach Kithena just now. Could you try again in a moment?",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/assistant.tsx, Assistant: a \"text\" value."

@@ -277,6 +277,7 @@
   "components.assistant.ask_kithena": "Kithena से पूछें",
   "components.assistant.found_in_your_documents_one": "मैंने आपके दस्तावेज़ पढ़े और {{count}} जानकारी मिली जो आपके रिकॉर्ड में नहीं है। जो सहेजना है उसे चुनें।",
   "components.assistant.found_in_your_documents_other": "मैंने आपके दस्तावेज़ पढ़े और {{count}} जानकारियाँ मिलीं जो आपके रिकॉर्ड में नहीं हैं। जो सहेजना है उसे चुनें।",
+  "components.assistant.kithena_is_answering": "Kithena जवाब दे रहा है",
   "components.assistant.sorry_i_couldnt_reach_kithena_just": "माफ़ करें, मैं अभी Kithena तक नहीं पहुँच सका। क्या आप थोड़ी देर में फिर कोशिश करेंगे?",
   "components.assistant.sorry_i_couldnt_read_your_inbox": "माफ़ करें, मैं अभी आपका इनबॉक्स नहीं पढ़ सका।",
   "components.company-panel.sign_in_to_your_account": "अपने खाते में साइन इन करें।",

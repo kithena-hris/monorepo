@@ -304,6 +304,7 @@
   "components.assistant.found_in_your_documents_many": "В Ваших документах найдено {{count}} недостающих пунктов для Вашей карточки. Отметьте, что сохранить.",
   "components.assistant.found_in_your_documents_one": "В Ваших документах найден {{count}} недостающий пункт для Вашей карточки. Отметьте, что сохранить.",
   "components.assistant.found_in_your_documents_other": "В Ваших документах найдено {{count}} недостающего пункта для Вашей карточки. Отметьте, что сохранить.",
+  "components.assistant.kithena_is_answering": "Kithena отвечает",
   "components.assistant.sorry_i_couldnt_reach_kithena_just": "Извините, не удалось связаться с Kithena. Попробуете снова чуть позже?",
   "components.assistant.sorry_i_couldnt_read_your_inbox": "Извините, не удалось прочитать ваши входящие.",
   "components.company-panel.sign_in_to_your_account": "Войдите в свой аккаунт.",

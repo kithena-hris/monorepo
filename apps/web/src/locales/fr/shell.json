@@ -280,6 +280,7 @@
   "components.assistant.found_in_your_documents_many": "J’ai lu vos documents et trouvé {{count}} informations qui manquent à votre dossier. Cochez ce que vous souhaitez enregistrer.",
   "components.assistant.found_in_your_documents_one": "J’ai lu vos documents et trouvé {{count}} information qui manque à votre dossier. Cochez ce que vous souhaitez enregistrer.",
   "components.assistant.found_in_your_documents_other": "J’ai lu vos documents et trouvé {{count}} informations qui manquent à votre dossier. Cochez ce que vous souhaitez enregistrer.",
+  "components.assistant.kithena_is_answering": "Kithena répond",
   "components.assistant.sorry_i_couldnt_reach_kithena_just": "Désolé, je n’ai pas pu joindre Kithena pour le moment. Pouvez-vous réessayer dans un instant ?",
   "components.assistant.sorry_i_couldnt_read_your_inbox": "Désolé, je n’ai pas pu lire votre boîte de réception pour le moment.",
   "components.company-panel.sign_in_to_your_account": "Connectez-vous à votre compte.",

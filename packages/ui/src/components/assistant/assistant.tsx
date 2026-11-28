@@ -564,12 +564,18 @@ export interface AssistantLauncherProps extends ComponentPropsWithoutRef<'div'> 
   label?: string;
   /** The id of the shortcut that opens it (`setShortcutKeys`): shown in its tooltip. */
   shortcut?: string;
+  /**
+   * How many answers wait unread behind it: a count pinned to the button's
+   * corner, and said with its name. Nothing is shown for none.
+   */
+  count?: number;
 }
 
 /**
  * The floating button that opens the panel, with an optional greeting. It
  * rises above any pinned bar under it (`PINNED_BAR`), so it never covers a
- * Save or an Approve.
+ * Save or an Approve. With a `count`, it says how many answers arrived while
+ * the panel was shut.
  */
 export function AssistantLauncher({
   onOpen,
@@ -577,6 +583,7 @@ export function AssistantLauncher({
   onDismissNudge,
   label = t('components.assistant.assistant.open_assistant', 'Open assistant'),
   shortcut,
+  count = 0,
   className,
   style,
   ...props
@@ -587,16 +594,36 @@ export function AssistantLauncher({
   const launcher = (
     <button
       type="button"
-      aria-label={label}
+      aria-label={
+        count > 0
+          ? t(
+              'components.assistant.assistant.open_with_unread',
+              { one: '{{label}}, {{count}} new answer', other: '{{label}}, {{count}} new answers' },
+              { label, count },
+            )
+          : label
+      }
       onClick={onOpen}
       className={cn(
-        'grid size-14 place-items-center rounded-full bg-accent-solid text-fg-on-accent shadow-lg',
+        'relative grid size-14 place-items-center rounded-full bg-accent-solid text-fg-on-accent shadow-lg',
         'transition-[background-color,transform] duration-(--animate-duration-fast) ease-standard',
         'hover:bg-accent-hover active:scale-95 motion-reduce:active:scale-100',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus',
       )}
     >
       <Sparkles aria-hidden className="size-6" />
+      {count > 0 ? (
+        // Said in the button's name; here it is for the eye.
+        <Badge
+          aria-hidden
+          variant="solid"
+          tone="danger"
+          size="xs"
+          className="absolute -end-0.5 -top-0.5 motion-safe:animate-pop-in"
+        >
+          {count > 99 ? '99+' : count}
+        </Badge>
+      ) : null}
     </button>
   );
   return (
@@ -637,6 +664,28 @@ export function AssistantLauncher({
           </Tooltip>
         </TooltipProvider>
       )}
+    </div>
+  );
+}
+
+export interface AssistantActivityProps {
+  /** What is being worked out, in words: said to a screen reader, as a status. */
+  label: string;
+}
+
+/**
+ * The assistant is working on something for this page, and the page stays
+ * usable: a line of light runs round the edge of the window, falling off
+ * inward, for as long as the work takes. For work no one part of the page
+ * owns (a read in the background, an answer on its way while the panel is
+ * shut); a region waiting on its own content wants a `Skeleton`. The light is
+ * decoration, so `label` says what is happening. Under reduced motion it
+ * stands still. Mount it while the work runs, and nowhere but once a page.
+ */
+export function AssistantActivity({ label }: AssistantActivityProps): JSX.Element {
+  return (
+    <div role="status" className="working-edge">
+      <span className="sr-only">{label}</span>
     </div>
   );
 }

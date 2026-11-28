@@ -276,6 +276,7 @@
   "components.assistant.ask_kithena": "Kithena விடம் கேளுங்கள்",
   "components.assistant.found_in_your_documents_one": "உங்கள் ஆவணங்களைப் படித்து, உங்கள் பதிவில் இல்லாத {{count}} விவரத்தைக் கண்டறிந்தேன். சேமிக்க வேண்டியவற்றைத் தேர்வுசெய்யவும்.",
   "components.assistant.found_in_your_documents_other": "உங்கள் ஆவணங்களைப் படித்து, உங்கள் பதிவில் இல்லாத {{count}} விவரங்களைக் கண்டறிந்தேன். சேமிக்க வேண்டியவற்றைத் தேர்வுசெய்யவும்.",
+  "components.assistant.kithena_is_answering": "Kithena பதிலளிக்கிறது",
   "components.assistant.sorry_i_couldnt_reach_kithena_just": "மன்னிக்கவும், இப்போது Kithena வை அணுக முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயல முடியுமா?",
   "components.assistant.sorry_i_couldnt_read_your_inbox": "மன்னிக்கவும், இப்போது உங்கள் இன்பாக்ஸைப் படிக்க முடியவில்லை.",
   "components.company-panel.sign_in_to_your_account": "உங்கள் கணக்கில் உள்நுழையவும்.",

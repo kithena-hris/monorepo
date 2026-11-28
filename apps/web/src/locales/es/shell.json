@@ -287,6 +287,7 @@
   "components.assistant.found_in_your_documents_many": "He leído tus documentos y he encontrado {{count}} datos que le faltan a tu ficha. Marca lo que quieras guardar.",
   "components.assistant.found_in_your_documents_one": "He leído tus documentos y he encontrado {{count}} dato que le falta a tu ficha. Marca lo que quieras guardar.",
   "components.assistant.found_in_your_documents_other": "He leído tus documentos y he encontrado {{count}} datos que le faltan a tu ficha. Marca lo que quieras guardar.",
+  "components.assistant.kithena_is_answering": "Kithena está respondiendo",
   "components.assistant.sorry_i_couldnt_reach_kithena_just": "Lo siento, ahora mismo no he podido conectar con Kithena. ¿Puedes volver a intentarlo en un momento?",
   "components.assistant.sorry_i_couldnt_read_your_inbox": "Lo siento, ahora mismo no he podido leer tu bandeja de entrada.",
   "components.company-panel.sign_in_to_your_account": "Inicia sesión en tu cuenta.",

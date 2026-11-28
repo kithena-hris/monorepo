@@ -271,6 +271,7 @@
   "components.assistant.ask_kithena": "Kithena fragen",
   "components.assistant.found_in_your_documents_one": "Ich habe Ihre Dokumente gelesen und {{count}} Angabe gefunden, die in Ihrer Akte fehlt. Wählen Sie aus, was gespeichert werden soll.",
   "components.assistant.found_in_your_documents_other": "Ich habe Ihre Dokumente gelesen und {{count}} Angaben gefunden, die in Ihrer Akte fehlen. Wählen Sie aus, was gespeichert werden soll.",
+  "components.assistant.kithena_is_answering": "Kithena antwortet",
   "components.assistant.sorry_i_couldnt_reach_kithena_just": "Entschuldigung, ich konnte Kithena gerade nicht erreichen. Versuchen Sie es gleich noch einmal?",
   "components.assistant.sorry_i_couldnt_read_your_inbox": "Entschuldigung, ich konnte Ihren Posteingang gerade nicht lesen.",
   "components.company-panel.sign_in_to_your_account": "Melden Sie sich bei Ihrem Konto an.",

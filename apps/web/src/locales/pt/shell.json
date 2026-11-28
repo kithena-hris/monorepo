@@ -286,6 +286,7 @@
   "components.assistant.found_in_your_documents_many": "Li os seus documentos e encontrei {{count}} dados em falta no seu registo. Assinale o que pretende guardar.",
   "components.assistant.found_in_your_documents_one": "Li os seus documentos e encontrei {{count}} dado em falta no seu registo. Assinale o que pretende guardar.",
   "components.assistant.found_in_your_documents_other": "Li os seus documentos e encontrei {{count}} dados em falta no seu registo. Assinale o que pretende guardar.",
+  "components.assistant.kithena_is_answering": "A Kithena está a responder",
   "components.assistant.sorry_i_couldnt_reach_kithena_just": "Desculpe, não consegui contactar a Kithena agora. Pode tentar novamente daqui a pouco?",
   "components.assistant.sorry_i_couldnt_read_your_inbox": "Desculpe, não consegui ler a sua caixa de entrada agora.",
   "components.company-panel.sign_in_to_your_account": "Inicie sessão na sua conta.",

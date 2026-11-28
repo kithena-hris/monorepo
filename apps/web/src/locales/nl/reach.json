@@ -26,6 +26,8 @@
   "components.assistant.assistant.minimise": "Minimaliseren",
   "components.assistant.assistant.new_conversation": "Nieuw gesprek",
   "components.assistant.assistant.open_assistant": "Assistent openen",
+  "components.assistant.assistant.open_with_unread_one": "{{label}}, {{count}} nieuw antwoord",
+  "components.assistant.assistant.open_with_unread_other": "{{label}}, {{count}} nieuwe antwoorden",
   "components.assistant.assistant.send": "Versturen",
   "components.assistant.assistant.sources": "Bronnen",
   "components.assistant.assistant.stop": "Stoppen",

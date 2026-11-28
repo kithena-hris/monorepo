@@ -286,6 +286,7 @@
   "components.assistant.found_in_your_documents_many": "He llegit els teus documents i he trobat {{count}} dades que falten a la teva fitxa. Marca què vols desar.",
   "components.assistant.found_in_your_documents_one": "He llegit els teus documents i he trobat {{count}} dada que falta a la teva fitxa. Marca què vols desar.",
   "components.assistant.found_in_your_documents_other": "He llegit els teus documents i he trobat {{count}} dades que falten a la teva fitxa. Marca què vols desar.",
+  "components.assistant.kithena_is_answering": "Kithena està responent",
   "components.assistant.sorry_i_couldnt_reach_kithena_just": "Ho sento, ara mateix no he pogut connectar amb Kithena. Ho pots tornar a provar d’aquí a un moment?",
   "components.assistant.sorry_i_couldnt_read_your_inbox": "Ho sento, ara mateix no he pogut llegir la teva safata d’entrada.",
   "components.company-panel.sign_in_to_your_account": "Inicia la sessió al teu compte.",

@@ -47,3 +47,16 @@ export interface FoundDetail {
   /** What the record waits for and the documents do not say. */
   readonly missing: readonly string[];
 }
+
+/**
+ * The window event a screen says Kithena is working with: something it does
+ * by itself for the page (reading documents), from when it starts to when it
+ * stops. The shell shows it at the edge of the window, on any page.
+ */
+export const WORKING_EVENT = 'kithena:working';
+export interface WorkingDetail {
+  /** Who is working: one light however many say so, gone when the last stops. */
+  readonly id: string;
+  /** What is being worked out, in words; null when it has stopped. */
+  readonly what: string | null;
+}

@@ -49,7 +49,7 @@ import {
   dateFormat,
   formatNumber,
 } from '@reach/ui';
-import { useCallback, useMemo, useState, type JSX } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from 'react';
 
 import { useTyped } from '../held';
 import { Loaded, type Loadable } from '../load';
@@ -85,7 +85,7 @@ import { t as tr } from '../i18n';
  * the field that searches it or asks Kithena, its conditions, its order and
  * its grouping. It loads as it scrolls, a hundred at a time, narrowed and
  * ordered where the rows are. While Kithena reads their own documents for what
- * their record lacks, the list says so; what it found is the host's to say.
+ * their record lacks, the host is told, and what it found is the host's to say.
  * At a queue's address it is that queue. Every filter is the address.
  */
 
@@ -147,6 +147,11 @@ export interface LibraryProps {
   readonly onLookFor?: AnswersProps['onLookFor'];
   /** J2: what Kithena found by itself in their documents, for the host to say and save. */
   readonly onFound?: ((insight: FoundInsight) => void) | undefined;
+  /**
+   * Kithena is working on something for this page by itself, said in words,
+   * or null when it has stopped: the host shows it, wherever it shows work.
+   */
+  readonly onWorking?: ((what: string | null) => void) | undefined;
   /** G3: letters from a template, one per person (HR). */
   readonly onPreviewLetters?: LettersProps['onPreviewLetters'];
   readonly onGenerateLetters?: LettersProps['onGenerateLetters'];
@@ -240,6 +245,20 @@ function Ready({
     onLookFor: props.onLookFor,
     onFound: props.onFound,
   });
+  // The host says so while it reads, and stops saying so when this page is left.
+  const working = useRef(props.onWorking);
+  useEffect(() => {
+    working.current = props.onWorking;
+  });
+  useEffect(() => {
+    if (!reading) return;
+    working.current?.(
+      tr('library.library.kithena_is_reading_your_documents', 'Kithena is reading your documents'),
+    );
+    return () => {
+      working.current?.(null);
+    };
+  }, [reading]);
   const [filtering, setFiltering] = useState(false);
   const filter = useMemo(() => readFilter(data.filter), [data.filter]);
   // Held while what they close over holds, so opening a dialog redraws no row.
@@ -430,15 +449,7 @@ function Ready({
         >
           {heard}
           {/* One surface: what shapes the list is the head of the list, on one line. */}
-          <Card working={reading}>
-            {reading ? (
-              <p role="status" className="sr-only">
-                {tr(
-                  'library.library.kithena_is_reading_your_documents',
-                  'Kithena is reading your documents',
-                )}
-              </p>
-            ) : null}
+          <Card>
             <CardToolbar className="flex-row flex-wrap items-center gap-2">
               <ShowPicker
                 data={data}

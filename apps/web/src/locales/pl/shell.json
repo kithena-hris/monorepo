@@ -299,6 +299,7 @@
   "components.assistant.found_in_your_documents_many": "W Twoich dokumentach znaleziono {{count}} informacji, których brakuje w Twojej kartotece. Zaznacz, co zapisać.",
   "components.assistant.found_in_your_documents_one": "W Twoich dokumentach znaleziono {{count}} informację, której brakuje w Twojej kartotece. Zaznacz, co zapisać.",
   "components.assistant.found_in_your_documents_other": "W Twoich dokumentach znaleziono {{count}} informacji, których brakuje w Twojej kartotece. Zaznacz, co zapisać.",
+  "components.assistant.kithena_is_answering": "Kithena odpowiada",
   "components.assistant.sorry_i_couldnt_reach_kithena_just": "Przepraszam, nie mogłem teraz połączyć się z Kitheną. Spróbujesz ponownie za chwilę?",
   "components.assistant.sorry_i_couldnt_read_your_inbox": "Przepraszam, nie mogłem teraz odczytać Twojej skrzynki.",
   "components.company-panel.sign_in_to_your_account": "Zaloguj się na swoje konto.",

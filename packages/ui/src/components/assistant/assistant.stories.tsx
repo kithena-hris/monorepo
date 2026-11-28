@@ -19,6 +19,7 @@ import { Card } from '../card/card';
 import { Alert, Skeleton } from '../feedback/feedback';
 import {
   AssistantComposer,
+  AssistantActivity,
   AssistantLauncher,
   AssistantMark,
   AssistantMessage,
@@ -177,6 +178,29 @@ export const Launcher: Story = {
       </div>
     );
   },
+};
+
+/** Answers that arrived while the panel was shut are counted on the button, and said in its name. */
+export const LauncherWithUnread: Story = {
+  name: 'Launcher with unread',
+  render: () => (
+    <div className="flex h-40 w-full min-w-80 items-end justify-end p-5">
+      <AssistantLauncher onOpen={noop} count={2} />
+    </div>
+  ),
+};
+
+/**
+ * `AssistantActivity`: the assistant is working on something for the page. A
+ * line of light runs round the edge of the window while the page stays usable.
+ */
+export const Activity: Story = {
+  render: () => (
+    <div className="flex h-80 w-full min-w-80 items-center justify-center">
+      <p className="text-sm text-fg-muted">The page stays as it is, and usable.</p>
+      <AssistantActivity label="Reading your documents" />
+    </div>
+  ),
 };
 
 export const Welcome: Story = {

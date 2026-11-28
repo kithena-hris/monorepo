@@ -17999,7 +17999,11 @@
     "shell:components.assistant-panel.what_kithena_found": "6f38dfbd2fe1",
     "shell:components.assistant.found_in_your_documents_one": "4b13c1d06f7e",
     "shell:components.assistant.found_in_your_documents_many": "10773e4ae509",
-    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509"
+    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509",
+    "reach:components.assistant.assistant.open_with_unread_one": "214a99de7e3e",
+    "reach:components.assistant.assistant.open_with_unread_many": "990ff4c90935",
+    "reach:components.assistant.assistant.open_with_unread_other": "990ff4c90935",
+    "shell:components.assistant.kithena_is_answering": "ef045b69633c"
   },
   "de": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -35613,7 +35617,10 @@
     "shell:components.assistant-panel.saved_wait_for_hr": "7e48c89c2b4f",
     "shell:components.assistant-panel.what_kithena_found": "6f38dfbd2fe1",
     "shell:components.assistant.found_in_your_documents_one": "4b13c1d06f7e",
-    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509"
+    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509",
+    "reach:components.assistant.assistant.open_with_unread_one": "214a99de7e3e",
+    "reach:components.assistant.assistant.open_with_unread_other": "990ff4c90935",
+    "shell:components.assistant.kithena_is_answering": "ef045b69633c"
   },
   "en-GB": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -53227,7 +53234,10 @@
     "shell:components.assistant-panel.saved_wait_for_hr": "7e48c89c2b4f",
     "shell:components.assistant-panel.what_kithena_found": "6f38dfbd2fe1",
     "shell:components.assistant.found_in_your_documents_one": "4b13c1d06f7e",
-    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509"
+    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509",
+    "reach:components.assistant.assistant.open_with_unread_one": "214a99de7e3e",
+    "reach:components.assistant.assistant.open_with_unread_other": "990ff4c90935",
+    "shell:components.assistant.kithena_is_answering": "ef045b69633c"
   },
   "en-US": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -70841,7 +70851,10 @@
     "shell:components.assistant-panel.saved_wait_for_hr": "7e48c89c2b4f",
     "shell:components.assistant-panel.what_kithena_found": "6f38dfbd2fe1",
     "shell:components.assistant.found_in_your_documents_one": "4b13c1d06f7e",
-    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509"
+    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509",
+    "reach:components.assistant.assistant.open_with_unread_one": "214a99de7e3e",
+    "reach:components.assistant.assistant.open_with_unread_other": "990ff4c90935",
+    "shell:components.assistant.kithena_is_answering": "ef045b69633c"
   },
   "es": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -88843,7 +88856,11 @@
     "shell:components.assistant-panel.what_kithena_found": "6f38dfbd2fe1",
     "shell:components.assistant.found_in_your_documents_one": "4b13c1d06f7e",
     "shell:components.assistant.found_in_your_documents_many": "10773e4ae509",
-    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509"
+    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509",
+    "reach:components.assistant.assistant.open_with_unread_one": "214a99de7e3e",
+    "reach:components.assistant.assistant.open_with_unread_many": "990ff4c90935",
+    "reach:components.assistant.assistant.open_with_unread_other": "990ff4c90935",
+    "shell:components.assistant.kithena_is_answering": "ef045b69633c"
   },
   "fr": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -106845,7 +106862,11 @@
     "shell:components.assistant-panel.what_kithena_found": "6f38dfbd2fe1",
     "shell:components.assistant.found_in_your_documents_one": "4b13c1d06f7e",
     "shell:components.assistant.found_in_your_documents_many": "10773e4ae509",
-    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509"
+    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509",
+    "reach:components.assistant.assistant.open_with_unread_one": "214a99de7e3e",
+    "reach:components.assistant.assistant.open_with_unread_many": "990ff4c90935",
+    "reach:components.assistant.assistant.open_with_unread_other": "990ff4c90935",
+    "shell:components.assistant.kithena_is_answering": "ef045b69633c"
   },
   "hi": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -124459,7 +124480,10 @@
     "shell:components.assistant-panel.saved_wait_for_hr": "7e48c89c2b4f",
     "shell:components.assistant-panel.what_kithena_found": "6f38dfbd2fe1",
     "shell:components.assistant.found_in_your_documents_one": "4b13c1d06f7e",
-    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509"
+    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509",
+    "reach:components.assistant.assistant.open_with_unread_one": "214a99de7e3e",
+    "reach:components.assistant.assistant.open_with_unread_other": "990ff4c90935",
+    "shell:components.assistant.kithena_is_answering": "ef045b69633c"
   },
   "it": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -142461,7 +142485,11 @@
     "shell:components.assistant-panel.what_kithena_found": "6f38dfbd2fe1",
     "shell:components.assistant.found_in_your_documents_one": "4b13c1d06f7e",
     "shell:components.assistant.found_in_your_documents_many": "10773e4ae509",
-    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509"
+    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509",
+    "reach:components.assistant.assistant.open_with_unread_one": "214a99de7e3e",
+    "reach:components.assistant.assistant.open_with_unread_many": "990ff4c90935",
+    "reach:components.assistant.assistant.open_with_unread_other": "990ff4c90935",
+    "shell:components.assistant.kithena_is_answering": "ef045b69633c"
   },
   "nl": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -160075,7 +160103,10 @@
     "shell:components.assistant-panel.saved_wait_for_hr": "7e48c89c2b4f",
     "shell:components.assistant-panel.what_kithena_found": "6f38dfbd2fe1",
     "shell:components.assistant.found_in_your_documents_one": "4b13c1d06f7e",
-    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509"
+    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509",
+    "reach:components.assistant.assistant.open_with_unread_one": "214a99de7e3e",
+    "reach:components.assistant.assistant.open_with_unread_other": "990ff4c90935",
+    "shell:components.assistant.kithena_is_answering": "ef045b69633c"
   },
   "pl": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -178465,7 +178496,12 @@
     "shell:components.assistant.found_in_your_documents_one": "4b13c1d06f7e",
     "shell:components.assistant.found_in_your_documents_few": "10773e4ae509",
     "shell:components.assistant.found_in_your_documents_many": "10773e4ae509",
-    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509"
+    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509",
+    "reach:components.assistant.assistant.open_with_unread_one": "214a99de7e3e",
+    "reach:components.assistant.assistant.open_with_unread_few": "990ff4c90935",
+    "reach:components.assistant.assistant.open_with_unread_many": "990ff4c90935",
+    "reach:components.assistant.assistant.open_with_unread_other": "990ff4c90935",
+    "shell:components.assistant.kithena_is_answering": "ef045b69633c"
   },
   "pt": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -196467,7 +196503,11 @@
     "shell:components.assistant-panel.what_kithena_found": "6f38dfbd2fe1",
     "shell:components.assistant.found_in_your_documents_one": "4b13c1d06f7e",
     "shell:components.assistant.found_in_your_documents_many": "10773e4ae509",
-    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509"
+    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509",
+    "reach:components.assistant.assistant.open_with_unread_one": "214a99de7e3e",
+    "reach:components.assistant.assistant.open_with_unread_many": "990ff4c90935",
+    "reach:components.assistant.assistant.open_with_unread_other": "990ff4c90935",
+    "shell:components.assistant.kithena_is_answering": "ef045b69633c"
   },
   "ru": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -214857,7 +214897,12 @@
     "shell:components.assistant.found_in_your_documents_one": "4b13c1d06f7e",
     "shell:components.assistant.found_in_your_documents_few": "10773e4ae509",
     "shell:components.assistant.found_in_your_documents_many": "10773e4ae509",
-    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509"
+    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509",
+    "reach:components.assistant.assistant.open_with_unread_one": "214a99de7e3e",
+    "reach:components.assistant.assistant.open_with_unread_few": "990ff4c90935",
+    "reach:components.assistant.assistant.open_with_unread_many": "990ff4c90935",
+    "reach:components.assistant.assistant.open_with_unread_other": "990ff4c90935",
+    "shell:components.assistant.kithena_is_answering": "ef045b69633c"
   },
   "ta": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -232471,6 +232516,9 @@
     "shell:components.assistant-panel.saved_wait_for_hr": "7e48c89c2b4f",
     "shell:components.assistant-panel.what_kithena_found": "6f38dfbd2fe1",
     "shell:components.assistant.found_in_your_documents_one": "4b13c1d06f7e",
-    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509"
+    "shell:components.assistant.found_in_your_documents_other": "10773e4ae509",
+    "reach:components.assistant.assistant.open_with_unread_one": "214a99de7e3e",
+    "reach:components.assistant.assistant.open_with_unread_other": "990ff4c90935",
+    "shell:components.assistant.kithena_is_answering": "ef045b69633c"
   }
 }

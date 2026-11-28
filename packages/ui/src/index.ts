@@ -39,6 +39,7 @@ export {
   AssistantComposer,
   AssistantCard,
   AssistantLabel,
+  AssistantActivity,
   AssistantLauncher,
   AssistantMark,
   AssistantMessage,
@@ -53,6 +54,7 @@ export {
 export type {
   AssistantCardProps,
   AssistantComposerProps,
+  AssistantActivityProps,
   AssistantLauncherProps,
   AssistantMessageProps,
   AssistantPanelProps,
