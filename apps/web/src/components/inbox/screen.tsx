@@ -587,14 +587,16 @@ function Screen({
           ))}
         </SelectContent>
       </Select>
-      <SearchField
-        className="min-w-48 flex-1"
-        label={t('components.inbox.screen.search', 'Search')}
-        value={search}
-        onValueChange={setSearch}
-        variant="field"
-        placeholder={t('components.inbox.screen.search_your_inbox', 'Search your Inbox')}
-      />
+      {/* The field fills its box: the box takes what the line has left. */}
+      <div className="min-w-48 flex-1">
+        <SearchField
+          label={t('components.inbox.screen.search', 'Search')}
+          value={search}
+          onValueChange={setSearch}
+          variant="field"
+          placeholder={t('components.inbox.screen.search_your_inbox', 'Search your Inbox')}
+        />
+      </div>
       <Button
         variant={filter.conditions.length === 0 ? 'secondary' : 'primary'}
         startIcon={<icons.filter aria-hidden />}
@@ -996,6 +998,9 @@ function Screen({
                 },
               }
             : {})}
+          // Items, not lines: a heading is none, and a folded group's are not on show.
+          total={visible.length}
+          loaded={drawn.filter((l) => l.kind === 'item').length}
           renderItem={drawLine}
         />
       </Suspense>
@@ -1135,11 +1140,9 @@ function Screen({
         waking={read.waking && read.items.length === 0}
       >
         <div className="flex flex-col gap-4">
-          {/* Over the list and the item both: it is what both are shown by. */}
-          <div
-            data-list-head
-            className="sticky top-(--reach-sticky-top,0px) z-10 rounded-2xl bg-surface shadow-sm"
-          >
+          {/* Over the list and the item both: it is what both are shown by. Not
+              pinned: the open item pins under the page's header, where this would sit. */}
+          <div className="rounded-2xl bg-surface shadow-sm">
             {toolbar}
             {offer}
           </div>
