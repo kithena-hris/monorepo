@@ -90,7 +90,8 @@ export async function invitationPlan(
       hires.push({
         personId: id,
         name: nameOf(p.attributes),
-        startsOn: text(p.attributes['hire_date'])?.slice(0, 10) ?? null,
+        // Their first day as People says it of somebody not started yet.
+        startsOn: p.startsOn ?? text(p.attributes['hire_date'])?.slice(0, 10) ?? null,
         email: text(p.attributes['work_email']) !== null,
         // ponytail: every required detail counts, a file among them, which the
         // task's own form does not hold the invitation back for. The plan only
