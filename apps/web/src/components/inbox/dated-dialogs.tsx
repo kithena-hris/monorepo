@@ -143,6 +143,68 @@ export function DueDialog({
   );
 }
 
+/** A hire's invitation, kept for a day: it goes that morning, on their calendar. */
+export function SendOnDialog({
+  name,
+  from,
+  onPick,
+  onClose,
+}: {
+  /** Whose invitation it is, by first name; empty when not known. */
+  readonly name: string;
+  /** The first day it can be kept for: tomorrow. */
+  readonly from: string;
+  readonly onPick: (day: string) => void;
+  readonly onClose: () => void;
+}): JSX.Element {
+  const [day, setDay] = useState(from);
+  return (
+    <Frame
+      title={
+        name === ''
+          ? tr('components.inbox.dated-dialogs.schedule_the_invitation', 'Schedule the invitation')
+          : tr(
+              'components.inbox.dated-dialogs.schedule_names_invitation',
+              'Schedule {{name}}’s invitation',
+              { name },
+            )
+      }
+      description={tr(
+        'components.inbox.dated-dialogs.it_is_sent_that_morning',
+        'It is sent on the morning of the day you pick. Until then it can still be sent sooner from their record.',
+      )}
+      onClose={onClose}
+      footer={
+        <>
+          <Button onClick={onClose}>{tr('components.inbox.dated-dialogs.cancel', 'Cancel')}</Button>
+          <Button
+            variant="primary"
+            onClick={() => {
+              onPick(day);
+            }}
+          >
+            {tr('components.inbox.dated-dialogs.schedule', 'Schedule')}
+          </Button>
+        </>
+      }
+    >
+      <Field>
+        <FieldLabel>{tr('components.inbox.dated-dialogs.send_on', 'Send on')}</FieldLabel>
+        <FieldControl>
+          <DatePicker
+            label={tr('components.inbox.dated-dialogs.send_on', 'Send on')}
+            value={day}
+            min={from}
+            onChange={(d) => {
+              setDay(d ?? from);
+            }}
+          />
+        </FieldControl>
+      </Field>
+    </Frame>
+  );
+}
+
 /** G4, M:F3: hand approvals over while away (Time Off's cover). */
 export function HandOverDialog({
   candidates,

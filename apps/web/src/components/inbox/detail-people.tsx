@@ -70,6 +70,7 @@ import {
   saveOwnSection,
   savePersonSection,
 } from '../../app/(app)/people/actions';
+import { dayIn } from '../../lib/inbox/plain';
 import { Actions, type BodyProps, Inline, OpenHere, useOpenHereClick } from './pane';
 import { ConfirmDialog, NoteDialog, SendBackDialog, SignDialog } from './dialogs';
 import { firstName, when } from './format';
@@ -78,6 +79,9 @@ import { t } from '../../lib/t';
 
 // Picks a date or time: its own chunk, fetched when it opens (`dated-dialogs.tsx`).
 const DueDialog = lazy(() => import('./dated-dialogs').then((m) => ({ default: m.DueDialog })));
+const SendOnDialog = lazy(() =>
+  import('./dated-dialogs').then((m) => ({ default: m.SendOnDialog })),
+);
 
 /**
  * People's kinds in the detail pane (INB-020 to INB-029): details to fill in,
@@ -1585,8 +1589,13 @@ function Integration({ item, zone, act }: BodyProps): JSX.Element {
  * needs, its required fields left empty, asked for here and saved to their
  * record; then their invitation to sign up, sent from here too.
  */
-function SetUp({ item, act }: BodyProps): JSX.Element {
+function SetUp({ item, act, now, zone }: BodyProps): JSX.Element {
   const personId = item.id.replace(/^people:setup:/u, '');
+  // Picking the day their invitation is kept for.
+  const [scheduling, setScheduling] = useState(false);
+  const tomorrow = new Date(Date.parse(`${dayIn(now, zone)}T00:00:00Z`) + 86_400_000)
+    .toISOString()
+    .slice(0, 10);
   // Read ahead by the list that showed the task: drawn with at once when it is in.
   const [gaps, setGaps] = useState<Gaps | undefined>(() => gapsNow(personId));
   const [values, setValues] = useState<Values>({});
@@ -1756,6 +1765,15 @@ function SetUp({ item, act }: BodyProps): JSX.Element {
           >
             {t('components.inbox.detail-people.send_invitation', 'Send invitation')}
           </Button>
+          <Button
+            startIcon={<icons.scheduled aria-hidden />}
+            disabled={act.pending}
+            onClick={() => {
+              setScheduling(true);
+            }}
+          >
+            {t('components.inbox.detail-people.schedule', 'Schedule')}
+          </Button>
         </Actions>
       ) : (
         // One button, named for what it will do with what is filled in so far.
@@ -1787,6 +1805,33 @@ function SetUp({ item, act }: BodyProps): JSX.Element {
           </Button>
         </Actions>
       )}
+      {scheduling ? (
+        <Suspense fallback={null}>
+          <SendOnDialog
+            name={first}
+            from={tomorrow}
+            onClose={() => {
+              setScheduling(false);
+            }}
+            onPick={(day) => {
+              setScheduling(false);
+              act.run(
+                async () => {
+                  const kept = await invitePerson(personId, day);
+                  return kept.ok ? { ok: true } : kept;
+                },
+                {
+                  title: t(
+                    'components.inbox.detail-people.invitation_scheduled',
+                    'Invitation scheduled',
+                  ),
+                  next: true,
+                },
+              );
+            }}
+          />
+        </Suspense>
+      ) : null}
     </div>
   );
 }

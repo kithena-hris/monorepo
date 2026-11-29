@@ -2,7 +2,7 @@ import type { JSX } from 'react';
 
 import { InboxView } from '../../../components/inbox/view';
 
-/** The Inbox (INB-030): Action required, what is new on top, then what each item needs from you. */
+/** The Inbox (INB-030): what needs you, like work under one heading, the most pressing first. */
 export default async function InboxPage({
   searchParams,
 }: {

@@ -484,6 +484,82 @@ export async function handOver(
   );
 }
 
+/* ------------------------------------------------- inviting hires -- */
+
+/** One rule a sentence was read as (People's `InviteRule`). */
+export interface InviteRule {
+  readonly who: 'everyone' | 'starting_within' | 'starting_after' | 'no_start_date';
+  readonly withinDays: number | null;
+  readonly when: 'now' | 'before_start' | 'on' | 'skip';
+  readonly daysBefore: number | null;
+  readonly date: string | null;
+}
+
+/** What the plan proposes for one hire, for a person to read, change and confirm. */
+export interface InviteProposal {
+  readonly personId: string;
+  readonly name: string | null;
+  readonly startsOn: string | null;
+  /** How many required details their record still lacks. */
+  readonly missing: number;
+  readonly send: 'now' | 'on' | 'skip';
+  readonly sendOn: string | null;
+  readonly why:
+    'rule' | 'day_passed' | 'no_email' | 'missing_details' | 'no_start_date' | 'no_rule';
+}
+
+export interface InvitePlan {
+  readonly readBy: 'model' | 'people';
+  readonly rules: readonly InviteRule[];
+  readonly hires: readonly InviteProposal[];
+}
+
+/**
+ * When the waiting hires' invitations go, from one sentence: People's plan
+ * (`InvitationPlan`), as the person. The model reads the sentence only; who
+ * the hires are and what each is proposed is People's. Nothing is sent.
+ */
+export async function planInvitations(
+  instruction: string,
+  personIds: readonly string[] | null,
+): Promise<
+  | { readonly ok: true; readonly plan: InvitePlan }
+  | { readonly ok: false; readonly message: string }
+> {
+  const found = await people<InvitePlan>('InvitationPlan', {
+    instruction: instruction.slice(0, 500),
+    personIds: personIds === null ? null : personIds.slice(0, 200),
+  });
+  return found.ok ? { ok: true, plan: found.data } : { ok: false, message: found.message };
+}
+
+/** How many invitations one call sends: the page hears how far along it is between calls. */
+const INVITES_A_CALL = 10;
+
+/**
+ * Some hires' invitations, each sent now (`sendOn` null) or kept for its day:
+ * People's own `InvitePerson`, once a hire, so one that is refused does not
+ * hold back the rest. Says who it went to and who it did not, and why.
+ */
+export async function sendInvitations(
+  invites: readonly { readonly personId: string; readonly sendOn: string | null }[],
+): Promise<{
+  readonly done: readonly string[];
+  readonly failed: readonly { readonly personId: string; readonly message: string }[];
+}> {
+  const done: string[] = [];
+  const failed: { personId: string; message: string }[] = [];
+  for (const invite of invites.slice(0, INVITES_A_CALL)) {
+    const sent = await people('InvitePerson', {
+      personId: invite.personId,
+      sendOn: invite.sendOn,
+    });
+    if (sent.ok) done.push(invite.personId);
+    else failed.push({ personId: invite.personId, message: sent.message });
+  }
+  return { done, failed };
+}
+
 /* ------------------------------------------------ asking about it -- */
 
 /** Z4: a question about the Inbox, answered from it; nothing is finished for anybody. */

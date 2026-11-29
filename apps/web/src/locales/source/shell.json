@@ -1283,9 +1283,29 @@
     "text": "It comes back to To do then.",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, SnoozeDialog: the description of <Frame>."
   },
+  "components.inbox.dated-dialogs.it_is_sent_that_morning": {
+    "text": "It is sent on the morning of the day you pick. Until then it can still be sent sooner from their record.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, SendOnDialog: the description of <Frame>."
+  },
   "components.inbox.dated-dialogs.remind_me": {
     "text": "Remind me",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, SnoozeDialog: the title of <Frame>."
+  },
+  "components.inbox.dated-dialogs.schedule": {
+    "text": "Schedule",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, SendOnDialog: the footer of <Button>."
+  },
+  "components.inbox.dated-dialogs.schedule_names_invitation": {
+    "text": "Schedule {{name}}’s invitation",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, SendOnDialog: the title of <Frame>. Filled in: {{name}}."
+  },
+  "components.inbox.dated-dialogs.schedule_the_invitation": {
+    "text": "Schedule the invitation",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, SendOnDialog: the title of <Frame>."
+  },
+  "components.inbox.dated-dialogs.send_on": {
+    "text": "Send on",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, SendOnDialog: text inside <FieldLabel>."
   },
   "components.inbox.dated-dialogs.stop_handing_to": {
     "text": "Stop handing to {{delegateName}}",
@@ -1571,6 +1591,10 @@
     "text": "Image",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/detail-people.tsx, Document: the description of <ListItem>."
   },
+  "components.inbox.detail-people.invitation_scheduled": {
+    "text": "Invitation scheduled",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/detail-people.tsx, SetUp: the onPick of <SendOnDialog>."
+  },
   "components.inbox.detail-people.invitation_sent": {
     "text": "Invitation sent",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/detail-people.tsx, SetUp: a \"title\" value."
@@ -1794,6 +1818,10 @@
   "components.inbox.detail-people.saved_to_your_profile": {
     "text": "Saved to your profile",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/detail-people.tsx, Checklist: a \"title\" value."
+  },
+  "components.inbox.detail-people.schedule": {
+    "text": "Schedule",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/detail-people.tsx, SetUp: text inside <Button>."
   },
   "components.inbox.detail-people.sees_that_you_have_it_now": {
     "text": "{{value}} sees that you have it now.",
@@ -2791,6 +2819,114 @@
     "text": "Your full name",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dialogs.tsx, SignDialog: text inside <FieldLabel>."
   },
+  "components.inbox.filters.apply_one": {
+    "text": "Apply {{count}} condition",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx, FiltersDialog: text inside <Button>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "components.inbox.filters.apply_other": {
+    "text": "Apply {{count}} conditions",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx, FiltersDialog: text inside <Button>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "components.inbox.filters.area": {
+    "text": "Area",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx: a \"label\" value."
+  },
+  "components.inbox.filters.cancel": {
+    "text": "Cancel",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx, FiltersDialog: text inside <Button>."
+  },
+  "components.inbox.filters.clear": {
+    "text": "Clear",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx, FiltersDialog: text inside <Button>."
+  },
+  "components.inbox.filters.combine_conditions": {
+    "text": "Combine conditions on area, module, person, title and dates. Nothing applies until you press Apply.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx, FiltersDialog: text inside <DialogDescription>."
+  },
+  "components.inbox.filters.conditions": {
+    "text": "Conditions",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx, FiltersDialog: the label of <FilterBuilder>."
+  },
+  "components.inbox.filters.contains": {
+    "text": "contains",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx, TEXT: text built in code."
+  },
+  "components.inbox.filters.due": {
+    "text": "Due",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx: a \"label\" value."
+  },
+  "components.inbox.filters.filter_your_inbox": {
+    "text": "Filter your Inbox",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx, FiltersDialog: text inside <DialogTitle>."
+  },
+  "components.inbox.filters.from": {
+    "text": "From",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx: a \"label\" value."
+  },
+  "components.inbox.filters.is_after": {
+    "text": "is after",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx, DATE: text built in code."
+  },
+  "components.inbox.filters.is_any_of": {
+    "text": "is any of",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx, CHOICE: text built in code."
+  },
+  "components.inbox.filters.is_before": {
+    "text": "is before",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx, DATE: text built in code."
+  },
+  "components.inbox.filters.is_between": {
+    "text": "is between",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx, DATE: text built in code."
+  },
+  "components.inbox.filters.is_empty": {
+    "text": "is empty",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx, EMPTY: text built in code."
+  },
+  "components.inbox.filters.is_exactly": {
+    "text": "is exactly",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx, TEXT: text built in code."
+  },
+  "components.inbox.filters.is_none_of": {
+    "text": "is none of",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx, CHOICE: text built in code."
+  },
+  "components.inbox.filters.is_not_empty": {
+    "text": "is not empty",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx, EMPTY: text built in code."
+  },
+  "components.inbox.filters.module": {
+    "text": "Module",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx: a \"label\" value."
+  },
+  "components.inbox.filters.outcome": {
+    "text": "Outcome",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx: a \"label\" value."
+  },
+  "components.inbox.filters.read": {
+    "text": "Opened",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx: a \"label\" value."
+  },
+  "components.inbox.filters.read_or_not": {
+    "text": "Read or not",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx: a \"label\" value."
+  },
+  "components.inbox.filters.received": {
+    "text": "Received",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx: a \"label\" value."
+  },
+  "components.inbox.filters.show_everything": {
+    "text": "Show everything",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx, FiltersDialog: text inside <Button>."
+  },
+  "components.inbox.filters.title": {
+    "text": "Title",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx: a \"label\" value."
+  },
+  "components.inbox.filters.unread": {
+    "text": "New",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/filters.tsx: a \"label\" value."
+  },
   "components.inbox.format.days_one": {
     "text": "{{shown}} day",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/format.ts: text built in code. Filled in: {{count}}, {{shown}}. Plural: the words for a {{count}} of one."
@@ -2866,6 +3002,210 @@
   "components.inbox.home-card.waiting_on_others": {
     "text": "Waiting on others",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/home-card.tsx, Cards: text inside <CardTitle>."
+  },
+  "components.inbox.invite-dialog.cancel": {
+    "text": "Cancel",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <Button>."
+  },
+  "components.inbox.invite-dialog.could_not_plan": {
+    "text": "Kithena could not plan these just now. Try again in a moment.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: a \"message\" value."
+  },
+  "components.inbox.invite-dialog.day_for": {
+    "text": "The day {{name}}’s goes",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: the label of <DatePicker>. Filled in: {{name}}."
+  },
+  "components.inbox.invite-dialog.details_missing_one": {
+    "text": "{{count}} detail missing",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <Badge>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "components.inbox.invite-dialog.details_missing_other": {
+    "text": "{{count}} details missing",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <Badge>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "components.inbox.invite-dialog.do_not_send": {
+    "text": "Do not send",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, SEND_LABEL: a \"skip\" value."
+  },
+  "components.inbox.invite-dialog.every_hire_has_theirs": {
+    "text": "Every hire has their invitation sent or scheduled.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <Alert>."
+  },
+  "components.inbox.invite-dialog.first_day": {
+    "text": "First day",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <TableHead>."
+  },
+  "components.inbox.invite-dialog.hire": {
+    "text": "Hire",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <TableHead>."
+  },
+  "components.inbox.invite-dialog.invitation": {
+    "text": "Invitation",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <TableHead>."
+  },
+  "components.inbox.invite-dialog.invite_new_hires": {
+    "text": "Invite new hires",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <DialogTitle>."
+  },
+  "components.inbox.invite-dialog.nobody_is_waiting": {
+    "text": "Nobody is waiting",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: the title of <Alert>."
+  },
+  "components.inbox.invite-dialog.not_set": {
+    "text": "Not set",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <TableCell>."
+  },
+  "components.inbox.invite-dialog.placeholder": {
+    "text": "Now for whoever starts this month, the rest a week before their first day",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: the placeholder of <Input>."
+  },
+  "components.inbox.invite-dialog.plan": {
+    "text": "Plan",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <Button>."
+  },
+  "components.inbox.invite-dialog.reading_who_is_waiting": {
+    "text": "Reading who is waiting",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: the label of <Spinner>."
+  },
+  "components.inbox.invite-dialog.rule": {
+    "text": "{{who}}: {{when}}",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code. Filled in: {{who}}, {{when}}."
+  },
+  "components.inbox.invite-dialog.say_when_each_goes": {
+    "text": "Say when each invitation should go, and check what Kithena proposes. Nothing is sent until you confirm.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <DialogDescription>."
+  },
+  "components.inbox.invite-dialog.schedule_count_one": {
+    "text": "Schedule {{count}} invitation",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <Button>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "components.inbox.invite-dialog.schedule_count_other": {
+    "text": "Schedule {{count}} invitations",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <Button>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "components.inbox.invite-dialog.send_and_schedule": {
+    "text": "Send {{now}} and schedule {{later}}",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <Button>. Filled in: {{now}}, {{later}}."
+  },
+  "components.inbox.invite-dialog.send_count_one": {
+    "text": "Send {{count}} invitation",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <Button>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "components.inbox.invite-dialog.send_count_other": {
+    "text": "Send {{count}} invitations",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <Button>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "components.inbox.invite-dialog.send_now": {
+    "text": "Now",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, SEND_LABEL: a \"now\" value."
+  },
+  "components.inbox.invite-dialog.send_on_a_day": {
+    "text": "On a day",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, SEND_LABEL: a \"on\" value."
+  },
+  "components.inbox.invite-dialog.someone": {
+    "text": "Someone",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <TableBody>."
+  },
+  "components.inbox.invite-dialog.suggest_now": {
+    "text": "Send them all now",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, SUGGESTIONS: text built in code."
+  },
+  "components.inbox.invite-dialog.suggest_split": {
+    "text": "Now for whoever starts within 2 weeks, the rest 2 weeks before their first day",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, SUGGESTIONS: text built in code."
+  },
+  "components.inbox.invite-dialog.suggest_week_before": {
+    "text": "Send each one a week before their first day",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, SUGGESTIONS: text built in code."
+  },
+  "components.inbox.invite-dialog.summary": {
+    "text": "{{now}} now · {{later}} scheduled · {{left}} not sent",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <span>. Filled in: {{now}}, {{later}}, {{left}}."
+  },
+  "components.inbox.invite-dialog.that_did_not_work": {
+    "text": "That did not work",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: the title of <Alert>."
+  },
+  "components.inbox.invite-dialog.understood_as": {
+    "text": "Understood as",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: the label of <AssistantLabel>."
+  },
+  "components.inbox.invite-dialog.when_before_one": {
+    "text": "{{count}} day before their first day",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "components.inbox.invite-dialog.when_before_other": {
+    "text": "{{count}} days before their first day",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "components.inbox.invite-dialog.when_first_day": {
+    "text": "on their first day",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code."
+  },
+  "components.inbox.invite-dialog.when_for": {
+    "text": "When {{name}}’s goes",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: the aria-label of <SelectTrigger>. Filled in: {{name}}."
+  },
+  "components.inbox.invite-dialog.when_now": {
+    "text": "now",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code."
+  },
+  "components.inbox.invite-dialog.when_on": {
+    "text": "on {{date}}",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code. Filled in: {{date}}."
+  },
+  "components.inbox.invite-dialog.when_should_they_go": {
+    "text": "When should they go?",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: the aria-label of <Input>."
+  },
+  "components.inbox.invite-dialog.when_skip": {
+    "text": "not sent",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code."
+  },
+  "components.inbox.invite-dialog.who_everyone": {
+    "text": "Everyone",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code."
+  },
+  "components.inbox.invite-dialog.who_everyone_else": {
+    "text": "Everyone else",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code."
+  },
+  "components.inbox.invite-dialog.who_no_start_date": {
+    "text": "No first day set",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code."
+  },
+  "components.inbox.invite-dialog.who_starting_after_one": {
+    "text": "Starting more than {{count}} day from now",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "components.inbox.invite-dialog.who_starting_after_other": {
+    "text": "Starting more than {{count}} days from now",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "components.inbox.invite-dialog.who_starting_within_one": {
+    "text": "Starting within {{count}} day",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "components.inbox.invite-dialog.who_starting_within_other": {
+    "text": "Starting within {{count}} days",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "components.inbox.invite-dialog.why_day_passed": {
+    "text": "The day asked for has passed, so it goes now",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code."
+  },
+  "components.inbox.invite-dialog.why_no_email": {
+    "text": "No email to send it to",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code."
+  },
+  "components.inbox.invite-dialog.why_no_rule": {
+    "text": "Not covered by what you asked",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code."
+  },
+  "components.inbox.invite-dialog.why_no_start_date": {
+    "text": "No first day to count from",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx: text built in code."
   },
   "components.inbox.notification-settings.all_day_at_weekends": {
     "text": "All day at weekends",
@@ -3027,9 +3367,9 @@
     "text": "You are all caught up",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the title of <EmptyState>."
   },
-  "components.inbox.screen.all_outcomes": {
-    "text": "All outcomes",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <SelectItem>."
+  "components.inbox.screen.all_sent_now": {
+    "text": "All sent now.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: a \"description\" value."
   },
   "components.inbox.screen.approve": {
     "text": "Approve {{length}}",
@@ -3043,6 +3383,14 @@
     "text": "Choose something from the list",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the title of <EmptyState>."
   },
+  "components.inbox.screen.clear_filters": {
+    "text": "Clear filters",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the action of <Button>."
+  },
+  "components.inbox.screen.could_not_invite": {
+    "text": "Not done for {{names}}. Open their task to see why.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: a \"description\" value. Filled in: {{names}}."
+  },
   "components.inbox.screen.count_need_you_one": {
     "text": "{{count}} needs you",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text built in code. Filled in: {{count}}. Plural: the words for a {{count}} of one."
@@ -3053,11 +3401,11 @@
   },
   "components.inbox.screen.count_new_one": {
     "text": "{{count}} new",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text built in code. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <Badge>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
   },
   "components.inbox.screen.count_new_other": {
     "text": "{{count}} new",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text built in code. Filled in: {{count}}. Plural: the words for any other {{count}}."
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <Badge>. Filled in: {{count}}. Plural: the words for any other {{count}}."
   },
   "components.inbox.screen.decline": {
     "text": "Decline",
@@ -3071,10 +3419,6 @@
     "text": "Done selecting",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <Button>."
   },
-  "components.inbox.screen.every_module": {
-    "text": "Every module",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <DropdownMenuRadioItem>."
-  },
   "components.inbox.screen.figure_need_you": {
     "text": "need you",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the figures of <PageHeader>."
@@ -3083,21 +3427,133 @@
     "text": "new",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the figures of <PageHeader>."
   },
-  "components.inbox.screen.filter": {
-    "text": "Filter",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the aria-label of <Button>."
+  "components.inbox.screen.filters": {
+    "text": "Filters",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <Button>."
   },
   "components.inbox.screen.finished_tasks_decided_requests_and_older": {
     "text": "Finished tasks, decided requests and older updates stay here, for as long as your record does.",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the description of <EmptyState>."
   },
+  "components.inbox.screen.group": {
+    "text": "Group",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the aria-label of <SelectTrigger>."
+  },
+  "components.inbox.screen.group_area": {
+    "text": "By area",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, GROUP_LABEL: a \"type\" value."
+  },
+  "components.inbox.screen.group_due": {
+    "text": "By due date",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, GROUP_LABEL: a \"due\" value."
+  },
+  "components.inbox.screen.group_module": {
+    "text": "By module",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, GROUP_LABEL: a \"module\" value."
+  },
+  "components.inbox.screen.group_needs": {
+    "text": "By what it needs",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, GROUP_LABEL: a \"needs\" value."
+  },
+  "components.inbox.screen.group_none": {
+    "text": "No grouping",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, GROUP_LABEL: a \"none\" value."
+  },
+  "components.inbox.screen.group_person": {
+    "text": "By person",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, GROUP_LABEL: a \"person\" value."
+  },
+  "components.inbox.screen.group_received": {
+    "text": "By date received",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, GROUP_LABEL: a \"received\" value."
+  },
   "components.inbox.screen.hand_over": {
     "text": "Hand over",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the actions of <Button>."
   },
+  "components.inbox.screen.heading_completed": {
+    "text": "Completed",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, HEADING: a \"done\" value."
+  },
+  "components.inbox.screen.heading_due_this_week": {
+    "text": "Due this week",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, HEADING: a \"this_week\" value."
+  },
+  "components.inbox.screen.heading_earlier": {
+    "text": "Earlier",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, HEADING: a \"earlier\" value."
+  },
+  "components.inbox.screen.heading_for_your_information": {
+    "text": "For your information",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, HEADING: a \"fyi\" value."
+  },
+  "components.inbox.screen.heading_later": {
+    "text": "Later",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, HEADING: a \"later\" value."
+  },
+  "components.inbox.screen.heading_no_due_date": {
+    "text": "No due date",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, HEADING: a \"no_due\" value."
+  },
+  "components.inbox.screen.heading_nobody": {
+    "text": "Nobody in particular",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx: text built in code."
+  },
+  "components.inbox.screen.heading_overdue": {
+    "text": "Overdue",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, HEADING: a \"overdue\" value."
+  },
+  "components.inbox.screen.heading_to_do": {
+    "text": "To do",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, HEADING: a \"todo\" value."
+  },
+  "components.inbox.screen.heading_today": {
+    "text": "Today",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, HEADING: a \"today\" value."
+  },
+  "components.inbox.screen.heading_waiting_on_others": {
+    "text": "Waiting on others",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, HEADING: a \"waiting\" value."
+  },
+  "components.inbox.screen.heading_yesterday": {
+    "text": "Yesterday",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, HEADING: a \"yesterday\" value."
+  },
+  "components.inbox.screen.hires_wait_for_their_invitation_one": {
+    "text": "{{count}} new hire is waiting for their invitation. Tell Kithena when it should go.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <p>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "components.inbox.screen.hires_wait_for_their_invitation_other": {
+    "text": "{{count}} new hires are waiting for their invitation. Tell Kithena when each should go: now, on a day, or some of each.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <p>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
   "components.inbox.screen.inbox": {
     "text": "Inbox",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the title of <PageHeader>."
+  },
+  "components.inbox.screen.invitations_done_one": {
+    "text": "{{count}} invitation done",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: a \"title\" value. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "components.inbox.screen.invitations_done_other": {
+    "text": "{{count}} invitations done",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: a \"title\" value. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "components.inbox.screen.invitations_done_some_failed": {
+    "text": "{{done}} of {{total}} invitations done",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: a \"title\" value. Filled in: {{done}}, {{total}}."
+  },
+  "components.inbox.screen.invite_count_one": {
+    "text": "Invite {{count}}",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <Button>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "components.inbox.screen.invite_count_other": {
+    "text": "Invite {{count}}",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <Button>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "components.inbox.screen.invite_with_kithena": {
+    "text": "Invite with Kithena",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <Button>."
   },
   "components.inbox.screen.it_opens_here_to_act_on": {
     "text": "It opens here, and what it asks of you is done here too.",
@@ -3107,17 +3563,13 @@
     "text": "Item",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the detailLabel of <ListDetail>."
   },
-  "components.inbox.screen.mark_all_seen": {
-    "text": "Mark all seen",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <Button>."
+  "components.inbox.screen.mark_all_read": {
+    "text": "Mark all read",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the actions of <Button>."
   },
   "components.inbox.screen.mark_read": {
     "text": "Mark read",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <Button>."
-  },
-  "components.inbox.screen.module": {
-    "text": "Module",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <DropdownMenuLabel>."
   },
   "components.inbox.screen.modules_did_not_answer_one": {
     "text": "{{modules}} did not answer just now; its items will be back.",
@@ -3163,9 +3615,17 @@
     "text": "Notifications",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the actions of <a>."
   },
-  "components.inbox.screen.outcome": {
-    "text": "Outcome",
+  "components.inbox.screen.now_to": {
+    "text": "Now: {{names}}",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text built in code. Filled in: {{names}}."
+  },
+  "components.inbox.screen.order": {
+    "text": "Order",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the aria-label of <SelectTrigger>."
+  },
+  "components.inbox.screen.pick_one_kind": {
+    "text": "Pick items of one kind: new hires, time-off approvals or notifications",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <span>."
   },
   "components.inbox.screen.read": {
     "text": "Read",
@@ -3175,56 +3635,60 @@
     "text": "Search",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the label of <SearchField>."
   },
-  "components.inbox.screen.search_done": {
-    "text": "Search done",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the label of <SearchField>."
-  },
   "components.inbox.screen.search_your_inbox": {
     "text": "Search your Inbox",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the placeholder of <SearchField>."
-  },
-  "components.inbox.screen.section_action_required": {
-    "text": "Action required",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, SECTION_LABEL: a \"needs\" value."
-  },
-  "components.inbox.screen.section_awaiting_response": {
-    "text": "Awaiting response",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, SECTION_LABEL: a \"waiting\" value."
-  },
-  "components.inbox.screen.section_earlier": {
-    "text": "Earlier",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, SECTION_LABEL: a \"fyi\" value."
-  },
-  "components.inbox.screen.section_new": {
-    "text": "New",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, SECTION_LABEL: a \"new\" value."
   },
   "components.inbox.screen.select": {
     "text": "Select",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <Button>."
   },
-  "components.inbox.screen.selected": {
-    "text": "{{length}} selected",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <span>. Filled in: {{length}}."
+  "components.inbox.screen.select_all_in": {
+    "text": "Select all in {{group}}",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the aria-label of <Checkbox>. Filled in: {{group}}."
+  },
+  "components.inbox.screen.sending_invitations": {
+    "text": "Sending invitations: {{done}} of {{total}}",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text built in code. Filled in: {{done}}, {{total}}."
+  },
+  "components.inbox.screen.sent_and_kept": {
+    "text": "{{now}} sent now, {{kept}} kept for their day.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: a \"description\" value. Filled in: {{now}}, {{kept}}."
   },
   "components.inbox.screen.show": {
     "text": "Show",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the aria-label of <SegmentedControl>."
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the aria-label of <SelectTrigger>."
   },
   "components.inbox.screen.snooze_puts_a_task_away": {
     "text": "Snooze puts a task away until the day you pick; it comes back as new.",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the description of <EmptyState>."
   },
-  "components.inbox.screen.start_with_whats_new": {
-    "text": "Start with what is new",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the title of <EmptyState>."
+  "components.inbox.screen.sort_due": {
+    "text": "Due date",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, SORT_LABEL: a \"due\" value."
+  },
+  "components.inbox.screen.sort_most_pressing": {
+    "text": "Most pressing",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, SORT_LABEL: a \"smart\" value."
+  },
+  "components.inbox.screen.sort_name": {
+    "text": "Name",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, SORT_LABEL: a \"name\" value."
+  },
+  "components.inbox.screen.sort_newest": {
+    "text": "Newest first",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, SORT_LABEL: a \"newest\" value."
+  },
+  "components.inbox.screen.sort_oldest": {
+    "text": "Oldest first",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, SORT_LABEL: a \"oldest\" value."
   },
   "components.inbox.screen.the_team": {
     "text": "the team",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: a \"team\" value."
   },
-  "components.inbox.screen.try_another_search_or_source": {
-    "text": "Try another search or module.",
+  "components.inbox.screen.try_other_words_or_fewer_conditions": {
+    "text": "Try other words or fewer conditions.",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the description of <EmptyState>."
   },
   "components.inbox.screen.unread": {
@@ -3235,21 +3699,17 @@
     "text": "Up to {{out}} of {{of}} people in {{team}} would be out at once.",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text built in code. Filled in: {{out}}, {{of}}, {{team}}."
   },
-  "components.inbox.screen.updates_or_time_off_together": {
-    "text": "Updates are read or tidied together, and time-off approvals decided together",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <span>."
-  },
-  "components.inbox.screen.view_action_required": {
-    "text": "Action required",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, VIEW_LABEL: a \"todo\" value."
-  },
-  "components.inbox.screen.view_all": {
-    "text": "All",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, VIEW_LABEL: a \"all\" value."
-  },
   "components.inbox.screen.view_completed": {
     "text": "Completed",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, VIEW_LABEL: a \"done\" value."
+  },
+  "components.inbox.screen.view_everything": {
+    "text": "Everything",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, VIEW_LABEL: a \"all\" value."
+  },
+  "components.inbox.screen.view_needs_you": {
+    "text": "Needs you",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, VIEW_LABEL: a \"todo\" value."
   },
   "components.inbox.screen.view_notifications": {
     "text": "Notifications",
@@ -3262,18 +3722,6 @@
   "components.inbox.screen.what_is_only_for_you_to_know": {
     "text": "What is only for you to know arrives here: a change decided, someone joining your team.",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the description of <EmptyState>."
-  },
-  "components.inbox.stack.more_like_this_one": {
-    "text": "and {{count}} more like it",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/stack.tsx, StackRow: the description of <ListItem>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
-  },
-  "components.inbox.stack.more_like_this_other": {
-    "text": "and {{count}} more like it",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/stack.tsx, StackRow: the description of <ListItem>. Filled in: {{count}}. Plural: the words for any other {{count}}."
-  },
-  "components.inbox.stack.where": {
-    "text": "{{module}} › {{area}}",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/stack.tsx, StackRow: text built in code. Filled in: {{module}}, {{area}}."
   },
   "components.inbox.task-screen.opening": {
     "text": "Opening {{openIn}}",

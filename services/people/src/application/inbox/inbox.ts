@@ -1253,7 +1253,8 @@ export async function peopleInbox(
       for (const p of hires.ok ? hires.value.values() : []) {
         if ((await invitations.get(tx, asking.tenantId, p.id)) !== null) continue;
         const name = nameOf(p.attributes) ?? t('inbox.inbox.someone', 'Someone');
-        const hired = text(p.attributes['hire_date'])?.slice(0, 10) ?? null;
+        // Their first day as People says it of somebody not started yet.
+        const hired = p.startsOn ?? text(p.attributes['hire_date'])?.slice(0, 10) ?? null;
         items.push(
           item({
             id: `people:setup:${p.id}`,

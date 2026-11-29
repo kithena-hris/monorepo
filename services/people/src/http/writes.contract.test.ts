@@ -48,6 +48,8 @@ const SAFE = [
   'POST /v1/views/bulk-hire/preview',
   // A question in words: a read, answered as the asker.
   'POST /v1/assistant/ask',
+  // When the new hires' invitations go, from one sentence: a plan to confirm; nothing is sent.
+  'POST /v1/invitations/plan',
   // Search and export in words: a plan the person reviews; nothing is written.
   'POST /v1/views/directory/plan',
   'POST /v1/views/export/plan',

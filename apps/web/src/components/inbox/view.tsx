@@ -37,12 +37,13 @@ export async function InboxView({
   return (
     <InboxScreen
       read={read}
-      // What waits on others is Action required now.
+      // What waits on others needs you too: one view.
       view={view === 'requests' ? 'todo' : view}
       item={one('item')}
-      source={one('source')}
+      filter={one('filter')}
+      sort={one('sort')}
+      group={one('group')}
       q={one('q')}
-      outcome={one('outcome')}
       approves={viewer?.ok === true && viewer.data.approves}
       {...(screen === undefined ? {} : { screen })}
     />

@@ -355,7 +355,7 @@ describe('The Inbox', () => {
     await priya.close();
   });
 
-  it('is one feed: what is new on top, then what each item needs, drawn on a desk and a phone', async () => {
+  it('is one list under its headings, drawn on a desk and a phone', async () => {
     const priya = await signedIn(ADMIN.session);
     const page = await priya.newPage();
     await page.goto(`${stack.shell}/inbox`);
