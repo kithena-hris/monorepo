@@ -407,6 +407,18 @@ describe('People in the Inbox', () => {
     });
     expect((await inbox(tim)).some((i) => i.id === id)).toBe(false);
     expect((await call('GET', `/v1/people/${mia}`, tim)).status).toBe(404);
+    // A plan for the hires waiting: HR's, and with nothing said, theirs goes now.
+    const plan = await call('POST', '/v1/invitations/plan', grace, {
+      instruction: '',
+      personIds: [mia],
+    });
+    expect(plan.status).toBe(200);
+    expect(plan.body).toMatchObject({
+      readBy: 'people',
+      rules: [{ who: 'everyone', when: 'now' }],
+      hires: [{ personId: mia, name: 'Mia Wong', startsOn: '2027-02-01', send: 'now' }],
+    });
+    expect((await call('POST', '/v1/invitations/plan', tim, { instruction: '' })).status).toBe(403);
     // Scheduled: nothing left for HR to do but wait for the day.
     await admin.execute(sql`
       INSERT INTO people.account_invitation (tenant_id, person_id, send_on, sent_at, account_id)

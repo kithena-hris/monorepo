@@ -1,0 +1,1 @@
+{"version":1,"body":"query InvitationPlan($instruction: String!, $personIds: [ID!]) {\n    invitationPlan(instruction: $instruction, personIds: $personIds) {\n      readBy\n      rules { who withinDays when daysBefore date }\n      hires { personId name startsOn missing send sendOn why }\n    }\n  }"}

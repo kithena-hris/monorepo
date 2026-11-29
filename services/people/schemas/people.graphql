@@ -1959,6 +1959,43 @@ type PeopleInvitation {
   status: String
 }
 
+"""
+When the new hires’ invitations go, from one sentence: a proposal to read, change and confirm. Nothing is sent.
+"""
+type PeopleInvitationPlan {
+  hires: [PeopleInvitationProposal!]
+  """Who read the sentence: model, or people (People’s own reading)."""
+  readBy: String
+  rules: [PeopleInvitationRule!]
+}
+
+"""What the plan proposes for one hire."""
+type PeopleInvitationProposal {
+  """How many required details their record still lacks."""
+  missing: Int
+  name: String
+  personId: ID
+  """now, on (sendOn) or skip."""
+  send: String
+  sendOn: String
+  startsOn: String
+  """rule, day_passed, no_email, missing_details, no_start_date or no_rule."""
+  why: String
+}
+
+"""
+One rule a sentence was read as: who it is about, and when theirs goes.
+"""
+type PeopleInvitationRule {
+  date: String
+  daysBefore: Int
+  """now, before_start, on or skip."""
+  when: String
+  """everyone, starting_within, starting_after or no_start_date."""
+  who: String
+  withinDays: Int
+}
+
 type PeopleNamed {
   accountId: ID
   avatarUrl: String
@@ -2593,6 +2630,10 @@ type Query {
   An approved import as it runs and once it is over (JSON): Importing with its step and “312 of 1,000 people”, then Imported with what it did, or Import failed with why. HR, People administrators and whoever approved it.
   """
   importRun(id: ID!): String
+  """
+  A plan for the invitations of the hires waiting to be set up, from one sentence. The model sees the sentence and today’s date only. HR only.
+  """
+  invitationPlan(instruction: String!, personIds: [ID!]): PeopleInvitationPlan
   legalEntities: [LegalEntity!]
   locations: [Location!]
   orgUnits: [OrgUnit!]

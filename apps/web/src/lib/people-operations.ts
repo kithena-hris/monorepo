@@ -850,6 +850,15 @@ export const OPERATIONS = {
     personInvitation(email: $email) { personId status state sendOn sentAt }
   }`,
 
+  /** When the waiting hires' invitations go, from one sentence: a plan to confirm, nothing sent */
+  InvitationPlan: `query InvitationPlan($instruction: String!, $personIds: [ID!]) {
+    invitationPlan(instruction: $instruction, personIds: $personIds) {
+      readBy
+      rules { who withinDays when daysBefore date }
+      hires { personId name startsOn missing send sendOn why }
+    }
+  }`,
+
   /** Invite a hire to the company now, or on sendOn */
   InvitePerson: `mutation InvitePerson($personId: ID!, $sendOn: String, $key: String!) {
     invitePerson(personId: $personId, sendOn: $sendOn, idempotencyKey: $key) { personId status state sendOn sentAt }

@@ -131,5 +131,6 @@
   "PreviewDraft": "Documents MD: the phone drafts with Kithena as text and files it; reading the drawn PDF over before sending is the desk's, where the pages have room.",
   "TimeOffWorkingWeeks": "Read by the web host for Recruiting's Schedule screen, to draw interview times inside each interviewer's week; the phone app has no Recruiting screens.",
   "PersonInvitation": "Sent from a hire's candidate profile in Recruiting, which the phone app does not have; the hire signs up on the auth page either way.",
-  "InvitePerson": "Sent from a hire's candidate profile in Recruiting, which the phone app does not have; the hire signs up on the auth page either way."
+  "InvitePerson": "Sent from a hire's candidate profile in Recruiting, which the phone app does not have; the hire signs up on the auth page either way.",
+  "InvitationPlan": "Planning many hires' invitations from one sentence is reviewed in a table, hire by hire, before anything goes: the web Inbox's job. On a phone each hire is invited from their own task (InvitePerson)."
 }

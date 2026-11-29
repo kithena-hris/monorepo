@@ -109,6 +109,7 @@ import {
   setChatNotice,
 } from '../application/settings/chat.js';
 import { ask } from '../application/assistant/ask.js';
+import { invitationPlan } from '../application/assistant/invitation-plan.js';
 import type { AssistantPort } from '../application/assistant/assistant-port.js';
 import {
   ImportStepInput,
@@ -462,6 +463,11 @@ export const SignupAskBody = z.strictObject({ ask: z.enum(['off', 'optional', 'r
 export const AskBody = z.strictObject({
   question: z.string().trim().min(1).max(500),
   earlier: z.array(z.string().max(500)).max(10).default([]),
+});
+/** A sentence on when the new hires' invitations go, and which of them (all, when none are named). */
+export const InvitationPlanBody = z.strictObject({
+  instruction: z.string().trim().max(500).default(''),
+  personIds: z.array(z.uuid()).max(200).optional(),
 });
 export const DetailAsk = z.strictObject({ keys: z.array(z.string().max(64)).min(1).max(50) });
 /** Asking one person or many for details, as Inbox tasks (H2). */
@@ -874,6 +880,13 @@ export function screenRoutes(deps: ScreenRouteDeps, idempotency: IdempotencyStor
       pattern: /^\/v1\/assistant\/ask$/,
       safe: true,
       handle: compute(AskBody, (asking, input) => ask(deps, asking, input.question, input.earlier)),
+    },
+    // When the new hires' invitations go, from one sentence: a plan, never a write. HR only.
+    {
+      method: 'POST',
+      pattern: /^\/v1\/invitations\/plan$/,
+      safe: true,
+      handle: compute(InvitationPlanBody, (asking, input) => invitationPlan(deps, asking, input)),
     },
     // Names and faces for the central activity log's ids (`?accounts=a,b&people=c`).
     {
