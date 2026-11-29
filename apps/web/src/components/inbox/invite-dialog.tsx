@@ -318,7 +318,6 @@ export function InviteDialog({
               <ChipRow
                 label={
                   <AssistantLabel>
-                    <icons.assistant aria-hidden />
                     {t('components.inbox.invite-dialog.understood_as', 'Understood as')}
                   </AssistantLabel>
                 }
