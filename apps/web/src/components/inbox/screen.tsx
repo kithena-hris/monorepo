@@ -1,25 +1,27 @@
 'use client';
 
 /*
- * THESIS: the Inbox is a triage desk. What is new is on top, then each item
- * where it belongs by what it needs from you, and every task is done where it
- * sits. It refuses the tabbed mailbox, where the same work hides behind lanes.
+ * THESIS: the Inbox is a work queue. Like work sits together under one
+ * heading, so a pile is seen as a pile and done as one; every task is still
+ * done where it sits. It refuses the feed where sixty of one thing bury the
+ * three that are different.
  * OWN-WORLD: Reach, restrained. Canvas neutrals; the accent only for what is
- * new, the chosen filter and the primary action. Rows are Reach list items,
- * sections are lean headings with their count, three of a kind stack.
- * STORY: open it, see what arrived since last time, act in the pane, then work
- * down Action required; Awaiting response and For information are a glance.
- * FIRST VIEWPORT: the header with what is new and what needs you; a search, a
- * filter menu (every view, with its count, and the module) and three chips
- * (All, Action required, Completed) over a 30rem list; the open item beside it.
- * FORM: one feed, newest first, then grouped (the brief's, over the roll's
- * board; seed 8c567a2a).
- * FINISH: unreviewed and undocumented is unfinished; this build ends with the
- * finish review, the verdict, and DESIGN.md
+ * new, the conditions in force, the primary action and Kithena's own line.
+ * STORY: open it, read the headings and their counts, clear a pile with
+ * Kithena or one by one in the pane, and narrow or regroup from the one line
+ * above the list.
+ * FIRST VIEWPORT: the header with what is new and what needs you; one line
+ * (the view, search, Filters, order, grouping, Select); Kithena's offer when a
+ * pile waits; then the list under its headings and the open item beside it.
+ * FORM: one list in groups that fold, over a 30rem column; the item beside it.
  */
 
 import {
+  AssistantMark,
+  Badge,
+  BulkBar,
   Button,
+  Checkbox,
   EmptyState,
   formatList,
   icons,
@@ -27,23 +29,13 @@ import {
   ListDetail,
   PageHeader,
   SearchField,
-  SegmentedControl,
-  SegmentedControlItem,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-  Badge,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
   ToastProvider,
+  useToast,
   type VirtualList as VirtualListOf,
   type VirtualRowProps,
 } from '@reach/ui';
@@ -62,19 +54,23 @@ import {
 } from 'react';
 
 import {
-  byMonth,
-  feedOf,
-  filtered,
-  groupsOf,
-  moduleName,
-  snoozedOf,
-  type Entry,
-  type SectionKey,
-  type Shown,
-  type View,
-} from '../../lib/inbox/model';
+  arrange,
+  GROUPS,
+  groupingOf,
+  hiresOf,
+  parseFilter,
+  SORTS,
+  sortOf,
+  typeOf,
+  type Arranged,
+  type Filter,
+  type Grouping,
+  type Sort,
+} from '../../lib/inbox/arrange';
+import { moduleName, snoozedOf, type Shown, type View } from '../../lib/inbox/model';
 import type { InboxRead } from '../../lib/inbox/sources';
 import type { TaskScreen } from '../../lib/inbox/task-screen';
+import { WORKING_EVENT, type WorkingDetail } from '../../lib/ask-event';
 import {
   decideTimeOffMany,
   delegation,
@@ -82,6 +78,7 @@ import {
   markAllRead,
   markRead,
   moveToDone,
+  sendInvitations,
 } from '../../app/(app)/inbox/actions';
 import { Waking } from '../waking';
 import { forgetGaps, prefetchGaps } from './gaps-cache';
@@ -89,8 +86,9 @@ import { forgetTaskScreens, prefetchTaskScreen } from './task-screen-cache';
 import { opensScreen } from '../../lib/inbox/opens-screen';
 import type { InboxDetail as InboxDetailOf } from './detail';
 import type { Candidate } from './dialogs';
+import type { FilterChoices } from './filters';
+import type { Invite } from './invite-dialog';
 import { InboxRow } from './rows';
-import { StackRow } from './stack';
 import { t } from '../../lib/t';
 
 // The list, virtualized: its own chunk, asked for when this screen first draws.
@@ -117,85 +115,117 @@ const HandOverDialog = lazy(() =>
   import('./dated-dialogs').then((m) => ({ default: m.HandOverDialog })),
 );
 
+// Opened by a press, never part of the first load.
+const FiltersDialog = lazy(() => import('./filters').then((m) => ({ default: m.FiltersDialog })));
+const InviteDialog = lazy(() =>
+  import('./invite-dialog').then((m) => ({ default: m.InviteDialog })),
+);
+
 /**
- * The Inbox (INB-030 to INB-039): To do, Updates, My requests and Done, each
- * its own address, with the open item in it (`?item=`), so Back and a shared
- * link land on the same thing. The list on the left, the item on the right;
- * on a phone the item is pushed over the list.
+ * The Inbox: what needs you, notifications, everything, snoozed and
+ * completed, each its own address, with the open item, the conditions, the
+ * order and the grouping in it (`?item=`, `filter`, `sort`, `group`, `q`), so
+ * Back and a shared link land on the same thing. The list on the left, the
+ * item on the right; on a phone the item is pushed over the list.
  *
- * Moving between items is the browser's alone (the address is replaced, not
- * fetched): every item's detail came with the list. Acting runs the module's
- * write and the page is drawn again from the modules' answer.
+ * Moving between items, views and groupings is the browser's alone (the
+ * address is replaced, not fetched): the whole Inbox came with the page.
+ * Acting runs the module's write and the page is drawn again from the
+ * modules' answer.
  */
 
 export interface InboxScreenProps {
   readonly read: InboxRead & { readonly zone: string };
   readonly view: View;
   readonly item: string | null;
-  readonly source: string | null;
+  /** The conditions, as the address holds them (JSON). */
+  readonly filter: string | null;
+  readonly sort: string | null;
+  readonly group: string | null;
   readonly q: string | null;
-  readonly outcome: string | null;
   /** Whether they approve time off: Hand over is offered (G4). */
   readonly approves: boolean;
   /** The open item's module screen, read with the page, when the pane draws one. */
   readonly screen?: TaskScreen | null;
 }
 
-/**
- * Four views: All (the other three together, newest first), what needs you
- * (your tasks, then what you asked of others, until it is answered),
- * Notifications (what is only for you to know), and Completed (everything
- * done, decided or read away). Snoozed tasks are in the filter menu, beside
- * the module.
- */
-const CHIPS = ['all', 'todo', 'updates', 'done'] as const;
+/** The views, in the order the picker lists them. What waits on others needs you too. */
+const VIEWS_SHOWN = ['todo', 'updates', 'all', 'snoozed', 'done'] as const;
 
 const VIEW_LABEL: Readonly<Record<View, () => string>> = {
-  all: () => t('components.inbox.screen.view_all', 'All'),
-  todo: () => t('components.inbox.screen.view_action_required', 'Action required'),
-  requests: () => t('components.inbox.screen.view_action_required', 'Action required'),
+  all: () => t('components.inbox.screen.view_everything', 'Everything'),
+  todo: () => t('components.inbox.screen.view_needs_you', 'Needs you'),
+  requests: () => t('components.inbox.screen.view_needs_you', 'Needs you'),
   updates: () => t('components.inbox.screen.view_notifications', 'Notifications'),
   snoozed: () => t('components.inbox.screen.view_snoozed', 'Snoozed'),
   done: () => t('components.inbox.screen.view_completed', 'Completed'),
 };
 
+const SORT_LABEL: Readonly<Record<Sort, () => string>> = {
+  smart: () => t('components.inbox.screen.sort_most_pressing', 'Most pressing'),
+  newest: () => t('components.inbox.screen.sort_newest', 'Newest first'),
+  oldest: () => t('components.inbox.screen.sort_oldest', 'Oldest first'),
+  due: () => t('components.inbox.screen.sort_due', 'Due date'),
+  name: () => t('components.inbox.screen.sort_name', 'Name'),
+};
+
+const GROUP_LABEL: Readonly<Record<Grouping, () => string>> = {
+  type: () => t('components.inbox.screen.group_area', 'By area'),
+  needs: () => t('components.inbox.screen.group_needs', 'By what it needs'),
+  due: () => t('components.inbox.screen.group_due', 'By due date'),
+  module: () => t('components.inbox.screen.group_module', 'By module'),
+  person: () => t('components.inbox.screen.group_person', 'By person'),
+  received: () => t('components.inbox.screen.group_received', 'By date received'),
+  none: () => t('components.inbox.screen.group_none', 'No grouping'),
+};
+
+/** The headings a grouping has of its own (`arrange.ts`), in words. */
+const HEADING: Readonly<Record<string, () => string>> = {
+  overdue: () => t('components.inbox.screen.heading_overdue', 'Overdue'),
+  this_week: () => t('components.inbox.screen.heading_due_this_week', 'Due this week'),
+  later: () => t('components.inbox.screen.heading_later', 'Later'),
+  no_due: () => t('components.inbox.screen.heading_no_due_date', 'No due date'),
+  todo: () => t('components.inbox.screen.heading_to_do', 'To do'),
+  waiting: () => t('components.inbox.screen.heading_waiting_on_others', 'Waiting on others'),
+  fyi: () => t('components.inbox.screen.heading_for_your_information', 'For your information'),
+  done: () => t('components.inbox.screen.heading_completed', 'Completed'),
+  today: () => t('components.inbox.screen.heading_today', 'Today'),
+  yesterday: () => t('components.inbox.screen.heading_yesterday', 'Yesterday'),
+  earlier: () => t('components.inbox.screen.heading_earlier', 'Earlier'),
+};
+
+const headingOf = (grouping: Grouping, key: string): string =>
+  grouping === 'module'
+    ? moduleName(key)
+    : grouping === 'type'
+      ? key
+      : grouping === 'person'
+        ? key === ''
+          ? t('components.inbox.screen.heading_nobody', 'Nobody in particular')
+          : key
+        : (HEADING[key]?.() ?? key);
+
 /** Rows drawn at first, and added each time the reader nears the end. */
 const PAGE = 50;
 /** A row's height before it is measured: two lines of text and a badge. */
 const ROW_HEIGHT = 76;
+/** A group longer than this starts folded, where there is more than one: its heading and count say it. */
+const FOLD_FROM = 8;
+/** Invitations sent between two words on how far along it is. */
+const INVITES_A_STEP = 5;
 
-/** One row of the list: a heading, an item, or a stack's own line. */
+/** One row of the list: a group's heading, or an item. */
 type Line =
   | {
       readonly kind: 'head';
       readonly key: string;
-      /** A feed section, or `null` for a month's label. */
-      readonly section: SectionKey | null;
-      readonly label: string | null;
-      readonly count: number | null;
+      readonly name: string;
+      readonly group: Arranged;
+      readonly open: boolean;
     }
-  | {
-      readonly kind: 'item';
-      readonly key: string;
-      readonly item: Shown;
-      readonly inNew: boolean;
-      /** Under an open stack, whose own line already counts it. */
-      readonly nested: boolean;
-    }
-  | {
-      readonly kind: 'stack';
-      readonly key: string;
-      readonly entry: Exclude<Entry, { kind: 'item' }>;
-    };
+  | { readonly kind: 'item'; readonly key: string; readonly item: Shown };
 
-const SECTION_LABEL: Readonly<Record<SectionKey, () => string>> = {
-  new: () => t('components.inbox.screen.section_new', 'New'),
-  needs: () => t('components.inbox.screen.section_action_required', 'Action required'),
-  waiting: () => t('components.inbox.screen.section_awaiting_response', 'Awaiting response'),
-  fyi: () => t('components.inbox.screen.section_earlier', 'Earlier'),
-};
-
-/** Action required is the Inbox itself; each other view its own address. */
+/** What needs you is the Inbox itself; each other view its own address. */
 const path = (view: View): string =>
   view === 'todo' || view === 'requests' ? '/inbox' : `/inbox/${view}`;
 
@@ -204,6 +234,12 @@ const query = (params: Record<string, string | null>): string => {
     Object.entries(params).flatMap(([k, v]) => (v === null || v === '' ? [] : [[k, v]])),
   ).toString();
   return search === '' ? '' : `?${search}`;
+};
+
+/** Kithena working on something for the Inbox, or stopping (null): said at the window's foot. */
+const tellWorking = (what: string | null, why?: string): void => {
+  const detail: WorkingDetail = { id: 'inbox', what, why };
+  window.dispatchEvent(new CustomEvent(WORKING_EVENT, { detail }));
 };
 
 export function InboxScreen(props: InboxScreenProps): JSX.Element {
@@ -216,22 +252,42 @@ export function InboxScreen(props: InboxScreenProps): JSX.Element {
 
 function Screen({
   read,
-  view,
+  view: viewAsked,
   item,
-  source,
+  filter: filterAsked,
+  sort: sortAsked,
+  group: groupAsked,
   q,
-  outcome,
   approves,
   screen,
 }: InboxScreenProps): JSX.Element {
   const router = useRouter();
+  const { toast } = useToast();
+  const [view, setView] = useState<View>(viewAsked);
   const [selectedId, setSelectedId] = useState<string | null>(item);
   const [search, setSearch] = useState(q ?? '');
+  const [filter, setFilter] = useState<Filter>(() => parseFilter(filterAsked));
+  const [sort, setSort] = useState<Sort>(() => sortOf(sortAsked));
+  // Null is the view's own grouping: work by type, a list by date.
+  const [group, setGroup] = useState<Grouping | null>(
+    () => GROUPS.find((g) => g === groupAsked) ?? null,
+  );
+  const grouping = group ?? groupingOf(null, view);
+  // A link from elsewhere (the bell, Home) to another view or item, while this
+  // one is up: the page asks for it, and the list follows. What the reader
+  // chose here is already in the address, so a redraw after a write asks for
+  // the same and changes nothing.
+  const [asked, setAsked] = useState({ view: viewAsked, item });
+  if (asked.view !== viewAsked || asked.item !== item) {
+    setAsked({ view: viewAsked, item });
+    setView(viewAsked);
+    setSelectedId(item);
+  }
   const [selecting, setSelecting] = useState(false);
   const [checked, setChecked] = useState<ReadonlySet<string>>(new Set());
   const [readHere, setReadHere] = useState<ReadonlySet<string>>(new Set());
-  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
-  const [sorted, setSorted] = useState(false);
+  // Groups the reader opened or folded themselves, by heading.
+  const [folded, setFolded] = useState<Readonly<Record<string, boolean>>>({});
   const [dialog, setDialog] = useState<
     | { readonly kind: 'bulk'; readonly decision: 'approve' | 'decline' }
     | {
@@ -240,6 +296,9 @@ function Screen({
         readonly candidates: readonly Candidate[];
         readonly current: { delegateName: string; from: string; to: string } | null;
       }
+    | { readonly kind: 'filters' }
+    /** The hires to plan for; null for every hire waiting. */
+    | { readonly kind: 'invite'; readonly personIds: readonly string[] | null }
     | null
   >(null);
   const [, start] = useTransition();
@@ -251,52 +310,33 @@ function Screen({
     [read.items, readHere],
   );
   const fresh = items.filter((i) => i.unread);
-  const snoozedCount = snoozedOf(items).length;
-  // Action required is the tasks that need you, as the sidebar counts them;
-  // Notifications, those not read yet. All and Completed carry no number.
   const counts: Readonly<Record<View, number>> = {
     all: 0,
     todo: read.counts.todo,
     requests: read.counts.todo,
     updates: items.filter((i) => i.lane === 'update' && i.unread).length,
-    snoozed: snoozedCount,
+    snoozed: snoozedOf(items).length,
     done: 0,
   };
-  const feed = view !== 'snoozed' && view !== 'done' && view !== 'all';
-  // Where each sits is as it was when the page came: opening one here does not move it.
-  // Mark all seen sorts them again, as asked.
-  const shown = filtered(
-    (sorted ? items : read.items).filter((i) =>
-      view === 'all'
-        ? i.lane !== 'task' || i.snoozedUntil === null
-        : view === 'done'
-          ? i.lane === 'done'
-          : view === 'snoozed'
-            ? i.lane === 'task' && i.snoozedUntil !== null
-            : view === 'updates'
-              ? i.lane === 'update'
-              : (i.lane === 'task' && i.snoozedUntil === null) || i.lane === 'request',
-    ),
-    { source, q: search, outcome },
+  // The hires waiting for their invitation, wherever the list stands: Kithena's offer.
+  const waiting = useMemo(
+    () => hiresOf(items.filter((i) => i.snoozedUntil === null && !i.dim)),
+    [items],
   );
-  const sections = feed ? feedOf(shown) : [];
-  // Completed, and All, by month, newest first.
-  const dated =
-    view === 'done'
-      ? groupsOf(shown, 'done', now, zone)
-      : view === 'all'
-        ? byMonth(shown, now, zone)
-        : [];
-  const snoozed = view === 'snoozed' ? shown : [];
-  const ordered = feed
-    ? sections.flatMap((s) =>
-        s.entries.flatMap((e) =>
-          e.kind === 'item' ? [e.item] : open.has(e.key) ? e.items : [e.items[0] as Shown],
-        ),
-      )
-    : view === 'done' || view === 'all'
-      ? dated.flatMap((g) => g.items)
-      : snoozed;
+
+  const groups = useMemo(
+    () => arrange(items, { view, filter, q: search, sort, grouping }, now, zone),
+    [items, view, filter, search, sort, grouping, now, zone],
+  );
+  const shown = groups.flatMap((g) => g.items);
+  const isOpen = (g: Arranged): boolean =>
+    g.key === null ||
+    (folded[g.key] ??
+      (groups.length === 1 ||
+        g.items.length <= FOLD_FROM ||
+        g.items.some((i) => i.id === selectedId)));
+  // What is on show: the items of the groups that are open.
+  const visible = groups.flatMap((g) => (isOpen(g) ? g.items : []));
   const selected = items.find((i) => i.id === selectedId) ?? null;
 
   /*
@@ -327,7 +367,11 @@ function Screen({
     forgetGaps();
   }
   useEffect(() => {
-    const tasks = ordered.filter((i) => i.lane === 'task').map((i) => i.id);
+    // The first page of what is on show: a folded pile is read when it is opened.
+    const tasks = visible
+      .filter((i) => i.lane === 'task')
+      .slice(0, PAGE)
+      .map((i) => i.id);
     let live = true;
     // ponytail: one read at a time, in the list's order. The browser sends
     // these reads one after another anyway, so a row that is pressed waits
@@ -358,13 +402,21 @@ function Screen({
     // The rows of this read; not again as the selection moves.
   }, [ahead]);
 
-  // The address follows what is open and what the list shows, without a fetch.
+  // The address follows what is open and how the list stands, without a fetch.
+  const address = (itemId: string | null): string =>
+    `${path(view)}${query({
+      item: itemId,
+      q: search,
+      filter: filter.conditions.length === 0 ? null : JSON.stringify(filter),
+      sort: sort === 'smart' ? null : sort,
+      group,
+    })}`;
   useEffect(() => {
-    const next = `${path(view)}${query({ item: selectedId, source, q: search, outcome })}`;
+    const next = address(selectedId);
     if (`${window.location.pathname}${window.location.search}` !== next) {
       window.history.replaceState(window.history.state, '', next);
     }
-  }, [view, selectedId, source, search, outcome]);
+  }, [view, selectedId, search, filter, sort, group]);
 
   const openItem = (i: Shown): void => {
     setSelectedId(i.id);
@@ -376,21 +428,11 @@ function Screen({
     }
   };
   const next = (): void => {
-    const at = ordered.findIndex((i) => i.id === selectedId);
+    const at = shown.findIndex((i) => i.id === selectedId);
     const after =
-      ordered.slice(at + 1).find((i) => i.id !== selectedId) ??
-      ordered.find((i) => i.id !== selectedId);
+      shown.slice(at + 1).find((i) => i.id !== selectedId) ??
+      shown.find((i) => i.id !== selectedId);
     setSelectedId(after?.id ?? null);
-  };
-  const go = (to: View, keep: { source?: string | null; outcome?: string | null } = {}): void => {
-    router.replace(
-      `${path(to)}${query({
-        source: keep.source === undefined ? source : keep.source,
-        outcome: keep.outcome === undefined ? (to === 'done' ? outcome : null) : keep.outcome,
-        q: search,
-      })}`,
-      { scroll: false },
-    );
   };
   const markSeen = (ids: readonly string[]): void => {
     setReadHere((was) => new Set([...was, ...ids]));
@@ -398,10 +440,104 @@ function Screen({
       await markRead(ids);
     });
   };
+  const stopSelecting = (): void => {
+    setChecked(new Set());
+    setSelecting(false);
+  };
+  const check = (ids: readonly string[], on: boolean): void => {
+    setChecked((was) => {
+      const n = new Set(was);
+      for (const id of ids) {
+        if (on) n.add(id);
+        else n.delete(id);
+      }
+      return n;
+    });
+  };
 
-  // Bulk: updates are read or tidied; time-off approvals decided together (G3).
+  /*
+   * The invitations confirmed in the dialog, sent a few at a time: Kithena
+   * says how far along it is at the window's foot, the list loses each hire
+   * as theirs goes, and one that People refuses does not hold back the rest.
+   */
+  const invite = (invites: readonly Invite[]): void => {
+    setDialog(null);
+    stopSelecting();
+    void (async () => {
+      let done = 0;
+      const failed: string[] = [];
+      try {
+        for (let at = 0; at < invites.length; at += INVITES_A_STEP) {
+          const step = invites.slice(at, at + INVITES_A_STEP);
+          const names = step.flatMap((s) => (s.name === null ? [] : [s.name]));
+          tellWorking(
+            t(
+              'components.inbox.screen.sending_invitations',
+              'Sending invitations: {{done}} of {{total}}',
+              { done: String(at), total: String(invites.length) },
+            ),
+            names.length === 0
+              ? undefined
+              : t('components.inbox.screen.now_to', 'Now: {{names}}', {
+                  names: formatList(names),
+                }),
+          );
+          const answer = await sendInvitations(
+            step.map(({ personId, sendOn }) => ({ personId, sendOn })),
+          ).catch(() => ({
+            done: [] as readonly string[],
+            failed: step.map((s) => ({ personId: s.personId, message: '' })),
+          }));
+          done += answer.done.length;
+          for (const f of answer.failed) {
+            const who = step.find((s) => s.personId === f.personId)?.name;
+            if (who != null) failed.push(who);
+          }
+        }
+      } finally {
+        tellWorking(null);
+      }
+      const kept = invites.filter((i) => i.sendOn !== null).length;
+      toast({
+        title:
+          failed.length === 0
+            ? t(
+                'components.inbox.screen.invitations_done',
+                { one: '{{count}} invitation done', other: '{{count}} invitations done' },
+                { count: done },
+              )
+            : t(
+                'components.inbox.screen.invitations_done_some_failed',
+                '{{done}} of {{total}} invitations done',
+                { done: String(done), total: String(invites.length) },
+              ),
+        description:
+          failed.length > 0
+            ? t(
+                'components.inbox.screen.could_not_invite',
+                'Not done for {{names}}. Open their task to see why.',
+                {
+                  names: formatList(failed),
+                },
+              )
+            : kept === 0
+              ? t('components.inbox.screen.all_sent_now', 'All sent now.')
+              : t(
+                  'components.inbox.screen.sent_and_kept',
+                  '{{now}} sent now, {{kept}} kept for their day.',
+                  { now: String(done - kept < 0 ? 0 : done - kept), kept: String(kept) },
+                ),
+        tone: failed.length === 0 ? 'success' : 'warning',
+        duration: 8000,
+      });
+      router.refresh();
+    })();
+  };
+
+  // Bulk: updates are read or tidied, hires invited, time-off approvals decided together (G3).
   const picked = shown.filter((i) => checked.has(i.id));
   const allUpdates = picked.length > 0 && picked.every((i) => i.lane === 'update');
+  const allHires = picked.length > 0 && picked.every((i) => i.kind === 'people.setup');
   const sameKind = picked.length > 0 && picked.every((i) => i.kind === 'timeoff.approval');
   const bulkWarning = (): string | null => {
     let worst: { out: number; of: number; team: string } | null = null;
@@ -427,217 +563,225 @@ function Screen({
   };
 
   const viewLabel = VIEW_LABEL[view]();
+  const narrowed = search !== '' || filter.conditions.length > 0;
 
+  // One line: what is shown, the words, the conditions, the order, the grouping.
   const toolbar = (
-    <div className="flex flex-col gap-2.5 border-b border-border p-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <SearchField
-          className="min-w-40 flex-1"
-          label={
-            view === 'done'
-              ? t('components.inbox.screen.search_done', 'Search done')
-              : t('components.inbox.screen.search', 'Search')
-          }
-          value={search}
-          onValueChange={setSearch}
-          variant="field"
-          placeholder={t('components.inbox.screen.search_your_inbox', 'Search your Inbox')}
-        />
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant={
-                source === null && CHIPS.includes(view as (typeof CHIPS)[number])
-                  ? 'secondary'
-                  : 'primary'
-              }
-              startIcon={<icons.filter aria-hidden />}
-              aria-label={t('components.inbox.screen.filter', 'Filter')}
-            >
-              {source === null ? undefined : moduleName(source)}
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem
-              disabled={snoozedCount === 0}
-              onSelect={() => {
-                go('snoozed');
-              }}
-            >
-              <span className="me-auto">{VIEW_LABEL.snoozed()}</span>
-              {snoozedCount > 0 ? (
-                <span className="ms-4 text-fg-muted tabular-nums">{String(snoozedCount)}</span>
-              ) : null}
-            </DropdownMenuItem>
-            {read.modules.length > 1 ? (
-              <>
-                <DropdownMenuSeparator />
-                <DropdownMenuLabel>
-                  {t('components.inbox.screen.module', 'Module')}
-                </DropdownMenuLabel>
-                <DropdownMenuRadioGroup
-                  value={source ?? 'all'}
-                  onValueChange={(v) => {
-                    go(view, { source: v === 'all' ? null : v });
-                  }}
-                >
-                  <DropdownMenuRadioItem value="all">
-                    {t('components.inbox.screen.every_module', 'Every module')}
-                  </DropdownMenuRadioItem>
-                  {read.modules.map((m) => (
-                    <DropdownMenuRadioItem key={m} value={m}>
-                      {moduleName(m)}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </>
-            ) : null}
-          </DropdownMenuContent>
-        </DropdownMenu>
-        {view === 'done' || view === 'snoozed' || view === 'all' ? null : (
-          <Button
-            variant="ghost"
-            // Under a finger a row is swiped, not ticked.
-            className="touch:hidden"
-            onClick={() => {
-              setSelecting((s) => !s);
-              setChecked(new Set());
-            }}
-          >
-            {selecting
-              ? t('components.inbox.screen.done_selecting', 'Done selecting')
-              : t('components.inbox.screen.select', 'Select')}
-          </Button>
-        )}
-      </div>
-      {/* One view at a time: a segmented control, never chips that look combinable. */}
-      <SegmentedControl
-        fullWidth
-        aria-label={t('components.inbox.screen.show', 'Show')}
-        value={view}
+    <div className="flex flex-wrap items-center gap-2 p-3">
+      <Select
+        value={view === 'requests' ? 'todo' : view}
         onValueChange={(v) => {
-          if (v !== '') go(v as View);
+          setView(v as View);
+          setSelectedId(null);
+          stopSelecting();
         }}
       >
-        {[...CHIPS, ...(CHIPS.includes(view as (typeof CHIPS)[number]) ? [] : [view])].map((v) => (
-          <SegmentedControlItem key={v} value={v}>
-            {v !== 'done' && counts[v] > 0
-              ? `${VIEW_LABEL[v]()} · ${String(counts[v])}`
-              : VIEW_LABEL[v]()}
-          </SegmentedControlItem>
-        ))}
-      </SegmentedControl>
-      {view === 'done' ? (
-        <Select
-          value={outcome ?? 'all'}
-          onValueChange={(v) => {
-            go('done', { outcome: v === 'all' ? null : v });
+        <SelectTrigger aria-label={t('components.inbox.screen.show', 'Show')} className="w-48">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {VIEWS_SHOWN.map((v) => (
+            <SelectItem key={v} value={v}>
+              {counts[v] > 0 ? `${VIEW_LABEL[v]()} · ${String(counts[v])}` : VIEW_LABEL[v]()}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <SearchField
+        className="min-w-48 flex-1"
+        label={t('components.inbox.screen.search', 'Search')}
+        value={search}
+        onValueChange={setSearch}
+        variant="field"
+        placeholder={t('components.inbox.screen.search_your_inbox', 'Search your Inbox')}
+      />
+      <Button
+        variant={filter.conditions.length === 0 ? 'secondary' : 'primary'}
+        startIcon={<icons.filter aria-hidden />}
+        onClick={() => {
+          setDialog({ kind: 'filters' });
+        }}
+      >
+        {t('components.inbox.screen.filters', 'Filters')}
+        {filter.conditions.length === 0 ? null : (
+          <Badge size="sm" className="ms-1.5">
+            {String(filter.conditions.length)}
+          </Badge>
+        )}
+      </Button>
+      <Select
+        value={sort}
+        onValueChange={(v) => {
+          setSort(sortOf(v));
+        }}
+      >
+        <SelectTrigger aria-label={t('components.inbox.screen.order', 'Order')} className="w-40">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {SORTS.map((s) => (
+            <SelectItem key={s} value={s}>
+              {SORT_LABEL[s]()}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <Select
+        value={grouping}
+        onValueChange={(v) => {
+          setGroup(GROUPS.find((g) => g === v) ?? null);
+          setFolded({});
+        }}
+      >
+        <SelectTrigger aria-label={t('components.inbox.screen.group', 'Group')} className="w-48">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {GROUPS.map((g) => (
+            <SelectItem key={g} value={g}>
+              {GROUP_LABEL[g]()}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      {view === 'done' || view === 'snoozed' ? null : (
+        <Button
+          variant="ghost"
+          // Under a finger a row is swiped, not ticked.
+          className="touch:hidden"
+          onClick={() => {
+            setSelecting((s) => !s);
+            setChecked(new Set());
           }}
         >
-          <SelectTrigger
-            aria-label={t('components.inbox.screen.outcome', 'Outcome')}
-            className="w-auto self-start"
-          >
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">
-              {t('components.inbox.screen.all_outcomes', 'All outcomes')}
-            </SelectItem>
-            {[
-              ...new Set(
-                items
-                  .filter((i) => i.lane === 'done')
-                  .flatMap((i) => (i.outcome === null ? [] : [i.outcome.label])),
-              ),
-            ].map((o) => (
-              <SelectItem key={o} value={o}>
-                {o}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      ) : null}
+          {selecting
+            ? t('components.inbox.screen.done_selecting', 'Done selecting')
+            : t('components.inbox.screen.select', 'Select')}
+        </Button>
+      )}
     </div>
   );
 
-  const bulkBar =
-    selecting && picked.length > 0 ? (
-      <div className="flex flex-wrap items-center gap-2 border-b border-border bg-accent-subtle px-3 py-2">
-        <span className="me-auto text-sm font-semibold">
-          {t('components.inbox.screen.selected', '{{length}} selected', {
-            length: String(picked.length),
-          })}
-        </span>
-        {allUpdates ? (
-          <>
-            <Button
-              size="sm"
-              onClick={() => {
-                markSeen(picked.map((p) => p.id));
-                setChecked(new Set());
-              }}
-            >
-              {t('components.inbox.screen.mark_read', 'Mark read')}
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              startIcon={<icons.archive aria-hidden />}
-              onClick={() => {
-                start(async () => {
-                  await moveToDone(picked.map((p) => p.id));
-                });
-                setChecked(new Set());
-                setSelecting(false);
-              }}
-            >
-              {t('components.inbox.screen.move_to_done', 'Move to Done')}
-            </Button>
-          </>
-        ) : sameKind ? (
-          <>
-            <Button
-              size="sm"
-              variant="primary"
-              startIcon={<icons.approve aria-hidden />}
-              onClick={() => {
-                setDialog({ kind: 'bulk', decision: 'approve' });
-              }}
-            >
-              {t('components.inbox.screen.approve', 'Approve {{length}}', {
-                length: String(picked.length),
-              })}
-            </Button>
-            <Button
-              size="sm"
-              onClick={() => {
-                setDialog({ kind: 'bulk', decision: 'decline' });
-              }}
-            >
-              {t('components.inbox.screen.decline', 'Decline')}
-            </Button>
-          </>
-        ) : (
-          <span className="text-sm text-fg-muted">
-            {t(
-              'components.inbox.screen.updates_or_time_off_together',
-              'Updates are read or tidied together, and time-off approvals decided together',
-            )}
-          </span>
-        )}
+  // Kithena's offer: a pile of hires is cleared from one sentence, not sixty presses.
+  const offer =
+    waiting.length < 2 ? null : (
+      <div className="flex flex-wrap items-center gap-3 border-t border-border px-3 py-2.5">
+        <AssistantMark size="sm" />
+        <p className="me-auto min-w-48 flex-1 text-sm text-fg">
+          {t(
+            'components.inbox.screen.hires_wait_for_their_invitation',
+            {
+              one: '{{count}} new hire is waiting for their invitation. Tell Kithena when it should go.',
+              other:
+                '{{count}} new hires are waiting for their invitation. Tell Kithena when each should go: now, on a day, or some of each.',
+            },
+            { count: waiting.length },
+          )}
+        </p>
+        <Button
+          variant="primary"
+          startIcon={<icons.assistant aria-hidden />}
+          onClick={() => {
+            setDialog({ kind: 'invite', personIds: null });
+          }}
+        >
+          {t('components.inbox.screen.invite_with_kithena', 'Invite with Kithena')}
+        </Button>
       </div>
-    ) : null;
+    );
 
-  const filteredEmpty = search !== '' || source !== null;
-  const empty: ReactNode = filteredEmpty ? (
+  const bulkBar = selecting ? (
+    <BulkBar count={picked.length} onClear={stopSelecting} className="mx-3 mb-3">
+      {allUpdates ? (
+        <>
+          <Button
+            size="sm"
+            onClick={() => {
+              markSeen(picked.map((p) => p.id));
+              setChecked(new Set());
+            }}
+          >
+            {t('components.inbox.screen.mark_read', 'Mark read')}
+          </Button>
+          <Button
+            size="sm"
+            startIcon={<icons.archive aria-hidden />}
+            onClick={() => {
+              start(async () => {
+                await moveToDone(picked.map((p) => p.id));
+              });
+              stopSelecting();
+            }}
+          >
+            {t('components.inbox.screen.move_to_done', 'Move to Done')}
+          </Button>
+        </>
+      ) : allHires ? (
+        <Button
+          size="sm"
+          startIcon={<icons.assistant aria-hidden />}
+          onClick={() => {
+            setDialog({ kind: 'invite', personIds: hiresOf(picked) });
+          }}
+        >
+          {t(
+            'components.inbox.screen.invite_count',
+            { one: 'Invite {{count}}', other: 'Invite {{count}}' },
+            { count: picked.length },
+          )}
+        </Button>
+      ) : sameKind ? (
+        <>
+          <Button
+            size="sm"
+            startIcon={<icons.approve aria-hidden />}
+            onClick={() => {
+              setDialog({ kind: 'bulk', decision: 'approve' });
+            }}
+          >
+            {t('components.inbox.screen.approve', 'Approve {{length}}', {
+              length: String(picked.length),
+            })}
+          </Button>
+          <Button
+            size="sm"
+            onClick={() => {
+              setDialog({ kind: 'bulk', decision: 'decline' });
+            }}
+          >
+            {t('components.inbox.screen.decline', 'Decline')}
+          </Button>
+        </>
+      ) : (
+        <span className="text-sm">
+          {t(
+            'components.inbox.screen.pick_one_kind',
+            'Pick items of one kind: new hires, time-off approvals or notifications',
+          )}
+        </span>
+      )}
+    </BulkBar>
+  ) : null;
+
+  const empty: ReactNode = narrowed ? (
     <EmptyState
       icon={<icons.search />}
       title={t('components.inbox.screen.nothing_matches', 'Nothing matches')}
       description={t(
-        'components.inbox.screen.try_another_search_or_source',
-        'Try another search or module.',
+        'components.inbox.screen.try_other_words_or_fewer_conditions',
+        'Try other words or fewer conditions.',
       )}
+      action={
+        <Button
+          size="sm"
+          onClick={() => {
+            setSearch('');
+            setFilter({ match: 'all', conditions: [] });
+          }}
+        >
+          {t('components.inbox.screen.clear_filters', 'Clear filters')}
+        </Button>
+      }
     />
   ) : view === 'done' ? (
     <EmptyState
@@ -684,171 +828,141 @@ function Screen({
     />
   );
 
-  const current = new Map(items.map((i) => [i.id, i]));
-  const row = (placed: Shown, inNew: boolean, place: VirtualRowProps): JSX.Element => {
-    const i = current.get(placed.id) ?? placed;
-    return (
-      <InboxRow
-        key={`item:${i.id}`}
-        row={place}
-        item={i}
-        now={now}
-        zone={zone}
-        href={`${path(view)}${query({ item: i.id, source, q: search, outcome })}`}
-        selected={i.id === selectedId}
-        selecting={selecting}
-        checked={checked.has(i.id)}
-        fresh={inNew}
-        onCheck={(on) => {
-          setChecked((was) => {
-            const n = new Set(was);
-            if (on) n.add(i.id);
-            else n.delete(i.id);
-            return n;
-          });
-        }}
-        onOpen={() => {
-          openItem(i);
-        }}
-        {...(i.lane === 'update'
-          ? {
-              swipe: [
-                {
-                  label: i.unread
-                    ? t('components.inbox.screen.read', 'Read')
-                    : t('components.inbox.screen.unread', 'Unread'),
-                  tone: 'accent' as const,
-                  onSelect: () => {
-                    if (i.unread) setReadHere((was) => new Set([...was, i.id]));
-                    start(async () => {
-                      await markRead([i.id], i.unread);
-                    });
-                  },
-                },
-                {
-                  label: t('components.inbox.screen.done', 'Done'),
-                  onSelect: () => {
-                    start(async () => {
-                      await moveToDone([i.id]);
-                    });
-                  },
-                },
-              ],
-            }
-          : {})}
-      />
-    );
-  };
-
-  const stack = (e: Exclude<Entry, { kind: 'item' }>, place: VirtualRowProps): JSX.Element => (
-    <StackRow
-      key={`stack:${e.key}`}
+  const row = (i: Shown, place: VirtualRowProps): JSX.Element => (
+    <InboxRow
+      key={`item:${i.id}`}
       row={place}
-      items={e.items}
-      open={open.has(e.key)}
-      onToggle={() => {
-        setOpen((was) => {
-          const n = new Set(was);
-          if (n.has(e.key)) n.delete(e.key);
-          else n.add(e.key);
-          return n;
-        });
+      item={i}
+      now={now}
+      zone={zone}
+      href={address(i.id)}
+      selected={i.id === selectedId}
+      selecting={selecting}
+      checked={checked.has(i.id)}
+      // Said by the heading it sits under.
+      where={grouping !== 'type' && grouping !== 'module'}
+      onCheck={(on) => {
+        check([i.id], on);
       }}
+      onOpen={() => {
+        openItem(i);
+      }}
+      {...(i.lane === 'update'
+        ? {
+            swipe: [
+              {
+                label: i.unread
+                  ? t('components.inbox.screen.read', 'Read')
+                  : t('components.inbox.screen.unread', 'Unread'),
+                tone: 'accent' as const,
+                onSelect: () => {
+                  if (i.unread) setReadHere((was) => new Set([...was, i.id]));
+                  start(async () => {
+                    await markRead([i.id], i.unread);
+                  });
+                },
+              },
+              {
+                label: t('components.inbox.screen.done', 'Done'),
+                onSelect: () => {
+                  start(async () => {
+                    await moveToDone([i.id]);
+                  });
+                },
+              },
+            ],
+          }
+        : {})}
     />
   );
 
-  const heading = (key: SectionKey, count: number, place: VirtualRowProps): JSX.Element => (
-    // Not sticky: the list's toolbar already pins under the page's header, and
-    // a third layer pinned under both slid over them as the window scrolled.
-    <li key={`head:${key}`} {...place} className="flex items-center gap-2 px-4.5 pt-4 pb-1.5">
-      <h2 className="text-sm font-semibold text-fg">{SECTION_LABEL[key]()}</h2>
-      <Badge
-        size="sm"
-        tone={key === 'new' ? 'accent' : 'neutral'}
-        variant={key === 'new' ? 'solid' : 'soft'}
-      >
-        {String(count)}
-      </Badge>
-      <span className="flex-1" />
-      {key === 'new' ? (
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => {
-            setReadHere((was) => new Set([...was, ...fresh.map((i) => i.id)]));
-            setSorted(true);
-            start(async () => {
-              await markRead(fresh.map((i) => i.id));
-              await markAllRead();
-            });
-          }}
-        >
-          {t('components.inbox.screen.mark_all_seen', 'Mark all seen')}
-        </Button>
-      ) : null}
-    </li>
-  );
+  // A group's heading: its name and count, what is new in it, a way to fold it,
+  // and, for a pile Kithena can clear, the way to clear it.
+  const heading = (line: Extract<Line, { kind: 'head' }>, place: VirtualRowProps): JSX.Element => {
+    const ids = line.group.items.map((i) => i.id);
+    const news = line.group.items.filter((i) => i.unread).length;
+    const hires = hiresOf(line.group.items.filter((i) => !i.dim));
+    const allChecked = ids.every((id) => checked.has(id));
+    return (
+      <li key={line.key} {...place} className="flex items-center gap-1.5 px-2.5 pt-3 pb-1">
+        {selecting ? (
+          <Checkbox
+            className="ms-2 me-1"
+            aria-label={t('components.inbox.screen.select_all_in', 'Select all in {{group}}', {
+              group: line.name,
+            })}
+            checked={allChecked}
+            onCheckedChange={(on) => {
+              check(ids, on === true);
+            }}
+          />
+        ) : null}
+        <h2 className="min-w-0">
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-expanded={line.open}
+            startIcon={line.open ? <icons.expand aria-hidden /> : <icons.next aria-hidden />}
+            onClick={() => {
+              setFolded((was) => ({ ...was, [line.group.key ?? '']: !line.open }));
+            }}
+          >
+            <span className="truncate font-semibold text-fg">{line.name}</span>
+          </Button>
+        </h2>
+        <Badge size="sm" tone="neutral">
+          {String(ids.length)}
+        </Badge>
+        {news === 0 ? null : (
+          <Badge size="sm" tone="accent" variant="solid">
+            {t(
+              'components.inbox.screen.count_new',
+              { one: '{{count}} new', other: '{{count}} new' },
+              { count: news },
+            )}
+          </Badge>
+        )}
+        <span className="flex-1" />
+        {hires.length < 2 || selecting ? null : (
+          <Button
+            size="sm"
+            startIcon={<icons.assistant aria-hidden />}
+            onClick={() => {
+              setDialog({ kind: 'invite', personIds: hires });
+            }}
+          >
+            {t(
+              'components.inbox.screen.invite_count',
+              { one: 'Invite {{count}}', other: 'Invite {{count}}' },
+              { count: hires.length },
+            )}
+          </Button>
+        )}
+      </li>
+    );
+  };
 
-  // The list as one column of rows, headings and an open stack's items among
-  // them, so only what is on screen is drawn and the rest arrives a page at a time.
-  const itemLine = (item: Shown, inNew: boolean, nested: boolean): Line => ({
-    kind: 'item',
-    key: `item:${item.id}`,
-    item,
-    inNew,
-    nested,
+  // The list as one column of rows, headings among them, so only what is on
+  // screen is drawn and the rest arrives a page at a time.
+  const lines: readonly Line[] = groups.flatMap((g): Line[] => {
+    const items = g.items.map((i): Line => ({ kind: 'item', key: `item:${i.id}`, item: i }));
+    if (g.key === null) return items;
+    const open = isOpen(g);
+    return [
+      { kind: 'head', key: `head:${g.key}`, name: headingOf(grouping, g.key), group: g, open },
+      ...(open ? items : []),
+    ];
   });
-  const lines: readonly Line[] = feed
-    ? sections.flatMap((s): Line[] => [
-        {
-          kind: 'head',
-          key: `head:${s.key}`,
-          section: s.key,
-          label: null,
-          count: s.entries.reduce((n, e) => n + (e.kind === 'item' ? 1 : e.items.length), 0),
-        },
-        ...s.entries.flatMap((e): Line[] =>
-          e.kind === 'item'
-            ? [itemLine(e.item, s.key === 'new', false)]
-            : [
-                { kind: 'stack', key: `stack:${e.key}`, entry: e },
-                ...(open.has(e.key) ? e.items.map((i) => itemLine(i, false, true)) : []),
-              ],
-        ),
-      ])
-    : view === 'done' || view === 'all'
-      ? dated.flatMap((g): Line[] => [
-          ...(g.label === null
-            ? []
-            : [
-                {
-                  kind: 'head' as const,
-                  key: `head:${g.label}`,
-                  section: null,
-                  label: g.label,
-                  count: null,
-                },
-              ]),
-          ...g.items.map((i) => itemLine(i, false, false)),
-        ])
-      : snoozed.map((i) => itemLine(i, false, false));
-  const listFor = `${view}|${source ?? ''}|${search}|${outcome ?? ''}`;
+  const listFor = `${view}|${search}|${JSON.stringify(filter)}|${sort}|${grouping}`;
   const [paged, setPaged] = useState({ for: listFor, limit: PAGE });
   if (paged.for !== listFor) setPaged({ for: listFor, limit: PAGE });
   const limit = paged.for === listFor ? paged.limit : PAGE;
   const drawn = lines.slice(0, limit);
+  const current = new Map(items.map((i) => [i.id, i]));
   const drawLine = (line: Line, _index: number, place: VirtualRowProps): ReactNode =>
-    line.kind === 'item' ? (
-      row(line.item, line.inNew, place)
-    ) : line.kind === 'stack' ? (
-      stack(line.entry, place)
-    ) : line.section === null ? (
-      <li key={line.key} {...place} className="px-4.5 pt-4 pb-1.5">
-        <h2 className="text-sm font-semibold text-fg">{line.label}</h2>
-      </li>
-    ) : (
-      heading(line.section, line.count ?? 0, place)
-    );
+    line.kind === 'item'
+      ? row(current.get(line.item.id) ?? line.item, place)
+      : heading(line, place);
 
   const body: ReactNode =
     lines.length === 0 ? (
@@ -882,14 +996,6 @@ function Screen({
                 },
               }
             : {})}
-          total={shown.length}
-          // Items, not lines: a heading is none, and a stack is each item in it.
-          loaded={drawn.reduce(
-            (n, l) =>
-              n +
-              (l.kind === 'stack' ? l.entry.items.length : l.kind === 'item' && !l.nested ? 1 : 0),
-            0,
-          )}
           renderItem={drawLine}
         />
       </Suspense>
@@ -897,12 +1003,8 @@ function Screen({
 
   const list = (
     // `clip`, not `hidden`: rounded without becoming a scroll box, so the
-    // window scrolls the list and its toolbar sticks under the page's header.
+    // window scrolls the list.
     <div className="flex flex-col overflow-clip rounded-2xl bg-surface shadow-sm">
-      <div data-list-head className="sticky top-(--reach-sticky-top,0px) z-10 bg-surface">
-        {toolbar}
-        {bulkBar}
-      </div>
       {read.unanswered.length === 0 ? null : (
         <p className="border-b border-border px-4 py-2 text-sm text-fg-muted">
           {t(
@@ -924,22 +1026,19 @@ function Screen({
         }}
         onKeyDown={(event) => {
           // D5: X selects the row in focus, as in Review.
-          if (event.key !== 'x' || event.metaKey || event.ctrlKey || event.altKey || !feed) return;
+          if (event.key !== 'x' || event.metaKey || event.ctrlKey || event.altKey) return;
+          if (view === 'done' || view === 'snoozed') return;
           const href = (event.target as HTMLElement).closest('a')?.getAttribute('href') ?? '';
           const id = new URL(href, 'http://inbox').searchParams.get('item');
           if (id === null) return;
           event.preventDefault();
           setSelecting(true);
-          setChecked((was) => {
-            const n = new Set(was);
-            if (n.has(id)) n.delete(id);
-            else n.add(id);
-            return n;
-          });
+          check([id], !checked.has(id));
         }}
       >
         {body}
       </div>
+      {bulkBar}
     </div>
   );
 
@@ -965,6 +1064,18 @@ function Screen({
           .filter((x) => x !== null)
           .join(' · ');
 
+  // What the conditions can be on: every type and outcome the Inbox holds now.
+  const choices = useMemo(
+    (): FilterChoices => ({
+      modules: read.modules,
+      types: [...new Set(read.items.map(typeOf))].toSorted((a, b) => a.localeCompare(b)),
+      outcomes: [
+        ...new Set(read.items.flatMap((i) => (i.outcome === null ? [] : [i.outcome.label]))),
+      ],
+    }),
+    [read.items, read.modules],
+  );
+
   return (
     <div className="flex flex-col gap-4">
       <PageHeader
@@ -982,6 +1093,20 @@ function Screen({
         ]}
         actions={
           <>
+            {fresh.length === 0 ? null : (
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  setReadHere((was) => new Set([...was, ...fresh.map((i) => i.id)]));
+                  start(async () => {
+                    await markRead(fresh.map((i) => i.id));
+                    await markAllRead();
+                  });
+                }}
+              >
+                {t('components.inbox.screen.mark_all_read', 'Mark all read')}
+              </Button>
+            )}
             {approves ? (
               <Button
                 startIcon={<icons.transfer aria-hidden />}
@@ -1009,56 +1134,88 @@ function Screen({
         }
         waking={read.waking && read.items.length === 0}
       >
-        <ListDetail
-          listWidth="30rem"
-          splitFrom="lg"
-          listLabel={viewLabel}
-          detailLabel={t('components.inbox.screen.item', 'Item')}
-          selected={selected !== null}
-          onBack={() => {
-            setSelectedId(null);
-          }}
-          backLabel={t('components.inbox.screen.back_to', 'Back to {{LABEL}}', {
-            LABEL: viewLabel,
-          })}
-          list={list}
-          detail={
-            selected === null ? null : (
-              <div className="rounded-2xl bg-surface shadow-sm">
-                <Suspense fallback={null}>
-                  <InboxDetail
-                    key={selected.id}
-                    item={selected}
-                    now={now}
-                    zone={zone}
-                    onNext={next}
-                    {...(selected.id === item && screen !== undefined ? { screen } : {})}
-                  />
-                </Suspense>
+        <div className="flex flex-col gap-4">
+          {/* Over the list and the item both: it is what both are shown by. */}
+          <div
+            data-list-head
+            className="sticky top-(--reach-sticky-top,0px) z-10 rounded-2xl bg-surface shadow-sm"
+          >
+            {toolbar}
+            {offer}
+          </div>
+          <ListDetail
+            listWidth="30rem"
+            splitFrom="lg"
+            listLabel={viewLabel}
+            detailLabel={t('components.inbox.screen.item', 'Item')}
+            selected={selected !== null}
+            onBack={() => {
+              setSelectedId(null);
+            }}
+            backLabel={t('components.inbox.screen.back_to', 'Back to {{LABEL}}', {
+              LABEL: viewLabel,
+            })}
+            list={list}
+            detail={
+              selected === null ? null : (
+                <div className="rounded-2xl bg-surface shadow-sm">
+                  <Suspense fallback={null}>
+                    <InboxDetail
+                      key={selected.id}
+                      item={selected}
+                      now={now}
+                      zone={zone}
+                      onNext={next}
+                      {...(selected.id === item && screen !== undefined ? { screen } : {})}
+                    />
+                  </Suspense>
+                </div>
+              )
+            }
+            emptyDetail={
+              <div className="grid min-h-[min(32rem,60dvh)] place-items-center rounded-2xl bg-surface shadow-sm">
+                <EmptyState
+                  icon={<icons.inbox />}
+                  title={t(
+                    'components.inbox.screen.choose_something_from_the_list',
+                    'Choose something from the list',
+                  )}
+                  description={t(
+                    'components.inbox.screen.it_opens_here_to_act_on',
+                    'It opens here, and what it asks of you is done here too.',
+                  )}
+                />
               </div>
-            )
-          }
-          emptyDetail={
-            <div className="grid min-h-[min(32rem,60dvh)] place-items-center rounded-2xl bg-surface shadow-sm">
-              <EmptyState
-                icon={<icons.inbox />}
-                title={
-                  fresh.length > 0
-                    ? t('components.inbox.screen.start_with_whats_new', 'Start with what is new')
-                    : t(
-                        'components.inbox.screen.choose_something_from_the_list',
-                        'Choose something from the list',
-                      )
-                }
-                description={t(
-                  'components.inbox.screen.it_opens_here_to_act_on',
-                  'It opens here, and what it asks of you is done here too.',
-                )}
-              />
-            </div>
-          }
-        />
+            }
+          />
+        </div>
       </Waking>
+      {dialog?.kind === 'filters' ? (
+        <Suspense fallback={null}>
+          <FiltersDialog
+            open
+            onOpenChange={(open) => {
+              if (!open) setDialog(null);
+            }}
+            choices={choices}
+            filter={filter}
+            onApply={setFilter}
+          />
+        </Suspense>
+      ) : null}
+      {dialog?.kind === 'invite' ? (
+        <Suspense fallback={null}>
+          <InviteDialog
+            personIds={dialog.personIds}
+            now={now}
+            zone={zone}
+            onClose={() => {
+              setDialog(null);
+            }}
+            onSend={invite}
+          />
+        </Suspense>
+      ) : null}
       {dialog?.kind === 'bulk' ? (
         <Suspense fallback={null}>
           <BulkDecideDialog
@@ -1074,8 +1231,7 @@ function Screen({
                 return d.success ? [d.data.requestId] : [];
               });
               setDialog(null);
-              setChecked(new Set());
-              setSelecting(false);
+              stopSelecting();
               start(async () => {
                 await decideTimeOffMany(ids, dialog.decision, note);
                 router.refresh();

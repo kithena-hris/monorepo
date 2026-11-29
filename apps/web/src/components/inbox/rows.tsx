@@ -30,12 +30,15 @@ export function RowBadges({
   now,
   zone,
   fresh = false,
+  where = true,
 }: {
   readonly item: Shown;
   readonly now: string;
   readonly zone: string;
   /** In the feed's New section, which already says so. */
   readonly fresh?: boolean;
+  /** Whether to say where it lives: not under a heading that already does. */
+  readonly where?: boolean;
 }): JSX.Element {
   const due = item.due === null ? null : dueOf(item.due, item.dueVerb, now, zone);
   return (
@@ -51,14 +54,16 @@ export function RowBadges({
         </Badge>
       ) : null}
       {/* Where it lives, in words rather than one more box beside the ones that matter. */}
-      <span className="text-xs text-fg-muted">
-        {item.area === null || item.area === moduleName(item.module)
-          ? moduleName(item.module)
-          : t('components.inbox.rows.text', '{{moduleName}} › {{area}}', {
-              moduleName: moduleName(item.module),
-              area: item.area,
-            })}
-      </span>
+      {where ? (
+        <span className="text-xs text-fg-muted">
+          {item.area === null || item.area === moduleName(item.module)
+            ? moduleName(item.module)
+            : t('components.inbox.rows.text', '{{moduleName}} › {{area}}', {
+                moduleName: moduleName(item.module),
+                area: item.area,
+              })}
+        </span>
+      ) : null}
       {due === null || item.lane !== 'task' ? null : (
         <Badge size="sm" tone={due.tone}>
           {due.label}
@@ -145,6 +150,7 @@ export function InboxRow({
   swipe,
   onOpen,
   fresh = false,
+  where = true,
   row,
 }: {
   readonly item: Shown;
@@ -160,11 +166,13 @@ export function InboxRow({
   readonly onOpen?: () => void;
   /** In the feed's New section: no New badge, which the section already says. */
   readonly fresh?: boolean;
+  /** Whether to say where it lives: not under a heading that already does. */
+  readonly where?: boolean;
   /** Its place in a virtual list. */
   readonly row?: VirtualRowProps;
 }): JSX.Element {
   const age = item.count === null ? since(item.at, now) : String(item.count);
-  const badges = <RowBadges item={item} now={now} zone={zone} fresh={fresh} />;
+  const badges = <RowBadges item={item} now={now} zone={zone} fresh={fresh} where={where} />;
   const title = item.title;
   if (selecting) {
     return (
