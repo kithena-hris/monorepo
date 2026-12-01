@@ -147,11 +147,16 @@ const opening = async (target: HTMLElement, shown: () => Promise<unknown>): Prom
   await painted();
   const took = performance.now() - at;
   await userEvent.keyboard('{Escape}');
-  await vi.waitFor(() => {
-    expect(
-      document.querySelector('[role="listbox"], [data-radix-popper-content-wrapper]'),
-    ).toBeNull();
-  });
+  // Not what is measured: closing is given its time, since a shared runner
+  // can take over a second to finish a list's way out in WebKit.
+  await vi.waitFor(
+    () => {
+      expect(
+        document.querySelector('[role="listbox"], [data-radix-popper-content-wrapper]'),
+      ).toBeNull();
+    },
+    { timeout: 5_000 },
+  );
   await painted();
   return took;
 };
