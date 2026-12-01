@@ -134,6 +134,7 @@ const draw = (): void => {
 
 afterEach(() => {
   cleanup();
+  localStorage.clear();
   vi.clearAllMocks();
 });
 
@@ -142,7 +143,9 @@ describe('The Inbox', () => {
     draw();
     // The overdue scorecard's group first; the hires as one line with their count.
     expect(await screen.findByRole('link', { name: /Submit your scorecard/ })).toBeTruthy();
-    const pile = screen.getByRole('button', { name: 'People › New hires' });
+    // By area, the module is named once, over its areas.
+    expect(screen.getByRole('heading', { level: 2, name: 'People' })).toBeTruthy();
+    const pile = screen.getByRole('button', { name: 'New hires' });
     expect(pile.getAttribute('aria-expanded')).toBe('false');
     expect(screen.queryByRole('link', { name: /Set up Hire 01/ })).toBeNull();
     fireEvent.click(pile);
@@ -207,5 +210,21 @@ describe('The Inbox', () => {
     expect(said[0]).toMatchObject({ id: 'inbox', what: 'Sending invitations: 0 of 11' });
     expect(said.map((s) => s.what)).toContain('Sending invitations: 10 of 11');
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('offers the pile at the window’s foot until it is put away, and again when it grows', () => {
+    draw();
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
+    expect(screen.queryByRole('button', { name: 'Invite with Kithena' })).toBeNull();
+    // Put away for this browser, not for this visit; the pile's heading still offers it.
+    cleanup();
+    draw();
+    expect(screen.queryByRole('button', { name: 'Invite with Kithena' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Invite 12' })).toBeTruthy();
+    // Fewer waited when it was put away than do now: offered again.
+    localStorage.setItem('kithena.inbox.offer', '11');
+    cleanup();
+    draw();
+    expect(screen.getByRole('button', { name: 'Invite with Kithena' })).toBeTruthy();
   });
 });

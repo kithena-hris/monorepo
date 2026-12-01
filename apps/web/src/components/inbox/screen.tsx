@@ -11,13 +11,15 @@
  * Kithena or one by one in the pane, and narrow or regroup from the one line
  * above the list.
  * FIRST VIEWPORT: the header with what is new and what needs you; one line
- * (the view, search, Filters, order, grouping, Select); Kithena's offer when a
- * pile waits; then the list under its headings and the open item beside it.
+ * (the view, search, Filters, order, grouping, Select); then the list under
+ * its headings (by area, a module named once over its areas) and the open
+ * item beside it. Kithena's offer for a pile floats at the window's foot,
+ * where its wave runs while it works, and can be put away.
  * FORM: one list in groups that fold, over a 30rem column; the item beside it.
  */
 
 import {
-  AssistantMark,
+  AssistantOffer,
   Badge,
   BulkBar,
   Button,
@@ -54,6 +56,7 @@ import {
 } from 'react';
 
 import {
+  areaOf,
   arrange,
   GROUPS,
   groupingOf,
@@ -214,14 +217,26 @@ const FOLD_FROM = 8;
 /** Invitations sent between two words on how far along it is. */
 const INVITES_A_STEP = 5;
 
-/** One row of the list: a group's heading, or an item. */
+/** Where the browser notes how many hires waited when Kithena's offer was put away. */
+const OFFER_KEY = 'kithena.inbox.offer';
+
+/** One row of the list: a module's name over its areas, a group's heading, or an item. */
 type Line =
+  | {
+      readonly kind: 'section';
+      readonly key: string;
+      readonly name: string;
+      readonly count: number;
+      readonly first: boolean;
+    }
   | {
       readonly kind: 'head';
       readonly key: string;
       readonly name: string;
       readonly group: Arranged;
       readonly open: boolean;
+      /** Under its module's name: an area's heading, a step down. */
+      readonly under: boolean;
     }
   | { readonly kind: 'item'; readonly key: string; readonly item: Shown };
 
@@ -302,6 +317,11 @@ function Screen({
     | null
   >(null);
   const [, start] = useTransition();
+  // Invitations are going: Kithena says so at the window's foot, where its offer sat.
+  const [sending, setSending] = useState(false);
+  // How many hires waited when the offer was put away; null until the browser's
+  // note is read, which the server has no copy of.
+  const [putAway, setPutAway] = useState<number | null>(null);
   const { now, zone } = read;
 
   // What was opened here shows as seen at once; the account catches up behind.
@@ -323,6 +343,29 @@ function Screen({
     () => hiresOf(items.filter((i) => i.snoozedUntil === null && !i.dim)),
     [items],
   );
+
+  const notePutAway = (count: number): void => {
+    setPutAway(count);
+    try {
+      localStorage.setItem(OFFER_KEY, String(count));
+    } catch {
+      // Private windows and blocked storage: put away until the page is left.
+    }
+  };
+  useEffect(() => {
+    let was = 0;
+    try {
+      was = Number(localStorage.getItem(OFFER_KEY)) || 0;
+    } catch {
+      // No storage: offered on each visit.
+    }
+    setPutAway(was);
+  }, []);
+  // Put away, the offer comes back when more wait than did then: as the pile
+  // is cleared the note follows it down, so the next pile is offered again.
+  useEffect(() => {
+    if (putAway !== null && waiting.length < putAway) notePutAway(waiting.length);
+  }, [waiting.length, putAway]);
 
   const groups = useMemo(
     () => arrange(items, { view, filter, q: search, sort, grouping }, now, zone),
@@ -463,6 +506,7 @@ function Screen({
   const invite = (invites: readonly Invite[]): void => {
     setDialog(null);
     stopSelecting();
+    setSending(true);
     void (async () => {
       let done = 0;
       const failed: string[] = [];
@@ -496,6 +540,7 @@ function Screen({
         }
       } finally {
         tellWorking(null);
+        setSending(false);
       }
       const kept = invites.filter((i) => i.sendOn !== null).length;
       toast({
@@ -664,32 +709,36 @@ function Screen({
     </div>
   );
 
-  // Kithena's offer: a pile of hires is cleared from one sentence, not sixty presses.
+  // Kithena's offer: a pile of hires is cleared from one sentence, not sixty
+  // presses. Afloat at the window's foot, out of the list's way; put away, the
+  // pile's own heading still offers it.
   const offer =
-    waiting.length < 2 ? null : (
-      <div className="flex flex-wrap items-center gap-3 border-t border-border px-3 py-2.5">
-        <AssistantMark size="sm" />
-        <p className="me-auto min-w-48 flex-1 text-sm text-fg">
-          {t(
-            'components.inbox.screen.hires_wait_for_their_invitation',
-            {
-              one: '{{count}} new hire is waiting for their invitation. Tell Kithena when it should go.',
-              other:
-                '{{count}} new hires are waiting for their invitation. Tell Kithena when each should go: now, on a day, or some of each.',
-            },
-            { count: waiting.length },
-          )}
-        </p>
-        <Button
-          variant="primary"
-          startIcon={<icons.assistant aria-hidden />}
-          onClick={() => {
-            setDialog({ kind: 'invite', personIds: null });
-          }}
-        >
-          {t('components.inbox.screen.invite_with_kithena', 'Invite with Kithena')}
-        </Button>
-      </div>
+    putAway === null ||
+    waiting.length < 2 ||
+    waiting.length <= putAway ||
+    sending ||
+    selecting ||
+    dialog !== null ? null : (
+      <AssistantOffer
+        action={t('components.inbox.screen.invite_with_kithena', 'Invite with Kithena')}
+        onAction={() => {
+          setDialog({ kind: 'invite', personIds: null });
+        }}
+        onDismiss={() => {
+          notePutAway(waiting.length);
+        }}
+        // Clear of the tab bar under a finger; and of an open item where it covers the list.
+        className={selected === null ? 'touch:bottom-24' : 'touch:bottom-24 max-lg:hidden'}
+      >
+        {t(
+          'components.inbox.screen.hires_waiting',
+          {
+            one: '{{count}} new hire is waiting for their invitation',
+            other: '{{count}} new hires are waiting for their invitation',
+          },
+          { count: waiting.length },
+        )}
+      </AssistantOffer>
     );
 
   const bulkBar = selecting ? (
@@ -885,6 +934,7 @@ function Screen({
     const news = line.group.items.filter((i) => i.unread).length;
     const hires = hiresOf(line.group.items.filter((i) => !i.dim));
     const allChecked = ids.every((id) => checked.has(id));
+    const Heading = line.under ? 'h3' : 'h2';
     return (
       <li key={line.key} {...place} className="flex items-center gap-1.5 px-2.5 pt-3 pb-1">
         {selecting ? (
@@ -899,7 +949,7 @@ function Screen({
             }}
           />
         ) : null}
-        <h2 className="min-w-0">
+        <Heading className="min-w-0">
           <Button
             variant="ghost"
             size="sm"
@@ -909,9 +959,11 @@ function Screen({
               setFolded((was) => ({ ...was, [line.group.key ?? '']: !line.open }));
             }}
           >
-            <span className="truncate font-semibold text-fg">{line.name}</span>
+            <span className={`truncate text-fg ${line.under ? 'font-medium' : 'font-semibold'}`}>
+              {line.name}
+            </span>
           </Button>
-        </h2>
+        </Heading>
         <Badge size="sm" tone="neutral">
           {String(ids.length)}
         </Badge>
@@ -944,14 +996,55 @@ function Screen({
     );
   };
 
+  // A module's name, once, over its areas: said by area, where "People › New
+  // hires" and "People › Changes" would each repeat it.
+  const section = (
+    line: Extract<Line, { kind: 'section' }>,
+    place: VirtualRowProps,
+  ): JSX.Element => (
+    // Padding, not a margin: a row is measured by its own box.
+    <li key={line.key} {...place} className={line.first ? 'px-5 pt-3' : 'px-5 pt-4'}>
+      <div
+        className={`flex items-baseline gap-2 ${line.first ? '' : 'border-t border-border pt-4'}`}
+      >
+        <h2 className="text-base font-semibold text-fg">{line.name}</h2>
+        <span className="text-sm text-fg-muted tabular-nums">{String(line.count)}</span>
+      </div>
+    </li>
+  );
+
   // The list as one column of rows, headings among them, so only what is on
   // screen is drawn and the rest arrives a page at a time.
-  const lines: readonly Line[] = groups.flatMap((g): Line[] => {
+  const lines: readonly Line[] = groups.flatMap((g, at): Line[] => {
     const items = g.items.map((i): Line => ({ kind: 'item', key: `item:${i.id}`, item: i }));
     if (g.key === null) return items;
     const open = isOpen(g);
+    const area = g.items[0] === undefined ? null : areaOf(g.items[0]);
+    const among = g.section === null ? [] : groups.filter((o) => o.section === g.section);
+    // A module whose work has no area of its own is its own heading.
+    const under = g.section !== null && (among.length > 1 || area !== null);
     return [
-      { kind: 'head', key: `head:${g.key}`, name: headingOf(grouping, g.key), group: g, open },
+      ...(under && among[0] === g
+        ? [
+            {
+              kind: 'section' as const,
+              key: `section:${g.section}`,
+              name: moduleName(g.section),
+              count: among.reduce((n, o) => n + o.items.length, 0),
+              first: at === 0,
+            },
+          ]
+        : []),
+      {
+        kind: 'head',
+        key: `head:${g.key}`,
+        name: under
+          ? (area ?? t('components.inbox.screen.heading_general', 'General'))
+          : headingOf(grouping, g.key),
+        group: g,
+        open,
+        under,
+      },
       ...(open ? items : []),
     ];
   });
@@ -964,7 +1057,9 @@ function Screen({
   const drawLine = (line: Line, _index: number, place: VirtualRowProps): ReactNode =>
     line.kind === 'item'
       ? row(current.get(line.item.id) ?? line.item, place)
-      : heading(line, place);
+      : line.kind === 'section'
+        ? section(line, place)
+        : heading(line, place);
 
   const body: ReactNode =
     lines.length === 0 ? (
@@ -1142,10 +1237,7 @@ function Screen({
         <div className="flex flex-col gap-4">
           {/* Over the list and the item both: it is what both are shown by. Not
               pinned: the open item pins under the page's header, where this would sit. */}
-          <div className="rounded-2xl bg-surface shadow-sm">
-            {toolbar}
-            {offer}
-          </div>
+          <div className="rounded-2xl bg-surface shadow-sm">{toolbar}</div>
           <ListDetail
             listWidth="30rem"
             splitFrom="lg"
@@ -1193,6 +1285,7 @@ function Screen({
           />
         </div>
       </Waking>
+      {offer}
       {dialog?.kind === 'filters' ? (
         <Suspense fallback={null}>
           <FiltersDialog

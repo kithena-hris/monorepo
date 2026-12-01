@@ -107,6 +107,31 @@ describe('the Inbox, arranged', () => {
     ]);
   });
 
+  it('keeps a module’s areas together, under the module', () => {
+    // People's two areas, with Recruiting's item between them by how pressing each is.
+    const mixed = shape(
+      [
+        hire('Ana', '2026-10-02'),
+        item({
+          id: 'recruiting:scorecard:1',
+          lane: 'task',
+          module: 'recruiting',
+          area: 'Sales Director',
+          due: '2026-10-03',
+        }),
+        item({ id: 'people:details:me', lane: 'task', due: '2026-10-04' }),
+      ],
+      EMPTY_STATE,
+      NOW,
+    );
+    expect(arrange(mixed, ask(), NOW, ZONE).map((g) => [g.section, g.key])).toEqual([
+      ['people', 'People › New hires'],
+      ['people', 'People'],
+      ['recruiting', 'Recruiting › Sales Director'],
+    ]);
+    expect(arrange(mixed, ask({ grouping: 'module' }), NOW, ZONE)[0]?.section).toBeNull();
+  });
+
   it('groups by when it is due, in that order', () => {
     expect(shown({ grouping: 'due' }).map(([key]) => key)).toEqual([
       'overdue',

@@ -675,6 +675,12 @@ export interface AssistantActivityProps {
   detail?: string | undefined;
   /** Where the line sits, when the foot of the window is taken: `touch:bottom-24`. */
   className?: string | undefined;
+  /**
+   * Run along the foot of the box it is in (a dialog working out its own
+   * content) instead of the window's. That box is positioned, and says the
+   * words itself where its layout has room: here they are for a screen reader.
+   */
+  contained?: boolean | undefined;
 }
 
 /**
@@ -712,22 +718,32 @@ const WAVES = [
  * of the page owns (a read in the background, an answer on its way while the
  * panel is shut); a region waiting on its own content wants a `Skeleton`.
  * Under reduced motion the waves stand still. Mount it while the work runs,
- * and nowhere but once a page.
+ * and nowhere but once a page; `contained`, once in the box that is working.
  */
 export function AssistantActivity({
   label,
   detail,
   className,
+  contained = false,
 }: AssistantActivityProps): JSX.Element {
+  const waves = WAVES.map((d) => (
+    <span key={d} aria-hidden>
+      <svg viewBox="0 0 2400 100" preserveAspectRatio="none">
+        <path d={d} />
+      </svg>
+    </span>
+  ));
+  if (contained) {
+    return (
+      <div role="status" data-contained="" className={cn('working-wave', className)}>
+        {waves}
+        <p className="sr-only">{detail === undefined ? label : `${label}: ${detail}`}</p>
+      </div>
+    );
+  }
   return (
     <div role="status" className="working-wave">
-      {WAVES.map((d) => (
-        <span key={d} aria-hidden>
-          <svg viewBox="0 0 2400 100" preserveAspectRatio="none">
-            <path d={d} />
-          </svg>
-        </span>
-      ))}
+      {waves}
       <p
         className={cn(
           'absolute inset-x-0 bottom-3 mx-auto flex w-fit max-w-[min(32rem,calc(100vw-10rem))] items-center gap-2.5',
@@ -751,6 +767,70 @@ export function AssistantActivity({
           )}
         </span>
       </p>
+    </div>
+  );
+}
+
+export interface AssistantOfferProps extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
+  /** What waits, in one short line: "61 new hires are waiting for their invitation". */
+  children: ReactNode;
+  /** The button's words: what pressing it starts. */
+  action: string;
+  onAction: () => void;
+  /** Puts the offer away. Whether it comes back, and when, is the caller's. */
+  onDismiss: () => void;
+}
+
+/**
+ * The assistant offers to do something for this page: one line on what waits,
+ * one button in the assistant's light that starts it, and a way to put the
+ * offer away so it stops asking. It floats at the foot of the window, where
+ * `AssistantActivity`'s line sits, so show one or the other; it rises above
+ * any pinned bar under it (`PINNED_BAR`). Pressing the button does nothing by
+ * itself: it opens whatever asks and confirms. In a narrow window the line is
+ * kept for a screen reader and the button stands alone.
+ */
+export function AssistantOffer({
+  children,
+  action,
+  onAction,
+  onDismiss,
+  className,
+  style,
+  ...props
+}: AssistantOfferProps): JSX.Element {
+  const root = useRef<HTMLDivElement>(null);
+  const lift = useClearOfPinned(root);
+  return (
+    <div
+      ref={root}
+      className={cn(
+        'assistant-offer fixed inset-x-0 bottom-3 z-35 mx-auto flex w-fit items-center gap-1 rounded-full p-1',
+        'max-w-[min(44rem,calc(100vw-10rem))] motion-safe:animate-enter',
+        className,
+      )}
+      style={lift === 0 ? style : { ...style, translate: `0 ${String(-lift)}px` }}
+      {...props}
+    >
+      <p className="min-w-0 truncate ps-3.5 pe-2 text-sm font-medium text-fg max-sm:sr-only">
+        {children}
+      </p>
+      <Button
+        variant="primary"
+        size="sm"
+        startIcon={<Sparkles aria-hidden />}
+        onClick={onAction}
+        className="assistant-fill hover:brightness-110"
+      >
+        {action}
+      </Button>
+      <Button
+        variant="ghost"
+        size="sm"
+        startIcon={<X aria-hidden />}
+        aria-label={t('components.assistant.assistant.dismiss', 'Dismiss')}
+        onClick={onDismiss}
+      />
     </div>
   );
 }

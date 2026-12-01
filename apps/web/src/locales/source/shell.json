@@ -3063,9 +3063,13 @@
     "text": "Plan",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text inside <Button>."
   },
+  "components.inbox.invite-dialog.planning_the_invitations": {
+    "text": "Planning the invitations",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text built in code."
+  },
   "components.inbox.invite-dialog.reading_who_is_waiting": {
     "text": "Reading who is waiting",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: the label of <Spinner>."
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/invite-dialog.tsx, InviteDialog: text built in code."
   },
   "components.inbox.invite-dialog.rule": {
     "text": "{{who}}: {{when}}",
@@ -3487,6 +3491,10 @@
     "text": "For your information",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, HEADING: a \"fyi\" value."
   },
+  "components.inbox.screen.heading_general": {
+    "text": "General",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: a \"name\" value."
+  },
   "components.inbox.screen.heading_later": {
     "text": "Later",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, HEADING: a \"later\" value."
@@ -3519,13 +3527,13 @@
     "text": "Yesterday",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, HEADING: a \"yesterday\" value."
   },
-  "components.inbox.screen.hires_wait_for_their_invitation_one": {
-    "text": "{{count}} new hire is waiting for their invitation. Tell Kithena when it should go.",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <p>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  "components.inbox.screen.hires_waiting_one": {
+    "text": "{{count}} new hire is waiting for their invitation",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <AssistantOffer>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
   },
-  "components.inbox.screen.hires_wait_for_their_invitation_other": {
-    "text": "{{count}} new hires are waiting for their invitation. Tell Kithena when each should go: now, on a day, or some of each.",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <p>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  "components.inbox.screen.hires_waiting_other": {
+    "text": "{{count}} new hires are waiting for their invitation",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <AssistantOffer>. Filled in: {{count}}. Plural: the words for any other {{count}}."
   },
   "components.inbox.screen.inbox": {
     "text": "Inbox",
@@ -3553,7 +3561,7 @@
   },
   "components.inbox.screen.invite_with_kithena": {
     "text": "Invite with Kithena",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: text inside <Button>."
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the action of <AssistantOffer>."
   },
   "components.inbox.screen.it_opens_here_to_act_on": {
     "text": "It opens here, and what it asks of you is done here too.",

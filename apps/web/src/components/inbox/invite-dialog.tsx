@@ -2,6 +2,7 @@
 
 import {
   Alert,
+  AssistantActivity,
   AssistantLabel,
   Avatar,
   Badge,
@@ -23,7 +24,6 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-  Spinner,
   Table,
   TableBody,
   TableCell,
@@ -211,6 +211,12 @@ export function InviteDialog({
   const laterCount = going.length - nowCount;
   const left = rows.length - going.length;
 
+  // What Kithena is doing while the plan is on its way: said at the dialog's foot.
+  const working =
+    plan === null
+      ? t('components.inbox.invite-dialog.reading_who_is_waiting', 'Reading who is waiting')
+      : t('components.inbox.invite-dialog.planning_the_invitations', 'Planning the invitations');
+
   const SEND_LABEL = {
     now: t('components.inbox.invite-dialog.send_now', 'Now'),
     on: t('components.inbox.invite-dialog.send_on_a_day', 'On a day'),
@@ -293,15 +299,9 @@ export function InviteDialog({
             </Alert>
           )}
           {plan === null ? (
+            // Room for the plan; Kithena says it is reading at the dialog's foot.
             planning ? (
-              <div className="grid min-h-32 place-items-center">
-                <Spinner
-                  label={t(
-                    'components.inbox.invite-dialog.reading_who_is_waiting',
-                    'Reading who is waiting',
-                  )}
-                />
-              </div>
+              <div className="min-h-32" />
             ) : null
           ) : rows.length === 0 ? (
             <Alert
@@ -429,15 +429,21 @@ export function InviteDialog({
             </>
           )}
         </DialogBody>
-        <DialogFooter>
+        {/* Kithena at work on the plan: its wave along the dialog's foot, the words in the footer. */}
+        {planning ? <AssistantActivity contained label={working} /> : null}
+        <DialogFooter className="relative z-10 items-center">
           <span className="me-auto text-sm text-fg-muted">
-            {plan === null
-              ? null
-              : t(
-                  'components.inbox.invite-dialog.summary',
-                  '{{now}} now · {{later}} scheduled · {{left}} not sent',
-                  { now: String(nowCount), later: String(laterCount), left: String(left) },
-                )}
+            {planning ? (
+              <AssistantLabel aria-hidden className="text-sm">
+                {working}
+              </AssistantLabel>
+            ) : plan === null ? null : (
+              t(
+                'components.inbox.invite-dialog.summary',
+                '{{now}} now · {{later}} scheduled · {{left}} not sent',
+                { now: String(nowCount), later: String(laterCount), left: String(left) },
+              )
+            )}
           </span>
           <Button onClick={onClose}>{t('components.inbox.invite-dialog.cancel', 'Cancel')}</Button>
           <Button
