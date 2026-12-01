@@ -8,6 +8,7 @@ import {
   FieldLabel,
   RadioGroup,
   RadioGroupItem,
+  Spinner,
   DatePicker,
   TimePicker,
 } from '@reach/ui';
@@ -207,12 +208,15 @@ export function SendOnDialog({
 
 /** G4, M:F3: hand approvals over while away (Time Off's cover). */
 export function HandOverDialog({
+  loading = false,
   candidates,
   current,
   onSave,
   onStop,
   onClose,
 }: {
+  /** Who can cover is still on its way: the dates can be picked meanwhile. */
+  readonly loading?: boolean;
   readonly candidates: readonly Candidate[];
   readonly current: {
     readonly delegateName: string;
@@ -297,17 +301,27 @@ export function HandOverDialog({
           </FieldControl>
         </Field>
       </div>
-      <RadioGroup
-        aria-label={tr('components.inbox.dated-dialogs.hand_to', 'Hand to')}
-        value={delegateId}
-        onValueChange={setDelegateId}
-      >
-        {candidates.map((c) => (
-          <RadioGroupItem key={c.personId} value={c.personId}>
-            {c.displayName}
-          </RadioGroupItem>
-        ))}
-      </RadioGroup>
+      {loading ? (
+        <Spinner
+          size="sm"
+          label={tr(
+            'components.inbox.dated-dialogs.reading_who_can_cover',
+            'Reading who can cover',
+          )}
+        />
+      ) : (
+        <RadioGroup
+          aria-label={tr('components.inbox.dated-dialogs.hand_to', 'Hand to')}
+          value={delegateId}
+          onValueChange={setDelegateId}
+        >
+          {candidates.map((c) => (
+            <RadioGroupItem key={c.personId} value={c.personId}>
+              {c.displayName}
+            </RadioGroupItem>
+          ))}
+        </RadioGroup>
+      )}
       <p className="text-sm text-fg-subtle">
         {tr(
           'components.inbox.dated-dialogs.time_off_approvals_are_handed_over',

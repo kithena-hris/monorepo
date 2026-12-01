@@ -1287,6 +1287,10 @@
     "text": "It is sent on the morning of the day you pick. Until then it can still be sent sooner from their record.",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, SendOnDialog: the description of <Frame>."
   },
+  "components.inbox.dated-dialogs.reading_who_can_cover": {
+    "text": "Reading who can cover",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, HandOverDialog: the label of <Spinner>."
+  },
   "components.inbox.dated-dialogs.remind_me": {
     "text": "Remind me",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, SnoozeDialog: the title of <Frame>."
@@ -3394,6 +3398,10 @@
   "components.inbox.screen.could_not_invite": {
     "text": "Not done for {{names}}. Open their task to see why.",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: a \"description\" value. Filled in: {{names}}."
+  },
+  "components.inbox.screen.could_not_read_who_can_cover": {
+    "text": "Could not read who can take your approvals. Try again in a moment.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/screen.tsx, Screen: the onClick of <Button>."
   },
   "components.inbox.screen.count_need_you_one": {
     "text": "{{count}} needs you",

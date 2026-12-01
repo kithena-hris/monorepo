@@ -18129,7 +18129,9 @@
     "shell:components.inbox.screen.heading_general": "c910d474dcd7",
     "shell:components.inbox.screen.hires_waiting_one": "461b1ea85f18",
     "shell:components.inbox.screen.hires_waiting_many": "0a6d486f0f9b",
-    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b"
+    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b",
+    "shell:components.inbox.dated-dialogs.reading_who_can_cover": "a59395eb61e9",
+    "shell:components.inbox.screen.could_not_read_who_can_cover": "c75d2a562f4d"
   },
   "de": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -35862,7 +35864,9 @@
     "shell:components.inbox.invite-dialog.planning_the_invitations": "5b7b7f0a74f2",
     "shell:components.inbox.screen.heading_general": "c910d474dcd7",
     "shell:components.inbox.screen.hires_waiting_one": "461b1ea85f18",
-    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b"
+    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b",
+    "shell:components.inbox.dated-dialogs.reading_who_can_cover": "a59395eb61e9",
+    "shell:components.inbox.screen.could_not_read_who_can_cover": "c75d2a562f4d"
   },
   "en-GB": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -53595,7 +53599,9 @@
     "shell:components.inbox.invite-dialog.planning_the_invitations": "5b7b7f0a74f2",
     "shell:components.inbox.screen.heading_general": "c910d474dcd7",
     "shell:components.inbox.screen.hires_waiting_one": "461b1ea85f18",
-    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b"
+    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b",
+    "shell:components.inbox.dated-dialogs.reading_who_can_cover": "a59395eb61e9",
+    "shell:components.inbox.screen.could_not_read_who_can_cover": "c75d2a562f4d"
   },
   "en-US": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -71328,7 +71334,9 @@
     "shell:components.inbox.invite-dialog.planning_the_invitations": "5b7b7f0a74f2",
     "shell:components.inbox.screen.heading_general": "c910d474dcd7",
     "shell:components.inbox.screen.hires_waiting_one": "461b1ea85f18",
-    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b"
+    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b",
+    "shell:components.inbox.dated-dialogs.reading_who_can_cover": "a59395eb61e9",
+    "shell:components.inbox.screen.could_not_read_who_can_cover": "c75d2a562f4d"
   },
   "es": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -89460,7 +89468,9 @@
     "shell:components.inbox.screen.heading_general": "c910d474dcd7",
     "shell:components.inbox.screen.hires_waiting_one": "461b1ea85f18",
     "shell:components.inbox.screen.hires_waiting_many": "0a6d486f0f9b",
-    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b"
+    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b",
+    "shell:components.inbox.dated-dialogs.reading_who_can_cover": "a59395eb61e9",
+    "shell:components.inbox.screen.could_not_read_who_can_cover": "c75d2a562f4d"
   },
   "fr": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -107592,7 +107602,9 @@
     "shell:components.inbox.screen.heading_general": "c910d474dcd7",
     "shell:components.inbox.screen.hires_waiting_one": "461b1ea85f18",
     "shell:components.inbox.screen.hires_waiting_many": "0a6d486f0f9b",
-    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b"
+    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b",
+    "shell:components.inbox.dated-dialogs.reading_who_can_cover": "a59395eb61e9",
+    "shell:components.inbox.screen.could_not_read_who_can_cover": "c75d2a562f4d"
   },
   "hi": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -125325,7 +125337,9 @@
     "shell:components.inbox.invite-dialog.planning_the_invitations": "5b7b7f0a74f2",
     "shell:components.inbox.screen.heading_general": "c910d474dcd7",
     "shell:components.inbox.screen.hires_waiting_one": "461b1ea85f18",
-    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b"
+    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b",
+    "shell:components.inbox.dated-dialogs.reading_who_can_cover": "a59395eb61e9",
+    "shell:components.inbox.screen.could_not_read_who_can_cover": "c75d2a562f4d"
   },
   "it": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -143457,7 +143471,9 @@
     "shell:components.inbox.screen.heading_general": "c910d474dcd7",
     "shell:components.inbox.screen.hires_waiting_one": "461b1ea85f18",
     "shell:components.inbox.screen.hires_waiting_many": "0a6d486f0f9b",
-    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b"
+    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b",
+    "shell:components.inbox.dated-dialogs.reading_who_can_cover": "a59395eb61e9",
+    "shell:components.inbox.screen.could_not_read_who_can_cover": "c75d2a562f4d"
   },
   "nl": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -161190,7 +161206,9 @@
     "shell:components.inbox.invite-dialog.planning_the_invitations": "5b7b7f0a74f2",
     "shell:components.inbox.screen.heading_general": "c910d474dcd7",
     "shell:components.inbox.screen.hires_waiting_one": "461b1ea85f18",
-    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b"
+    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b",
+    "shell:components.inbox.dated-dialogs.reading_who_can_cover": "a59395eb61e9",
+    "shell:components.inbox.screen.could_not_read_who_can_cover": "c75d2a562f4d"
   },
   "pl": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -179721,7 +179739,9 @@
     "shell:components.inbox.screen.hires_waiting_one": "461b1ea85f18",
     "shell:components.inbox.screen.hires_waiting_few": "0a6d486f0f9b",
     "shell:components.inbox.screen.hires_waiting_many": "0a6d486f0f9b",
-    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b"
+    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b",
+    "shell:components.inbox.dated-dialogs.reading_who_can_cover": "a59395eb61e9",
+    "shell:components.inbox.screen.could_not_read_who_can_cover": "c75d2a562f4d"
   },
   "pt": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -197853,7 +197873,9 @@
     "shell:components.inbox.screen.heading_general": "c910d474dcd7",
     "shell:components.inbox.screen.hires_waiting_one": "461b1ea85f18",
     "shell:components.inbox.screen.hires_waiting_many": "0a6d486f0f9b",
-    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b"
+    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b",
+    "shell:components.inbox.dated-dialogs.reading_who_can_cover": "a59395eb61e9",
+    "shell:components.inbox.screen.could_not_read_who_can_cover": "c75d2a562f4d"
   },
   "ru": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -216384,7 +216406,9 @@
     "shell:components.inbox.screen.hires_waiting_one": "461b1ea85f18",
     "shell:components.inbox.screen.hires_waiting_few": "0a6d486f0f9b",
     "shell:components.inbox.screen.hires_waiting_many": "0a6d486f0f9b",
-    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b"
+    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b",
+    "shell:components.inbox.dated-dialogs.reading_who_can_cover": "a59395eb61e9",
+    "shell:components.inbox.screen.could_not_read_who_can_cover": "c75d2a562f4d"
   },
   "ta": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -234117,6 +234141,8 @@
     "shell:components.inbox.invite-dialog.planning_the_invitations": "5b7b7f0a74f2",
     "shell:components.inbox.screen.heading_general": "c910d474dcd7",
     "shell:components.inbox.screen.hires_waiting_one": "461b1ea85f18",
-    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b"
+    "shell:components.inbox.screen.hires_waiting_other": "0a6d486f0f9b",
+    "shell:components.inbox.dated-dialogs.reading_who_can_cover": "a59395eb61e9",
+    "shell:components.inbox.screen.could_not_read_who_can_cover": "c75d2a562f4d"
   }
 }

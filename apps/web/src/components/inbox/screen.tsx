@@ -88,7 +88,6 @@ import { forgetGaps, prefetchGaps } from './gaps-cache';
 import { forgetTaskScreens, prefetchTaskScreen } from './task-screen-cache';
 import { opensScreen } from '../../lib/inbox/opens-screen';
 import type { InboxDetail as InboxDetailOf } from './detail';
-import type { Candidate } from './dialogs';
 import type { FilterChoices } from './filters';
 import type { Invite } from './invite-dialog';
 import { InboxRow } from './rows';
@@ -251,6 +250,9 @@ const query = (params: Record<string, string | null>): string => {
   return search === '' ? '' : `?${search}`;
 };
 
+/** Whom approvals can be handed to, and who has them now (G4). */
+type Cover = NonNullable<Awaited<ReturnType<typeof delegation>>>;
+
 /** Kithena working on something for the Inbox, or stopping (null): said at the window's foot. */
 const tellWorking = (what: string | null, why?: string): void => {
   const detail: WorkingDetail = { id: 'inbox', what, why };
@@ -305,12 +307,8 @@ function Screen({
   const [folded, setFolded] = useState<Readonly<Record<string, boolean>>>({});
   const [dialog, setDialog] = useState<
     | { readonly kind: 'bulk'; readonly decision: 'approve' | 'decline' }
-    | {
-        readonly kind: 'handover';
-        readonly approverId: string;
-        readonly candidates: readonly Candidate[];
-        readonly current: { delegateName: string; from: string; to: string } | null;
-      }
+    /** Open at the press; who can cover arrives into it (null until then). */
+    | { readonly kind: 'handover'; readonly cover: Cover | null }
     | { readonly kind: 'filters' }
     /** The hires to plan for; null for every hire waiting. */
     | { readonly kind: 'invite'; readonly personIds: readonly string[] | null }
@@ -404,11 +402,25 @@ function Screen({
   // Before the pane reads again (its effects run before this list's): a read
   // that is new forgets what was kept from the last.
   const keptFor = useRef(read);
+  // Who can cover, asked once a read and kept: ahead of the press, so Hand
+  // over opens with it. Not answered, it is asked again at the next press.
+  const cover = useRef<{ readonly asked: Promise<Cover | null>; had: Cover | null } | null>(null);
   if (keptFor.current !== read) {
     keptFor.current = read;
     forgetTaskScreens();
     forgetGaps();
+    cover.current = null;
   }
+  const readCover = (): { readonly asked: Promise<Cover | null>; had: Cover | null } => {
+    if (cover.current !== null) return cover.current;
+    const kept = { asked: delegation().catch(() => null), had: null as Cover | null };
+    cover.current = kept;
+    void kept.asked.then((answer) => {
+      kept.had = answer;
+      if (answer === null && cover.current === kept) cover.current = null;
+    });
+    return kept;
+  };
   useEffect(() => {
     // The first page of what is on show: a folded pile is read when it is opened.
     const tasks = visible
@@ -422,6 +434,11 @@ function Screen({
     // one answer if a long list is still slow to come in.
     const run = async (): Promise<void> => {
       void detail();
+      // First, so a press on Hand over does not wait behind the tasks' reads.
+      if (approves) {
+        void import('./dated-dialogs');
+        await readCover().asked;
+      }
       for (const id of tasks) {
         if (!live) return;
         await ahead(id).catch(() => undefined);
@@ -1211,9 +1228,27 @@ function Screen({
               <Button
                 startIcon={<icons.transfer aria-hidden />}
                 onClick={() => {
-                  start(async () => {
-                    const d = await delegation();
-                    if (d !== null) setDialog({ kind: 'handover', ...d });
+                  // Open at the press; who can cover is usually here already.
+                  const kept = readCover();
+                  setDialog({ kind: 'handover', cover: kept.had });
+                  if (kept.had !== null) return;
+                  void kept.asked.then((answer) => {
+                    setDialog((was) =>
+                      was?.kind !== 'handover'
+                        ? was
+                        : answer === null
+                          ? null
+                          : { kind: 'handover', cover: answer },
+                    );
+                    if (answer === null) {
+                      toast({
+                        title: t(
+                          'components.inbox.screen.could_not_read_who_can_cover',
+                          'Could not read who can take your approvals. Try again in a moment.',
+                        ),
+                        tone: 'warning',
+                      });
+                    }
                   });
                 }}
               >
@@ -1339,20 +1374,23 @@ function Screen({
       {dialog?.kind === 'handover' ? (
         <Suspense fallback={null}>
           <HandOverDialog
-            candidates={dialog.candidates}
-            current={dialog.current}
+            loading={dialog.cover === null}
+            candidates={dialog.cover?.candidates ?? []}
+            current={dialog.cover?.current ?? null}
             onClose={() => {
               setDialog(null);
             }}
             onStop={() => {
-              const approverId = dialog.approverId;
+              if (dialog.cover === null) return;
+              const approverId = dialog.cover.approverId;
               setDialog(null);
               start(async () => {
                 await handOver(approverId, null);
               });
             }}
             onSave={(input) => {
-              const approverId = dialog.approverId;
+              if (dialog.cover === null) return;
+              const approverId = dialog.cover.approverId;
               setDialog(null);
               start(async () => {
                 await handOver(approverId, input);

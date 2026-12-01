@@ -109,7 +109,7 @@ const ITEMS = shape(
   NOW,
 );
 
-const draw = (): void => {
+const draw = (approves = false): void => {
   render(
     <InboxScreen
       read={{
@@ -127,7 +127,7 @@ const draw = (): void => {
       sort={null}
       group={null}
       q={null}
-      approves={false}
+      approves={approves}
     />,
   );
 };
@@ -210,6 +210,31 @@ describe('The Inbox', () => {
     expect(said[0]).toMatchObject({ id: 'inbox', what: 'Sending invitations: 0 of 11' });
     expect(said.map((s) => s.what)).toContain('Sending invitations: 10 of 11');
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('opens Hand over at the press, and who can cover arrives into it', async () => {
+    let answer: (cover: unknown) => void = () => undefined;
+    actions.delegation.mockReturnValue(
+      new Promise((resolve) => {
+        answer = resolve;
+      }),
+    );
+    draw(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Hand over' }));
+    // Time Off has not answered: the dialog is up all the same, its dates ready.
+    const dialog = await screen.findByRole('dialog', { name: 'Hand over while you’re away' });
+    expect(within(dialog).queryByRole('radio')).toBeNull();
+    await act(async () => {
+      answer({
+        approverId: 'me',
+        candidates: [{ personId: 'cleo', displayName: 'Cleo Park' }],
+        current: null,
+      });
+      await Promise.resolve();
+    });
+    expect(within(dialog).getByRole('radio', { name: 'Cleo Park' })).toBeTruthy();
+    // Asked once: the press and the read ahead share one answer.
+    expect(actions.delegation).toHaveBeenCalledTimes(1);
   });
 
   it('offers the pile at the window’s foot until it is put away, and again when it grows', () => {
