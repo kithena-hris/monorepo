@@ -3,16 +3,14 @@
 import {
   Alert,
   Button,
+  Combobox,
   Field,
   FieldControl,
   FieldLabel,
-  RadioGroup,
-  RadioGroupItem,
-  Spinner,
   DatePicker,
   TimePicker,
 } from '@reach/ui';
-import { useState, type JSX } from 'react';
+import { useMemo, useState, type JSX } from 'react';
 
 import { Frame, type Candidate } from './dialogs';
 import type { Shown } from '../../lib/inbox/model';
@@ -206,6 +204,9 @@ export function SendOnDialog({
   );
 }
 
+/** Names listed under the search at once: a company's worth is narrowed by words, not scrolled. */
+const NAMES_SHOWN = 50;
+
 /** G4, M:F3: hand approvals over while away (Time Off's cover). */
 export function HandOverDialog({
   loading = false,
@@ -230,6 +231,23 @@ export function HandOverDialog({
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [delegateId, setDelegateId] = useState('');
+  const [query, setQuery] = useState('');
+  // Anyone in the company can cover: thousands of names. The list is what the
+  // words narrow it to, a page of it at most, and whoever is picked stays in it.
+  const names = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    const hits: Candidate[] = [];
+    for (const c of candidates) {
+      if (needle !== '' && !c.displayName.toLowerCase().includes(needle)) continue;
+      hits.push(c);
+      if (hits.length === NAMES_SHOWN) break;
+    }
+    const picked = candidates.find((c) => c.personId === delegateId);
+    return (picked === undefined || hits.includes(picked) ? hits : [picked, ...hits]).map((c) => ({
+      value: c.personId,
+      label: c.displayName,
+    }));
+  }, [candidates, query, delegateId]);
   const ready = from !== '' && to !== '' && to >= from && delegateId !== '';
   return (
     <Frame
@@ -301,27 +319,27 @@ export function HandOverDialog({
           </FieldControl>
         </Field>
       </div>
-      {loading ? (
-        <Spinner
-          size="sm"
-          label={tr(
-            'components.inbox.dated-dialogs.reading_who_can_cover',
-            'Reading who can cover',
-          )}
-        />
-      ) : (
-        <RadioGroup
-          aria-label={tr('components.inbox.dated-dialogs.hand_to', 'Hand to')}
-          value={delegateId}
-          onValueChange={setDelegateId}
-        >
-          {candidates.map((c) => (
-            <RadioGroupItem key={c.personId} value={c.personId}>
-              {c.displayName}
-            </RadioGroupItem>
-          ))}
-        </RadioGroup>
-      )}
+      <Field required>
+        <FieldLabel>{tr('components.inbox.dated-dialogs.hand_to', 'Hand to')}</FieldLabel>
+        <FieldControl>
+          <Combobox
+            label={tr('components.inbox.dated-dialogs.hand_to', 'Hand to')}
+            options={names}
+            value={delegateId === '' ? null : delegateId}
+            onChange={(v) => {
+              setDelegateId(typeof v === 'string' ? v : '');
+            }}
+            onSearchChange={setQuery}
+            placeholder={tr('components.inbox.dated-dialogs.choose_a_person', 'Choose a person')}
+            searchPlaceholder={tr(
+              'components.inbox.dated-dialogs.search_by_name',
+              'Search by name',
+            )}
+            disabled={loading}
+            loading={loading}
+          />
+        </FieldControl>
+      </Field>
       <p className="text-sm text-fg-subtle">
         {tr(
           'components.inbox.dated-dialogs.time_off_approvals_are_handed_over',

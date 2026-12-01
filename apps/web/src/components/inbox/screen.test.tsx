@@ -223,16 +223,33 @@ describe('The Inbox', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Hand over' }));
     // Time Off has not answered: the dialog is up all the same, its dates ready.
     const dialog = await screen.findByRole('dialog', { name: 'Hand over while you’re away' });
-    expect(within(dialog).queryByRole('radio')).toBeNull();
+    const who = within(dialog).getByRole('button', { name: /^Hand to/ });
+    expect(who).toHaveProperty('disabled', true);
     await act(async () => {
       answer({
         approverId: 'me',
-        candidates: [{ personId: 'cleo', displayName: 'Cleo Park' }],
+        // A company's worth of names, the one wanted last.
+        candidates: [
+          ...Array.from({ length: 5000 }, (_, n) => ({
+            personId: `p${String(n)}`,
+            displayName: `Person ${String(n)}`,
+          })),
+          { personId: 'cleo', displayName: 'Cleo Park' },
+        ],
         current: null,
       });
       await Promise.resolve();
     });
-    expect(within(dialog).getByRole('radio', { name: 'Cleo Park' })).toBeTruthy();
+    // Who can cover is searched by name, not listed whole.
+    expect(who).toHaveProperty('disabled', false);
+    fireEvent.click(who);
+    await screen.findByRole('option', { name: 'Person 0' });
+    expect(screen.getAllByRole('option')).toHaveLength(50);
+    fireEvent.change(screen.getByRole('combobox', { name: 'Hand to search' }), {
+      target: { value: 'cleo' },
+    });
+    expect(await screen.findByRole('option', { name: 'Cleo Park' })).toBeTruthy();
+    expect(screen.getAllByRole('option')).toHaveLength(1);
     // Asked once: the press and the read ahead share one answer.
     expect(actions.delegation).toHaveBeenCalledTimes(1);
   });

@@ -1247,6 +1247,10 @@
     "text": "Change the due date",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, DueDialog: the title of <Frame>."
   },
+  "components.inbox.dated-dialogs.choose_a_person": {
+    "text": "Choose a person",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, HandOverDialog: the placeholder of <Combobox>."
+  },
   "components.inbox.dated-dialogs.due": {
     "text": "Due",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, DueDialog: text inside <FieldLabel>."
@@ -1269,7 +1273,7 @@
   },
   "components.inbox.dated-dialogs.hand_to": {
     "text": "Hand to",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, HandOverDialog: the aria-label of <RadioGroup>."
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, HandOverDialog: text inside <FieldLabel>."
   },
   "components.inbox.dated-dialogs.has_them_from_to": {
     "text": "{{delegateName}} has them from {{from}} to {{to}}.",
@@ -1287,10 +1291,6 @@
     "text": "It is sent on the morning of the day you pick. Until then it can still be sent sooner from their record.",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, SendOnDialog: the description of <Frame>."
   },
-  "components.inbox.dated-dialogs.reading_who_can_cover": {
-    "text": "Reading who can cover",
-    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, HandOverDialog: the label of <Spinner>."
-  },
   "components.inbox.dated-dialogs.remind_me": {
     "text": "Remind me",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, SnoozeDialog: the title of <Frame>."
@@ -1306,6 +1306,10 @@
   "components.inbox.dated-dialogs.schedule_the_invitation": {
     "text": "Schedule the invitation",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, SendOnDialog: the title of <Frame>."
+  },
+  "components.inbox.dated-dialogs.search_by_name": {
+    "text": "Search by name",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/inbox/dated-dialogs.tsx, HandOverDialog: the searchPlaceholder of <Combobox>."
   },
   "components.inbox.dated-dialogs.send_on": {
     "text": "Send on",
