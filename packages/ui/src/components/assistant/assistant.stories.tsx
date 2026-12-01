@@ -23,6 +23,7 @@ import {
   AssistantLauncher,
   AssistantMark,
   AssistantMessage,
+  AssistantOffer,
   AssistantPanel,
   AssistantSource,
   AssistantSources,
@@ -203,6 +204,43 @@ export const Activity: Story = {
         label="Reading your 4 documents"
         detail="Your record is missing National ID and Date of birth"
       />
+    </div>
+  ),
+};
+
+/**
+ * `AssistantActivity contained`: a box working out its own content (a dialog
+ * planning what it will propose) runs the waves along its own foot, and says
+ * the words itself, where its layout has room.
+ */
+export const ActivityContained: Story = {
+  render: () => (
+    <div className="relative flex h-56 w-120 max-w-full flex-col rounded-[1.5rem] bg-surface-raised shadow-xl">
+      <p className="flex-1 p-6 text-sm text-fg-muted">What is being worked out lands here.</p>
+      <AssistantActivity contained label="Planning the invitations" />
+      <p className="relative z-10 px-6 pb-6 text-sm font-medium text-fg">
+        Planning the invitations
+      </p>
+    </div>
+  ),
+};
+
+/**
+ * `AssistantOffer`: something the assistant can do for this page, afloat at
+ * the foot of the window. One line, one button in the assistant's light, and
+ * a cross that puts it away.
+ */
+export const Offer: Story = {
+  render: () => (
+    <div className="flex h-80 w-full min-w-80 items-center justify-center">
+      <p className="text-sm text-fg-muted">The page stays as it is, and usable.</p>
+      <AssistantOffer
+        action="Invite with the assistant"
+        onAction={() => undefined}
+        onDismiss={() => undefined}
+      >
+        61 new hires are waiting for their invitation
+      </AssistantOffer>
     </div>
   ),
 };

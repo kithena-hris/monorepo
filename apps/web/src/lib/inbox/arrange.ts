@@ -72,10 +72,14 @@ export const sortOf = (text: string | null | undefined): Sort =>
 export const groupingOf = (text: string | null | undefined, view: View): Grouping =>
   GROUPS.find((g) => g === text) ?? (view === 'todo' || view === 'requests' ? 'type' : 'received');
 
+/** The area of its module the work is in, where it has one of its own. */
+export const areaOf = (i: Pick<Shown, 'area' | 'module'>): string | null =>
+  i.area === null || i.area === moduleName(i.module) ? null : i.area;
+
 /** Where the work lives, as its row says it: the module, and its area where it has one. */
 export const typeOf = (i: Pick<Shown, 'area' | 'module'>): string => {
-  const module = moduleName(i.module);
-  return i.area === null || i.area === module ? module : `${module} › ${i.area}`;
+  const area = areaOf(i);
+  return area === null ? moduleName(i.module) : `${moduleName(i.module)} › ${area}`;
 };
 
 const lower = (s: string): string => s.trim().toLowerCase();
@@ -172,6 +176,12 @@ export interface Arranged {
    * `today`, `yesterday`, `earlier`). Null when nothing is grouped.
    */
   readonly key: string | null;
+  /**
+   * The module the group sits under, when the grouping is by area: a module's
+   * areas follow each other, so the page names the module once, over them.
+   * Null for any other grouping.
+   */
+  readonly section: string | null;
   readonly items: readonly Shown[];
 }
 
@@ -219,8 +229,9 @@ function headingOf(i: Shown, grouping: Grouping, today: string, zone: string): s
  * The list as asked for: what the view, the conditions and the words kept, in
  * order, under its headings. A grouping with headings of its own keeps their
  * order (overdue before this week); any other follows the order of the items,
- * so the group holding the most pressing item comes first. Nobody, or nothing,
- * to group by goes last.
+ * so the group holding the most pressing item comes first, and by area a
+ * module's groups stay together under it. Nobody, or nothing, to group by
+ * goes last.
  */
 export function arrange(
   items: readonly Shown[],
@@ -253,7 +264,9 @@ export function arrange(
         ),
     )
     .toSorted((a, b) => ORDER[ask.sort](a, b) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  if (ask.grouping === 'none') return kept.length === 0 ? [] : [{ key: null, items: kept }];
+  if (ask.grouping === 'none') {
+    return kept.length === 0 ? [] : [{ key: null, section: null, items: kept }];
+  }
   const today = dayIn(now, zone);
   const groups = new Map<string, Shown[]>();
   for (const i of kept) {
@@ -265,7 +278,18 @@ export function arrange(
     fixed === undefined
       ? [...groups.keys()].filter((k) => k !== '').concat(groups.has('') ? [''] : [])
       : fixed.filter((k) => groups.has(k));
-  return keys.map((key) => ({ key, items: groups.get(key) ?? [] }));
+  const arranged = keys.map((key) => {
+    const among = groups.get(key) ?? [];
+    return {
+      key,
+      section: ask.grouping === 'type' ? (among[0]?.module ?? null) : null,
+      items: among,
+    };
+  });
+  if (ask.grouping !== 'type') return arranged;
+  // A module's areas together, the module holding the most pressing item first.
+  const modules = [...new Set(arranged.map((g) => g.section))];
+  return modules.flatMap((module) => arranged.filter((g) => g.section === module));
 }
 
 /** The hires waiting for their invitation among some items: who a pile of them is. */
