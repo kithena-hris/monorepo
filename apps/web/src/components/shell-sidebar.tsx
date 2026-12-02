@@ -1,7 +1,6 @@
 'use client';
 
 import { Nav, NavGroup, NavItem, NavList, Separator, icons } from '@reach/ui';
-import type { Route } from 'next';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, type JSX, type ReactNode } from 'react';
 
@@ -247,7 +246,7 @@ function SectionList({
       {...(s.badge === undefined ? {} : { badge: s.badge })}
     >
       <Link
-        href={s.path as Route}
+        href={s.path}
         onClick={() => {
           presses.press(s.path);
         }}
