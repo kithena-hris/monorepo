@@ -148,8 +148,10 @@ export function CalendarHeatmap({
           <span />
           {months.map((month, week) => (
             // Allowed to overflow into the next columns: a month name is wider
-            // than one week.
-            <span key={week} className="pb-1 whitespace-nowrap">
+            // than one week. No width of its own, or twelve names would widen
+            // twelve columns, the grid would outgrow its box, and a year that
+            // fits would open scrolled to today with January out of sight.
+            <span key={week} className="w-0 pb-1 whitespace-nowrap">
               {month}
             </span>
           ))}
