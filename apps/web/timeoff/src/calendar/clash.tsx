@@ -60,6 +60,8 @@ export function ClashCard({
   };
   return (
     <AssistantCard
+      // Its own width decides: the ways side by side under a desk's timeline, one column on a phone.
+      className="@container/clash"
       title={t('calendar.clash.is_below_the_team_minimum', '{{date}} is below the team minimum', {
         date: shortDate(worst.date),
       })}
@@ -77,7 +79,7 @@ export function ClashCard({
           setChoice(value);
           setSaid(null);
         }}
-        className="flex flex-col gap-2"
+        className="grid gap-2 @min-[52rem]/clash:grid-cols-2"
       >
         {options.map((option, index) => (
           <RadioCard

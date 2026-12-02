@@ -2,6 +2,8 @@ import {
   Avatar,
   Badge,
   Button,
+  Card,
+  EmptyState,
   List,
   ListItem,
   PageSection,
@@ -297,9 +299,16 @@ function Ready({
             ))}
           </SegmentedControl>
           {rows.length === 0 ? (
-            <p className="text-sm text-fg-muted">
-              {t('attendance.team-now.nobody_reports_to_you', 'Nobody reports to you.')}
-            </p>
+            <Card>
+              <EmptyState
+                icon={<icons.team aria-hidden />}
+                title={t('attendance.team-now.nobody_reports_to_you', 'Nobody reports to you.')}
+                description={t(
+                  'attendance.team-now.empty_description',
+                  'The people who report to you show here as they clock in. Your own hours are under Timesheet.',
+                )}
+              />
+            </Card>
           ) : (
             <List aria-label={t('attendance.team-now.your_team', 'Your team')}>
               {shown.map((r) => (

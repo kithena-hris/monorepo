@@ -109,6 +109,14 @@ export interface Frame {
   }[];
 }
 
+/**
+ * How wide a page of rows to read is: the widget grid's own width, so a list
+ * lines up with the dashboards and no eye crosses the whole window from a
+ * name to its button. A calendar, a timeline and a list beside its detail
+ * keep the page's width.
+ */
+export const READ = 'w-full max-w-[71rem]';
+
 /** The section and its line, for every screen's `Header`. */
 const SectionContext = createContext<{
   readonly section: string | null;

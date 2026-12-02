@@ -556,10 +556,11 @@ function Panel({
                 displayName: preview.approver.displayName,
               })}
         </DialogDescription>
+        {/* Under a finger the first step offers it; at a desk it is at the panel's foot. */}
         <Button
           variant="ghost"
           size="sm"
-          className={`self-start ${shown('type') ?? ''}`}
+          className={`hidden self-start touch:inline-flex ${shown('type') ?? ''}`}
           startIcon={<icons.assistant aria-hidden />}
           asChild
         >
@@ -648,6 +649,17 @@ function Panel({
         // Filling a modal, the footer is that modal's: ruled off as its other footers are.
         className={`${roomy ? 'border-t border-border bg-surface' : ''} ${step === 'type' ? 'touch:hidden' : ''}`}
       >
+        {/* At a desk: say it in words instead, at the foot's start; then leave, or send. */}
+        <Button
+          variant="ghost"
+          className="me-auto touch:hidden"
+          startIcon={<icons.assistant aria-hidden />}
+          asChild
+        >
+          <a href="/time-off/request/describe">
+            {tr('request.request.describe_it_instead', 'Describe it instead')}
+          </a>
+        </Button>
         {/* At a desk: leave, or send. */}
         {/* Filling a modal, that modal's own close is the way out. */}
         <Button className={roomy ? 'hidden' : 'touch:hidden'} onClick={() => onNavigate?.(CLOSE)}>

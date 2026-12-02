@@ -249,8 +249,6 @@ export function Decision({
         />
       </div>
 
-      <WhatToKnow data={data} />
-
       {data.team === null ? null : (
         <>
           <TeamTimeline
@@ -290,29 +288,32 @@ export function Decision({
         </>
       )}
 
-      {swap === undefined || swap.swapped === null || !data.canDecide ? null : (
-        <Alert
-          tone="info"
-          title={t('approvals.decision.suggest_swap', 'Suggest: swap {{swapWords}}', {
-            swapWords: swapWords(swap.swapped),
-          })}
-        >
-          {t('approvals.decision.can_accept_in_one_tap', '{{firstName}} can accept in one tap.', {
-            firstName: firstName(member.displayName),
-          })}
-        </Alert>
-      )}
+      {/* What Kithena makes of it is the pane's last part, with the press that acts on it. */}
+      <WhatToKnow
+        data={data}
+        {...(swap === undefined || swap.swapped === null || !data.canDecide
+          ? {}
+          : { swap: { words: swapWords(swap.swapped), href: suggestHref } })}
+      />
     </div>
   );
 }
 
 /**
- * What to know (T17's card): the days the team falls short and who is off
- * then, the balance after, the last break, all from the domain's numbers,
- * and Time Off's closing line on why it might be fine (TOF-087), tagged AI
- * only when a model wrote it.
+ * What to know (T17's card), the pane's last part: the days the team falls
+ * short and who is off then, the balance after, the last break, all from the
+ * domain's numbers, Time Off's closing line on why it might be fine
+ * (TOF-087), tagged AI only when a model wrote it, and the swap worth
+ * suggesting with the press that starts it.
  */
-function WhatToKnow({ data }: { readonly data: DecisionData }): JSX.Element {
+function WhatToKnow({
+  data,
+  swap,
+}: {
+  readonly data: DecisionData;
+  /** The days worth swapping, and where suggesting them starts. */
+  readonly swap?: { readonly words: string; readonly href: string };
+}): JSX.Element {
   const who = firstName(data.member.displayName);
   const offOn = (date: string): string[] =>
     data.othersOff
@@ -411,6 +412,29 @@ function WhatToKnow({ data }: { readonly data: DecisionData }): JSX.Element {
         )}
       </IconList>
       <p className="text-sm text-fg-muted">{data.whatToKnow.text}</p>
+      {swap === undefined ? null : (
+        <div className="flex flex-wrap items-center gap-3 border-t border-border pt-3.5">
+          <p className="min-w-0 flex-1 text-sm">
+            <span className="font-semibold">
+              {t('approvals.decision.suggest_swap', 'Suggest: swap {{swapWords}}', {
+                swapWords: swap.words,
+              })}
+            </span>{' '}
+            <span className="text-fg-muted">
+              {t(
+                'approvals.decision.can_accept_in_one_tap',
+                '{{firstName}} can accept in one tap.',
+                {
+                  firstName: who,
+                },
+              )}
+            </span>
+          </p>
+          <Button size="sm" asChild startIcon={<icons.calendar aria-hidden />}>
+            <a href={swap.href}>{t('approvals.decision.suggest_the_swap', 'Suggest the swap')}</a>
+          </Button>
+        </div>
+      )}
     </AssistantCard>
   );
 }

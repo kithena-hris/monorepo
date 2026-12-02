@@ -377,7 +377,7 @@
   },
   "approvals.decision.can_accept_in_one_tap": {
     "text": "{{firstName}} can accept in one tap.",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, Decision: text inside <Alert>. Filled in: {{firstName}}."
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, WhatToKnow: text inside <span>. Filled in: {{firstName}}."
   },
   "approvals.decision.days_left_after_this_last_time_one": {
     "text": "{{count}} day left after this. Last time off {{span}}.",
@@ -453,7 +453,11 @@
   },
   "approvals.decision.suggest_swap": {
     "text": "Suggest: swap {{swapWords}}",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, Decision: the title of <Alert>. Filled in: {{swapWords}}."
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, WhatToKnow: text inside <span>. Filled in: {{swapWords}}."
+  },
+  "approvals.decision.suggest_the_swap": {
+    "text": "Suggest the swap",
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, WhatToKnow: text inside <a>."
   },
   "approvals.decision.takes_to_days": {
     "text": "Takes {{who}} to {{after}} days",
@@ -1243,6 +1247,10 @@
     "text": "Clocked out",
     "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, NOW: a \"done\" value."
   },
+  "attendance.team-now.empty_description": {
+    "text": "The people who report to you show here as they clock in. Your own hours are under Timesheet.",
+    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: the description of <EmptyState>."
+  },
   "attendance.team-now.everyone": {
     "text": "Everyone",
     "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: text inside <SegmentedControlItem>."
@@ -1285,7 +1293,7 @@
   },
   "attendance.team-now.nobody_reports_to_you": {
     "text": "Nobody reports to you.",
-    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: text inside <p>."
+    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: the title of <EmptyState>."
   },
   "attendance.team-now.not_in_yet": {
     "text": "Not in yet",
@@ -3655,6 +3663,10 @@
     "text": "{{spanLabel}}, back {{nextWorkingDay}}",
     "context": "Time Off: leave, absences, time tracking, policies. parental/cases.tsx, Ready: the description of <ListItem>. Filled in: {{spanLabel}}, {{nextWorkingDay}}."
   },
+  "parental.cases.empty_description": {
+    "text": "A plan shows here once somebody sends it, with what the law gives them and what needs your decision.",
+    "context": "Time Off: leave, absences, time tracking, policies. parental/cases.tsx, Ready: the description of <EmptyState>."
+  },
   "parental.cases.figure_cases": {
     "text": "cases",
     "context": "Time Off: leave, absences, time tracking, policies. parental/cases.tsx, Ready: the figures of <PageHeader>."
@@ -3669,7 +3681,7 @@
   },
   "parental.cases.nobody_has_sent_a_parental_leave": {
     "text": "Nobody has sent a parental leave plan yet.",
-    "context": "Time Off: leave, absences, time tracking, policies. parental/cases.tsx, Ready: text inside <p>."
+    "context": "Time Off: leave, absences, time tracking, policies. parental/cases.tsx, Ready: the title of <EmptyState>."
   },
   "parental.cases.parental_leave": {
     "text": "Parental leave",

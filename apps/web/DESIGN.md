@@ -101,7 +101,11 @@ The tenant app draws only from Reach (`packages/ui`): its tokens, components and
 - **One way through time** (`PeriodNav` in `period.tsx`): "Today ‹ › October 2026" at the start of the page's one toolbar row, on the calendar, Timesheet, Exceptions and Pay period alike. What filters the view (whose time off, which holidays, week or month) and what leaves it (a feed, an export) share that row, at its end.
 - **A count is a filter.** Today's In, On a break, Not in yet and Away are one switch with their counts that narrows the list (`?show=`), not four tiles beside it.
 - **A quiet month says so in a card**, with the month before one press away (Exceptions).
-- **The decision where the eye lands.** On a request waiting for you, Approve, Suggest other dates and Decline sit under the person at a desk and at the foot of a phone, and What to know comes before the team it summarises.
+- **The decision where the eye lands.** On a request waiting for you, Approve, Suggest other dates and Decline sit under the person at a desk and at the foot of a phone; then the balance, then the team around the dates. What to know is the pane's last part, with the swap worth suggesting and the button that starts it.
+- **A clash sits under the timeline**, never beside it: the month keeps the page's width, and the ways to solve it are two to a row in one card at the foot.
+- **Rows to read are one width** (`READ` in `frame.tsx`, the widget grid's): Approvals' lists, Overtime and corrections and Parental leave cases line up with the dashboards. A calendar, a timeline and a list beside its detail keep the page's width.
+- **A person leads a row about a person**: Upcoming and History open with the face, as Pending does.
+- **Describe it instead** is at the request panel's foot at a desk, beside Cancel and Send; under a finger the first step offers it.
 - **The request panel** puts the types beside the dates at a desk; under a finger it is a step at a time.
 - **Settings are one column**: the form in a padded card (`FormSections`), anything beside it stacked under it, one field per row.
 

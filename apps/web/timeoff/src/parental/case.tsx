@@ -369,21 +369,6 @@ function Ready({
           </Card>
         </PageSection>
         <div className="flex flex-col gap-5">
-          {plan.explanation === undefined ? null : (
-            <AssistantCard
-              level={2}
-              title={t('parental.case.why_this_plan', 'Why this plan')}
-              action={
-                plan.explanation.ai ? (
-                  <Badge tone="assistant" size="sm">
-                    {t('parental.case.ai', 'AI')}
-                  </Badge>
-                ) : undefined
-              }
-            >
-              <p className="text-sm text-fg-muted">{plan.explanation.text}</p>
-            </AssistantCard>
-          )}
           <PageSection
             title={t('parental.case.checked_against_the_rules', 'Checked against the rules')}
           >
@@ -503,6 +488,22 @@ function Ready({
                 dayDate: dayDate(plan.approvedAt),
               })}
             </p>
+          )}
+          {/* What Kithena makes of the plan is the column's last part. */}
+          {plan.explanation === undefined ? null : (
+            <AssistantCard
+              level={2}
+              title={t('parental.case.why_this_plan', 'Why this plan')}
+              action={
+                plan.explanation.ai ? (
+                  <Badge tone="assistant" size="sm">
+                    {t('parental.case.ai', 'AI')}
+                  </Badge>
+                ) : undefined
+              }
+            >
+              <p className="text-sm text-fg-muted">{plan.explanation.text}</p>
+            </AssistantCard>
           )}
         </div>
       </div>
