@@ -155,9 +155,39 @@
       "on": [
         "/time-off/overview",
         "/time-off/requests",
+        "/time-off/approvals/waiting",
+        "/time-off/approvals/coming-up",
+        "/time-off/approvals/decided",
         "/time-off/calendar/month",
         "/time-off/calendar/timeline",
-        "/time-off/calendar/year"
+        "/time-off/calendar/year",
+        "/time-off/attendance/now",
+        "/time-off/attendance/timesheet",
+        "/time-off/attendance/exceptions",
+        "/time-off/insights"
+      ]
+    },
+    {
+      "path": "/time-off/parental/plan",
+      "label": "Plan parental leave",
+      "icon": "parental",
+      "menu": true,
+      "group": "Time off",
+      "for": ["member"],
+      "owns": ["/time-off/parental/:step"],
+      "on": [
+        "/time-off/overview",
+        "/time-off/requests",
+        "/time-off/approvals/waiting",
+        "/time-off/approvals/coming-up",
+        "/time-off/approvals/decided",
+        "/time-off/calendar/month",
+        "/time-off/calendar/timeline",
+        "/time-off/calendar/year",
+        "/time-off/attendance/now",
+        "/time-off/attendance/timesheet",
+        "/time-off/attendance/exceptions",
+        "/time-off/insights"
       ]
     },
     {
@@ -167,10 +197,20 @@
       "menu": true,
       "for": ["manager", "hr"],
       "on": [
+        "/time-off/overview",
+        "/time-off/requests",
         "/time-off/approvals/waiting",
         "/time-off/approvals/coming-up",
-        "/time-off/approvals/decided"
-      ]
+        "/time-off/approvals/decided",
+        "/time-off/calendar/month",
+        "/time-off/calendar/timeline",
+        "/time-off/calendar/year",
+        "/time-off/attendance/now",
+        "/time-off/attendance/timesheet",
+        "/time-off/attendance/exceptions",
+        "/time-off/insights"
+      ],
+      "group": "Time off"
     },
     {
       "path": "/time-off/approvals/adjustments",
@@ -179,12 +219,20 @@
       "menu": true,
       "for": ["manager", "hr"],
       "on": [
+        "/time-off/overview",
+        "/time-off/requests",
         "/time-off/approvals/waiting",
         "/time-off/approvals/coming-up",
         "/time-off/approvals/decided",
-        "/time-off/overview",
+        "/time-off/calendar/month",
+        "/time-off/calendar/timeline",
+        "/time-off/calendar/year",
+        "/time-off/attendance/now",
+        "/time-off/attendance/timesheet",
+        "/time-off/attendance/exceptions",
         "/time-off/insights"
-      ]
+      ],
+      "group": "Time off"
     },
     {
       "path": "/time-off/parental/cases",
@@ -194,10 +242,20 @@
       "for": ["hr"],
       "owns": ["/time-off/parental/cases/:id"],
       "on": [
+        "/time-off/overview",
+        "/time-off/requests",
         "/time-off/approvals/waiting",
         "/time-off/approvals/coming-up",
-        "/time-off/approvals/decided"
-      ]
+        "/time-off/approvals/decided",
+        "/time-off/calendar/month",
+        "/time-off/calendar/timeline",
+        "/time-off/calendar/year",
+        "/time-off/attendance/now",
+        "/time-off/attendance/timesheet",
+        "/time-off/attendance/exceptions",
+        "/time-off/insights"
+      ],
+      "group": "Time off"
     },
     {
       "path": "/time-off/attendance/requests",
@@ -205,10 +263,20 @@
       "icon": "history",
       "menu": true,
       "on": [
+        "/time-off/overview",
+        "/time-off/requests",
+        "/time-off/approvals/waiting",
+        "/time-off/approvals/coming-up",
+        "/time-off/approvals/decided",
+        "/time-off/calendar/month",
+        "/time-off/calendar/timeline",
+        "/time-off/calendar/year",
         "/time-off/attendance/now",
         "/time-off/attendance/timesheet",
-        "/time-off/attendance/exceptions"
-      ]
+        "/time-off/attendance/exceptions",
+        "/time-off/insights"
+      ],
+      "group": "Attendance"
     },
     {
       "path": "/time-off/attendance/kiosk-code",
@@ -217,10 +285,20 @@
       "menu": true,
       "for": ["member"],
       "on": [
+        "/time-off/overview",
+        "/time-off/requests",
+        "/time-off/approvals/waiting",
+        "/time-off/approvals/coming-up",
+        "/time-off/approvals/decided",
+        "/time-off/calendar/month",
+        "/time-off/calendar/timeline",
+        "/time-off/calendar/year",
         "/time-off/attendance/now",
         "/time-off/attendance/timesheet",
-        "/time-off/attendance/exceptions"
-      ]
+        "/time-off/attendance/exceptions",
+        "/time-off/insights"
+      ],
+      "group": "Attendance"
     },
     {
       "path": "/time-off/attendance/pay-period",
@@ -229,10 +307,20 @@
       "menu": true,
       "for": ["hr"],
       "on": [
+        "/time-off/overview",
+        "/time-off/requests",
+        "/time-off/approvals/waiting",
+        "/time-off/approvals/coming-up",
+        "/time-off/approvals/decided",
+        "/time-off/calendar/month",
+        "/time-off/calendar/timeline",
+        "/time-off/calendar/year",
         "/time-off/attendance/now",
         "/time-off/attendance/timesheet",
-        "/time-off/attendance/exceptions"
-      ]
+        "/time-off/attendance/exceptions",
+        "/time-off/insights"
+      ],
+      "group": "Attendance"
     }
   ],
   "sections": [
@@ -243,13 +331,17 @@
       "icon": "overview",
       "description": "Your balances, what is coming up, and who is away",
       "summary": "Balances and what is coming up",
-      "owns": [
-        "/time-off/requests",
-        "/time-off/requests/:id",
-        "/time-off/balances/:type",
-        "/time-off/holidays/:year",
-        "/time-off/parental/:step"
-      ]
+      "owns": ["/time-off/balances/:type", "/time-off/holidays/:year", "/time-off/parental/:step"]
+    },
+    {
+      "path": "/time-off/requests",
+      "label": "Requests",
+      "group": "Time off",
+      "icon": "list",
+      "for": ["member"],
+      "description": "Everything you asked for, and where each request stands",
+      "summary": "Your requests and where they stand",
+      "owns": ["/time-off/requests/:id"]
     },
     {
       "path": "/time-off/approvals/waiting",
@@ -300,7 +392,7 @@
     {
       "path": "/time-off/attendance/now",
       "label": "Attendance",
-      "group": "Time off",
+      "group": "Hours and reports",
       "icon": "scheduled",
       "description": "Clocked hours, breaks and overtime",
       "summary": "Timesheets and who is in",
@@ -324,7 +416,7 @@
     {
       "path": "/time-off/insights",
       "label": "Insights",
-      "group": "Time off",
+      "group": "Hours and reports",
       "icon": "analytics",
       "for": ["manager", "hr"],
       "description": "What changed, time taken, attendance and balances across your people",

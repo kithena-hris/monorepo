@@ -74,6 +74,12 @@ describe('team, right now', () => {
       );
     expect(card().getByText(/Ravi started at 10:12, inside the team’s hours/)).toBeTruthy();
     expect(card().queryByText('AI')).toBeNull();
+    // The page's last part, with the press that does what it says.
+    expect(
+      card()
+        .getByRole('link', { name: /wait for you|waits for you/ })
+        .getAttribute('href'),
+    ).toBe('/time-off/attendance/requests');
     rerender(
       <TeamNow
         load={{

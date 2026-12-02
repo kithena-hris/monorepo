@@ -326,6 +326,7 @@ function shellAreas({
       label: p.label,
       icon: iconOf(p.icon),
       current: p === current,
+      ...(p.group === undefined ? {} : { group: p.group }),
       ...countOf(counts, p.path),
     }));
   };

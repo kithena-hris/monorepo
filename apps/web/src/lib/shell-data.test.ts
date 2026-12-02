@@ -173,21 +173,28 @@ describe('Time Off for its approvers (TOF-058a)', () => {
   it('shows Adam, who approves nobody, none of the queue', () => {
     expect(requests(viewer(false))).toEqual({ section: null, tabs: undefined });
     const places = placesFor(nav, timeOffRoles(employee, viewer(false)));
-    expect(places.sections.map((p) => p.label)).toEqual(['Overview', 'Calendar', 'Attendance']);
+    expect(places.sections.map((p) => p.label)).toEqual([
+      'Overview',
+      'Requests',
+      'Calendar',
+      'Attendance',
+    ]);
   });
 
   it('offers Request time off only to somebody Time Off holds as an employee', () => {
     const actions = (v: TimeOffViewer | null) =>
       placesFor(nav, timeOffRoles(employee, v)).actions.map((a) => a.label);
-    expect(actions(viewer(false))).toEqual([
+    const member = [
       'Request time off',
+      'Plan parental leave',
       'Overtime and corrections',
       'Kiosk code',
-    ]);
+    ];
+    expect(actions(viewer(false))).toEqual(member);
     // A provisional record People has not hired: nothing to request or clock from.
     expect(actions(viewer(false, false))).toEqual(['Overtime and corrections']);
     // Time Off did not answer: offered, as before it could say.
-    expect(actions(null)).toEqual(['Request time off', 'Overtime and corrections', 'Kiosk code']);
+    expect(actions(null)).toEqual(member);
   });
 
   it('keeps the shell’s roles when Time Off does not answer', () => {

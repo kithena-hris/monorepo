@@ -419,12 +419,21 @@ describe('the Time Off manifest', () => {
     });
     expect(frame.tabs?.map((t) => t.label)).toEqual(['Pending', 'Upcoming', 'History']);
     expect(frame.tabs?.find((t) => t.current)?.label).toBe('History');
-    // Delegation and adjustments are the page's More menu, not buttons beside its one action.
-    expect(frame.actions.filter((a) => a.menu === true).map((a) => a.label)).toEqual([
-      'Delegate approvals',
-      'Adjust a balance',
-      'Parental leave cases',
+    // Everything but the one button is the page's Actions menu, the same on every page of
+    // Time Off, each action under the heading of what it is about.
+    expect(frame.actions.filter((a) => a.menu === true).map((a) => [a.group, a.label])).toEqual([
+      ['Time off', 'Delegate approvals'],
+      ['Time off', 'Adjust a balance'],
+      ['Time off', 'Parental leave cases'],
+      ['Attendance', 'Overtime and corrections'],
+      ['Attendance', 'Close the pay period'],
     ]);
-    expect(frame.siblings[0]?.label).toBe('Time off');
+    // HR who is not an employee has nothing to request: no button, and no Requests of their own.
+    expect(frame.actions.filter((a) => a.menu !== true)).toEqual([]);
+    // The sections under two headings: time off itself, then hours and reports.
+    expect(frame.siblings.map((g) => [g.label, g.items.map((i) => i.label)])).toEqual([
+      ['Time off', ['Overview', 'Approvals', 'Calendar']],
+      ['Hours and reports', ['Attendance', 'Insights']],
+    ]);
   });
 });

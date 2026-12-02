@@ -12,7 +12,10 @@ import {
   Button,
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
   PageHeader,
   type PageHeaderFigure,
@@ -99,8 +102,10 @@ export interface Frame {
     readonly label: string;
     /** A Reach icon name, drawn before the label. */
     readonly icon?: string;
-    /** Not the page's one thing: in the header's More menu rather than a button. */
+    /** Not the page's one thing: in the header's Actions menu rather than a button. */
     readonly menu?: boolean;
+    /** The heading it is listed under in that menu: "Attendance". */
+    readonly group?: string;
   }[];
 }
 
@@ -179,11 +184,14 @@ function countOf(href: string, count: number | undefined): ReactNode {
  * The host's frame around a screen: its breadcrumb (a phone's bar under a
  * finger), its actions, and an umbrella page's tabs.
  *
- * At a desk the trail ends in two switchers on an umbrella page, "Time off ›
- * Requests ▾ › Decided ▾": the section's menu lists the sections and,
- * under "In Requests", its tabs, the one you are on ticked; the tab's lists
- * the tabs. Under a finger the bar's title is the section's switcher, each
- * section with its icon and count, and the tabs are a row of pills.
+ * At a desk the trail ends in one switcher, "Time off › Approvals ▾", whose
+ * menu lists the sections; the section's tabs are the row under the header
+ * and nowhere else. Under a finger the bar's title is the section's switcher,
+ * each section with its icon and count, and the tabs are a row of pills.
+ *
+ * The actions are the same on every page of Time Off: the one thing people
+ * come to do as the button (Request time off), and everything else in one
+ * Actions menu, under the heading of what it is about.
  */
 export function ScreenFrame({
   frame,
@@ -208,6 +216,10 @@ export function ScreenFrame({
   const shownTabs = tabs.length > 1 ? tabs : [];
   const buttons = actions.filter((a) => a.menu !== true);
   const menu = actions.filter((a) => a.menu === true);
+  // The menu's actions under the heading of what they are about, in the manifest's order.
+  const menuGroups = [...new Set(menu.map((a) => a.group ?? ''))].map(
+    (label) => [label, menu.filter((a) => (a.group ?? '') === label)] as const,
+  );
   const withIcons = siblings.map((group) => ({
     ...group,
     items: group.items.map((item) => ({ ...item, icon: iconOf(item.icon) })),
@@ -256,55 +268,16 @@ export function ScreenFrame({
                 ))}
                 <BreadcrumbItem>
                   {siblings.length === 0 ? (
-                    tab === undefined ? (
-                      <BreadcrumbPage>{section}</BreadcrumbPage>
-                    ) : (
-                      <span className="font-medium text-fg-muted">{section}</span>
-                    )
+                    <BreadcrumbPage>{section}</BreadcrumbPage>
                   ) : (
                     <BreadcrumbMenu
                       label={section}
-                      current={tab === undefined}
+                      current
                       menuLabel={siblingsLabel}
-                      groups={
-                        tab === undefined
-                          ? withIcons
-                          : [
-                              ...withIcons,
-                              {
-                                label: tr('frame.in', 'In {{section}}', { section }),
-                                items: tabs.map((t) => ({
-                                  href: t.href,
-                                  label: t.label,
-                                  current: t.current,
-                                })),
-                              },
-                            ]
-                      }
+                      groups={withIcons}
                     />
                   )}
                 </BreadcrumbItem>
-                {tab === undefined ? null : (
-                  <>
-                    <BreadcrumbSeparator />
-                    <BreadcrumbItem>
-                      <BreadcrumbMenu
-                        label={tab.label}
-                        menuLabel={tr('frame.tabs_2', '{{section}} tabs', { section })}
-                        groups={[
-                          {
-                            label: section,
-                            items: tabs.map((t) => ({
-                              href: t.href,
-                              label: t.label,
-                              current: t.current,
-                            })),
-                          },
-                        ]}
-                      />
-                    </BreadcrumbItem>
-                  </>
-                )}
               </BreadcrumbList>
             </Breadcrumb>
             {/*
@@ -378,21 +351,32 @@ export function ScreenFrame({
             {menu.length === 0 ? null : (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
+                  {/* Named at a desk; under a finger the phone bar's icon, its name kept for a screen reader. */}
                   <Button
                     variant="secondary"
-                    aria-label={tr('frame.more', 'More')}
-                    startIcon={<icons.more aria-hidden />}
-                    className="flex-none! touch:size-11"
-                  />
+                    startIcon={<icons.more aria-hidden className="hidden touch:block" />}
+                    endIcon={<icons.expand aria-hidden className="touch:hidden" />}
+                    className="flex-none! touch:size-11 touch:px-0"
+                  >
+                    <span className="touch:sr-only">{tr('frame.actions', 'Actions')}</span>
+                  </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="min-w-56">
-                  {menu.map((a) => (
-                    <DropdownMenuItem key={a.href} asChild>
-                      <a href={a.href}>
-                        {iconOf(a.icon)}
-                        {a.label}
-                      </a>
-                    </DropdownMenuItem>
+                <DropdownMenuContent align="end" className="min-w-60">
+                  {menuGroups.map(([label, items], index) => (
+                    <Fragment key={label}>
+                      {index === 0 ? null : <DropdownMenuSeparator />}
+                      <DropdownMenuGroup>
+                        {label === '' ? null : <DropdownMenuLabel>{label}</DropdownMenuLabel>}
+                        {items.map((a) => (
+                          <DropdownMenuItem key={a.href} asChild>
+                            <a href={a.href}>
+                              {iconOf(a.icon)}
+                              {a.label}
+                            </a>
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuGroup>
+                    </Fragment>
                   ))}
                 </DropdownMenuContent>
               </DropdownMenu>

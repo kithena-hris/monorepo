@@ -6,6 +6,8 @@ import {
   DropdownMenuTrigger,
   Avatar,
   Button,
+  Card,
+  EmptyState,
   List,
   ListItem,
   PageSection,
@@ -18,7 +20,7 @@ import { createElement, type JSX, type ReactNode } from 'react';
 
 import { Loaded, type Loadable } from '../load';
 import { MonthNav } from './month-nav';
-import { duration, monthName, shortDate } from './time';
+import { duration, monthName, shiftMonth, shortDate } from './time';
 import { t } from '../i18n';
 import { Header } from '../frame';
 import { ATTENDANCE } from './section';
@@ -222,11 +224,29 @@ function Ready({ data }: { readonly data: ExceptionsData }): JSX.Element {
         </DropdownMenu>
       </div>
       {data.kinds.every((k) => k.count === 0) ? (
-        <p className="text-sm text-fg-muted">
-          {t('attendance.exceptions.nothing_needs_you_in', 'Nothing needs you in {{monthLabel}}.', {
-            monthLabel: monthLabel(data.month),
-          })}
-        </p>
+        // A quiet month says so in the page's own shape, with the month before one press away:
+        // the tab's count is over every month still open.
+        <Card>
+          <EmptyState
+            icon={<icons.success aria-hidden />}
+            title={t(
+              'attendance.exceptions.nothing_needs_you_in',
+              'Nothing needs you in {{monthLabel}}.',
+              { monthLabel: monthLabel(data.month) },
+            )}
+            description={t(
+              'attendance.exceptions.empty_description',
+              'Missed clock-outs, short rests and overtime waiting for a decision show here as they happen.',
+            )}
+            action={
+              <Button asChild size="sm" startIcon={<icons.previous aria-hidden />}>
+                <a href={at(`month=${shiftMonth(data.month, -1)}`)}>
+                  {monthLabel(shiftMonth(data.month, -1))}
+                </a>
+              </Button>
+            }
+          />
+        </Card>
       ) : (
         <div className={body}>
           <List

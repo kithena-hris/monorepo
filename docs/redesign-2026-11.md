@@ -44,9 +44,11 @@ are open to it.
 **People**: Directory · Review (Pending · Flagged · Submitted · History) ·
 Import and export · Insights (Summary · Workforce, each one page).
 
-**Time Off**: Overview · Approvals (Pending · Upcoming · History) ·
-Calendar (Month · Timeline · Year) · Attendance (Live · Timesheet ·
-Exceptions) · Insights.
+**Time Off**: under Time off, Overview · Requests · Approvals (Pending ·
+Upcoming · History) · Calendar (Month · Timeline · Year); under Hours and
+reports, Attendance (Live · Timesheet · Exceptions) · Insights. One button
+(Request time off) and one Actions menu, grouped, on every page; what Kithena
+suggests is the last part of a page (December 2026).
 
 **Performance**: Overview · Reviews (Assigned · Received · Completed) ·
 Feedback (Received · Given · Requests) · Goals (Personal · Team · Company) ·

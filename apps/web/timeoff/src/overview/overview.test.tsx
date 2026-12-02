@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Overview as Framed } from '../index';
 import { axeViolations } from '../test/axe';
 import { adam } from './acme.fixture';
-import { Overview, type OverviewData } from './overview';
+import { Overview, overviewSuggestions, type OverviewData } from './overview';
 
 /**
  * The overview (T1, MT1) in each state it can be handed, on Acme's demo data:
@@ -34,9 +34,8 @@ describe('the overview', () => {
     const { container } = render(<Overview load={ready(adam())} onPunch={vi.fn()} />);
     expect(screen.getByRole('heading', { level: 1, name: 'Good afternoon, Adam' })).toBeTruthy();
     expect(screen.getByText('Thursday 1 October · Platform')).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Plan parental leave' }).getAttribute('href')).toBe(
-      '/time-off/parental/plan',
-    );
+    // The header holds no button of the screen's own: every action is the frame's.
+    expect(screen.queryByRole('link', { name: 'Plan parental leave' })).toBeNull();
     expect(screen.getByText('Clocked in')).toBeTruthy();
     expect(screen.getByRole('timer').textContent).toBe('3:41:00');
     expect(screen.getByText('Since 08:52 · 4h 19m left of your 8h day')).toBeTruthy();
@@ -52,24 +51,35 @@ describe('the overview', () => {
     expect(await axeViolations(container)).toEqual([]);
   });
 
-  it('lists what is coming up, holidays and his own request, soonest first', () => {
+  it('lists his requests and the holidays ahead, each in a widget of its own', () => {
     render(<Overview load={ready(adam())} />);
-    const items = within(section('Coming up')).getAllByRole('listitem');
-    expect(items.map((li) => li.textContent)).toEqual([
+    const requests = within(section('Your requests'));
+    expect(requests.getAllByRole('listitem').map((li) => li.textContent)).toEqual([
+      'Vacation · 10–12 Nov3 daysApproved',
+    ]);
+    expect(requests.getByRole('link', { name: /^Vacation · 10–12 Nov/ })).toHaveProperty(
+      'pathname',
+      '/time-off/requests/0199a000-0000-7000-8000-000000000011',
+    );
+    expect(requests.getByRole('link', { name: 'All requests' }).getAttribute('href')).toBe(
+      '/time-off/requests',
+    );
+    const holidays = within(section('Holidays'));
+    expect(holidays.getAllByRole('listitem').map((li) => li.textContent)).toEqual([
       'Fiesta NacionalMon 12 Oct · public holidayIn 11 days',
       'La AlmudenaMon 9 Nov · public holidayIn 39 days',
-      'Vacation · 10–12 Nov3 daysApproved',
       'Inmaculada ConcepciónTue 8 Dec · public holidayIn 68 days',
+      'NavidadFri 25 Dec · public holidayIn 85 days',
     ]);
-    expect(
-      within(section('Coming up')).getByRole('link', { name: /^Vacation · 10–12 Nov/ }),
-    ).toHaveProperty('pathname', '/time-off/requests/0199a000-0000-7000-8000-000000000011');
+    expect(holidays.getByRole('link', { name: 'All holidays' }).getAttribute('href')).toBe(
+      '/time-off/holidays/2026',
+    );
   });
 
-  it('turns one day into four with the Tuesday holiday, and says who on the team is away', () => {
+  it('suggests last, with the press that does it, and says who on the team is away', () => {
     render(<Overview load={ready(adam())} />);
-    const card = section('Make the most of your 11.5 days');
-    expect(within(card).getByText('Take Mon 7 Dec')).toBeTruthy();
+    const card = section('Kithena suggests');
+    expect(within(card).getByText('1 → 4')).toBeTruthy();
     expect(within(card).getByText('4 days off, 5–8 Dec, with Inmaculada Concepción.')).toBeTruthy();
     // A template, so no AI tag.
     expect(within(card).queryByText('AI')).toBeNull();
@@ -78,10 +88,83 @@ describe('the overview', () => {
         .getByRole('link', { name: /Take Mon 7 Dec/ })
         .getAttribute('href'),
     ).toBe('/time-off/request?type=vacation&from=2026-12-07&to=2026-12-07');
+    // From October, what is still unbooked is worth saying.
+    expect(
+      within(card)
+        .getByRole('link', { name: /11\.5 days of Vacation are still unbooked/ })
+        .getAttribute('href'),
+    ).toBe('/time-off/request?type=vacation');
+    // The suggestions are the page's last part.
+    expect(card.compareDocumentPosition(section('Team today'))).toBe(
+      Node.DOCUMENT_POSITION_PRECEDING,
+    );
     const team = within(section('Team today'));
     expect(team.getByText('Hana Kim')).toBeTruthy();
     expect(team.getByText('Back Mon 5 Oct')).toBeTruthy();
     expect(team.getByText('Away')).toBeTruthy();
+  });
+
+  it('shows the first five of a large team, and says how many there are', () => {
+    const base = adam();
+    const one = base.teamToday[0];
+    if (one === undefined) throw new Error('the fixture has nobody away');
+    render(
+      <Overview
+        load={ready({
+          ...base,
+          teamToday: Array.from({ length: 17 }, (_, n) => ({
+            ...one,
+            personId: `p${String(n)}`,
+            displayName: `Person ${String(n)}`,
+          })),
+        })}
+      />,
+    );
+    const team = within(section('Team today'));
+    expect(team.getAllByRole('listitem')).toHaveLength(5);
+    expect(team.getByText('Showing 5 of 17')).toBeTruthy();
+    expect(team.getByRole('link', { name: 'See all 17' }).getAttribute('href')).toBe(
+      '/time-off/calendar/month',
+    );
+  });
+
+  it('suggests problems before gains, and only the days a balance covers', () => {
+    const base = adam();
+    const [vacation, ...others] = base.balances;
+    const request = base.comingUp[0];
+    const bridge = base.bridges[0];
+    if (vacation === undefined || request === undefined || bridge === undefined)
+      throw new Error('the fixture is missing a balance, a request or a bridge');
+    const kinds = (data: OverviewData, today = '2026-10-01'): string[] =>
+      overviewSuggestions(data, today).map((s) => s.id.split(':')[0] ?? '');
+    // A request five days off that nobody decided, a balance below nothing: both before the gains.
+    expect(
+      kinds({
+        ...base,
+        balances: [vacation, ...others.map((b, n) => (n === 0 ? { ...b, left: '-1.500' } : b))],
+        comingUp: [
+          {
+            ...request,
+            status: 'pending',
+            waitingOn: 'manager',
+            span: { ...request.span, from: '2026-10-06', to: '2026-10-07' },
+          },
+        ],
+      }),
+    ).toEqual(['waiting', 'negative', 'bridge', 'unbooked']);
+    // A bridge of three days is not suggested to somebody with two left.
+    expect(
+      kinds(
+        {
+          ...base,
+          balances: [{ ...vacation, left: '2.000' }, ...others],
+          bridges: [{ ...bridge, used: 3 }],
+        },
+        '2026-06-01',
+      ),
+    ).toEqual([]);
+    // Before October the year's unbooked days are nobody's business yet.
+    expect(kinds(base, '2026-06-01')).toEqual(['bridge']);
   });
 
   it('ticks the timer each second without drawing anything else again', () => {
@@ -147,7 +230,7 @@ describe('the overview', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Time off' })).toBeTruthy();
     expect(screen.queryByRole('timer')).toBeNull();
     expect(screen.queryByRole('region', { name: 'Your balances' })).toBeNull();
-    expect(screen.queryByText(/Make the most/)).toBeNull();
+    expect(screen.queryByText('Kithena suggests')).toBeNull();
     // Said plainly, not left as an empty page.
     expect(screen.getByText('Nothing here for you yet')).toBeTruthy();
     expect(await axeViolations(container)).toEqual([]);
@@ -168,19 +251,29 @@ describe('the overview', () => {
     expect(await axeViolations(container)).toEqual([]);
   });
 
-  it('takes the host’s frame: the trail and Request time off beside its own action', () => {
+  it('takes the host’s frame: the trail, Request time off, and the rest under Actions', () => {
     render(
       <Framed
         load={ready(adam())}
         frame={{
           section: 'Overview',
-          actions: [{ href: '/time-off/request', label: 'Request time off', icon: 'add' }],
+          actions: [
+            { href: '/time-off/request', label: 'Request time off', icon: 'add' },
+            {
+              href: '/time-off/parental/plan',
+              label: 'Plan parental leave',
+              menu: true,
+              group: 'Time off',
+            },
+          ],
         }}
       />,
     );
     expect(screen.getAllByRole('link', { name: 'Request time off' })[0]?.getAttribute('href')).toBe(
       '/time-off/request',
     );
-    expect(screen.getByRole('link', { name: 'Plan parental leave' })).toBeTruthy();
+    // Everything but the one button is in the menu, closed until asked for.
+    expect(screen.getByRole('button', { name: 'Actions' })).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Plan parental leave' })).toBeNull();
   });
 });
