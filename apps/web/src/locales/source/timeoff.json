@@ -1751,6 +1751,26 @@
     "text": "Where the days went this year",
     "context": "Time Off: leave, absences, time tracking, policies. balance/balance.tsx, Ready: the description of <PageHeader>."
   },
+  "calendar.board.in": {
+    "text": "In",
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/board.tsx, Board: text inside <DayBoard>."
+  },
+  "calendar.board.of_in": {
+    "text": "{{in}} of {{of}} in",
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/board.tsx, Board: a \"note\" value. Filled in: {{in}}, {{of}}."
+  },
+  "calendar.board.request_time_off": {
+    "text": "Request time off",
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/board.tsx, Board: the pickLabel of <DayBoard>."
+  },
+  "calendar.board.tip": {
+    "text": "{{name}} · {{dates}}",
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/board.tsx, Board: a \"tip\" value. Filled in: {{name}}, {{dates}}."
+  },
+  "calendar.board.tip_waiting": {
+    "text": "{{name}} · {{dates}} · waiting for approval",
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/board.tsx, Board: a \"tip\" value. Filled in: {{name}}, {{dates}}."
+  },
   "calendar.calendar.add_to_your_calendar_app": {
     "text": "Add to your calendar app",
     "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, Subscribe: text inside <p>."
@@ -1761,7 +1781,7 @@
   },
   "calendar.calendar.approved": {
     "text": "Approved",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, STATUS: a \"approved\" value."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/day-detail.tsx, STATUS: a \"approved\" value."
   },
   "calendar.calendar.calendar": {
     "text": "Calendar",
@@ -1769,7 +1789,7 @@
   },
   "calendar.calendar.change_waiting": {
     "text": "Change waiting",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, STATUS: a \"change_pending\" value."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/day-detail.tsx, STATUS: a \"change_pending\" value."
   },
   "calendar.calendar.company": {
     "text": "Company",
@@ -1821,7 +1841,7 @@
   },
   "calendar.calendar.new_dates_suggested": {
     "text": "New dates suggested",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, STATUS: a \"counter_proposed\" value."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/day-detail.tsx, STATUS: a \"counter_proposed\" value."
   },
   "calendar.calendar.next_month": {
     "text": "Next month",
@@ -1845,11 +1865,11 @@
   },
   "calendar.calendar.nobody_is_off": {
     "text": "Nobody is off.",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, DayDetail: text inside <p>."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/day-detail.tsx, DayDetail: text inside <p>."
   },
   "calendar.calendar.of_in": {
     "text": "{{in}} of {{of}} in",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, DayDetail: text inside <Badge>. Filled in: {{in}}, {{of}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/day-detail.tsx, DayDetail: text inside <Badge>. Filled in: {{in}}, {{of}}."
   },
   "calendar.calendar.off_one": {
     "text": "{{count}} person off",
@@ -1877,15 +1897,15 @@
   },
   "calendar.calendar.public_holiday": {
     "text": "Public holiday · {{placeName}}",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, DayDetail: the description of <ListItem>. Filled in: {{placeName}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/day-detail.tsx, DayDetail: the description of <ListItem>. Filled in: {{placeName}}."
   },
   "calendar.calendar.review_s_request": {
     "text": "Review {{firstName}}’s request",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, DayDetail: text inside <a>. Filled in: {{firstName}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/day-detail.tsx, DayDetail: text inside <a>. Filled in: {{firstName}}."
   },
   "calendar.calendar.some_time_off_shows_as_off": {
     "text": "Some time off shows as “Off”: its type stays with the person’s manager and HR.",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, DayDetail: text inside <p>."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/day-detail.tsx, DayDetail: text inside <p>."
   },
   "calendar.calendar.subscribe": {
     "text": "Subscribe",
@@ -1893,7 +1913,7 @@
   },
   "calendar.calendar.taken": {
     "text": "Taken",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, STATUS: a \"taken\" value."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/day-detail.tsx, STATUS: a \"taken\" value."
   },
   "calendar.calendar.team": {
     "text": "Team",
@@ -1901,11 +1921,15 @@
   },
   "calendar.calendar.text": {
     "text": "{{name}} · {{spanLabel}}",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, DayDetail: the description of <ListItem>. Filled in: {{name}}, {{spanLabel}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/day-detail.tsx, DayDetail: the description of <ListItem>. Filled in: {{name}}, {{spanLabel}}."
   },
   "calendar.calendar.the_calendar": {
     "text": "the calendar",
     "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, TeamCalendar: the what of <Loaded>."
+  },
+  "calendar.calendar.the_timeline": {
+    "text": "Time off by person and day",
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, Ready: the label of <Board>."
   },
   "calendar.calendar.the_week_of": {
     "text": "The week of {{spanLabel}}",
@@ -1921,7 +1945,7 @@
   },
   "calendar.calendar.waiting": {
     "text": "Waiting",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, STATUS: a \"pending\" value."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/day-detail.tsx, STATUS: a \"pending\" value."
   },
   "calendar.calendar.waiting_for_approval": {
     "text": "{{name}}, waiting for approval",

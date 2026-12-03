@@ -346,6 +346,35 @@ export async function subscribeCalendar(
   return { ok: true, url: `${base}?token=${encodeURIComponent(a.data.token)}` };
 }
 
+/**
+ * A range of the timeline, as it is scrolled to or read ahead of a scroll:
+ * the team's, the company's or the caller's time off from `from` to `to`.
+ * With `people` the rows come too (a scope's first range); without, only the
+ * days, which is most of what a further month needs and a fraction of the
+ * answer. `null` when Time Off refuses or does not answer: the days stay as
+ * they were, to be asked for again.
+ */
+export async function calendarRange(asked: {
+  readonly scope: 'team' | 'company' | 'me';
+  readonly teamKey: string | null;
+  readonly from: string;
+  readonly to: string;
+  readonly people: boolean;
+}): Promise<unknown> {
+  const DAY = /^\d{4}-\d{2}-\d{2}$/;
+  if (!DAY.test(asked.from) || !DAY.test(asked.to) || asked.to < asked.from) return null;
+  const answer = await timeOff<unknown>(
+    asked.people ? 'TimeOffCalendarTimeline' : 'TimeOffCalendarDays',
+    {
+      scope: asked.scope,
+      ...(asked.scope === 'team' && asked.teamKey !== null ? { teamKey: asked.teamKey } : {}),
+      from: asked.from,
+      to: asked.to,
+    },
+  );
+  return answer.ok ? answer.data : null;
+}
+
 /* ------------------------------------------------ the employee's screens -- */
 /* TOF-062 to TOF-067: send, change, shorten, cancel, answer, subscribe.       */
 

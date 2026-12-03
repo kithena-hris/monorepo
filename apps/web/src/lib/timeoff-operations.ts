@@ -87,6 +87,16 @@ export const OPERATIONS = {
     }
   }`,
 
+  /**
+   * T13, further along the timeline: a range's time off, holidays and coverage without the
+   * people, whose rows the first range already brought. What the timeline reads ahead of a scroll.
+   */
+  TimeOffCalendarDays: `query TimeOffCalendarDays($from: String!, $scope: String, $teamKey: String, $to: String!) {
+    timeOffCalendarTimeline(from: $from, scope: $scope, teamKey: $teamKey, to: $to) {
+      coverage { below checked date in of required } entries { leaveTypeKey personId requestId span { endsHalfDay from startsHalfDay to } status } from holidays { date locationKey name } to
+    }
+  }`,
+
   /** The year: how many people are off each day */
   TimeOffCalendarYear: `query TimeOffCalendarYear($scope: String, $teamKey: String, $year: Int!) {
     timeOffCalendarYear(scope: $scope, teamKey: $teamKey, year: $year) {

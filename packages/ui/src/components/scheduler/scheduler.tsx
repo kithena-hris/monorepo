@@ -16,6 +16,7 @@ import { parseIsoDate } from '../calendar/calendar';
 import { Popover, PopoverAnchor, PopoverContent } from '../popover/popover';
 import { formatMinutes, layoutEvents, type Minutes } from './scheduler-model';
 import { t } from '../../lib/i18n';
+import { Tooltip, TooltipProvider } from '../tooltip/tooltip';
 
 /**
  * Week and day grids for interviews, rotas and meetings, and an agenda list.
@@ -961,7 +962,7 @@ function Month({
                   {mine.map((event, chip) => {
                     const tone = event.tone ?? 'accent';
                     const hidden = chip >= maxChips;
-                    return (
+                    const item = (
                       <li
                         key={event.id}
                         className={cn(
@@ -981,6 +982,17 @@ function Month({
                         <span className="truncate touch:sr-only">{event.title}</span>
                         {event.detail ? <span className="sr-only">, {event.detail}</span> : null}
                       </li>
+                    );
+                    // A chip has room for a name and no more: what it is is said on hover, at once.
+                    return hidden || !event.detail ? (
+                      item
+                    ) : (
+                      // Its own provider: a calendar drawn where the page has none still opens.
+                      <TooltipProvider key={event.id}>
+                        <Tooltip content={event.detail} delayDuration={0}>
+                          {item}
+                        </Tooltip>
+                      </TooltipProvider>
                     );
                   })}
                 </ul>

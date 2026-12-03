@@ -235,8 +235,9 @@ function Ready({
         </Alert>
       ) : null}
       <Balances balances={data.balances} />
-      {/* Two to a row, each about one thing: the day, your requests, the team, the holidays. */}
-      <WidgetGrid>
+      {/* Two to a row, each about one thing: the day, your requests, the team, the holidays.
+          The page's whole width: a wide window has no empty band down its side. */}
+      <WidgetGrid className="max-w-none">
         {data.clock === null ? null : (
           <ClockCard clock={data.clock} now={data.now} zone={zone} onPunch={onPunch} />
         )}
@@ -271,6 +272,14 @@ const STATE: Record<ClockState, { label: string; tone: 'success' | 'warning' | '
     },
     tone: 'neutral',
   },
+};
+
+/** The state a punch leads to. */
+const AFTER: Record<PunchKind, ClockState> = {
+  in: 'in',
+  out: 'out',
+  break_start: 'on_break',
+  break_end: 'in',
 };
 
 const WHERE: Record<WorkModel, string> = {
@@ -341,19 +350,47 @@ function ClockCard({
   readonly zone: string;
   readonly onPunch: OverviewProps['onPunch'];
 }): JSX.Element {
-  const { state, today } = clock;
+  const { today } = clock;
   const workModel = clock.workModel ?? 'office';
   const [pending, start] = useTransition();
   const [failed, setFailed] = useState<string | null>(null);
+  // A press shows at once: the state it leads to and the seconds worked at that instant,
+  // until the page is drawn again with the day as Time Off has it, or the clock refuses.
+  const [pressed, setPressed] = useState<{
+    readonly state: ClockState;
+    readonly at: number;
+    readonly seconds: number;
+  } | null>(null);
+  useEffect(() => {
+    setPressed(null);
+  }, [clock, now]);
+  const state = pressed?.state ?? clock.state;
   // Under a finger (TOF-076, MT3, MT4): clocking in is a slide, from where
   // you say you are, and clocking out shows the day first.
   const card = useRef<HTMLDivElement>(null);
   const coarse = useCoarsePointerAt(card);
   const [where, setWhere] = useState<WorkModel>(workModel);
   const [closing, setClosing] = useState(false);
+  // What the timer counts on from: Time Off's minutes at the server's instant, or the press's.
+  const timer =
+    pressed === null
+      ? {
+          seconds: (today.workedMinutes ?? 0) * 60,
+          from: Date.parse(now),
+          running: clock.state === 'in',
+        }
+      : { seconds: pressed.seconds, from: pressed.at, running: pressed.state === 'in' };
   const press = (kind: PunchKind, model: WorkModel = workModel, mobile = false): void => {
     if (onPunch === undefined) return;
     setFailed(null);
+    const at = Date.now();
+    setPressed({
+      state: AFTER[kind],
+      at,
+      // What the timer shows at this instant, kept so a stop does not step back.
+      seconds:
+        timer.seconds + (timer.running ? Math.max(0, Math.floor((at - timer.from) / 1000)) : 0),
+    });
     start(async () => {
       const outcome = await onPunch(
         kind,
@@ -361,7 +398,10 @@ function ClockCard({
         mobile ? 'mobile' : 'web',
         await insideFor(kind, clock),
       );
-      if (!outcome.ok) setFailed(outcome.message);
+      if (!outcome.ok) {
+        setPressed(null);
+        setFailed(outcome.message);
+      }
     });
   };
   const action = (kind: PunchKind, label: string, icon: IconName, primary: boolean): ReactNode => (
@@ -389,7 +429,11 @@ function ClockCard({
           'overview.overview.since_left_of_your_day',
           'Since {{clockTime}} · {{left}} left of your {{plannedMinutes}} day',
           {
-            clockTime: clockTime(first?.from ?? 0),
+            // Clocked in a moment ago by a press: since that minute, until Time Off says.
+            clockTime: clockTime(
+              first?.from ??
+                (pressed === null ? 0 : minuteOfDay(new Date(pressed.at).toISOString(), zone)),
+            ),
             left: duration(left),
             plannedMinutes: duration(today.plannedMinutes),
           },
@@ -423,7 +467,7 @@ function ClockCard({
       </div>
       <div className="flex flex-wrap items-end gap-3">
         <div className="min-w-44 flex-1">
-          <LiveTimer workedMinutes={worked} running={state === 'in'} since={now} />
+          <LiveTimer seconds={timer.seconds} running={timer.running} from={timer.from} />
           <p className="mt-2 text-sm text-fg-muted">{sub}</p>
         </div>
         <div ref={card} className="flex gap-2">
@@ -465,7 +509,10 @@ function ClockCard({
             press('in', model, true);
           }}
         />
-      ) : state === 'in' ? (
+      ) : null}
+      {/* Kept while Time Off still has the person in, so a press that clocks out lets it close
+          as a sheet does rather than vanish with the state it changed. */}
+      {clock.state === 'in' ? (
         <ClockOutSheet
           open={closing}
           onOpenChange={setClosing}
@@ -496,15 +543,16 @@ function ClockCard({
  * `since`, so the server's HTML and the first browser render agree.
  */
 function LiveTimer({
-  workedMinutes,
+  seconds: base,
   running,
-  since,
+  from,
 }: {
-  readonly workedMinutes: number;
+  /** Seconds worked at `from`. */
+  readonly seconds: number;
   readonly running: boolean;
-  readonly since: string;
+  /** The instant `seconds` was true, in ms: the server's, or a press's. */
+  readonly from: number;
 }): JSX.Element {
-  const from = Date.parse(since);
   const [at, setAt] = useState(from);
   useEffect(() => {
     if (!running) return;
@@ -515,8 +563,8 @@ function LiveTimer({
     return () => {
       clearInterval(timer);
     };
-  }, [running]);
-  const seconds = workedMinutes * 60 + (running ? Math.max(0, Math.floor((at - from) / 1000)) : 0);
+  }, [running, from]);
+  const seconds = base + (running ? Math.max(0, Math.floor((at - from) / 1000)) : 0);
   const h = Math.floor(seconds / 3600);
   const m = Math.floor((seconds % 3600) / 60);
   const s = seconds % 60;
@@ -547,8 +595,8 @@ function Balances({
     <Carousel
       label={t('overview.overview.your_balances', 'Your balances')}
       controls="none"
-      // Tiles of one size: a balance is a figure, not a band across the page.
-      itemClassName="w-60 shrink-0"
+      // Under a finger, tiles of one size to swipe; at a desk they share the row between them.
+      itemClassName="w-60 shrink-0 @min-[40rem]/overview:w-auto @min-[40rem]/overview:min-w-56 @min-[40rem]/overview:flex-1"
     >
       {balances.map((b) => {
         const hours = b.unit === 'hour';

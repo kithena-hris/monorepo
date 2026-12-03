@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 
@@ -126,7 +126,10 @@ describe('the calendar on a phone', () => {
     );
     const sheet = await screen.findByRole('dialog', { name: 'Wednesday 21 October' });
     expect(shown(sheet)).toBe(true);
-    expect(sheet.textContent).toContain('4 of 7 in');
+    // The day's panel is fetched as the day is opened: it arrives a moment after the sheet.
+    await waitFor(() => {
+      expect(sheet.textContent).toContain('4 of 7 in');
+    });
     expect(await violations()).toEqual([]);
   });
 });

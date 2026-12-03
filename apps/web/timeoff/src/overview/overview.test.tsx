@@ -198,6 +198,38 @@ describe('the overview', () => {
     expect(await screen.findByText('Already on a break')).toBeTruthy();
   });
 
+  it('shows a press at once, before Time Off answers, and takes it back if the clock refuses', async () => {
+    atSeedTime();
+    const out = adam();
+    let answer: (outcome: { ok: true } | { ok: false; message: string }) => void = () => undefined;
+    const onPunch = vi.fn(
+      () =>
+        new Promise<{ ok: true } | { ok: false; message: string }>((resolve) => {
+          answer = resolve;
+        }),
+    );
+    render(
+      <Overview
+        load={ready({ ...out, clock: out.clock && { ...out.clock, state: 'out' } })}
+        onPunch={onPunch}
+      />,
+    );
+    expect(screen.getByText('Not clocked in')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Clock in' }));
+    // Nothing has answered yet, and the clock already runs.
+    expect(screen.getByText('Clocked in')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Clock out' })).toBeTruthy();
+    await waitFor(() => {
+      expect(onPunch).toHaveBeenCalled();
+    });
+    await act(async () => {
+      answer({ ok: false, message: 'Outside the office area' });
+      await Promise.resolve();
+    });
+    expect(await screen.findByText('Outside the office area')).toBeTruthy();
+    expect(screen.getByText('Not clocked in')).toBeTruthy();
+  });
+
   it('on a break, offers to end it; clocked out, to clock in', async () => {
     atSeedTime();
     const onBreak = adam();

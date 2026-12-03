@@ -41,7 +41,8 @@ describe('the month (T12, T14)', () => {
       />,
     );
     const day = within(screen.getByRole('dialog', { name: 'Wednesday 21 October' }));
-    expect(day.getByText('4 of 7 in')).toBeTruthy();
+    // The day's panel is fetched as the day is opened: it arrives a moment after.
+    expect(await day.findByText('4 of 7 in')).toBeTruthy();
     expect(day.getByText('Omar Haddad')).toBeTruthy();
     expect(day.getByText('Personal day · 21 Oct')).toBeTruthy();
     expect(day.getAllByText('Waiting')).toHaveLength(1);

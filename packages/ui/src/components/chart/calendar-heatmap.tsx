@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, type JSX } from 'react';
+import { useEffect, useMemo, useRef, useState, type JSX } from 'react';
 
 import { cn } from '../../lib/cn';
-import { ChartDataTable, ChartMark, ChartScaleKey, toneMix, type ChartTone } from './chart';
+import { ChartDataTable, ChartScaleKey, toneMix, type ChartTone } from './chart';
+import { Tooltip } from '../tooltip/tooltip';
 import { ChartFrame } from './chart-window';
 import { t } from '../../lib/i18n';
 import { dateFormat, locale as pageLocale } from '../../lib/intl';
@@ -79,6 +80,14 @@ export function CalendarHeatmap({
   className,
 }: CalendarHeatmapProps): JSX.Element {
   const scroller = useRef<HTMLDivElement>(null);
+  // The day under the pointer: one tooltip moves between the days, where each day once had
+  // its own and a year mounted 365 of them.
+  const [hover, setHover] = useState<{
+    day: number;
+    left: number;
+    top: number;
+    size: number;
+  } | null>(null);
   const { weeks, first, last, values } = useMemo(() => {
     const firstDay = dayNumber(from);
     const lastDay = dayNumber(to);
@@ -142,7 +151,21 @@ export function CalendarHeatmap({
       <div ref={scroller} className="overflow-x-auto">
         <div
           aria-hidden
-          className="grid min-w-max items-center gap-[3px] text-[11px] font-medium text-fg-subtle"
+          onPointerOver={(event) => {
+            const cell = (event.target as HTMLElement).closest<HTMLElement>('[data-day]');
+            const day = Number(cell?.dataset['day']);
+            if (cell === null || Number.isNaN(day)) setHover(null);
+            else
+              setHover((was) =>
+                was?.day === day
+                  ? was
+                  : { day, left: cell.offsetLeft, top: cell.offsetTop, size: cell.offsetWidth },
+              );
+          }}
+          onPointerLeave={() => {
+            setHover(null);
+          }}
+          className="relative grid min-w-max items-center gap-[3px] text-[11px] font-medium text-fg-subtle"
           style={{ gridTemplateColumns: `auto repeat(${String(weeks)}, minmax(0.625rem, 1fr))` }}
         >
           <span />
@@ -164,18 +187,32 @@ export function CalendarHeatmap({
                 const value = values.get(day) ?? 0;
                 const intensity = Math.min(value / ceiling, 1);
                 return (
-                  <ChartMark key={week} content={sentence(value, day)}>
-                    <span
-                      className="aspect-square rounded-[3px] bg-surface-sunken motion-safe:animate-fade-in"
-                      style={
-                        value === 0 ? undefined : { background: toneMix(tone, 15 + intensity * 85) }
-                      }
-                    />
-                  </ChartMark>
+                  <span
+                    key={week}
+                    data-day={day}
+                    className="aspect-square rounded-[3px] bg-surface-sunken motion-safe:animate-fade-in"
+                    style={
+                      value === 0 ? undefined : { background: toneMix(tone, 15 + intensity * 85) }
+                    }
+                  />
                 );
               })}
             </Row>
           ))}
+          {hover === null ? null : (
+            // Keyed by its day, so it opens over the day it is on rather than gliding from the last.
+            <Tooltip
+              key={hover.day}
+              open
+              content={sentence(values.get(hover.day) ?? 0, hover.day)}
+              side="top"
+            >
+              <span
+                className="pointer-events-none absolute"
+                style={{ left: hover.left, top: hover.top, width: hover.size, height: hover.size }}
+              />
+            </Tooltip>
+          )}
         </div>
       </div>
 
