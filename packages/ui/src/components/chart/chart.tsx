@@ -202,7 +202,8 @@ export function ChartMark({
 }): JSX.Element {
   if (disabled) return children;
   return (
-    <Tooltip content={content} side="top">
+    // A value is read by moving along the marks: each says its own at once, with no wait to cross.
+    <Tooltip content={content} side="top" delayDuration={0}>
       {children}
     </Tooltip>
   );
