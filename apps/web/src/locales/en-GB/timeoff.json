@@ -1,6 +1,8 @@
 {
+  "attendance.team-now.empty_description": "The people who report to you appear here as they clock in. Your own hours are under Timesheet.",
   "insights.insights.suggest_missed_clock_outs": "Missed clock‑outs this month",
   "overview.overview.nothing_booked": "No bookings yet. Request time off and it will appear here with its status.",
   "overview.overview.suggest_negative_detail": "More is booked than you have earned so far. See where the days went before you book any more.",
+  "parental.cases.empty_description": "A plan appears here once someone sends it, showing what the law entitles them to and what requires your decision.",
   "requests.requests.nothing_booked_ahead": "Nothing booked in advance"
 }

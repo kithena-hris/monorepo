@@ -18178,7 +18178,10 @@
     "timeoff:suggestions.ai": "11fb682be0a0",
     "timeoff:suggestions.kithena_suggests": "850c3322c9a9",
     "timeoff:suggestions.note": "75d5f01e749e",
-    "timeoff:suggestions.suggestions": "16c1d601fc66"
+    "timeoff:suggestions.suggestions": "16c1d601fc66",
+    "timeoff:approvals.decision.suggest_the_swap": "4d8780833ad9",
+    "timeoff:attendance.team-now.empty_description": "11d7e74fc2c4",
+    "timeoff:parental.cases.empty_description": "51d5e0983fdd"
   },
   "de": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -35926,7 +35929,28 @@
     "timeoff:overview.overview.showing_of": "b4780203aeff",
     "timeoff:overview.overview.suggest_bridge_offer_one": "4a8d8d0e236c",
     "timeoff:overview.overview.suggest_bridge_offer_other": "a78d7d3f2bee",
-    "timeoff:overview.overview.suggest_negative_days_one": "fed1faba08a8"
+    "timeoff:overview.overview.suggest_negative_days_one": "fed1faba08a8",
+    "timeoff:attendance.team-now.suggest_review_detail": "24130155ac5f",
+    "timeoff:attendance.team-now.suggest_review_one": "4da54c867b62",
+    "timeoff:attendance.team-now.suggest_review_other": "f86f5f97fa06",
+    "timeoff:attendance.team-now.suggestions_note": "8066d2e16a03",
+    "timeoff:frame.actions": "ff8059dc6752",
+    "timeoff:insights.insights.by_team": "18e440d89359",
+    "timeoff:insights.insights.by_team_description": "d303112f7b31",
+    "timeoff:insights.insights.month_by_month": "316cb70b3cb6",
+    "timeoff:insights.insights.open_exceptions": "4ae3f7e87a44",
+    "timeoff:insights.insights.overtime": "de4d7bb8653c",
+    "timeoff:insights.insights.review_overtime": "875c7795cc4f",
+    "timeoff:insights.insights.suggest_missed_clock_outs": "0f6aaf8b9a7c",
+    "timeoff:insights.insights.suggest_no_break_one": "d88279deef34",
+    "timeoff:insights.insights.suggest_no_break_other": "f2984a295850",
+    "timeoff:insights.insights.suggest_overtime": "949800bfcd6f",
+    "timeoff:insights.insights.suggest_unbooked_one": "cf6927dc574a",
+    "timeoff:insights.insights.suggest_unbooked_other": "24b60cc2cf4a",
+    "timeoff:nav./time-off/approvals/adjustments.group": "21765ef8ff2f",
+    "timeoff:overview.overview.suggest_negative_days_other": "0a21a7cc96f6",
+    "timeoff:overview.overview.suggest_negative_detail": "1b7aad9855f4",
+    "timeoff:parental.cases.empty_description": "51d5e0983fdd"
   },
   "en-GB": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -53700,7 +53724,10 @@
     "timeoff:overview.overview.suggest_bridge_offer_other": "a78d7d3f2bee",
     "timeoff:overview.overview.suggest_negative_days_one": "fed1faba08a8",
     "timeoff:overview.overview.suggest_negative_days_other": "0a21a7cc96f6",
-    "timeoff:overview.overview.suggest_negative_detail": "1b7aad9855f4"
+    "timeoff:overview.overview.suggest_negative_detail": "1b7aad9855f4",
+    "timeoff:approvals.decision.suggest_the_swap": "4d8780833ad9",
+    "timeoff:attendance.team-now.empty_description": "11d7e74fc2c4",
+    "timeoff:parental.cases.empty_description": "51d5e0983fdd"
   },
   "en-US": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -71474,7 +71501,10 @@
     "timeoff:overview.overview.suggest_bridge_offer_other": "a78d7d3f2bee",
     "timeoff:overview.overview.suggest_negative_days_one": "fed1faba08a8",
     "timeoff:overview.overview.suggest_negative_days_other": "0a21a7cc96f6",
-    "timeoff:overview.overview.suggest_negative_detail": "1b7aad9855f4"
+    "timeoff:overview.overview.suggest_negative_detail": "1b7aad9855f4",
+    "timeoff:approvals.decision.suggest_the_swap": "4d8780833ad9",
+    "timeoff:attendance.team-now.empty_description": "11d7e74fc2c4",
+    "timeoff:parental.cases.empty_description": "51d5e0983fdd"
   },
   "es": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -89639,7 +89669,26 @@
     "timeoff:nav./time-off/requests.group": "21765ef8ff2f",
     "timeoff:nav./time-off/requests.label": "ada27592c957",
     "timeoff:overview.overview.showing_of": "b4780203aeff",
-    "timeoff:overview.overview.suggest_bridge_offer_one": "4a8d8d0e236c"
+    "timeoff:overview.overview.suggest_bridge_offer_one": "4a8d8d0e236c",
+    "timeoff:approvals.decision.suggest_the_swap": "4d8780833ad9",
+    "timeoff:attendance.exceptions.empty_description": "a753773b95b3",
+    "timeoff:attendance.team-now.empty_description": "11d7e74fc2c4",
+    "timeoff:attendance.team-now.see_all": "75f9147f71f8",
+    "timeoff:attendance.team-now.show_them": "cab88e281cc4",
+    "timeoff:attendance.team-now.suggest_not_in_detail": "38a543aef6cb",
+    "timeoff:attendance.team-now.suggest_not_in_one": "f7faed876916",
+    "timeoff:attendance.team-now.suggest_not_in_many": "3f0f1dc89acf",
+    "timeoff:attendance.team-now.suggest_not_in_other": "3f0f1dc89acf",
+    "timeoff:attendance.team-now.suggest_review_detail": "24130155ac5f",
+    "timeoff:nav./time-off/requests.summary": "a12da221b548",
+    "timeoff:overview.overview.all_requests": "f3b02766029d",
+    "timeoff:overview.overview.holidays": "5939d51663b5",
+    "timeoff:overview.overview.no_holidays_ahead": "56011b41790a",
+    "timeoff:overview.overview.nothing_booked": "d11515277fff",
+    "timeoff:overview.overview.open_request": "3cfb5504e6a1",
+    "timeoff:overview.overview.see_all": "75f9147f71f8",
+    "timeoff:overview.overview.see_the_days": "f71506ffcc2c",
+    "timeoff:parental.cases.empty_description": "51d5e0983fdd"
   },
   "fr": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -106941,7 +106990,7 @@
     "timeoff:nav./time-off/attendance/now.tab_label": "b64ac05f17e6",
     "timeoff:nav./time-off/calendar/month.tab_label": "310ca503ef36",
     "timeoff:nav./time-off/insights.description": "5824a9c41e6e",
-    "timeoff:nav./time-off/insights.group": "21765ef8ff2f",
+    "timeoff:nav./time-off/insights.group": "740c420c69b8",
     "timeoff:nav./time-off/insights.label": "2a932f90172e",
     "timeoff:nav./time-off/insights.summary": "4195e3a8930d",
     "timeoff:overview.overview.your_requests": "4c64a2a1c581",
@@ -107805,7 +107854,17 @@
     "timeoff:overview.overview.see_all": "75f9147f71f8",
     "timeoff:overview.overview.see_the_days": "f71506ffcc2c",
     "timeoff:overview.overview.showing_of": "b4780203aeff",
-    "timeoff:overview.overview.suggest_bridge_offer_one": "4a8d8d0e236c"
+    "timeoff:overview.overview.suggest_bridge_offer_one": "4a8d8d0e236c",
+    "timeoff:insights.insights.by_team_description": "d303112f7b31",
+    "timeoff:insights.insights.month_by_month": "316cb70b3cb6",
+    "timeoff:nav./time-off/attendance/requests.group": "4cecc708584f",
+    "timeoff:nav./time-off/parental/cases.group": "21765ef8ff2f",
+    "timeoff:nav./time-off/parental/plan.group": "21765ef8ff2f",
+    "timeoff:nav./time-off/parental/plan.label": "9d7e71b30156",
+    "timeoff:nav./time-off/requests.description": "a359939ba5cb",
+    "timeoff:nav./time-off/requests.group": "21765ef8ff2f",
+    "timeoff:nav./time-off/requests.label": "ada27592c957",
+    "timeoff:parental.cases.empty_description": "51d5e0983fdd"
   },
   "hi": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -125571,7 +125630,10 @@
     "timeoff:overview.overview.suggest_bridge_offer_other": "a78d7d3f2bee",
     "timeoff:overview.overview.suggest_negative_days_one": "fed1faba08a8",
     "timeoff:overview.overview.suggest_negative_days_other": "0a21a7cc96f6",
-    "timeoff:overview.overview.suggest_negative_detail": "1b7aad9855f4"
+    "timeoff:overview.overview.suggest_negative_detail": "1b7aad9855f4",
+    "timeoff:insights.insights.suggest_unbooked_other": "24b60cc2cf4a",
+    "timeoff:nav./time-off/approvals/adjustments.group": "21765ef8ff2f",
+    "timeoff:parental.cases.empty_description": "51d5e0983fdd"
   },
   "it": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -143736,7 +143798,26 @@
     "timeoff:nav./time-off/requests.group": "21765ef8ff2f",
     "timeoff:nav./time-off/requests.label": "ada27592c957",
     "timeoff:overview.overview.showing_of": "b4780203aeff",
-    "timeoff:overview.overview.suggest_bridge_offer_one": "4a8d8d0e236c"
+    "timeoff:overview.overview.suggest_bridge_offer_one": "4a8d8d0e236c",
+    "timeoff:approvals.decision.suggest_the_swap": "4d8780833ad9",
+    "timeoff:attendance.team-now.empty_description": "11d7e74fc2c4",
+    "timeoff:insights.insights.open_exceptions": "4ae3f7e87a44",
+    "timeoff:insights.insights.overtime": "de4d7bb8653c",
+    "timeoff:insights.insights.review_overtime": "875c7795cc4f",
+    "timeoff:insights.insights.suggest_missed_clock_outs": "0f6aaf8b9a7c",
+    "timeoff:insights.insights.suggest_no_break_one": "d88279deef34",
+    "timeoff:insights.insights.suggest_no_break_many": "f2984a295850",
+    "timeoff:insights.insights.suggest_no_break_other": "f2984a295850",
+    "timeoff:insights.insights.suggest_overtime": "949800bfcd6f",
+    "timeoff:nav./time-off/requests.summary": "a12da221b548",
+    "timeoff:overview.overview.all_requests": "f3b02766029d",
+    "timeoff:overview.overview.holidays": "5939d51663b5",
+    "timeoff:overview.overview.no_holidays_ahead": "56011b41790a",
+    "timeoff:overview.overview.nothing_booked": "d11515277fff",
+    "timeoff:overview.overview.open_request": "3cfb5504e6a1",
+    "timeoff:overview.overview.see_all": "75f9147f71f8",
+    "timeoff:overview.overview.see_the_days": "f71506ffcc2c",
+    "timeoff:parental.cases.empty_description": "51d5e0983fdd"
   },
   "nl": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -161510,7 +161591,10 @@
     "timeoff:overview.overview.suggest_bridge_offer_other": "a78d7d3f2bee",
     "timeoff:overview.overview.suggest_negative_days_one": "fed1faba08a8",
     "timeoff:overview.overview.suggest_negative_days_other": "0a21a7cc96f6",
-    "timeoff:overview.overview.suggest_negative_detail": "1b7aad9855f4"
+    "timeoff:overview.overview.suggest_negative_detail": "1b7aad9855f4",
+    "timeoff:approvals.decision.suggest_the_swap": "4d8780833ad9",
+    "timeoff:attendance.team-now.empty_description": "11d7e74fc2c4",
+    "timeoff:parental.cases.empty_description": "51d5e0983fdd"
   },
   "pl": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -180090,7 +180174,18 @@
     "timeoff:overview.overview.holidays": "5939d51663b5",
     "timeoff:overview.overview.no_holidays_ahead": "56011b41790a",
     "timeoff:overview.overview.nothing_booked": "d11515277fff",
-    "timeoff:overview.overview.open_request": "3cfb5504e6a1"
+    "timeoff:overview.overview.open_request": "3cfb5504e6a1",
+    "timeoff:approvals.decision.suggest_the_swap": "4d8780833ad9",
+    "timeoff:attendance.exceptions.empty_description": "a753773b95b3",
+    "timeoff:attendance.team-now.empty_description": "11d7e74fc2c4",
+    "timeoff:attendance.team-now.see_all": "75f9147f71f8",
+    "timeoff:attendance.team-now.show_them": "cab88e281cc4",
+    "timeoff:attendance.team-now.suggest_not_in_detail": "38a543aef6cb",
+    "timeoff:attendance.team-now.suggest_not_in_one": "f7faed876916",
+    "timeoff:attendance.team-now.suggest_not_in_few": "3f0f1dc89acf",
+    "timeoff:attendance.team-now.suggest_not_in_many": "3f0f1dc89acf",
+    "timeoff:attendance.team-now.suggest_not_in_other": "3f0f1dc89acf",
+    "timeoff:parental.cases.empty_description": "51d5e0983fdd"
   },
   "pt": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -198271,7 +198366,10 @@
     "timeoff:overview.overview.see_all": "75f9147f71f8",
     "timeoff:overview.overview.see_the_days": "f71506ffcc2c",
     "timeoff:overview.overview.showing_of": "b4780203aeff",
-    "timeoff:overview.overview.suggest_bridge_offer_one": "4a8d8d0e236c"
+    "timeoff:overview.overview.suggest_bridge_offer_one": "4a8d8d0e236c",
+    "timeoff:approvals.decision.suggest_the_swap": "4d8780833ad9",
+    "timeoff:attendance.team-now.empty_description": "11d7e74fc2c4",
+    "timeoff:parental.cases.empty_description": "51d5e0983fdd"
   },
   "ru": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -216843,7 +216941,18 @@
     "timeoff:overview.overview.holidays": "5939d51663b5",
     "timeoff:overview.overview.no_holidays_ahead": "56011b41790a",
     "timeoff:overview.overview.nothing_booked": "d11515277fff",
-    "timeoff:overview.overview.open_request": "3cfb5504e6a1"
+    "timeoff:overview.overview.open_request": "3cfb5504e6a1",
+    "timeoff:insights.insights.suggest_unbooked_other": "24b60cc2cf4a",
+    "timeoff:nav./time-off/approvals/adjustments.group": "21765ef8ff2f",
+    "timeoff:overview.overview.suggest_unbooked_detail_other": "771bfa0d1c7a",
+    "timeoff:overview.overview.suggest_unbooked_one": "0f72d4a844cc",
+    "timeoff:overview.overview.suggest_unbooked_few": "402b9df2cdeb",
+    "timeoff:overview.overview.suggest_unbooked_many": "402b9df2cdeb",
+    "timeoff:overview.overview.suggest_unbooked_other": "402b9df2cdeb",
+    "timeoff:overview.overview.suggest_waiting": "5a6a73099889",
+    "timeoff:overview.overview.suggest_waiting_hr": "e6030d8241d5",
+    "timeoff:overview.overview.suggest_waiting_manager": "9069b04ce3b1",
+    "timeoff:parental.cases.empty_description": "51d5e0983fdd"
   },
   "ta": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -234617,6 +234726,9 @@
     "timeoff:overview.overview.suggest_bridge_offer_other": "a78d7d3f2bee",
     "timeoff:overview.overview.suggest_negative_days_one": "fed1faba08a8",
     "timeoff:overview.overview.suggest_negative_days_other": "0a21a7cc96f6",
-    "timeoff:overview.overview.suggest_negative_detail": "1b7aad9855f4"
+    "timeoff:overview.overview.suggest_negative_detail": "1b7aad9855f4",
+    "timeoff:approvals.decision.suggest_the_swap": "4d8780833ad9",
+    "timeoff:attendance.team-now.empty_description": "11d7e74fc2c4",
+    "timeoff:parental.cases.empty_description": "51d5e0983fdd"
   }
 }
