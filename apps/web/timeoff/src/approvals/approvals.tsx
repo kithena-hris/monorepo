@@ -323,7 +323,7 @@ function Waiting({
               id="clear-heading"
               className="flex flex-1 items-center gap-2 text-sm font-semibold text-fg-muted"
             >
-              <icons.assistant aria-hidden className="size-3.5 text-accent-fg" />
+              <icons.success aria-hidden className="size-3.5 text-success-fg" />
               {t('approvals.approvals.clear_to_approve', 'Clear to approve')}
               <span className="text-fg-subtle">{data.clear.length}</span>
             </h2>

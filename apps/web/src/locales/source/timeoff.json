@@ -375,10 +375,6 @@
     "text": "Below zero needs HR after you.",
     "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, WhatToKnow: the description of <IconListItem>."
   },
-  "approvals.decision.can_accept_in_one_tap": {
-    "text": "{{firstName}} can accept in one tap.",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, WhatToKnow: text inside <span>. Filled in: {{firstName}}."
-  },
   "approvals.decision.days_left_after_this_last_time_one": {
     "text": "{{count}} day left after this. Last time off {{span}}.",
     "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, WhatToKnow: the description of <IconListItem>. Filled in: {{count}}, {{span}}. Plural: the words for a {{count}} of one."
@@ -453,11 +449,11 @@
   },
   "approvals.decision.suggest_swap": {
     "text": "Suggest: swap {{swapWords}}",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, WhatToKnow: text inside <span>. Filled in: {{swapWords}}."
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, Decision: the items of <Suggestions>. Filled in: {{swapWords}}."
   },
   "approvals.decision.suggest_the_swap": {
     "text": "Suggest the swap",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, WhatToKnow: text inside <a>."
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, Decision: the items of <Suggestions>."
   },
   "approvals.decision.takes_to_days": {
     "text": "Takes {{who}} to {{after}} days",
@@ -489,11 +485,7 @@
   },
   "approvals.decision.what_to_know": {
     "text": "What to know",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, WhatToKnow: the title of <AssistantCard>."
-  },
-  "approvals.decision.written_from_the_balance_and_the": {
-    "text": "Written from the balance and the team calendar. The decision is yours.",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, WhatToKnow: the note of <AssistantCard>."
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, WhatToKnow: text inside <h3>."
   },
   "approvals.decision.you_approved_your_part_hr_decides": {
     "text": "You approved your part. HR decides the rest.",
@@ -1965,7 +1957,7 @@
   },
   "calendar.clash.approved_time_off_is_never_moved": {
     "text": "Approved time off is never moved without the person agreeing.",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: the note of <AssistantCard>."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text inside <DialogDescription>."
   },
   "calendar.clash.ask_to_move": {
     "text": "Ask {{firstName}} to move {{value}}",
@@ -2005,7 +1997,7 @@
   },
   "calendar.clash.is_below_the_team_minimum": {
     "text": "{{date}} is below the team minimum",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: the title of <AssistantCard>. Filled in: {{date}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text built in code. Filled in: {{date}}."
   },
   "calendar.clash.keeps": {
     "text": "{{who}} keeps {{dayCount}}.",
@@ -2018,6 +2010,10 @@
   "calendar.clash.nothing_changed": {
     "text": "Nothing changed",
     "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: the title of <Alert>."
+  },
+  "calendar.clash.see_the_ways": {
+    "text": "See the ways",
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: the items of <Suggestions>."
   },
   "calendar.clash.sent_to": {
     "text": "Sent to {{who}}",
@@ -2038,6 +2034,14 @@
   "calendar.clash.their_time_off_was_approved_first": {
     "text": "Their time off was approved first, so this only works if they offer.",
     "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code."
+  },
+  "calendar.clash.ways_to_keep_the_team_one": {
+    "text": "There is {{count}} way to keep the team at its minimum.",
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: the items of <Suggestions>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "calendar.clash.ways_to_keep_the_team_other": {
+    "text": "There are {{count}} ways to keep the team at its minimum.",
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: the items of <Suggestions>. Filled in: {{count}}. Plural: the words for any other {{count}}."
   },
   "calendar.clash.ways_to_solve_it": {
     "text": "Ways to solve it",
@@ -3391,10 +3395,6 @@
     "text": "Add the baby as a dependent",
     "context": "Time Off: leave, absences, time tracking, policies. parental/case.tsx: a \"title\" value."
   },
-  "parental.case.ai": {
-    "text": "AI",
-    "context": "Time Off: leave, absences, time tracking, policies. parental/case.tsx, Ready: the action of <Badge>."
-  },
   "parental.case.approve_plan": {
     "text": "Approve plan",
     "context": "Time Off: leave, absences, time tracking, policies. parental/case.tsx, Ready: the actions of <Button>."
@@ -3621,7 +3621,7 @@
   },
   "parental.case.why_this_plan": {
     "text": "Why this plan",
-    "context": "Time Off: leave, absences, time tracking, policies. parental/case.tsx, Ready: the title of <AssistantCard>."
+    "context": "Time Off: leave, absences, time tracking, policies. parental/case.tsx, Ready: the items of <Suggestions>."
   },
   "parental.cases.approved": {
     "text": "Approved",
@@ -3699,10 +3699,6 @@
     "text": "Adopting or fostering",
     "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, ROLES: text built in code."
   },
-  "parental.plan.ai": {
-    "text": "AI",
-    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, Laid: the action of <Badge>."
-  },
   "parental.plan.any_time_before": {
     "text": "Any time before {{longDate}}",
     "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, EntitlementCard: the description of <Stat>. Filled in: {{longDate}}."
@@ -3725,7 +3721,7 @@
   },
   "parental.plan.based_on_your_contract_location_and": {
     "text": "Based on your contract, location and length of service. HR confirms it.",
-    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, EntitlementCard: the note of <AssistantCard>."
+    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, EntitlementCard: the description of <PageSection>."
   },
   "parental.plan.billing_v2_code_reviews": {
     "text": "Billing v2 code reviews",
@@ -3781,7 +3777,7 @@
   },
   "parental.plan.drag_any_block_on_the_timeline": {
     "text": "Drag any block on the timeline. The rules are checked as you go.",
-    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, Laid: the note of <AssistantCard>."
+    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, Laid: the description of <PageSection>."
   },
   "parental.plan.due_date": {
     "text": "Due date",
@@ -4121,7 +4117,7 @@
   },
   "parental.plan.what_youre_entitled_to": {
     "text": "What you’re entitled to",
-    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, EntitlementCard: the title of <AssistantCard>."
+    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, EntitlementCard: the title of <PageSection>."
   },
   "parental.plan.while_youre_away": {
     "text": "While you’re away",
@@ -4137,7 +4133,7 @@
   },
   "parental.plan.why_this_plan": {
     "text": "Why this plan",
-    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, Laid: the title of <AssistantCard>."
+    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, Laid: the title of <PageSection>."
   },
   "parental.plan.with_hr_and": {
     "text": "With HR and {{managerWord}}",

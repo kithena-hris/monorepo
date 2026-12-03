@@ -101,16 +101,18 @@ describe('the timeline and a clash (T13, T15)', () => {
         onSuggest={onSuggest}
       />,
     );
-    // The desk's card; the phone's is the same under its week.
-    const heading = screen.getAllByRole('heading', {
-      name: 'Wed 21 Oct is below the team minimum',
-    })[0];
-    const card = within(heading?.closest('[data-material], .flex-col') as HTMLElement);
+    // Never a card on the page: the clash is offered in the window's foot, once, and opened from it.
+    expect(screen.queryByRole('radiogroup', { name: 'Ways to solve it' })).toBeNull();
+    expect(screen.getByText('Wed 21 Oct is below the team minimum')).toBeTruthy();
     expect(
-      card.getByText(
+      screen.getByText(
         'Adam’s request would leave 4 of 7 in. Here are 3 ways to keep 5, with what each one costs.',
       ),
     ).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'See the ways' }));
+    const card = within(
+      screen.getByRole('dialog', { name: 'Wed 21 Oct is below the team minimum' }),
+    );
     expect(card.getAllByRole('radio')).toHaveLength(4);
     for (const title of [
       'Ask Adam to swap Wed 21 for Mon 26',

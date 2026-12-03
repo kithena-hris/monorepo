@@ -27,6 +27,8 @@ export interface Suggestion {
   /** The press that does it: its word, and the screen that asks and confirms. Absent, it is only said. */
   readonly action?: string;
   readonly href?: string;
+  /** Instead of `href`, where the press opens something on this page: a dialog that asks. */
+  readonly onAction?: () => void;
   /** A model wrote some of its words: said so, before them. Time Off's own templates are not tagged. */
   readonly ai?: boolean;
 }
@@ -68,13 +70,16 @@ export function Suggestions({
       )}
       <AssistantOffer
         {...(shown.detail === undefined ? {} : { detail: shown.detail })}
-        {...(shown.action === undefined || shown.href === undefined
+        {...(shown.action === undefined ||
+        (shown.href === undefined && shown.onAction === undefined)
           ? {}
           : {
               action: shown.action,
-              onAction: () => {
-                link.current?.click();
-              },
+              onAction:
+                shown.onAction ??
+                (() => {
+                  link.current?.click();
+                }),
             })}
         onDismiss={() => {
           const next = [...putAway().filter((id) => id !== shown.id), shown.id];

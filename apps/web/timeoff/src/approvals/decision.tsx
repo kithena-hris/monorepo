@@ -1,6 +1,6 @@
 import {
+  Card,
   Alert,
-  AssistantCard,
   Avatar,
   Badge,
   Button,
@@ -35,10 +35,10 @@ import {
   type RequestItem,
   type Span,
   type Written,
-  AiTag,
   swapWords,
 } from './words';
 import { t } from '../i18n';
+import { Suggestions } from '../suggestions';
 
 /**
  * Deciding one request (T17, MT16): everything needed on one screen. The
@@ -249,6 +249,8 @@ export function Decision({
         />
       </div>
 
+      <WhatToKnow data={data} />
+
       {data.team === null ? null : (
         <>
           <TeamTimeline
@@ -288,32 +290,39 @@ export function Decision({
         </>
       )}
 
-      {/* What Kithena makes of it is the pane's last part, with the press that acts on it. */}
-      <WhatToKnow
-        data={data}
-        {...(swap === undefined || swap.swapped === null || !data.canDecide
-          ? {}
-          : { swap: { words: swapWords(swap.swapped), href: suggestHref } })}
+      {/* What Kithena makes of it is not content of the pane: the assistant's container at the window's foot. */}
+      <Suggestions
+        items={[
+          swap === undefined || swap.swapped === null || !data.canDecide
+            ? {
+                id: `decision:${request.requestId}`,
+                title: data.whatToKnow.text,
+                ...(data.whatToKnow.ai ? { ai: true } : {}),
+              }
+            : {
+                id: `decision:${request.requestId}`,
+                title: t('approvals.decision.suggest_swap', 'Suggest: swap {{swapWords}}', {
+                  swapWords: swapWords(swap.swapped),
+                }),
+                detail: data.whatToKnow.text,
+                action: t('approvals.decision.suggest_the_swap', 'Suggest the swap'),
+                href: suggestHref,
+                ...(data.whatToKnow.ai ? { ai: true } : {}),
+              },
+        ]}
       />
     </div>
   );
 }
 
 /**
- * What to know (T17's card), the pane's last part: the days the team falls
- * short and who is off then, the balance after, the last break, all from the
- * domain's numbers, Time Off's closing line on why it might be fine
- * (TOF-087), tagged AI only when a model wrote it, and the swap worth
- * suggesting with the press that starts it.
+ * What to know (T17's card): the days the team falls short and who is off
+ * then, the balance after and the last break, all the domain's own numbers,
+ * before the team they summarise. What Kithena makes of them (Time Off's
+ * closing line, TOF-087, and the swap worth suggesting) is not in the card:
+ * it is offered in the assistant's container at the window's foot.
  */
-function WhatToKnow({
-  data,
-  swap,
-}: {
-  readonly data: DecisionData;
-  /** The days worth swapping, and where suggesting them starts. */
-  readonly swap?: { readonly words: string; readonly href: string };
-}): JSX.Element {
+function WhatToKnow({ data }: { readonly data: DecisionData }): JSX.Element {
   const who = firstName(data.member.displayName);
   const offOn = (date: string): string[] =>
     data.othersOff
@@ -321,14 +330,10 @@ function WhatToKnow({
       .map((o) => firstName(o.displayName));
   const after = data.balance === null ? null : Number(data.balance.after);
   return (
-    <AssistantCard
-      title={t('approvals.decision.what_to_know', 'What to know')}
-      action={data.whatToKnow.ai ? <AiTag /> : undefined}
-      note={t(
-        'approvals.decision.written_from_the_balance_and_the',
-        'Written from the balance and the team calendar. The decision is yours.',
-      )}
-    >
+    <Card padded className="flex flex-col gap-3">
+      <h3 className="text-base font-semibold">
+        {t('approvals.decision.what_to_know', 'What to know')}
+      </h3>
       <IconList>
         {data.belowMinimum.map((day) => {
           const names = offOn(day.date);
@@ -411,31 +416,7 @@ function WhatToKnow({
           </IconListItem>
         )}
       </IconList>
-      <p className="text-sm text-fg-muted">{data.whatToKnow.text}</p>
-      {swap === undefined ? null : (
-        <div className="flex flex-wrap items-center gap-3 border-t border-border pt-3.5">
-          <p className="min-w-0 flex-1 text-sm">
-            <span className="font-semibold">
-              {t('approvals.decision.suggest_swap', 'Suggest: swap {{swapWords}}', {
-                swapWords: swap.words,
-              })}
-            </span>{' '}
-            <span className="text-fg-muted">
-              {t(
-                'approvals.decision.can_accept_in_one_tap',
-                '{{firstName}} can accept in one tap.',
-                {
-                  firstName: who,
-                },
-              )}
-            </span>
-          </p>
-          <Button size="sm" asChild startIcon={<icons.calendar aria-hidden />}>
-            <a href={swap.href}>{t('approvals.decision.suggest_the_swap', 'Suggest the swap')}</a>
-          </Button>
-        </div>
-      )}
-    </AssistantCard>
+    </Card>
   );
 }
 

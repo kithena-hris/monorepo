@@ -393,7 +393,7 @@ function Ready({
         />
       ) : view === null ? null : (
         <>
-          {/* A desk: the month as a grid, or as a timeline over a clash. */}
+          {/* A desk: the month as a grid, or as a timeline. */}
           <div className={`flex-col gap-4 ${deskOnly} flex`}>
             {data.view === 'month' ? (
               <Scheduler
@@ -417,19 +417,16 @@ function Ready({
                 label={monthName(data.month)}
               />
             ) : (
-              // The whole month keeps the page's width; what Kithena would do about the clash is under it.
-              <>
-                <TeamTimeline
-                  view={view}
-                  types={data.types}
-                  from={first}
-                  to={last}
-                  today={data.today}
-                  highlight={data.clash.member.personId}
-                  label={monthName(data.month)}
-                />
-                <ClashCard data={data.clash} onSuggest={onSuggest} onDecide={onDecide} />
-              </>
+              // The whole month keeps the page's width, the person whose request clashes marked on it.
+              <TeamTimeline
+                view={view}
+                types={data.types}
+                from={first}
+                to={last}
+                today={data.today}
+                highlight={data.clash.member.personId}
+                label={monthName(data.month)}
+              />
             )}
           </div>
           {/* A phone: one working week, a tapped day as a sheet. */}
@@ -448,10 +445,11 @@ function Ready({
               {...(detail === undefined ? {} : { detail })}
               onDismiss={closeDay}
             />
-            {data.clash === null || data.view !== 'timeline' ? null : (
-              <ClashCard data={data.clash} onSuggest={onSuggest} onDecide={onDecide} />
-            )}
           </div>
+          {/* What Kithena would do about a clash: offered at the window's foot, once, at either width. */}
+          {data.clash === null || data.view !== 'timeline' ? null : (
+            <ClashCard data={data.clash} onSuggest={onSuggest} onDecide={onDecide} />
+          )}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {present.length === 0 ? null : (
               <ChartLegend

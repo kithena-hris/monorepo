@@ -65,7 +65,8 @@ describe('waiting for me (T16)', () => {
     expect(group(/Look closer/).queryByText('AI')).toBeNull();
   });
 
-  it('tags What to know AI when a model wrote its closing line, and not otherwise', () => {
+  it('keeps the facts in What to know and offers Kithena’s take in the window’s foot, tagged AI only when a model wrote it', () => {
+    sessionStorage.clear();
     const decision = adamsDecision();
     const { rerender } = render(
       <Approvals
@@ -73,11 +74,19 @@ describe('waiting for me (T16)', () => {
         path={`/time-off/approvals/waiting/${adam.requestId}`}
       />,
     );
-    const card = () =>
-      within(
-        screen.getByRole('heading', { name: 'What to know' }).closest('.flex-col') as HTMLElement,
-      );
-    expect(card().queryByText('AI')).toBeNull();
+    // The card holds the domain's own numbers and nothing a model wrote.
+    const card = within(
+      screen.getByRole('heading', { name: 'What to know' }).closest('.flex-col') as HTMLElement,
+    );
+    expect(card.getByText('Enough balance')).toBeTruthy();
+    expect(card.queryByText('This might be fine if 4 people can cover on Wed 21.')).toBeNull();
+    // Its take, and the swap worth suggesting with the press that starts it, are the assistant's.
+    expect(screen.getByText('Suggest: swap Wed 21 for Mon 26')).toBeTruthy();
+    expect(screen.getByText('This might be fine if 4 people can cover on Wed 21.')).toBeTruthy();
+    expect(
+      screen.getByText('Suggest the swap', { selector: 'a.sr-only' }).getAttribute('href'),
+    ).toBe(`/time-off/approvals/waiting/${adam.requestId}/suggest`);
+    expect(screen.queryByText('AI')).toBeNull();
     rerender(
       <Approvals
         load={ready({
@@ -87,8 +96,9 @@ describe('waiting for me (T16)', () => {
         path={`/time-off/approvals/waiting/${adam.requestId}`}
       />,
     );
-    expect(card().getByText('Likely fine: Leo can ship both.')).toBeTruthy();
-    expect(card().getByText('AI')).toBeTruthy();
+    expect(screen.getByText('Likely fine: Leo can ship both.')).toBeTruthy();
+    expect(screen.getByText('AI')).toBeTruthy();
+    sessionStorage.clear();
   });
 
   it('approves all the clear ones and none of the rest, or the ones still ticked', async () => {
