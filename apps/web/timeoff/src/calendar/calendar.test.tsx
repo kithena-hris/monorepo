@@ -110,8 +110,9 @@ describe('the timeline and a clash (T13, T15)', () => {
       ),
     ).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'See the ways' }));
+    // The ways are fetched on the press: they arrive a moment after it.
     const card = within(
-      screen.getByRole('dialog', { name: 'Wed 21 Oct is below the team minimum' }),
+      await screen.findByRole('dialog', { name: 'Wed 21 Oct is below the team minimum' }),
     );
     expect(card.getAllByRole('radio')).toHaveLength(4);
     for (const title of [

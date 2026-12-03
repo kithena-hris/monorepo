@@ -1937,63 +1937,63 @@
   },
   "calendar.clash.a_clean_week_with_nobody_else": {
     "text": "A clean week, with nobody else short.",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code."
   },
   "calendar.clash.a_teammate": {
     "text": "a teammate",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: a \"firstName\" value."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: a \"firstName\" value."
   },
   "calendar.clash.approve_anyway": {
     "text": "Approve anyway",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text inside <Button>."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text inside <Button>."
   },
   "calendar.clash.approve_as_asked": {
     "text": "Approve as asked",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text inside <Button>."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text inside <Button>."
   },
   "calendar.clash.approved": {
     "text": "Approved",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text built in code."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text built in code."
   },
   "calendar.clash.approved_time_off_is_never_moved": {
     "text": "Approved time off is never moved without the person agreeing.",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text inside <DialogDescription>."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text inside <DialogDescription>."
   },
   "calendar.clash.ask_to_move": {
     "text": "Ask {{firstName}} to move {{value}}",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code. Filled in: {{firstName}}, {{value}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code. Filled in: {{firstName}}, {{value}}."
   },
   "calendar.clash.ask_to_move_a_day": {
     "text": "Ask {{who}} to move a day",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code. Filled in: {{who}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code. Filled in: {{who}}."
   },
   "calendar.clash.ask_to_move_their_time_off": {
     "text": "Ask {{firstName}} to move their time off",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code. Filled in: {{firstName}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code. Filled in: {{firstName}}."
   },
   "calendar.clash.ask_to_swap": {
     "text": "Ask {{who}} to swap {{swapWords}}",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code. Filled in: {{who}}, {{swapWords}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code. Filled in: {{who}}, {{swapWords}}."
   },
   "calendar.clash.ask_to_take": {
     "text": "Ask {{who}} to take {{spanLabel}}",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code. Filled in: {{who}}, {{spanLabel}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code. Filled in: {{who}}, {{spanLabel}}."
   },
   "calendar.clash.ask_yourself_kithena_never_moves_approved": {
     "text": "Ask {{firstName}} yourself. Kithena never moves approved time off.",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text inside <p>. Filled in: {{firstName}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text inside <p>. Filled in: {{firstName}}."
   },
   "calendar.clash.fine_if_people_can_cover_on": {
     "text": "Fine if {{value}} people can cover on {{dayName}}.",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code. Filled in: {{value}}, {{dayName}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code. Filled in: {{value}}, {{dayName}}."
   },
   "calendar.clash.fixes_it_asks_someone_else": {
     "text": "Fixes it · asks someone else",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code."
   },
   "calendar.clash.fixes_it_decides": {
     "text": "Fixes it · {{who}} decides",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code. Filled in: {{who}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code. Filled in: {{who}}."
   },
   "calendar.clash.is_below_the_team_minimum": {
     "text": "{{date}} is below the team minimum",
@@ -2001,15 +2001,15 @@
   },
   "calendar.clash.keeps": {
     "text": "{{who}} keeps {{dayCount}}.",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code. Filled in: {{who}}, {{dayCount}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code. Filled in: {{who}}, {{dayCount}}."
   },
   "calendar.clash.nobody_falls_short": {
     "text": "Nobody falls short.",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code."
   },
   "calendar.clash.nothing_changed": {
     "text": "Nothing changed",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: the title of <Alert>."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: the title of <Alert>."
   },
   "calendar.clash.see_the_ways": {
     "text": "See the ways",
@@ -2017,23 +2017,23 @@
   },
   "calendar.clash.sent_to": {
     "text": "Sent to {{who}}",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text built in code. Filled in: {{who}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text built in code. Filled in: {{who}}."
   },
   "calendar.clash.suggest_the_swap_to": {
     "text": "Suggest the swap to {{who}}",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text inside <Button>. Filled in: {{who}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text inside <Button>. Filled in: {{who}}."
   },
   "calendar.clash.suggest_these_dates_to": {
     "text": "Suggest these dates to {{who}}",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text inside <Button>. Filled in: {{who}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text inside <Button>. Filled in: {{who}}."
   },
   "calendar.clash.suggested": {
     "text": "Suggested",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text inside <Badge>."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text inside <Badge>."
   },
   "calendar.clash.their_time_off_was_approved_first": {
     "text": "Their time off was approved first, so this only works if they offer.",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code."
   },
   "calendar.clash.ways_to_keep_the_team_one": {
     "text": "There is {{count}} way to keep the team at its minimum.",
@@ -2045,7 +2045,7 @@
   },
   "calendar.clash.ways_to_solve_it": {
     "text": "Ways to solve it",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: the aria-label of <RadioGroup>."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: the aria-label of <RadioGroup>."
   },
   "clock.clock.add": {
     "text": "Add",
