@@ -1,6 +1,5 @@
 import {
   Alert,
-  AssistantCard,
   Badge,
   Button,
   Card,
@@ -50,6 +49,7 @@ import {
   type TeamSees,
 } from './shared';
 import { t } from '../i18n';
+import { Suggestions } from '../suggestions';
 
 /**
  * Planning parental leave (T8–T10, MT11, MT12), one step per address:
@@ -544,13 +544,14 @@ function EntitlementCard({
   readonly childDate: string | null;
 }): JSX.Element {
   return (
-    <AssistantCard
+    <PageSection
       title={t('parental.plan.what_youre_entitled_to', 'What you’re entitled to')}
-      action={e === null ? undefined : <Badge size="sm">{e.law}</Badge>}
-      note={t(
+      description={t(
         'parental.plan.based_on_your_contract_location_and',
         'Based on your contract, location and length of service. HR confirms it.',
       )}
+      {...(e === null ? {} : { actions: <Badge size="sm">{e.law}</Badge> })}
+      surface
     >
       {e === null || childDate === null ? (
         <p className="text-sm text-fg-muted">
@@ -645,7 +646,7 @@ function EntitlementCard({
           </List>
         </div>
       )}
-    </AssistantCard>
+    </PageSection>
   );
 }
 
@@ -819,23 +820,15 @@ function Laid({
             ))}
           </List>
         </PageSection>
-        <AssistantCard
+        {/* The reasons are the plan's own; what Kithena makes of it is offered at the window's foot. */}
+        <PageSection
           title={t('parental.plan.why_this_plan', 'Why this plan')}
-          action={
-            plan.explanation?.ai === true ? (
-              <Badge tone="assistant" size="sm">
-                {t('parental.plan.ai', 'AI')}
-              </Badge>
-            ) : undefined
-          }
-          note={t(
+          description={t(
             'parental.plan.drag_any_block_on_the_timeline',
             'Drag any block on the timeline. The rules are checked as you go.',
           )}
+          surface
         >
-          {plan.explanation === undefined ? null : (
-            <p className="text-sm text-fg-muted">{plan.explanation.text}</p>
-          )}
           <List>
             {reasons(plan).map((r) => (
               <ListItem key={r.title} icon={r.icon} iconTone="neutral" description={r.detail}>
@@ -843,7 +836,19 @@ function Laid({
               </ListItem>
             ))}
           </List>
-        </AssistantCard>
+        </PageSection>
+        {plan.explanation === undefined ? null : (
+          <Suggestions
+            items={[
+              {
+                id: `parental-why:${plan.planId}`,
+                title: t('parental.plan.why_this_plan', 'Why this plan'),
+                detail: plan.explanation.text,
+                ...(plan.explanation.ai ? { ai: true } : {}),
+              },
+            ]}
+          />
+        )}
       </div>
     </Frame>
   );

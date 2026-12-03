@@ -21,7 +21,24 @@ describe('routes.json', () => {
       ...('owns' in p ? p.owns : []),
       ...('tabs' in p ? p.tabs.flatMap((t) => t.path) : []),
     ]);
-    expect(paths.filter((p) => !routes.has(p))).toEqual([]);
+    // An action may open one step of a route that takes it (`/time-off/parental/plan`).
+    const answered = (path: string): boolean =>
+      routes.has(path) ||
+      [...routes].some((r) => new RegExp(`^${r.replaceAll(/:[^/]+/gu, '[^/]+')}$`, 'u').test(path));
+    expect(paths.filter((p) => !answered(p))).toEqual([]);
+  });
+
+  it('offers the same actions on every page of every section', () => {
+    const pages = manifest.sections.flatMap((s) =>
+      'tabs' in s ? s.tabs.map((t) => t.path) : [s.path],
+    );
+    for (const a of manifest.actions) expect(a.on).toEqual(pages);
+  });
+
+  it('puts every action but the one button under a heading in the menu', () => {
+    const [button, ...menu] = manifest.actions;
+    expect(button?.path).toBe('/time-off/request');
+    for (const a of menu) expect('menu' in a && a.menu && 'group' in a && a.group).toBeTruthy();
   });
 
   it('fills the shell’s places with exports too', () => {
@@ -51,12 +68,23 @@ describe('the frame', () => {
       { href: '/time-off/attendance/timesheet', label: 'My week', current: true },
     ],
     actions: [
-      { href: '/time-off/attendance/requests', label: 'Overtime and corrections', menu: true },
-      { href: '/time-off/attendance/kiosk-code', label: 'Kiosk code', menu: true },
+      { href: '/time-off/request', label: 'Request time off', icon: 'add' },
+      {
+        href: '/time-off/approvals/delegation',
+        label: 'Delegate approvals',
+        menu: true,
+        group: 'Time off',
+      },
+      {
+        href: '/time-off/attendance/kiosk-code',
+        label: 'Kiosk code',
+        menu: true,
+        group: 'Attendance',
+      },
     ],
   };
 
-  it('gives every tab the section’s title and line, and puts what is not the page’s one thing under More', async () => {
+  it('gives every tab the section’s title and line, and puts what is not the page’s one thing under Actions', async () => {
     const { container } = render(<screens.Timesheet load={{ status: 'loading' }} frame={frame} />);
     const trail = within(screen.getByRole('navigation', { name: 'Breadcrumb' }));
     expect(trail.getByRole('link', { name: 'Time off' }).getAttribute('href')).toBe('/time-off');
@@ -66,7 +94,10 @@ describe('the frame', () => {
     expect(tabs.getByRole('link', { name: 'Today' }).getAttribute('href')).toBe(
       '/time-off/attendance/now',
     );
-    expect(screen.getByRole('button', { name: 'More' })).toBeTruthy();
+    // The tabs are the row under the header and nowhere else: no crumb repeats them.
+    expect(trail.queryByText('My week')).toBeNull();
+    expect(screen.getAllByRole('link', { name: 'Request time off' }).length).toBeGreaterThan(0);
+    expect(screen.getByRole('button', { name: 'Actions' })).toBeTruthy();
     expect(screen.queryByRole('link', { name: 'Kiosk code' })).toBeNull();
     expect(await axeViolations(container)).toEqual([]);
   });

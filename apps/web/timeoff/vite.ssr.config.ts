@@ -46,6 +46,9 @@ export default defineConfig({
     },
     rolldownOptions: {
       external: (id) => shell.some((s) => id === s || id.startsWith(`${s}/`)),
+      // One file, as the shell fetches and checks it: a part a screen fetches on a press
+      // (the calendar's ways to solve a clash) is inlined here rather than split off.
+      output: { codeSplitting: false },
     },
   },
 });

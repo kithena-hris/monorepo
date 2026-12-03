@@ -35,7 +35,6 @@ import {
   isWeekend,
   longDate,
   lookOf,
-  mondayOf,
   monthName,
   spanLabel,
   tentative,
@@ -394,7 +393,7 @@ function Ready({
         />
       ) : view === null ? null : (
         <>
-          {/* A desk: the month as a grid, or as a timeline beside a clash. */}
+          {/* A desk: the month as a grid, or as a timeline. */}
           <div className={`flex-col gap-4 ${deskOnly} flex`}>
             {data.view === 'month' ? (
               <Scheduler
@@ -418,17 +417,16 @@ function Ready({
                 label={monthName(data.month)}
               />
             ) : (
-              <div className="grid grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] items-start gap-4">
-                <TeamTimeline
-                  view={view}
-                  types={data.types}
-                  {...clashRange(data.clash, first, last)}
-                  today={data.today}
-                  highlight={data.clash.member.personId}
-                  label={monthName(data.month)}
-                />
-                <ClashCard data={data.clash} onSuggest={onSuggest} onDecide={onDecide} />
-              </div>
+              // The whole month keeps the page's width, the person whose request clashes marked on it.
+              <TeamTimeline
+                view={view}
+                types={data.types}
+                from={first}
+                to={last}
+                today={data.today}
+                highlight={data.clash.member.personId}
+                label={monthName(data.month)}
+              />
             )}
           </div>
           {/* A phone: one working week, a tapped day as a sheet. */}
@@ -447,10 +445,11 @@ function Ready({
               {...(detail === undefined ? {} : { detail })}
               onDismiss={closeDay}
             />
-            {data.clash === null || data.view !== 'timeline' ? null : (
-              <ClashCard data={data.clash} onSuggest={onSuggest} onDecide={onDecide} />
-            )}
           </div>
+          {/* What Kithena would do about a clash: offered at the window's foot, once, at either width. */}
+          {data.clash === null || data.view !== 'timeline' ? null : (
+            <ClashCard data={data.clash} onSuggest={onSuggest} onDecide={onDecide} />
+          )}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {present.length === 0 ? null : (
               <ChartLegend
@@ -514,14 +513,6 @@ function monthEvents(
         ...(waiting ? { tentative: true } : {}),
       }));
   });
-}
-
-/** The timeline beside a clash: from the Monday a week before it, twenty days, inside the month. */
-function clashRange(clash: DecisionData, first: string, last: string): Range {
-  const day = clash.belowMinimum[0]?.date ?? clash.request.span.from;
-  const from = addDays(mondayOf(day), -7);
-  const to = addDays(from, 19);
-  return { from: from < first ? first : from, to: to > last ? last : to };
 }
 
 /** "madrid" as "Madrid": a location's key is all Time Off sends. ponytail: its name, when the view carries one. */

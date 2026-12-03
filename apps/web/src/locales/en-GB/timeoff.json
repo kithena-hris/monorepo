@@ -1,3 +1,6 @@
 {
+  "insights.insights.suggest_missed_clock_outs": "Missed clock‑outs this month",
+  "overview.overview.nothing_booked": "No bookings yet. Request time off and it will appear here with its status.",
+  "overview.overview.suggest_negative_detail": "More is booked than you have earned so far. See where the days went before you book any more.",
   "requests.requests.nothing_booked_ahead": "Nothing booked in advance"
 }

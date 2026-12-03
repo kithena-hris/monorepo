@@ -1,8 +1,9 @@
 import {
-  AssistantCard,
   Avatar,
   Badge,
   Button,
+  Card,
+  EmptyState,
   List,
   ListItem,
   PageSection,
@@ -12,6 +13,7 @@ import {
   icons,
   type IconName,
   tallyFigures,
+  WIDGET_LIMIT,
 } from '@reach/ui';
 import { createElement, type JSX, type ReactNode } from 'react';
 
@@ -31,13 +33,16 @@ import { t } from '../i18n';
 import { Header } from '../frame';
 import { useHeld } from '../held';
 import { ATTENDANCE } from './section';
+import { Suggestions, type Suggestion } from '../suggestions';
 
 /**
  * Team, right now (T22, MT19, PRD §11.6): a calm live board of the people who
  * report to you. In, on a break, not in yet, away; for each, office or
  * remote and today's bar. No location trail and no screen tracking: only the
- * punches people make. "Needs you" lists corrections made late and overtime
- * waiting for a decision.
+ * punches people make. "Needs you" lists the first five corrections made late
+ * and overtime waiting for a decision. Today in a sentence, and what Kithena
+ * would do about it, are not content of the page: they are offered in the
+ * assistant's container at the window's foot (`Suggestions`).
  *
  * Drawn from the shell's read of the board and of today's team calendar, for
  * who is away and until when. One component at two widths: under 40rem of
@@ -199,6 +204,58 @@ function Ready({
   const shown =
     show === 'all' ? rows : rows.filter((r) => (r.now === 'done' ? 'in' : r.now) === show);
 
+  const suggestions: Suggestion[] = [];
+  if (data.needsYou.length > 0)
+    suggestions.push({
+      id: `attendance-needs-you:${String(data.needsYou.length)}`,
+      title: t(
+        'attendance.team-now.suggest_review',
+        {
+          one: '{{count}} correction or overtime request waits for you',
+          other: '{{count}} corrections and overtime requests wait for you',
+        },
+        { count: data.needsYou.length },
+      ),
+      detail: t(
+        'attendance.team-now.suggest_review_detail',
+        'Hours added afterwards and overtime stay out of the pay period until somebody decides them.',
+      ),
+      action: t('attendance.team-now.review', 'Review'),
+      href: '/time-off/attendance/requests',
+    });
+  // Said only once the day has begun for somebody: before that, nobody is late.
+  if (
+    tally('waiting') > 0 &&
+    tally('in') + tally('break') + tally('done') > 0 &&
+    show !== 'waiting'
+  )
+    suggestions.push({
+      id: `attendance-not-in:${data.now.slice(0, 10)}`,
+      title: t(
+        'attendance.team-now.suggest_not_in',
+        {
+          one: '{{count}} person has not clocked in yet',
+          other: '{{count}} people have not clocked in yet',
+        },
+        { count: tally('waiting') },
+      ),
+      detail: t(
+        'attendance.team-now.suggest_not_in_detail',
+        'The rest of the team has started. See who is missing before the day shows as a gap on their timesheet.',
+      ),
+      action: t('attendance.team-now.show_them', 'Show them'),
+      href: '/time-off/attendance/now?show=waiting',
+    });
+
+  // Today in a sentence is something to know, with nothing to press: said after what needs doing.
+  if (data.sentence !== undefined)
+    suggestions.push({
+      id: `attendance-sentence:${data.now.slice(0, 10)}`,
+      title: t('attendance.team-now.today_in_a_sentence', 'Today, in a sentence'),
+      detail: data.sentence.text,
+      ...(data.sentence.ai ? { ai: true } : {}),
+    });
+
   return (
     <>
       <Header
@@ -248,9 +305,16 @@ function Ready({
             ))}
           </SegmentedControl>
           {rows.length === 0 ? (
-            <p className="text-sm text-fg-muted">
-              {t('attendance.team-now.nobody_reports_to_you', 'Nobody reports to you.')}
-            </p>
+            <Card>
+              <EmptyState
+                icon={<icons.team aria-hidden />}
+                title={t('attendance.team-now.nobody_reports_to_you', 'Nobody reports to you.')}
+                description={t(
+                  'attendance.team-now.empty_description',
+                  'The people who report to you show here as they clock in. Your own hours are under Timesheet.',
+                )}
+              />
+            </Card>
           ) : (
             <List aria-label={t('attendance.team-now.your_team', 'Your team')}>
               {shown.map((r) => (
@@ -302,29 +366,34 @@ function Ready({
           </p>
         </div>
         <div className="flex min-w-0 flex-col gap-5">
-          {data.sentence === undefined ? null : (
-            <AssistantCard
-              level={2}
-              title={t('attendance.team-now.today_in_a_sentence', 'Today, in a sentence')}
-              action={
-                data.sentence.ai ? (
-                  <Badge tone="assistant" size="sm">
-                    {t('attendance.team-now.ai', 'AI')}
-                  </Badge>
-                ) : undefined
-              }
-            >
-              <p className="text-sm text-fg-muted">{data.sentence.text}</p>
-            </AssistantCard>
-          )}
-          <PageSection title={t('attendance.team-now.needs_you', 'Needs you')}>
+          <PageSection
+            title={t('attendance.team-now.needs_you', 'Needs you')}
+            {...(data.needsYou.length > WIDGET_LIMIT
+              ? {
+                  actions: (
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      asChild
+                      endIcon={<icons.forward aria-hidden />}
+                    >
+                      <a href="/time-off/attendance/requests">
+                        {t('attendance.team-now.see_all', 'See all {{count}}', {
+                          count: String(data.needsYou.length),
+                        })}
+                      </a>
+                    </Button>
+                  ),
+                }
+              : {})}
+          >
             {data.needsYou.length === 0 ? (
               <p className="text-sm text-fg-muted">
                 {t('attendance.team-now.nothing_waiting_for_you', 'Nothing waiting for you.')}
               </p>
             ) : (
               <List>
-                {data.needsYou.map((n) => (
+                {data.needsYou.slice(0, WIDGET_LIMIT).map((n) => (
                   <ListItem
                     key={`${n.kind} ${n.personId} ${n.date}`}
                     icon={icon(n.kind === 'correction' ? 'history' : 'overtime')}
@@ -394,6 +463,8 @@ function Ready({
           </PageSection>
         </div>
       </div>
+      {/* Not content of the page: the assistant's container at the window's foot. */}
+      <Suggestions items={suggestions} />
     </>
   );
 }

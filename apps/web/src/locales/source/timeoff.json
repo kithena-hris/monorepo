@@ -375,10 +375,6 @@
     "text": "Below zero needs HR after you.",
     "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, WhatToKnow: the description of <IconListItem>."
   },
-  "approvals.decision.can_accept_in_one_tap": {
-    "text": "{{firstName}} can accept in one tap.",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, Decision: text inside <Alert>. Filled in: {{firstName}}."
-  },
   "approvals.decision.days_left_after_this_last_time_one": {
     "text": "{{count}} day left after this. Last time off {{span}}.",
     "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, WhatToKnow: the description of <IconListItem>. Filled in: {{count}}, {{span}}. Plural: the words for a {{count}} of one."
@@ -453,7 +449,11 @@
   },
   "approvals.decision.suggest_swap": {
     "text": "Suggest: swap {{swapWords}}",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, Decision: the title of <Alert>. Filled in: {{swapWords}}."
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, Decision: the items of <Suggestions>. Filled in: {{swapWords}}."
+  },
+  "approvals.decision.suggest_the_swap": {
+    "text": "Suggest the swap",
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, Decision: the items of <Suggestions>."
   },
   "approvals.decision.takes_to_days": {
     "text": "Takes {{who}} to {{after}} days",
@@ -485,11 +485,7 @@
   },
   "approvals.decision.what_to_know": {
     "text": "What to know",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, WhatToKnow: the title of <AssistantCard>."
-  },
-  "approvals.decision.written_from_the_balance_and_the": {
-    "text": "Written from the balance and the team calendar. The decision is yours.",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, WhatToKnow: the note of <AssistantCard>."
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, WhatToKnow: text inside <h3>."
   },
   "approvals.decision.you_approved_your_part_hr_decides": {
     "text": "You approved your part. HR decides the rest.",
@@ -787,6 +783,10 @@
     "text": "Each day’s record has to say when work ended. Each person is asked when they finished.",
     "context": "Time Off: leave, absences, time tracking, policies. attendance/exceptions.tsx: a \"why\" value."
   },
+  "attendance.exceptions.empty_description": {
+    "text": "Missed clock-outs, short rests and overtime waiting for a decision show here as they happen.",
+    "context": "Time Off: leave, absences, time tracking, policies. attendance/exceptions.tsx, Ready: the description of <EmptyState>."
+  },
   "attendance.exceptions.export": {
     "text": "Export",
     "context": "Time Off: leave, absences, time tracking, policies. attendance/exceptions.tsx, Ready: text inside <Button>."
@@ -821,7 +821,7 @@
   },
   "attendance.exceptions.nothing_needs_you_in": {
     "text": "Nothing needs you in {{monthLabel}}.",
-    "context": "Time Off: leave, absences, time tracking, policies. attendance/exceptions.tsx, Ready: text inside <p>. Filled in: {{monthLabel}}."
+    "context": "Time Off: leave, absences, time tracking, policies. attendance/exceptions.tsx, Ready: the title of <EmptyState>. Filled in: {{monthLabel}}."
   },
   "attendance.exceptions.over": {
     "text": "{{date}} · {{duration}} over",
@@ -1223,10 +1223,6 @@
     "text": "{{date}} · added afterwards",
     "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: the description of <ListItem>. Filled in: {{date}}."
   },
-  "attendance.team-now.ai": {
-    "text": "AI",
-    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: the action of <Badge>."
-  },
   "attendance.team-now.away": {
     "text": "Away",
     "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, NOW: a \"away\" value."
@@ -1242,6 +1238,10 @@
   "attendance.team-now.clocked_out": {
     "text": "Clocked out",
     "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, NOW: a \"done\" value."
+  },
+  "attendance.team-now.empty_description": {
+    "text": "The people who report to you show here as they clock in. Your own hours are under Timesheet.",
+    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: the description of <EmptyState>."
   },
   "attendance.team-now.everyone": {
     "text": "Everyone",
@@ -1285,7 +1285,7 @@
   },
   "attendance.team-now.nobody_reports_to_you": {
     "text": "Nobody reports to you.",
-    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: text inside <p>."
+    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: the title of <EmptyState>."
   },
   "attendance.team-now.not_in_yet": {
     "text": "Not in yet",
@@ -1309,7 +1309,7 @@
   },
   "attendance.team-now.review": {
     "text": "Review",
-    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: the trailing of <a>."
+    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: a \"action\" value."
   },
   "attendance.team-now.review_correction": {
     "text": "Review {{displayName}}’s correction",
@@ -1319,13 +1319,45 @@
     "text": "Review {{displayName}}’s overtime",
     "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: the aria-label of <a>. Filled in: {{displayName}}."
   },
+  "attendance.team-now.see_all": {
+    "text": "See all {{count}}",
+    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: text inside <a>. Filled in: {{count}}."
+  },
+  "attendance.team-now.show_them": {
+    "text": "Show them",
+    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: a \"action\" value."
+  },
+  "attendance.team-now.suggest_not_in_detail": {
+    "text": "The rest of the team has started. See who is missing before the day shows as a gap on their timesheet.",
+    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: a \"detail\" value."
+  },
+  "attendance.team-now.suggest_not_in_one": {
+    "text": "{{count}} person has not clocked in yet",
+    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: a \"title\" value. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "attendance.team-now.suggest_not_in_other": {
+    "text": "{{count}} people have not clocked in yet",
+    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: a \"title\" value. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "attendance.team-now.suggest_review_detail": {
+    "text": "Hours added afterwards and overtime stay out of the pay period until somebody decides them.",
+    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: a \"detail\" value."
+  },
+  "attendance.team-now.suggest_review_one": {
+    "text": "{{count}} correction or overtime request waits for you",
+    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: a \"title\" value. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "attendance.team-now.suggest_review_other": {
+    "text": "{{count}} corrections and overtime requests wait for you",
+    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: a \"title\" value. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
   "attendance.team-now.today": {
     "text": "{{displayName}} today",
     "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: the label of <DayBar>. Filled in: {{displayName}}."
   },
   "attendance.team-now.today_in_a_sentence": {
     "text": "Today, in a sentence",
-    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: the title of <AssistantCard>."
+    "context": "Time Off: leave, absences, time tracking, policies. attendance/team-now.tsx, Ready: a \"title\" value."
   },
   "attendance.team-now.who_to_show": {
     "text": "Who to show",
@@ -1905,103 +1937,115 @@
   },
   "calendar.clash.a_clean_week_with_nobody_else": {
     "text": "A clean week, with nobody else short.",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code."
   },
   "calendar.clash.a_teammate": {
     "text": "a teammate",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: a \"firstName\" value."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: a \"firstName\" value."
   },
   "calendar.clash.approve_anyway": {
     "text": "Approve anyway",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text inside <Button>."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text inside <Button>."
   },
   "calendar.clash.approve_as_asked": {
     "text": "Approve as asked",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text inside <Button>."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text inside <Button>."
   },
   "calendar.clash.approved": {
     "text": "Approved",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text built in code."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text built in code."
   },
   "calendar.clash.approved_time_off_is_never_moved": {
     "text": "Approved time off is never moved without the person agreeing.",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: the note of <AssistantCard>."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text inside <DialogDescription>."
   },
   "calendar.clash.ask_to_move": {
     "text": "Ask {{firstName}} to move {{value}}",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code. Filled in: {{firstName}}, {{value}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code. Filled in: {{firstName}}, {{value}}."
   },
   "calendar.clash.ask_to_move_a_day": {
     "text": "Ask {{who}} to move a day",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code. Filled in: {{who}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code. Filled in: {{who}}."
   },
   "calendar.clash.ask_to_move_their_time_off": {
     "text": "Ask {{firstName}} to move their time off",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code. Filled in: {{firstName}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code. Filled in: {{firstName}}."
   },
   "calendar.clash.ask_to_swap": {
     "text": "Ask {{who}} to swap {{swapWords}}",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code. Filled in: {{who}}, {{swapWords}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code. Filled in: {{who}}, {{swapWords}}."
   },
   "calendar.clash.ask_to_take": {
     "text": "Ask {{who}} to take {{spanLabel}}",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code. Filled in: {{who}}, {{spanLabel}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code. Filled in: {{who}}, {{spanLabel}}."
   },
   "calendar.clash.ask_yourself_kithena_never_moves_approved": {
     "text": "Ask {{firstName}} yourself. Kithena never moves approved time off.",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text inside <p>. Filled in: {{firstName}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text inside <p>. Filled in: {{firstName}}."
   },
   "calendar.clash.fine_if_people_can_cover_on": {
     "text": "Fine if {{value}} people can cover on {{dayName}}.",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code. Filled in: {{value}}, {{dayName}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code. Filled in: {{value}}, {{dayName}}."
   },
   "calendar.clash.fixes_it_asks_someone_else": {
     "text": "Fixes it · asks someone else",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code."
   },
   "calendar.clash.fixes_it_decides": {
     "text": "Fixes it · {{who}} decides",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code. Filled in: {{who}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code. Filled in: {{who}}."
   },
   "calendar.clash.is_below_the_team_minimum": {
     "text": "{{date}} is below the team minimum",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: the title of <AssistantCard>. Filled in: {{date}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text built in code. Filled in: {{date}}."
   },
   "calendar.clash.keeps": {
     "text": "{{who}} keeps {{dayCount}}.",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code. Filled in: {{who}}, {{dayCount}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code. Filled in: {{who}}, {{dayCount}}."
   },
   "calendar.clash.nobody_falls_short": {
     "text": "Nobody falls short.",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code."
   },
   "calendar.clash.nothing_changed": {
     "text": "Nothing changed",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: the title of <Alert>."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: the title of <Alert>."
+  },
+  "calendar.clash.see_the_ways": {
+    "text": "See the ways",
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: the items of <Suggestions>."
   },
   "calendar.clash.sent_to": {
     "text": "Sent to {{who}}",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text built in code. Filled in: {{who}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text built in code. Filled in: {{who}}."
   },
   "calendar.clash.suggest_the_swap_to": {
     "text": "Suggest the swap to {{who}}",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text inside <Button>. Filled in: {{who}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text inside <Button>. Filled in: {{who}}."
   },
   "calendar.clash.suggest_these_dates_to": {
     "text": "Suggest these dates to {{who}}",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text inside <Button>. Filled in: {{who}}."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text inside <Button>. Filled in: {{who}}."
   },
   "calendar.clash.suggested": {
     "text": "Suggested",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: text inside <Badge>."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: text inside <Badge>."
   },
   "calendar.clash.their_time_off_was_approved_first": {
     "text": "Their time off was approved first, so this only works if they offer.",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx: text built in code."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx: text built in code."
+  },
+  "calendar.clash.ways_to_keep_the_team_one": {
+    "text": "There is {{count}} way to keep the team at its minimum.",
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: the items of <Suggestions>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "calendar.clash.ways_to_keep_the_team_other": {
+    "text": "There are {{count}} ways to keep the team at its minimum.",
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: the items of <Suggestions>. Filled in: {{count}}. Plural: the words for any other {{count}}."
   },
   "calendar.clash.ways_to_solve_it": {
     "text": "Ways to solve it",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash.tsx, ClashCard: the aria-label of <RadioGroup>."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/clash-ways.tsx, ClashWays: the aria-label of <RadioGroup>."
   },
   "clock.clock.add": {
     "text": "Add",
@@ -2171,6 +2215,10 @@
     "text": "You’re at",
     "context": "Time Off: leave, absences, time tracking, policies. clock/clock.tsx, ClockIn: text inside <span>."
   },
+  "frame.actions": {
+    "text": "Actions",
+    "context": "Time Off: leave, absences, time tracking, policies. frame.tsx, ScreenFrame: the actions of <span>."
+  },
   "frame.back": {
     "text": "Back",
     "context": "Time Off: leave, absences, time tracking, policies. frame.tsx, ScreenFrame: the aria-label of <nav>."
@@ -2178,14 +2226,6 @@
   "frame.framed": {
     "text": "Framed({{value}})",
     "context": "Time Off: leave, absences, time tracking, policies. frame.tsx: text built in code. Filled in: {{value}}."
-  },
-  "frame.in": {
-    "text": "In {{section}}",
-    "context": "Time Off: leave, absences, time tracking, policies. frame.tsx, ScreenFrame: the groups of <BreadcrumbMenu>. Filled in: {{section}}."
-  },
-  "frame.more": {
-    "text": "More",
-    "context": "Time Off: leave, absences, time tracking, policies. frame.tsx, ScreenFrame: the aria-label of <Button>."
   },
   "frame.page_tabs": {
     "text": "Page tabs",
@@ -2206,10 +2246,6 @@
   "frame.tabs": {
     "text": "{{value}} tabs",
     "context": "Time Off: leave, absences, time tracking, policies. frame.tsx, ScreenFrame: the label of <TertiaryNav>. Filled in: {{value}}."
-  },
-  "frame.tabs_2": {
-    "text": "{{section}} tabs",
-    "context": "Time Off: leave, absences, time tracking, policies. frame.tsx, ScreenFrame: the menuLabel of <BreadcrumbMenu>. Filled in: {{section}}."
   },
   "frame.time_off": {
     "text": "Time off",
@@ -2297,43 +2333,35 @@
   },
   "insights.insights.above_the_carry_over_at_the": {
     "text": "Above the carry-over at the year end, if nothing more is booked",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, BalancesTab: the description of <PageSection>."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Losing: the description of <PageSection>."
   },
   "insights.insights.across_the_company_as_of": {
     "text": "Across the company · {{people}} · as of {{longDate}}",
     "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Insights: text inside <p>. Filled in: {{people}}, {{longDate}}."
   },
-  "insights.insights.ai": {
-    "text": "AI",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, WhatChanged: the action of <Badge>."
+  "insights.insights.by_team": {
+    "text": "By team",
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, ByTeam: text built in code."
   },
-  "insights.insights.attendance_by_month": {
-    "text": "Attendance by month",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, AttendanceTab: the title of <PageSection>."
+  "insights.insights.by_team_description": {
+    "text": "Days taken, overtime and days left, team by team",
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, ByTeam: the description of <PageSection>."
   },
   "insights.insights.days_left": {
     "text": "{{left}} days left",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, BalancesTab: the description of <ListItem>. Filled in: {{left}}."
-  },
-  "insights.insights.days_left_by_team": {
-    "text": "Days left by team",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, BalancesTab: the title of <PageSection>."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Losing: the description of <ListItem>. Filled in: {{left}}."
   },
   "insights.insights.days_left_title": {
     "text": "Days left",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, BalancesTab: the value of <Teams>."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, ByTeam: text inside <TableHead>."
   },
   "insights.insights.days_taken": {
     "text": "Days taken",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, TimeOffTab: the value of <Teams>."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, ByTeam: text inside <TableHead>."
   },
   "insights.insights.days_taken_by_month": {
     "text": "Days taken by month",
     "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, DaysTaken: the title of <ChartCard>."
-  },
-  "insights.insights.days_taken_by_team": {
-    "text": "Days taken by team",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, TimeOffTab: the label of <Teams>."
   },
   "insights.insights.description": {
     "text": "What changed, time taken, attendance and balances across your people",
@@ -2341,7 +2369,7 @@
   },
   "insights.insights.exceptions": {
     "text": "Exceptions",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, AttendanceTab: the action of <a>."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Trends: the action of <a>."
   },
   "insights.insights.for_your_team_as_of": {
     "text": "Your team · {{people}} · as of {{longDate}}",
@@ -2365,15 +2393,7 @@
   },
   "insights.insights.h_2": {
     "text": "{{v}}h",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, AttendanceTab: the format of <BarChart>. Filled in: {{v}}."
-  },
-  "insights.insights.in_one": {
-    "text": "{{monthLong}} in {{count}} point",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, WhatChanged: the title of <AssistantCard>. Filled in: {{count}}, {{monthLong}}. Plural: the words for a {{count}} of one."
-  },
-  "insights.insights.in_other": {
-    "text": "{{monthLong}} in {{count}} points",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, WhatChanged: the title of <AssistantCard>. Filled in: {{count}}, {{monthLong}}. Plural: the words for any other {{count}}."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Trends: the format of <BarChart>. Filled in: {{v}}."
   },
   "insights.insights.insights": {
     "text": "Insights",
@@ -2389,7 +2409,11 @@
   },
   "insights.insights.missed_clock_outs_by_month": {
     "text": "Missed clock-outs by month",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, AttendanceTab: the title of <ChartCard>."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Trends: the title of <ChartCard>."
+  },
+  "insights.insights.month_by_month": {
+    "text": "Month by month",
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Trends: the title of <PageSection>."
   },
   "insights.insights.no_day_off_since": {
     "text": "No day off since",
@@ -2401,43 +2425,43 @@
   },
   "insights.insights.no_team": {
     "text": "No team",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Teams: text inside <TableCell>."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, ByTeam: text inside <TableCell>."
   },
   "insights.insights.no_team_is_large_enough_to": {
     "text": "No team is large enough to describe on its own.",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Teams: text inside <p>."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, ByTeam: text inside <p>."
   },
   "insights.insights.nobody_would_lose_days_at_the": {
     "text": "Nobody would lose days at the year end.",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, BalancesTab: text inside <p>."
-  },
-  "insights.insights.nothing_changed_worth_saying_this_month": {
-    "text": "Nothing changed worth saying this month.",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, WhatChanged: text inside <p>."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Losing: text inside <p>."
   },
   "insights.insights.nudge_the": {
     "text": "Nudge the {{length}}",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Behind: the actions of <a>. Filled in: {{length}}."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx: a \"action\" value. Filled in: {{length}}."
   },
   "insights.insights.of_days_lost_at_the_year": {
     "text": "{{losesAtYearEnd}} of {{left}} days lost at the year end",
     "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Behind: the description of <ListItem>. Filled in: {{losesAtYearEnd}}, {{left}}."
   },
+  "insights.insights.open_exceptions": {
+    "text": "Open exceptions",
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx: a \"action\" value."
+  },
+  "insights.insights.overtime": {
+    "text": "Overtime",
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, ByTeam: text inside <TableHead>."
+  },
   "insights.insights.overtime_by_month": {
     "text": "Overtime by month",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, AttendanceTab: the title of <ChartCard>."
-  },
-  "insights.insights.overtime_by_team": {
-    "text": "Overtime by team",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, AttendanceTab: the title of <PageSection>."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Trends: the title of <ChartCard>."
   },
   "insights.insights.overtime_hours_by_month": {
     "text": "Overtime hours by month",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, AttendanceTab: the label of <BarChart>."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Trends: the label of <BarChart>."
   },
   "insights.insights.people_2": {
     "text": "People",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Teams: text inside <TableHead>."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, ByTeam: text inside <TableHead>."
   },
   "insights.insights.people_one": {
     "text": "{{count}} person",
@@ -2451,13 +2475,13 @@
     "text": "Personal",
     "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, DaysTaken: the series of <StackedBarChart>."
   },
-  "insights.insights.see_the": {
-    "text": "See the {{length}}: {{BEHIND}}",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, WhatChanged: the aria-label of <a>. Filled in: {{length}}, {{BEHIND}}."
+  "insights.insights.review_overtime": {
+    "text": "Review overtime",
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx: a \"action\" value."
   },
   "insights.insights.see_the_2": {
     "text": "See the {{length}}",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, WhatChanged: text inside <a>. Filled in: {{length}}."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx: a \"action\" value. Filled in: {{length}}."
   },
   "insights.insights.show_more": {
     "text": "Show {{count}} more",
@@ -2467,17 +2491,37 @@
     "text": "Sick",
     "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, DaysTaken: the series of <StackedBarChart>."
   },
+  "insights.insights.suggest_missed_clock_outs": {
+    "text": "Missed clock-outs this month",
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx: a \"title\" value."
+  },
+  "insights.insights.suggest_no_break_one": {
+    "text": "{{count}} person has gone without a day off",
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx: a \"title\" value. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "insights.insights.suggest_no_break_other": {
+    "text": "{{count}} people have gone without a day off",
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx: a \"title\" value. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "insights.insights.suggest_overtime": {
+    "text": "Overtime this month",
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx: a \"title\" value."
+  },
+  "insights.insights.suggest_unbooked_one": {
+    "text": "{{count}} person would lose days at the year end",
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx: a \"title\" value. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "insights.insights.suggest_unbooked_other": {
+    "text": "{{count}} people would lose days at the year end",
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx: a \"title\" value. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
   "insights.insights.team": {
     "text": "Team",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Teams: text inside <TableHead>."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, ByTeam: text inside <TableHead>."
   },
   "insights.insights.team_calendar": {
     "text": "Team calendar",
     "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, DaysTaken: the action of <a>."
-  },
-  "insights.insights.templated": {
-    "text": "Templated",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, WhatChanged: the action of <Badge>."
   },
   "insights.insights.the_insights": {
     "text": "the insights",
@@ -2493,39 +2537,19 @@
   },
   "insights.insights.this_month_so_far": {
     "text": "This month so far",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, AttendanceTab: the description of <ChartCard>."
-  },
-  "insights.insights.time_off_by_month": {
-    "text": "Time off by month",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, TimeOffTab: the title of <PageSection>."
-  },
-  "insights.insights.time_off_by_team": {
-    "text": "Time off by team",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, TimeOffTab: the title of <PageSection>."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Trends: the description of <ChartCard>."
   },
   "insights.insights.timesheets": {
     "text": "Timesheets",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, AttendanceTab: the action of <a>."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Trends: the action of <a>."
   },
   "insights.insights.unbooked_days": {
     "text": "Unbooked days",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, BalancesTab: the label of <Stat>."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Insights: the label of <Stat>."
   },
   "insights.insights.vacation": {
     "text": "Vacation",
     "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, DaysTaken: the series of <StackedBarChart>."
-  },
-  "insights.insights.what_changed": {
-    "text": "What changed",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, WhatChanged: the aria-label of <ol>."
-  },
-  "insights.insights.who_has_had_no_break": {
-    "text": "who has had no break",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, BEHIND: text built in code."
-  },
-  "insights.insights.who_would_lose_days": {
-    "text": "who would lose days",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, BEHIND: text built in code."
   },
   "insights.insights.who_would_lose_days_2": {
     "text": "Who would lose days",
@@ -2533,11 +2557,7 @@
   },
   "insights.insights.would_lose_some": {
     "text": "Would lose some",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, BalancesTab: the label of <Stat>."
-  },
-  "insights.insights.written_from_time_offs_own_numbers": {
-    "text": "Written from Time Off’s own numbers. Each point links to the people behind it.",
-    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, WhatChanged: the note of <AssistantCard>."
+    "context": "Time Off: leave, absences, time tracking, policies. insights/insights.tsx, Insights: the label of <Stat>."
   },
   "insights.nudge.a_bridge_day_for_them": {
     "text": "A bridge day for them",
@@ -2879,6 +2899,10 @@
     "text": "Negative balance",
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, a page of the area’s settings (/settings/time-off/negative-balance): its name in the sidebar, the breadcrumb and the menus."
   },
+  "nav./time-off/approvals/adjustments.group": {
+    "text": "Time off",
+    "context": "Time Off: leave, absences, time tracking, policies. Navigation, an action the area offers (/time-off/approvals/adjustments): the heading of the group it is listed under."
+  },
   "nav./time-off/approvals/adjustments.label": {
     "text": "Adjust a balance",
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, an action the area offers (/time-off/approvals/adjustments): its name in the sidebar, the breadcrumb and the menus."
@@ -2890,6 +2914,10 @@
   "nav./time-off/approvals/decided.label": {
     "text": "History",
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, a tab of Approvals (/time-off/approvals/decided): its name in the sidebar, the breadcrumb and the menus."
+  },
+  "nav./time-off/approvals/delegation.group": {
+    "text": "Time off",
+    "context": "Time Off: leave, absences, time tracking, policies. Navigation, an action the area offers (/time-off/approvals/delegation): the heading of the group it is listed under."
   },
   "nav./time-off/approvals/delegation.label": {
     "text": "Delegate approvals",
@@ -2919,6 +2947,10 @@
     "text": "Exceptions",
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, a tab of Attendance (/time-off/attendance/exceptions): its name in the sidebar, the breadcrumb and the menus."
   },
+  "nav./time-off/attendance/kiosk-code.group": {
+    "text": "Attendance",
+    "context": "Time Off: leave, absences, time tracking, policies. Navigation, an action the area offers (/time-off/attendance/kiosk-code): the heading of the group it is listed under."
+  },
   "nav./time-off/attendance/kiosk-code.label": {
     "text": "Kiosk code",
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, an action the area offers (/time-off/attendance/kiosk-code): its name in the sidebar, the breadcrumb and the menus."
@@ -2928,7 +2960,7 @@
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, a section of the area (/time-off/attendance/now): one sentence under its name in a menu or on a card."
   },
   "nav./time-off/attendance/now.group": {
-    "text": "Time off",
+    "text": "Hours and reports",
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, a section of the area (/time-off/attendance/now): the heading of the group it is listed under."
   },
   "nav./time-off/attendance/now.label": {
@@ -2943,9 +2975,17 @@
     "text": "Live",
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, a tab of Attendance (/time-off/attendance/now): its name in the sidebar, the breadcrumb and the menus."
   },
+  "nav./time-off/attendance/pay-period.group": {
+    "text": "Attendance",
+    "context": "Time Off: leave, absences, time tracking, policies. Navigation, an action the area offers (/time-off/attendance/pay-period): the heading of the group it is listed under."
+  },
   "nav./time-off/attendance/pay-period.label": {
     "text": "Close the pay period",
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, an action the area offers (/time-off/attendance/pay-period): its name in the sidebar, the breadcrumb and the menus."
+  },
+  "nav./time-off/attendance/requests.group": {
+    "text": "Attendance",
+    "context": "Time Off: leave, absences, time tracking, policies. Navigation, an action the area offers (/time-off/attendance/requests): the heading of the group it is listed under."
   },
   "nav./time-off/attendance/requests.label": {
     "text": "Overtime and corrections",
@@ -2988,7 +3028,7 @@
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, a section of the area (/time-off/insights): one sentence under its name in a menu or on a card."
   },
   "nav./time-off/insights.group": {
-    "text": "Time off",
+    "text": "Hours and reports",
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, a section of the area (/time-off/insights): the heading of the group it is listed under."
   },
   "nav./time-off/insights.label": {
@@ -3015,25 +3055,53 @@
     "text": "Balances and what is coming up",
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, a section of the area (/time-off/overview): a short line under its name on a phone’s row."
   },
+  "nav./time-off/parental/cases.group": {
+    "text": "Time off",
+    "context": "Time Off: leave, absences, time tracking, policies. Navigation, an action the area offers (/time-off/parental/cases): the heading of the group it is listed under."
+  },
   "nav./time-off/parental/cases.label": {
     "text": "Parental leave cases",
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, an action the area offers (/time-off/parental/cases): its name in the sidebar, the breadcrumb and the menus."
+  },
+  "nav./time-off/parental/plan.group": {
+    "text": "Time off",
+    "context": "Time Off: leave, absences, time tracking, policies. Navigation, an action the area offers (/time-off/parental/plan): the heading of the group it is listed under."
+  },
+  "nav./time-off/parental/plan.label": {
+    "text": "Plan parental leave",
+    "context": "Time Off: leave, absences, time tracking, policies. Navigation, an action the area offers (/time-off/parental/plan): its name in the sidebar, the breadcrumb and the menus."
   },
   "nav./time-off/request.label": {
     "text": "Request time off",
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, an action the area offers (/time-off/request): its name in the sidebar, the breadcrumb and the menus."
   },
+  "nav./time-off/requests.description": {
+    "text": "Everything you asked for, and where each request stands",
+    "context": "Time Off: leave, absences, time tracking, policies. Navigation, a section of the area (/time-off/requests): one sentence under its name in a menu or on a card."
+  },
+  "nav./time-off/requests.group": {
+    "text": "Time off",
+    "context": "Time Off: leave, absences, time tracking, policies. Navigation, a section of the area (/time-off/requests): the heading of the group it is listed under."
+  },
+  "nav./time-off/requests.label": {
+    "text": "Requests",
+    "context": "Time Off: leave, absences, time tracking, policies. Navigation, a section of the area (/time-off/requests): its name in the sidebar, the breadcrumb and the menus."
+  },
+  "nav./time-off/requests.summary": {
+    "text": "Your requests and where they stand",
+    "context": "Time Off: leave, absences, time tracking, policies. Navigation, a section of the area (/time-off/requests): a short line under its name on a phone’s row."
+  },
   "overview.overview.a_year": {
     "text": "{{yearly}} a year",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Balances: the valueLabel of <Progress>. Filled in: {{yearly}}."
   },
-  "overview.overview.ai": {
-    "text": "AI",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Bridges: the action of <Badge>."
-  },
   "overview.overview.all_holidays": {
     "text": "All holidays",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ComingUp: the action of <a>."
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Holidays: the action of <a>."
+  },
+  "overview.overview.all_requests": {
+    "text": "All requests",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Requests: the action of <a>."
   },
   "overview.overview.at_a_client": {
     "text": "At a client",
@@ -3071,25 +3139,17 @@
     "text": "Clocked in",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, STATE: a \"in\" value."
   },
-  "overview.overview.coming_up": {
-    "text": "Coming up",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ComingUp: the title of <Widget>."
-  },
   "overview.overview.count_days_one": {
     "text": "{{count}} day",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ComingUp: the description of <ListItem>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Requests: the description of <ListItem>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
   },
   "overview.overview.count_days_other": {
     "text": "{{count}} days",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ComingUp: the description of <ListItem>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Requests: the description of <ListItem>. Filled in: {{count}}. Plural: the words for any other {{count}}."
   },
   "overview.overview.days_left": {
     "text": "days left",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Balances: the unit of <Stat>."
-  },
-  "overview.overview.days_off": {
-    "text": "days off",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Bridges: the leading of <span>."
   },
   "overview.overview.end_break": {
     "text": "End break",
@@ -3111,13 +3171,17 @@
     "text": "{{h}}h {{m}}m",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: text built in code. Filled in: {{h}}, {{m}}."
   },
+  "overview.overview.holidays": {
+    "text": "Holidays",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Holidays: the title of <Widget>."
+  },
   "overview.overview.hours_minutes_worked_today": {
     "text": "{{h}} hours {{m}} minutes worked today",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, LiveTimer: the aria-label of <p>. Filled in: {{h}}, {{m}}."
   },
   "overview.overview.in_days": {
     "text": "In {{days}} days",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ComingUp: the trailing of <span>. Filled in: {{days}}."
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Holidays: the trailing of <span>. Filled in: {{days}}."
   },
   "overview.overview.loading_your_time_off": {
     "text": "Loading your time off",
@@ -3127,13 +3191,13 @@
     "text": "{{m}}m",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: text built in code. Filled in: {{m}}."
   },
-  "overview.overview.make_the_most_of_your_days": {
-    "text": "Make the most of your {{left}} days",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Bridges: the title of <AssistantCard>. Filled in: {{left}}."
-  },
   "overview.overview.missing": {
     "text": "Missing",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, SEGMENT: a \"missing\" value."
+  },
+  "overview.overview.no_holidays_ahead": {
+    "text": "No public holidays ahead this year.",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Holidays: text inside <p>."
   },
   "overview.overview.not_a_working_day": {
     "text": "Not a working day",
@@ -3143,9 +3207,9 @@
     "text": "Not clocked in",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, STATE: a \"out\" value."
   },
-  "overview.overview.nothing_booked_and_no_holidays_ahead": {
-    "text": "Nothing booked, and no holidays ahead this year.",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ComingUp: text inside <p>."
+  "overview.overview.nothing_booked": {
+    "text": "Nothing booked ahead. Request time off and it shows here with where it stands.",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Requests: text inside <p>."
   },
   "overview.overview.nothing_here_for_you_yet": {
     "text": "Nothing here for you yet",
@@ -3159,13 +3223,13 @@
     "text": "On a break",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, STATE: a \"on_break\" value."
   },
+  "overview.overview.open_request": {
+    "text": "Open request",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: a \"action\" value."
+  },
   "overview.overview.overtime": {
     "text": "Overtime",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, SEGMENT: a \"overtime\" value."
-  },
-  "overview.overview.plan_parental_leave": {
-    "text": "Plan parental leave",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Ready: the actions of <a>."
   },
   "overview.overview.planned": {
     "text": "Planned",
@@ -3173,7 +3237,7 @@
   },
   "overview.overview.public_holiday": {
     "text": "{{date}} · public holiday",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ComingUp: the description of <ListItem>. Filled in: {{date}}."
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Holidays: the description of <ListItem>. Filled in: {{date}}."
   },
   "overview.overview.remote": {
     "text": "Remote",
@@ -3181,7 +3245,19 @@
   },
   "overview.overview.request": {
     "text": "Request",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Bridges: the meta of <ListItem>."
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: a \"action\" value."
+  },
+  "overview.overview.see_all": {
+    "text": "See all {{count}}",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, TeamToday: the action of <a>. Filled in: {{count}}."
+  },
+  "overview.overview.see_the_days": {
+    "text": "See the days",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: a \"action\" value."
+  },
+  "overview.overview.showing_of": {
+    "text": "Showing {{shown}} of {{total}}",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Requests: text inside <Widget>. Filled in: {{shown}}, {{total}}."
   },
   "overview.overview.since_left_of_your_day": {
     "text": "Since {{clockTime}} · {{left}} left of your {{plannedMinutes}} day",
@@ -3191,9 +3267,57 @@
     "text": "Start break",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ClockCard: text inside <div>."
   },
-  "overview.overview.take": {
-    "text": "Take {{bridgeDays}}",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Bridges: text inside <a>. Filled in: {{bridgeDays}}."
+  "overview.overview.suggest_bridge_offer_one": {
+    "text": "Take {{bridgeDays}}: {{count}} day of leave for {{days}} days off",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: a \"title\" value. Filled in: {{bridgeDays}}, {{count}}, {{days}}. Plural: the words for a {{count}} of one."
+  },
+  "overview.overview.suggest_bridge_offer_other": {
+    "text": "Take {{bridgeDays}}: {{count}} days of leave for {{days}} days off",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: a \"title\" value. Filled in: {{bridgeDays}}, {{count}}, {{days}}. Plural: the words for any other {{count}}."
+  },
+  "overview.overview.suggest_negative_days_one": {
+    "text": "{{name}} is {{over}} day over",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: a \"title\" value. Filled in: {{name}}, {{over}}, {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "overview.overview.suggest_negative_days_other": {
+    "text": "{{name}} is {{over}} days over",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: a \"title\" value. Filled in: {{name}}, {{over}}, {{count}}. Plural: the words for any other {{count}}."
+  },
+  "overview.overview.suggest_negative_detail": {
+    "text": "More is booked than you have earned so far. See where the days went before you book more.",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: a \"detail\" value."
+  },
+  "overview.overview.suggest_negative_hours": {
+    "text": "{{name}} is {{over}} hours over",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: a \"title\" value. Filled in: {{name}}, {{over}}."
+  },
+  "overview.overview.suggest_unbooked_detail_one": {
+    "text": "The year ends in {{count}} day. Book them, or check what carries over.",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: a \"detail\" value. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "overview.overview.suggest_unbooked_detail_other": {
+    "text": "The year ends in {{count}} days. Book them, or check what carries over.",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: a \"detail\" value. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "overview.overview.suggest_unbooked_one": {
+    "text": "{{left}} day of {{name}} is still unbooked",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: a \"title\" value. Filled in: {{left}}, {{name}}, {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "overview.overview.suggest_unbooked_other": {
+    "text": "{{left}} days of {{name}} are still unbooked",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: a \"title\" value. Filled in: {{left}}, {{name}}, {{count}}. Plural: the words for any other {{count}}."
+  },
+  "overview.overview.suggest_waiting": {
+    "text": "{{leaveTypeName}} from {{date}} is not approved yet",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: a \"title\" value. Filled in: {{leaveTypeName}}, {{date}}."
+  },
+  "overview.overview.suggest_waiting_hr": {
+    "text": "It starts soon and HR has not decided. Open it to remind them or change the dates.",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: a \"detail\" value."
+  },
+  "overview.overview.suggest_waiting_manager": {
+    "text": "It starts soon and your manager has not decided. Open it to remind them or change the dates.",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: a \"detail\" value."
   },
   "overview.overview.team_today": {
     "text": "Team today",
@@ -3201,11 +3325,7 @@
   },
   "overview.overview.text_2": {
     "text": "{{leaveTypeName}} · {{spanLabel}}",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ComingUp: text inside <a>. Filled in: {{leaveTypeName}}, {{spanLabel}}."
-  },
-  "overview.overview.text_3": {
-    "text": "{{used}} → {{days}}",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Bridges: the leading of <Badge>. Filled in: {{used}}, {{days}}."
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Requests: text inside <a>. Filled in: {{leaveTypeName}}, {{spanLabel}}."
   },
   "overview.overview.the_clock_did_not_change": {
     "text": "The clock did not change",
@@ -3225,15 +3345,11 @@
   },
   "overview.overview.tomorrow": {
     "text": "Tomorrow",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ComingUp: the trailing of <span>."
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Holidays: the trailing of <span>."
   },
   "overview.overview.used": {
     "text": "{{used}} used",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Balances: the segments of <Progress>. Filled in: {{used}}."
-  },
-  "overview.overview.uses_your_working_week_and_the": {
-    "text": "Uses your working week and the holidays where you work. Nothing is booked until you send it.",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Bridges: the note of <AssistantCard>."
   },
   "overview.overview.where_the_days_went": {
     "text": "Where the days went",
@@ -3269,7 +3385,7 @@
   },
   "overview.overview.your_requests": {
     "text": "Your requests",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ComingUp: the action of <a>."
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Requests: the title of <Widget>."
   },
   "overview.overview.your_time_off": {
     "text": "your time off",
@@ -3278,10 +3394,6 @@
   "parental.case.add_the_baby_as_a_dependent": {
     "text": "Add the baby as a dependent",
     "context": "Time Off: leave, absences, time tracking, policies. parental/case.tsx: a \"title\" value."
-  },
-  "parental.case.ai": {
-    "text": "AI",
-    "context": "Time Off: leave, absences, time tracking, policies. parental/case.tsx, Ready: the action of <Badge>."
   },
   "parental.case.approve_plan": {
     "text": "Approve plan",
@@ -3509,7 +3621,7 @@
   },
   "parental.case.why_this_plan": {
     "text": "Why this plan",
-    "context": "Time Off: leave, absences, time tracking, policies. parental/case.tsx, Ready: the title of <AssistantCard>."
+    "context": "Time Off: leave, absences, time tracking, policies. parental/case.tsx, Ready: the items of <Suggestions>."
   },
   "parental.cases.approved": {
     "text": "Approved",
@@ -3518,6 +3630,10 @@
   "parental.cases.back": {
     "text": "{{spanLabel}}, back {{nextWorkingDay}}",
     "context": "Time Off: leave, absences, time tracking, policies. parental/cases.tsx, Ready: the description of <ListItem>. Filled in: {{spanLabel}}, {{nextWorkingDay}}."
+  },
+  "parental.cases.empty_description": {
+    "text": "A plan shows here once somebody sends it, with what the law gives them and what needs your decision.",
+    "context": "Time Off: leave, absences, time tracking, policies. parental/cases.tsx, Ready: the description of <EmptyState>."
   },
   "parental.cases.figure_cases": {
     "text": "cases",
@@ -3533,7 +3649,7 @@
   },
   "parental.cases.nobody_has_sent_a_parental_leave": {
     "text": "Nobody has sent a parental leave plan yet.",
-    "context": "Time Off: leave, absences, time tracking, policies. parental/cases.tsx, Ready: text inside <p>."
+    "context": "Time Off: leave, absences, time tracking, policies. parental/cases.tsx, Ready: the title of <EmptyState>."
   },
   "parental.cases.parental_leave": {
     "text": "Parental leave",
@@ -3583,10 +3699,6 @@
     "text": "Adopting or fostering",
     "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, ROLES: text built in code."
   },
-  "parental.plan.ai": {
-    "text": "AI",
-    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, Laid: the action of <Badge>."
-  },
   "parental.plan.any_time_before": {
     "text": "Any time before {{longDate}}",
     "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, EntitlementCard: the description of <Stat>. Filled in: {{longDate}}."
@@ -3609,7 +3721,7 @@
   },
   "parental.plan.based_on_your_contract_location_and": {
     "text": "Based on your contract, location and length of service. HR confirms it.",
-    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, EntitlementCard: the note of <AssistantCard>."
+    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, EntitlementCard: the description of <PageSection>."
   },
   "parental.plan.billing_v2_code_reviews": {
     "text": "Billing v2 code reviews",
@@ -3665,7 +3777,7 @@
   },
   "parental.plan.drag_any_block_on_the_timeline": {
     "text": "Drag any block on the timeline. The rules are checked as you go.",
-    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, Laid: the note of <AssistantCard>."
+    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, Laid: the description of <PageSection>."
   },
   "parental.plan.due_date": {
     "text": "Due date",
@@ -4005,7 +4117,7 @@
   },
   "parental.plan.what_youre_entitled_to": {
     "text": "What you’re entitled to",
-    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, EntitlementCard: the title of <AssistantCard>."
+    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, EntitlementCard: the title of <PageSection>."
   },
   "parental.plan.while_youre_away": {
     "text": "While you’re away",
@@ -4021,7 +4133,7 @@
   },
   "parental.plan.why_this_plan": {
     "text": "Why this plan",
-    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, Laid: the title of <AssistantCard>."
+    "context": "Time Off: leave, absences, time tracking, policies. parental/plan.tsx, Laid: the title of <PageSection>."
   },
   "parental.plan.with_hr_and": {
     "text": "With HR and {{managerWord}}",
@@ -6954,6 +7066,10 @@
   "split.split": {
     "text": "Split({{name}})",
     "context": "Time Off: leave, absences, time tracking, policies. split.tsx: text built in code. Filled in: {{name}}."
+  },
+  "suggestions.ai": {
+    "text": "AI",
+    "context": "Time Off: leave, absences, time tracking, policies. suggestions.tsx, Suggestions: text inside <Badge>."
   },
   "words.approved": {
     "text": "Approved",

@@ -1,9 +1,21 @@
-import { Avatar, Badge, List, ListItem, PageHeader, Skeleton, tallyFigures } from '@reach/ui';
+import {
+  Avatar,
+  Badge,
+  Card,
+  EmptyState,
+  icons,
+  List,
+  ListItem,
+  PageHeader,
+  Skeleton,
+  tallyFigures,
+} from '@reach/ui';
 import type { JSX } from 'react';
 
 import { Loaded, type Loadable } from '../load';
 import { nextWorkingDay, shortDate, spanLabel } from '../words';
 import { t } from '../i18n';
+import { READ } from '../frame';
 
 /**
  * HR's parental cases (TOF-099c): every plan a parent has sent, those
@@ -69,15 +81,23 @@ function Ready({ data }: { readonly data: ParentalCasesData }): JSX.Element {
         }
       />
       {data.cases.length === 0 ? (
-        <p className="text-sm text-fg-muted">
-          {t(
-            'parental.cases.nobody_has_sent_a_parental_leave',
-            'Nobody has sent a parental leave plan yet.',
-          )}
-        </p>
+        <Card className={READ}>
+          <EmptyState
+            icon={<icons.parental aria-hidden />}
+            title={t(
+              'parental.cases.nobody_has_sent_a_parental_leave',
+              'Nobody has sent a parental leave plan yet.',
+            )}
+            description={t(
+              'parental.cases.empty_description',
+              'A plan shows here once somebody sends it, with what the law gives them and what needs your decision.',
+            )}
+          />
+        </Card>
       ) : (
         <List
           navigable
+          className={READ}
           aria-label={t('parental.cases.parental_leave_plans', 'Parental leave plans')}
         >
           {data.cases.map((c) => (

@@ -1,6 +1,5 @@
 import {
   Alert,
-  AssistantCard,
   Avatar,
   Badge,
   Button,
@@ -12,6 +11,7 @@ import {
   ListItem,
   Widget,
   WidgetGrid,
+  WIDGET_LIMIT,
   widgetSpan,
   Progress,
   RangeBar,
@@ -48,6 +48,7 @@ import {
   statusOf,
 } from '../words';
 import { t } from '../i18n';
+import { Suggestions, type Suggestion } from '../suggestions';
 
 /**
  * The overview (T1, MT1): the day and the year on one page. The live clock,
@@ -60,11 +61,15 @@ import { t } from '../i18n';
  * shell's (`onPunch`); a punch that goes through comes back as the page
  * drawn again.
  *
- * The balances lead, the width of the page: they are what a person comes to
- * read. Under them, what is coming up and who is away beside the clock and
- * the days worth taking. Under 40rem of its own width it is MT1: the
- * balances to swipe, the clock, one suggestion and what is coming up; the
- * team and the second suggestion are the desk's.
+ * The balances lead: they are what a person comes to read. Under them four
+ * widgets, two to a row, each about one thing with one way on: the clock,
+ * your requests, who on the team is away (the first five) and the holidays
+ * ahead. What Kithena suggests is not content of the page: it is offered in
+ * the assistant's container at the window's foot (`Suggestions`), one at a
+ * time: a request still waiting close to its start, a balance that went
+ * negative, the days that turn one day off into four, days still unbooked
+ * as the year ends. Under 40rem of its own width it is MT1: the balances to
+ * swipe, the clock and two rows of each list; the team is the desk's.
  */
 
 type ClockState = 'out' | 'in' | 'on_break';
@@ -203,7 +208,7 @@ function Ready({
 }): JSX.Element {
   const zone = data.member?.timeZone ?? 'UTC';
   const today = localDate(data.now, zone);
-  const tracked = data.balances.find((b) => b.unit === 'day' && b.yearly !== null);
+  const suggestions = overviewSuggestions(data, today);
   return (
     <>
       <Header
@@ -216,18 +221,6 @@ function Ready({
               })
         }
         description={[longDate(today), data.member?.teamName].filter(Boolean).join(' · ')}
-        actions={
-          <Button
-            asChild
-            variant="ghost"
-            startIcon={<icons.parental aria-hidden />}
-            className={'@max-[40rem]/overview:hidden'}
-          >
-            <a href="/time-off/parental/plan">
-              {t('overview.overview.plan_parental_leave', 'Plan parental leave')}
-            </a>
-          </Button>
-        }
       />
       {data.member === null ? (
         // An account Time Off holds no member for: somebody People has not hired.
@@ -242,17 +235,17 @@ function Ready({
         </Alert>
       ) : null}
       <Balances balances={data.balances} />
-      {/* Widgets as wide as what they hold: the clock and what is coming up two columns, the rest one. */}
+      {/* Two to a row, each about one thing: the day, your requests, the team, the holidays. */}
       <WidgetGrid>
         {data.clock === null ? null : (
           <ClockCard clock={data.clock} now={data.now} zone={zone} onPunch={onPunch} />
         )}
-        {data.bridges.length === 0 || tracked === undefined ? null : (
-          <Bridges bridges={data.bridges} left={amount(tracked.left)} type={tracked} />
-        )}
-        <ComingUp data={data} today={today} />
+        <Requests data={data} />
         <TeamToday data={data} today={today} />
+        <Holidays data={data} today={today} />
       </WidgetGrid>
+      {/* Not content of the page: the assistant's container at the window's foot. */}
+      <Suggestions items={suggestions} />
     </>
   );
 }
@@ -620,80 +613,48 @@ function Balances({
   );
 }
 
-/* ---------------------------------------------------------- coming up -- */
+/* ----------------------------------------------------------- requests -- */
 
-function ComingUp({
-  data,
-  today,
-}: {
-  readonly data: OverviewData;
-  readonly today: string;
-}): JSX.Element {
-  const rows = [
-    ...data.comingUp.map((r) => ({ at: r.span.from, request: r, holiday: null })),
-    ...data.holidays.map((h) => ({ at: h.date, request: null, holiday: h })),
-  ]
-    .toSorted((a, b) => a.at.localeCompare(b.at))
-    .slice(0, 4);
-  const year = today.slice(0, 4);
+/** Under 40rem a list shows its first two rows; the rest are a press away. */
+const late = (index: number): string | undefined =>
+  index >= 2 ? '@max-[40rem]/overview:hidden' : undefined;
+
+function Requests({ data }: { readonly data: OverviewData }): JSX.Element {
+  const rows = data.comingUp
+    .toSorted((a, b) => a.span.from.localeCompare(b.span.from))
+    .slice(0, WIDGET_LIMIT);
   return (
     <Widget
-      title={t('overview.overview.coming_up', 'Coming up')}
-      icon={<icons.calendar aria-hidden />}
+      title={t('overview.overview.your_requests', 'Your requests')}
+      icon={<icons.list aria-hidden />}
       tone="chart-1"
       span={2}
+      {...(data.comingUp.length === 0 ? {} : { meta: data.comingUp.length })}
       flush={rows.length > 0}
       action={
-        <>
-          <Button variant="ghost" size="sm" asChild>
-            <a href={`/time-off/holidays/${year}`}>
-              {t('overview.overview.all_holidays', 'All holidays')}
-            </a>
-          </Button>
-          <Button variant="ghost" size="sm" asChild endIcon={<icons.forward aria-hidden />}>
-            <a href="/time-off/requests">{t('overview.overview.your_requests', 'Your requests')}</a>
-          </Button>
-        </>
+        <Button variant="ghost" size="sm" asChild endIcon={<icons.forward aria-hidden />}>
+          <a href="/time-off/requests">{t('overview.overview.all_requests', 'All requests')}</a>
+        </Button>
       }
+      {...(data.comingUp.length > rows.length
+        ? {
+            footer: t('overview.overview.showing_of', 'Showing {{shown}} of {{total}}', {
+              shown: String(rows.length),
+              total: String(data.comingUp.length),
+            }),
+          }
+        : {})}
     >
       {rows.length === 0 ? (
         <p className="text-sm text-fg-muted">
           {t(
-            'overview.overview.nothing_booked_and_no_holidays_ahead',
-            'Nothing booked, and no holidays ahead this year.',
+            'overview.overview.nothing_booked',
+            'Nothing booked ahead. Request time off and it shows here with where it stands.',
           )}
         </p>
       ) : (
         <List>
-          {rows.map(({ request, holiday }, index) => {
-            const late = index >= 2 ? '@max-[40rem]/overview:hidden' : undefined;
-            if (holiday !== null) {
-              const days = daysBetween(today, holiday.date);
-              return (
-                <ListItem
-                  key={`h${holiday.date}`}
-                  className={late}
-                  icon={<icons.flagged />}
-                  iconTone="neutral"
-                  description={t('overview.overview.public_holiday', '{{date}} · public holiday', {
-                    date: shortDate(holiday.date),
-                  })}
-                  trailing={
-                    <span className="text-sm text-fg-muted">
-                      {days === 0
-                        ? t('overview.overview.today', 'Today')
-                        : days === 1
-                          ? t('overview.overview.tomorrow', 'Tomorrow')
-                          : t('overview.overview.in_days', 'In {{days}} days', {
-                              days: String(days),
-                            })}
-                    </span>
-                  }
-                >
-                  {holiday.name}
-                </ListItem>
-              );
-            }
+          {rows.map((request, index) => {
             const type = data.balances.find((b) => b.leaveTypeKey === request.leaveTypeKey);
             const status = statusOf(request.status);
             const days = amount(request.workingDays);
@@ -701,7 +662,7 @@ function ComingUp({
               <ListItem
                 key={request.requestId}
                 asChild
-                className={late}
+                className={late(index)}
                 icon={leaveIcon(type?.icon)}
                 iconTone={chartTone(type?.colorToken)}
                 description={t(
@@ -730,66 +691,193 @@ function ComingUp({
   );
 }
 
-/* ------------------------------------------------------------ bridges -- */
+/* ----------------------------------------------------------- holidays -- */
 
-function Bridges({
-  bridges,
-  left,
-  type,
+function Holidays({
+  data,
+  today,
 }: {
-  readonly bridges: OverviewData['bridges'];
-  readonly left: string;
-  readonly type: OverviewData['balances'][number];
+  readonly data: OverviewData;
+  readonly today: string;
 }): JSX.Element {
+  const ahead = data.holidays
+    .filter((h) => h.date >= today)
+    .toSorted((a, b) => a.date.localeCompare(b.date));
+  const rows = ahead.slice(0, WIDGET_LIMIT);
   return (
-    <AssistantCard
-      level={2}
-      className={widgetSpan(2)}
-      title={t(
-        'overview.overview.make_the_most_of_your_days',
-        'Make the most of your {{left}} days',
-        { left },
-      )}
+    <Widget
+      title={t('overview.overview.holidays', 'Holidays')}
+      icon={<icons.flagged aria-hidden />}
+      tone="chart-2"
+      span={2}
+      flush={rows.length > 0}
       action={
-        bridges.some((b) => b.text.ai) ? (
-          <Badge tone="assistant" size="sm">
-            {t('overview.overview.ai', 'AI')}
-          </Badge>
-        ) : undefined
+        <Button variant="ghost" size="sm" asChild endIcon={<icons.forward aria-hidden />}>
+          <a href={`/time-off/holidays/${today.slice(0, 4)}`}>
+            {t('overview.overview.all_holidays', 'All holidays')}
+          </a>
+        </Button>
       }
-      note={t(
-        'overview.overview.uses_your_working_week_and_the',
-        'Uses your working week and the holidays where you work. Nothing is booked until you send it.',
-      )}
     >
-      <List>
-        {bridges.map((b, index) => (
-          <ListItem
-            key={b.from}
-            className={index > 0 ? '@max-[40rem]/overview:hidden' : undefined}
-            leading={
-              <Badge tone="accent" size="lg">
-                {t('overview.overview.text_3', '{{used}} → {{days}}', {
-                  used: String(b.used),
-                  days: String(b.away.days),
+      {rows.length === 0 ? (
+        <p className="text-sm text-fg-muted">
+          {t('overview.overview.no_holidays_ahead', 'No public holidays ahead this year.')}
+        </p>
+      ) : (
+        <List>
+          {rows.map((holiday, index) => {
+            const days = daysBetween(today, holiday.date);
+            return (
+              <ListItem
+                key={`h${holiday.date}`}
+                className={late(index)}
+                icon={<icons.flagged />}
+                iconTone="neutral"
+                description={t('overview.overview.public_holiday', '{{date}} · public holiday', {
+                  date: shortDate(holiday.date),
                 })}
-                <span className="sr-only"> {t('overview.overview.days_off', 'days off')}</span>
-              </Badge>
-            }
-            supporting={b.text.text}
-            // The row is the way to ask for it: one link, its word at the end.
-            asChild
-            chevron
-            meta={t('overview.overview.request', 'Request')}
-          >
-            <a href={`/time-off/request?type=${type.leaveTypeKey}&from=${b.from}&to=${b.to}`}>
-              {t('overview.overview.take', 'Take {{bridgeDays}}', { bridgeDays: bridgeDays(b) })}
-            </a>
-          </ListItem>
-        ))}
-      </List>
-    </AssistantCard>
+                trailing={
+                  <span className="text-sm text-fg-muted">
+                    {days === 0
+                      ? t('overview.overview.today', 'Today')
+                      : days === 1
+                        ? t('overview.overview.tomorrow', 'Tomorrow')
+                        : t('overview.overview.in_days', 'In {{days}} days', {
+                            days: String(days),
+                          })}
+                  </span>
+                }
+              >
+                {holiday.name}
+              </ListItem>
+            );
+          })}
+        </List>
+      )}
+    </Widget>
   );
+}
+
+/* -------------------------------------------------------- suggestions -- */
+
+/** How close to its first day a request still waiting is worth saying. */
+const WAITING_WITHIN_DAYS = 7;
+/** The month from which days still unbooked are worth saying: October. */
+const YEAR_END_FROM_MONTH = 10;
+
+/**
+ * What the overview suggests, problems before gains, four at most:
+ *
+ * - a request that starts within a week and nobody has decided;
+ * - a balance that went below nothing;
+ * - Time Off's bridge days, the ones the balance still covers;
+ * - from October, days of the year's allowance still unbooked.
+ *
+ * The days are asked of the person's main allowance.
+ * ponytail: the day-counted type with the largest yearly allowance stands for
+ * "main"; Time Off naming the vacation type would replace the guess.
+ */
+export function overviewSuggestions(data: OverviewData, today: string): Suggestion[] {
+  const out: Suggestion[] = [];
+  const waiting = data.comingUp
+    .filter((r) => r.status === 'pending' && r.waitingOn !== null)
+    .map((r) => ({ r, days: daysBetween(today, r.span.from) }))
+    .filter(({ days }) => days >= 0 && days <= WAITING_WITHIN_DAYS)
+    .toSorted((a, b) => a.days - b.days)[0];
+  if (waiting !== undefined) {
+    const { r } = waiting;
+    out.push({
+      id: `waiting:${r.requestId}`,
+      title: t(
+        'overview.overview.suggest_waiting',
+        '{{leaveTypeName}} from {{date}} is not approved yet',
+        { leaveTypeName: r.leaveTypeName, date: shortDate(r.span.from) },
+      ),
+      detail:
+        r.waitingOn === 'hr'
+          ? t(
+              'overview.overview.suggest_waiting_hr',
+              'It starts soon and HR has not decided. Open it to remind them or change the dates.',
+            )
+          : t(
+              'overview.overview.suggest_waiting_manager',
+              'It starts soon and your manager has not decided. Open it to remind them or change the dates.',
+            ),
+      action: t('overview.overview.open_request', 'Open request'),
+      href: `/time-off/requests/${r.requestId}`,
+    });
+  }
+  for (const b of data.balances.filter((own) => Number(own.left) < 0)) {
+    const over = amount(b.left.replace('-', ''));
+    out.push({
+      id: `negative:${b.leaveTypeKey}`,
+      title:
+        b.unit === 'hour'
+          ? t('overview.overview.suggest_negative_hours', '{{name}} is {{over}} hours over', {
+              name: b.name,
+              over,
+            })
+          : t(
+              'overview.overview.suggest_negative_days',
+              { one: '{{name}} is {{over}} day over', other: '{{name}} is {{over}} days over' },
+              { name: b.name, over, count: Number(b.left.replace('-', '')) },
+            ),
+      detail: t(
+        'overview.overview.suggest_negative_detail',
+        'More is booked than you have earned so far. See where the days went before you book more.',
+      ),
+      action: t('overview.overview.see_the_days', 'See the days'),
+      href: `/time-off/balances/${b.leaveTypeKey}`,
+    });
+  }
+  const main = data.balances
+    .filter((b) => b.unit === 'day' && b.yearly !== null)
+    .toSorted((a, b) => Number(b.yearly) - Number(a.yearly))[0];
+  if (main !== undefined) {
+    const left = Number(main.left);
+    for (const b of data.bridges.filter((bridge) => bridge.used <= left).slice(0, 2)) {
+      out.push({
+        id: `bridge:${b.from}`,
+        title: t(
+          'overview.overview.suggest_bridge_offer',
+          {
+            one: 'Take {{bridgeDays}}: {{count}} day of leave for {{days}} days off',
+            other: 'Take {{bridgeDays}}: {{count}} days of leave for {{days}} days off',
+          },
+          { bridgeDays: bridgeDays(b), count: b.used, days: String(b.away.days) },
+        ),
+        detail: b.text.text,
+        ...(b.text.ai ? { ai: true } : {}),
+        action: t('overview.overview.request', 'Request'),
+        href: `/time-off/request?type=${main.leaveTypeKey}&from=${b.from}&to=${b.to}`,
+      });
+    }
+    const remaining = daysBetween(today, `${today.slice(0, 4)}-12-31`);
+    if (left >= 1 && Number(today.slice(5, 7)) >= YEAR_END_FROM_MONTH) {
+      out.push({
+        id: `unbooked:${main.leaveTypeKey}:${today.slice(0, 4)}`,
+        title: t(
+          'overview.overview.suggest_unbooked',
+          {
+            one: '{{left}} day of {{name}} is still unbooked',
+            other: '{{left}} days of {{name}} are still unbooked',
+          },
+          { left: amount(main.left), name: main.name, count: left },
+        ),
+        detail: t(
+          'overview.overview.suggest_unbooked_detail',
+          {
+            one: 'The year ends in {{count}} day. Book them, or check what carries over.',
+            other: 'The year ends in {{count}} days. Book them, or check what carries over.',
+          },
+          { count: remaining },
+        ),
+        action: t('overview.overview.request', 'Request'),
+        href: `/time-off/request?type=${main.leaveTypeKey}`,
+      });
+    }
+  }
+  return out.slice(0, 4);
 }
 
 /* --------------------------------------------------------- team today -- */
@@ -801,19 +889,38 @@ function TeamToday({
   readonly data: OverviewData;
   readonly today: string;
 }): JSX.Element {
+  // The first five, soonest back first: the whole team is the calendar's.
+  const rows = data.teamToday
+    .toSorted((a, b) => a.span.to.localeCompare(b.span.to))
+    .slice(0, WIDGET_LIMIT);
   return (
     <Widget
       title={t('overview.overview.team_today', 'Team today')}
       icon={<icons.team aria-hidden />}
       tone="chart-3"
+      span={2}
       {...(data.teamToday.length === 0 ? {} : { meta: data.teamToday.length })}
       flush={data.teamToday.length > 0}
       className={'@max-[40rem]/overview:hidden'}
       action={
         <Button variant="ghost" size="sm" asChild endIcon={<icons.forward aria-hidden />}>
-          <a href="/time-off/calendar/month">{t('overview.overview.calendar', 'Calendar')}</a>
+          <a href="/time-off/calendar/month">
+            {data.teamToday.length > rows.length
+              ? t('overview.overview.see_all', 'See all {{count}}', {
+                  count: data.teamToday.length,
+                })
+              : t('overview.overview.calendar', 'Calendar')}
+          </a>
         </Button>
       }
+      {...(data.teamToday.length > rows.length
+        ? {
+            footer: t('overview.overview.showing_of', 'Showing {{shown}} of {{total}}', {
+              shown: String(rows.length),
+              total: String(data.teamToday.length),
+            }),
+          }
+        : {})}
     >
       {data.teamToday.length === 0 ? (
         <p className="text-sm text-fg-muted">
@@ -821,7 +928,7 @@ function TeamToday({
         </p>
       ) : (
         <List>
-          {data.teamToday.map((p) => {
+          {rows.map((p) => {
             const type = data.balances.find((b) => b.leaveTypeKey === p.leaveTypeKey);
             return (
               <ListItem

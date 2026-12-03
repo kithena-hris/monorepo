@@ -25,6 +25,7 @@ import { useState, type JSX } from 'react';
 import { Loaded, type Loadable, type Outcome } from '../load';
 import { duration, shortDate, weekdayName } from './time';
 import { t } from '../i18n';
+import { READ } from '../frame';
 
 /**
  * The attendance Requests tab (TOF-099; T22's "Needs you", PRD §11.5,
@@ -168,7 +169,7 @@ function Ready({
         }
       />
       {manages ? (
-        <PageSection title={t('attendance.requests.needs_you', 'Needs you')}>
+        <PageSection title={t('attendance.requests.needs_you', 'Needs you')} className={READ}>
           <List aria-label={t('attendance.requests.needs_you', 'Needs you')}>
             {overtime.map((n) => (
               <ListItem
@@ -238,6 +239,7 @@ function Ready({
         </PageSection>
       ) : null}
       <PageSection
+        className={READ}
         title={t('attendance.requests.your_overtime', 'Your overtime')}
         description={t(
           'attendance.requests.the_last_month_your_manager_decides',

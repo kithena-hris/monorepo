@@ -47,14 +47,14 @@ describe('HR’s view of the case', () => {
     expect(rules.getByText('Adam is reminded on 18 Jul. Nothing to do now.')).toBeTruthy();
   });
 
-  it('says why the plan has its shape, with the AI tag only on a model’s words', () => {
+  it('says why the plan has its shape in the window’s foot, with the AI tag only on a model’s words', () => {
+    sessionStorage.clear();
     const { rerender } = render(<ParentalCase load={ready(adamCase())} />);
-    const card = () =>
-      within(
-        screen.getByRole('heading', { name: 'Why this plan' }).closest('.flex-col') as HTMLElement,
-      );
-    expect(card().getByText(/so most of your time is at the start/)).toBeTruthy();
-    expect(card().queryByText('AI')).toBeNull();
+    // Never a card on the page.
+    expect(screen.queryByRole('heading', { name: 'Why this plan' })).toBeNull();
+    expect(screen.getByText('Why this plan')).toBeTruthy();
+    expect(screen.getByText(/so most of your time is at the start/)).toBeTruthy();
+    expect(screen.queryByText('AI')).toBeNull();
     rerender(
       <ParentalCase
         load={ready(
@@ -62,7 +62,9 @@ describe('HR’s view of the case', () => {
         )}
       />,
     );
-    expect(card().getByText('AI')).toBeTruthy();
+    expect(screen.getByText('Mostly at the start.')).toBeTruthy();
+    expect(screen.getByText('AI')).toBeTruthy();
+    sessionStorage.clear();
   });
 
   it('names a broken rule in the domain’s words', () => {

@@ -105,6 +105,8 @@ export interface HeaderFrame {
     readonly icon?: string;
     /** Not the page's one thing: the header's More menu has it. */
     readonly menu?: true;
+    /** The heading it is listed under in that menu: "Attendance". */
+    readonly group?: string;
   }[];
   readonly siblings: readonly Siblings[];
   readonly siblingsLabel: string;
@@ -168,6 +170,7 @@ export function headerFrame(
         label: a.label,
         ...(a.icon === undefined ? {} : { icon: a.icon }),
         ...(a.menu === true ? { menu: true as const } : {}),
+        ...(a.group === undefined ? {} : { group: a.group }),
       })),
   };
 }

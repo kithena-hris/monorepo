@@ -1,5 +1,4 @@
 import {
-  AssistantCard,
   Avatar,
   Badge,
   BarChart,
@@ -10,7 +9,6 @@ import {
   List,
   ListItem,
   PageSection,
-  Separator,
   Skeleton,
   StackedBarChart,
   Stat,
@@ -20,6 +18,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  WidgetGrid,
+  widgetSpan,
   icons,
 } from '@reach/ui';
 import type { JSX } from 'react';
@@ -29,12 +29,15 @@ import { amount, longDate, shortDate } from '../words';
 import { Nudge, type NudgeData, type NudgeProps } from './nudge';
 import { t as tr } from '../i18n';
 import { Header } from '../frame';
+import { Suggestions, type Suggestion } from '../suggestions';
 
 /**
  * Insights (T27, PRD §14.2): time off and attendance across the company for
- * HR, or a manager's reports — unbooked days, people who have not had a
- * break, attendance trends — on four tabs, each its own address: What
- * changed, Time off, Attendance and Balances.
+ * HR, or a manager's reports, on one page read top to bottom: the figures,
+ * the trends month by month, then every team in one table beside who would
+ * lose days. What changed this month, with the press that acts on each
+ * point, is not content of the page: it is offered in the assistant's
+ * container at the window's foot (`Suggestions`).
  *
  * Every number is Time Off's; the sentences are written from them (templated
  * until the assistant writes them). Every point links to the people behind
@@ -113,8 +116,6 @@ const body =
 
 const monthShort = (month: string): string =>
   dateFormat({ month: 'short', timeZone: 'UTC' }).format(new Date(`${month}-01T00:00:00Z`));
-const monthLong = (month: string): string =>
-  dateFormat({ month: 'long', timeZone: 'UTC' }).format(new Date(`${month}-01T00:00:00Z`));
 const n = (s: string): number => Number(s);
 const people = (count: number): string =>
   tr(
@@ -124,18 +125,6 @@ const people = (count: number): string =>
   );
 const hoursOf = (minutes: number): string =>
   tr('insights.insights.h', '{{round}}h', { round: formatNumber(Math.round(minutes / 60)) });
-
-/** Why a point is there in a word: the link that opens its people. */
-const BEHIND: Record<PointKind, string> = {
-  get unbooked(): string {
-    return tr('insights.insights.who_would_lose_days', 'who would lose days');
-  },
-  get no_break(): string {
-    return tr('insights.insights.who_has_had_no_break', 'who has had no break');
-  },
-  missed_clock_outs: '',
-  overtime: '',
-};
 
 export function Insights({ load, onAsk, onSendNudges }: InsightsProps): JSX.Element {
   if (load.status === 'loading') return <InsightsSkeleton />;
@@ -177,11 +166,26 @@ export function Insights({ load, onAsk, onSendNudges }: InsightsProps): JSX.Elem
                     { people: people(data.headcount), longDate: longDate(data.asOf) },
                   )}
             </p>
-            {/* One page, read top to bottom: what changed first, then the detail behind it. */}
-            <WhatChanged data={data} />
-            <TimeOffTab data={data} />
-            <AttendanceTab data={data} />
-            <BalancesTab data={data} />
+            {/* One page, read top to bottom, one width throughout: the figures, the trends, every team beside who would lose days, then what to do about it. */}
+            <WidgetGrid size="sm" fill>
+              <Stat
+                label={tr('insights.insights.unbooked_days', 'Unbooked days')}
+                href="/time-off/calendar/year"
+                value={amount(data.unbooked)}
+              />
+              <Stat
+                label={tr('insights.insights.would_lose_some', 'Would lose some')}
+                value={formatNumber(data.losingCount)}
+              />
+            </WidgetGrid>
+            <Opened data={data} />
+            <Trends data={data} />
+            <WidgetGrid>
+              <ByTeam data={data} />
+              <Losing data={data} />
+            </WidgetGrid>
+            {/* What changed this month is not content of the page: the assistant's container at the window's foot. */}
+            <Suggestions items={data.points.map(pointSuggestion)} />
             <p className="text-xs text-fg-muted">
               {data.hiddenTeams === 0
                 ? tr(
@@ -216,85 +220,70 @@ export function Insights({ load, onAsk, onSendNudges }: InsightsProps): JSX.Elem
 
 /* ---------------------------------------------------------- what changed -- */
 
-function WhatChanged({ data }: { readonly data: InsightsData }): JSX.Element {
-  const month = data.asOf.slice(0, 7);
+/** What a point asks for: its name, its press, and where the press goes. */
+function pointSuggestion(p: InsightsData['points'][number]): Suggestion {
+  const base = {
+    id: `insight:${p.kind}:${p.figure}`,
+    detail: p.text,
+    ...(p.ai === true ? { ai: true } : {}),
+  };
+  switch (p.kind) {
+    case 'unbooked':
+      return {
+        ...base,
+        title: tr(
+          'insights.insights.suggest_unbooked',
+          {
+            one: '{{count}} person would lose days at the year end',
+            other: '{{count}} people would lose days at the year end',
+          },
+          { count: p.people },
+        ),
+        action: tr('insights.insights.see_the_2', 'See the {{length}}', {
+          length: String(p.people),
+        }),
+        href: '/time-off/insights?point=unbooked',
+      };
+    case 'no_break':
+      return {
+        ...base,
+        title: tr(
+          'insights.insights.suggest_no_break',
+          {
+            one: '{{count}} person has gone without a day off',
+            other: '{{count}} people have gone without a day off',
+          },
+          { count: p.people },
+        ),
+        action: tr('insights.insights.nudge_the', 'Nudge the {{length}}', {
+          length: String(p.people),
+        }),
+        href: '/time-off/insights?point=no_break&nudge=no_break',
+      };
+    case 'missed_clock_outs':
+      return {
+        ...base,
+        title: tr('insights.insights.suggest_missed_clock_outs', 'Missed clock-outs this month'),
+        action: tr('insights.insights.open_exceptions', 'Open exceptions'),
+        href: '/time-off/attendance/exceptions',
+      };
+    case 'overtime':
+      return {
+        ...base,
+        title: tr('insights.insights.suggest_overtime', 'Overtime this month'),
+        action: tr('insights.insights.review_overtime', 'Review overtime'),
+        href: '/time-off/attendance/requests',
+      };
+  }
+}
+
+/** The people behind the point the address names, under the figures. */
+function Opened({ data }: { readonly data: InsightsData }): JSX.Element | null {
   const open = data.points.find((p) => p.kind === data.point && p.people > 0);
-  return (
-    // The people behind a point open beside it; until then the points have the width.
-    <div className={open === undefined ? undefined : body}>
-      <AssistantCard
-        level={2}
-        title={tr(
-          'insights.insights.in',
-          { one: '{{monthLong}} in {{count}} point', other: '{{monthLong}} in {{count}} points' },
-          { count: data.points.length, monthLong: monthLong(month) },
-        )}
-        action={
-          <Badge tone="assistant" size="sm">
-            {data.points.some((p) => p.ai === true)
-              ? tr('insights.insights.ai', 'AI')
-              : tr('insights.insights.templated', 'Templated')}
-          </Badge>
-        }
-        note={tr(
-          'insights.insights.written_from_time_offs_own_numbers',
-          'Written from Time Off’s own numbers. Each point links to the people behind it.',
-        )}
-      >
-        {data.points.length === 0 ? (
-          <p className="text-sm text-fg-muted">
-            {tr(
-              'insights.insights.nothing_changed_worth_saying_this_month',
-              'Nothing changed worth saying this month.',
-            )}
-          </p>
-        ) : (
-          <ol
-            aria-label={tr('insights.insights.what_changed', 'What changed')}
-            className="flex flex-col gap-3"
-          >
-            {data.points.map((p, i) => (
-              <li key={p.kind} className="flex flex-col gap-3">
-                {i === 0 ? null : <Separator />}
-                <div className="flex items-start gap-3.5">
-                  <Badge size="lg" variant="outline">
-                    {/* A bare count gets its thousands marked; a figure with its unit comes written. */}
-                    {/^\d+(\.\d+)?$/.test(p.figure) ? amount(p.figure) : p.figure}
-                  </Badge>
-                  <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                    <p className="text-[0.9375rem]/[1.5]">{p.text}</p>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {p.sources.map((s) => (
-                        <Badge key={s} size="sm">
-                          {s}
-                        </Badge>
-                      ))}
-                      {p.people === 0 || BEHIND[p.kind] === '' ? null : (
-                        <Button asChild size="xs" variant="ghost">
-                          <a
-                            href={`/time-off/insights?point=${p.kind}`}
-                            aria-label={tr(
-                              'insights.insights.see_the',
-                              'See the {{length}}: {{BEHIND}}',
-                              { length: String(p.people), BEHIND: BEHIND[p.kind] },
-                            )}
-                          >
-                            {tr('insights.insights.see_the_2', 'See the {{length}}', {
-                              length: String(p.people),
-                            })}
-                          </a>
-                        </Button>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
-        )}
-      </AssistantCard>
-      {open === undefined ? null : <Behind data={data} point={open} />}
-    </div>
+  return open === undefined ? null : (
+    <WidgetGrid>
+      <Behind data={data} point={open} />
+    </WidgetGrid>
   );
 }
 
@@ -315,6 +304,7 @@ function Behind({
           : tr('insights.insights.no_day_off_since', 'No day off since')
       }
       description={people(point.people)}
+      className={widgetSpan(4)}
       actions={
         point.kind === 'no_break' ? (
           <Button asChild size="sm" variant="primary">
@@ -389,6 +379,7 @@ function DaysTaken({ data }: { readonly data: InsightsData }): JSX.Element {
   );
   return (
     <ChartCard
+      className={widgetSpan(4)}
       title={tr('insights.insights.days_taken_by_month', 'Days taken by month')}
       value={amount(total.toFixed(3))}
       action={
@@ -432,77 +423,17 @@ function DaysTaken({ data }: { readonly data: InsightsData }): JSX.Element {
   );
 }
 
-/* --------------------------------------------------------------- tabs -- */
+/* -------------------------------------------------------------- trends -- */
 
-function Teams({
-  data,
-  label,
-  value,
-  of,
-}: {
-  readonly data: InsightsData;
-  readonly label: string;
-  readonly value: string;
-  readonly of: (t: InsightsData['teams'][number]) => string;
-}): JSX.Element {
-  if (data.teams.length === 0) {
-    return (
-      <p className="text-sm text-fg-muted">
-        {tr(
-          'insights.insights.no_team_is_large_enough_to',
-          'No team is large enough to describe on its own.',
-        )}
-      </p>
-    );
-  }
-  return (
-    <Table aria-label={label}>
-      <TableHeader>
-        <TableRow>
-          <TableHead>{tr('insights.insights.team', 'Team')}</TableHead>
-          <TableHead className="text-end">{tr('insights.insights.people_2', 'People')}</TableHead>
-          <TableHead className="text-end">{value}</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {data.teams.map((t) => (
-          <TableRow key={t.team}>
-            <TableCell className="font-semibold">
-              {t.teamName ?? tr('insights.insights.no_team', 'No team')}
-            </TableCell>
-            <TableCell className="text-end tabular-nums">{formatNumber(t.people)}</TableCell>
-            <TableCell className="text-end tabular-nums">{of(t)}</TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
-  );
-}
-
-function TimeOffTab({ data }: { readonly data: InsightsData }): JSX.Element {
-  return (
-    <div className={body}>
-      <PageSection title={tr('insights.insights.time_off_by_month', 'Time off by month')}>
-        <DaysTaken data={data} />
-      </PageSection>
-      <PageSection title={tr('insights.insights.time_off_by_team', 'Time off by team')} surface>
-        <Teams
-          data={data}
-          label={tr('insights.insights.days_taken_by_team', 'Days taken by team')}
-          value={tr('insights.insights.days_taken', 'Days taken')}
-          of={(t) => amount(t.daysTaken)}
-        />
-      </PageSection>
-    </div>
-  );
-}
-
-function AttendanceTab({ data }: { readonly data: InsightsData }): JSX.Element {
+/** What moved, month by month: each chart with its figure and the page that acts on it. */
+function Trends({ data }: { readonly data: InsightsData }): JSX.Element {
   const now = data.months.at(-1);
   return (
-    <div className={body}>
-      <PageSection title={tr('insights.insights.attendance_by_month', 'Attendance by month')}>
+    <PageSection title={tr('insights.insights.month_by_month', 'Month by month')}>
+      <WidgetGrid>
+        <DaysTaken data={data} />
         <ChartCard
+          className={widgetSpan(2)}
           title={tr('insights.insights.missed_clock_outs_by_month', 'Missed clock-outs by month')}
           value={formatNumber(now?.missedClockOuts ?? 0)}
           action={
@@ -525,6 +456,7 @@ function AttendanceTab({ data }: { readonly data: InsightsData }): JSX.Element {
           />
         </ChartCard>
         <ChartCard
+          className={widgetSpan(2)}
           title={tr('insights.insights.overtime_by_month', 'Overtime by month')}
           value={hoursOf(now?.overtimeMinutes ?? 0)}
           action={
@@ -547,79 +479,110 @@ function AttendanceTab({ data }: { readonly data: InsightsData }): JSX.Element {
             height={140}
           />
         </ChartCard>
-      </PageSection>
-      <PageSection title={tr('insights.insights.overtime_by_team', 'Overtime by team')} surface>
-        <Teams
-          data={data}
-          label={tr('insights.insights.overtime_by_team', 'Overtime by team')}
-          value="Overtime"
-          of={(t) => hoursOf(t.overtimeMinutes)}
-        />
-      </PageSection>
-    </div>
+      </WidgetGrid>
+    </PageSection>
   );
 }
 
-function BalancesTab({ data }: { readonly data: InsightsData }): JSX.Element {
+/** Who would lose days at the year end if nothing more is booked, most first. */
+function Losing({ data }: { readonly data: InsightsData }): JSX.Element {
   const losing = data.losing;
   return (
-    <div className={body}>
-      <PageSection
-        title={tr('insights.insights.who_would_lose_days_2', 'Who would lose days')}
-        description={tr(
-          'insights.insights.above_the_carry_over_at_the',
-          'Above the carry-over at the year end, if nothing more is booked',
-        )}
-        surface
-      >
-        {data.losingCount === 0 ? (
-          <p className="text-sm text-fg-muted">
-            {tr(
-              'insights.insights.nobody_would_lose_days_at_the',
-              'Nobody would lose days at the year end.',
-            )}
-          </p>
-        ) : (
-          <List aria-label={tr('insights.insights.who_would_lose_days_2', 'Who would lose days')}>
-            {losing.map((p) => (
-              <ListItem
-                key={p.personId}
-                leading={<Avatar name={p.displayName} />}
-                description={tr('insights.insights.days_left', '{{left}} days left', {
-                  left: amount(p.left),
-                })}
-                meta={p.teamName ?? undefined}
-                trailing={<Badge size="sm" tone="warning">{`−${amount(p.losesAtYearEnd)}`}</Badge>}
-              >
-                {p.displayName}
-              </ListItem>
+    <PageSection
+      title={tr('insights.insights.who_would_lose_days_2', 'Who would lose days')}
+      description={tr(
+        'insights.insights.above_the_carry_over_at_the',
+        'Above the carry-over at the year end, if nothing more is booked',
+      )}
+      className={widgetSpan(2)}
+      surface
+    >
+      {data.losingCount === 0 ? (
+        <p className="text-sm text-fg-muted">
+          {tr(
+            'insights.insights.nobody_would_lose_days_at_the',
+            'Nobody would lose days at the year end.',
+          )}
+        </p>
+      ) : (
+        <List aria-label={tr('insights.insights.who_would_lose_days_2', 'Who would lose days')}>
+          {losing.map((p) => (
+            <ListItem
+              key={p.personId}
+              leading={<Avatar name={p.displayName} />}
+              description={tr('insights.insights.days_left', '{{left}} days left', {
+                left: amount(p.left),
+              })}
+              meta={p.teamName ?? undefined}
+              trailing={<Badge size="sm" tone="warning">{`−${amount(p.losesAtYearEnd)}`}</Badge>}
+            >
+              {p.displayName}
+            </ListItem>
+          ))}
+        </List>
+      )}
+      <ShowMore data={data} shown={losing.length} of={data.losingCount} />
+    </PageSection>
+  );
+}
+
+/** Every team once, with all it has to say: one table where there were three. */
+function ByTeam({ data }: { readonly data: InsightsData }): JSX.Element {
+  const label = tr('insights.insights.by_team', 'By team');
+  return (
+    <PageSection
+      title={label}
+      description={tr(
+        'insights.insights.by_team_description',
+        'Days taken, overtime and days left, team by team',
+      )}
+      className={widgetSpan(2)}
+      surface
+    >
+      {data.teams.length === 0 ? (
+        <p className="text-sm text-fg-muted">
+          {tr(
+            'insights.insights.no_team_is_large_enough_to',
+            'No team is large enough to describe on its own.',
+          )}
+        </p>
+      ) : (
+        <Table aria-label={label}>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{tr('insights.insights.team', 'Team')}</TableHead>
+              <TableHead className="text-end">
+                {tr('insights.insights.people_2', 'People')}
+              </TableHead>
+              <TableHead className="text-end">
+                {tr('insights.insights.days_taken', 'Days taken')}
+              </TableHead>
+              <TableHead className="text-end">
+                {tr('insights.insights.overtime', 'Overtime')}
+              </TableHead>
+              <TableHead className="text-end">
+                {tr('insights.insights.days_left_title', 'Days left')}
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {data.teams.map((t) => (
+              <TableRow key={t.team}>
+                <TableCell className="font-semibold">
+                  {t.teamName ?? tr('insights.insights.no_team', 'No team')}
+                </TableCell>
+                <TableCell className="text-end tabular-nums">{formatNumber(t.people)}</TableCell>
+                <TableCell className="text-end tabular-nums">{amount(t.daysTaken)}</TableCell>
+                <TableCell className="text-end tabular-nums">
+                  {hoursOf(t.overtimeMinutes)}
+                </TableCell>
+                <TableCell className="text-end tabular-nums">{amount(t.left)}</TableCell>
+              </TableRow>
             ))}
-          </List>
-        )}
-        <ShowMore data={data} shown={losing.length} of={data.losingCount} />
-      </PageSection>
-      <div className="flex min-w-0 flex-col gap-6">
-        <div className="grid grid-cols-2 gap-3">
-          <Stat
-            label={tr('insights.insights.unbooked_days', 'Unbooked days')}
-            href="/time-off/calendar/year"
-            value={amount(data.unbooked)}
-          />
-          <Stat
-            label={tr('insights.insights.would_lose_some', 'Would lose some')}
-            value={formatNumber(data.losingCount)}
-          />
-        </div>
-        <PageSection title={tr('insights.insights.days_left_by_team', 'Days left by team')} surface>
-          <Teams
-            data={data}
-            label={tr('insights.insights.days_left_by_team', 'Days left by team')}
-            value={tr('insights.insights.days_left_title', 'Days left')}
-            of={(t) => amount(t.left)}
-          />
-        </PageSection>
-      </div>
-    </div>
+          </TableBody>
+        </Table>
+      )}
+    </PageSection>
   );
 }
 

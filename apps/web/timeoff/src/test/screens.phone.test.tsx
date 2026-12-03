@@ -70,8 +70,9 @@ it('draws the overview as MT1: the clock, balances to swipe, one suggestion, wha
         (h as HTMLElement).offsetParent !== null,
     );
   expect(visible(/^Good afternoon, Adam$/)).toBe(true);
-  expect(visible('Coming up')).toBe(true);
-  // The desk's: the team and the parental plan.
+  expect(visible('Your requests')).toBe(true);
+  expect(visible('Holidays')).toBe(true);
+  // The desk's: the team.
   expect(visible('Team today')).toBe(false);
   const balances = document.querySelector('[aria-label="Your balances"] [aria-live]');
   expect(balances !== null && balances.scrollWidth > balances.clientWidth).toBe(true);

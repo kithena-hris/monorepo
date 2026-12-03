@@ -1,7 +1,6 @@
 'use client';
 
-import { Nav, NavItem, NavList, Separator, icons } from '@reach/ui';
-import type { Route } from 'next';
+import { Nav, NavGroup, NavItem, NavList, Separator, icons } from '@reach/ui';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, type JSX, type ReactNode } from 'react';
 
@@ -27,6 +26,8 @@ export interface ShellSection {
   readonly icon?: JSX.Element | undefined;
   readonly badge?: JSX.Element | undefined;
   readonly current: boolean;
+  /** The heading it is listed under, where an area groups its sections. */
+  readonly group?: string | undefined;
 }
 
 /** One area of the company, as the rail shows it and the panel opens it. */
@@ -220,7 +221,12 @@ function RailItem({
   );
 }
 
-/** An area's sections, as rows: icon, name (wrapping, never cut), count. */
+/**
+ * An area's sections, as rows: icon, name (wrapping, never cut), count. An
+ * area whose manifest puts its sections under more than one group lists them
+ * under those headings (Time off's "Hours and reports"); the group named as
+ * the area itself needs no heading, the flyout's title is that already.
+ */
 function SectionList({
   area,
   presses,
@@ -228,29 +234,45 @@ function SectionList({
   readonly area: ShellArea;
   readonly presses: Presses;
 }): JSX.Element {
+  const row = (s: ShellSection): JSX.Element => (
+    <NavItem
+      key={s.path}
+      asChild
+      level={2}
+      wrap
+      icon={s.icon}
+      current={s.current}
+      pending={presses.pending(s.path)}
+      {...(s.badge === undefined ? {} : { badge: s.badge })}
+    >
+      <Link
+        href={s.path}
+        onClick={() => {
+          presses.press(s.path);
+        }}
+      >
+        {s.label}
+      </Link>
+    </NavItem>
+  );
+  const groups = new Map<string, ShellSection[]>();
+  for (const s of area.sections) {
+    const label = s.group ?? area.label;
+    groups.set(label, [...(groups.get(label) ?? []), s]);
+  }
   return (
     <NavList className="gap-0.5">
-      {area.sections.map((s) => (
-        <NavItem
-          key={s.path}
-          asChild
-          level={2}
-          wrap
-          icon={s.icon}
-          current={s.current}
-          pending={presses.pending(s.path)}
-          {...(s.badge === undefined ? {} : { badge: s.badge })}
-        >
-          <Link
-            href={s.path as Route}
-            onClick={() => {
-              presses.press(s.path);
-            }}
-          >
-            {s.label}
-          </Link>
-        </NavItem>
-      ))}
+      {groups.size < 2
+        ? area.sections.map(row)
+        : [...groups].map(([label, sections]) =>
+            label === area.label ? (
+              sections.map(row)
+            ) : (
+              <NavGroup key={label} label={label}>
+                {sections.map(row)}
+              </NavGroup>
+            ),
+          )}
     </NavList>
   );
 }

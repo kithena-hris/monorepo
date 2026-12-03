@@ -245,6 +245,41 @@ export const Offer: Story = {
   ),
 };
 
+/**
+ * With a `detail` the offer is two lines: what waits, then why it is worth
+ * taking. Without an `action` it says something worth knowing and has only
+ * its cross.
+ */
+export const OfferWithDetail: Story = {
+  render: () => (
+    <div className="flex h-80 w-full min-w-80 items-center justify-center">
+      <p className="text-sm text-fg-muted">The page stays as it is, and usable.</p>
+      <AssistantOffer
+        detail="4 days off, 5–8 December, with the Tuesday holiday."
+        action="Request"
+        onAction={() => undefined}
+        onDismiss={() => undefined}
+      >
+        Take Monday 7 December: 1 day of leave for 4 days off
+      </AssistantOffer>
+    </div>
+  ),
+};
+
+export const OfferToKnow: Story = {
+  render: () => (
+    <div className="flex h-80 w-full min-w-80 items-center justify-center">
+      <p className="text-sm text-fg-muted">The page stays as it is, and usable.</p>
+      <AssistantOffer
+        detail="Everyone expected is in. One person started late, inside the team’s hours."
+        onDismiss={() => undefined}
+      >
+        Today, in a sentence
+      </AssistantOffer>
+    </div>
+  ),
+};
+
 export const Welcome: Story = {
   render: () => (
     <Panel height="h-135 touch:h-155">

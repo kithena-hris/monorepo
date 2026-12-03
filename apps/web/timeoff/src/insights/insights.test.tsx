@@ -19,19 +19,29 @@ const ready = (over: Parameters<typeof adaInsights>[0] = {}) => ({
 
 describe('insights', () => {
   it('says the month in points, each with where it came from and its people', async () => {
+    sessionStorage.clear();
     const { container } = render(<Insights load={ready()} />);
     expect(screen.getByRole('heading', { level: 1, name: 'Insights' })).toBeTruthy();
     expect(
       screen.getByText(/Across the company · 6 people · as of Thursday 1 October/),
     ).toBeTruthy();
-    const points = within(screen.getByRole('list', { name: 'What changed' }));
-    expect(points.getAllByRole('listitem')).toHaveLength(3);
-    expect(points.getByText(/1240 days of vacation are still unbooked/)).toBeTruthy();
+    // What changed is offered in the window's foot, a point at a time, each with the press
+    // that acts on it: never a card on the page.
+    expect(screen.queryByRole('heading', { name: /October in/ })).toBeNull();
+    expect(screen.getByText(/people would lose days at the year end/)).toBeTruthy();
+    expect(screen.getByText(/1240 days of vacation are still unbooked/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
+    expect(screen.getByText('4 people have gone without a day off')).toBeTruthy();
+    expect(screen.getByText('Nudge the 4', { selector: 'a.sr-only' }).getAttribute('href')).toBe(
+      '/time-off/insights?point=no_break&nudge=no_break',
+    );
+    // A point about a count leads to the page that puts it right.
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
+    expect(screen.getByText('Missed clock-outs this month')).toBeTruthy();
     expect(
-      points.getByRole('link', { name: 'See the 4: who has had no break' }).getAttribute('href'),
-    ).toBe('/time-off/insights?point=no_break');
-    // A point about a count has nobody behind it to list.
-    expect(points.queryByRole('link', { name: /missed/ })).toBeNull();
+      screen.getByText('Open exceptions', { selector: 'a.sr-only' }).getAttribute('href'),
+    ).toBe('/time-off/attendance/exceptions');
+    sessionStorage.clear();
     expect(screen.getByRole('heading', { name: 'Days taken by month' })).toBeTruthy();
     expect(await axeViolations(container)).toEqual([]);
   });
@@ -55,8 +65,17 @@ describe('insights', () => {
     const { unmount } = render(<Insights load={ready()} />);
     expect(screen.getAllByText('Sick').length).toBeGreaterThan(0);
     expect(screen.getByText(/3 smaller teams are left out of the per-team figures/)).toBeTruthy();
-    const teams = within(screen.getByRole('table', { name: 'Days taken by team' }));
+    // Every team once, with all it has to say: one table.
+    const teams = within(screen.getByRole('table', { name: 'By team' }));
     expect(teams.getAllByRole('row')).toHaveLength(3);
+    expect(teams.getAllByRole('columnheader').map((h) => h.textContent)).toEqual([
+      'Team',
+      'People',
+      'Days taken',
+      'Overtime',
+      'Days left',
+    ]);
+    expect(screen.queryByRole('table', { name: 'Overtime by team' })).toBeNull();
     unmount();
     render(
       <Insights
@@ -73,10 +92,10 @@ describe('insights', () => {
     );
   });
 
-  it('draws attendance and balances on the same page, under what changed', async () => {
+  it('draws attendance and balances on the same page, above what changed', async () => {
     const { container } = render(<Insights load={ready()} />);
     expect(screen.getByRole('heading', { name: 'Missed clock-outs by month' })).toBeTruthy();
-    expect(screen.getByRole('table', { name: 'Overtime by team' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Overtime by month' })).toBeTruthy();
     expect(await axeViolations(container)).toEqual([]);
     const losing = within(screen.getByRole('list', { name: 'Who would lose days' }));
     expect(losing.getAllByRole('listitem').map((r) => r.textContent)).toEqual([

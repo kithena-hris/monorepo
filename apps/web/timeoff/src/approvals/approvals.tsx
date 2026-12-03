@@ -31,7 +31,7 @@ import {
   type Written,
 } from './words';
 import { t } from '../i18n';
-import { Header } from '../frame';
+import { Header, READ } from '../frame';
 
 /**
  * Requests, for an approver (T16–T18, MT15, MT16): what waits for them,
@@ -178,6 +178,8 @@ export function Approvals({
 
 /* ------------------------------------------------------------ waiting -- */
 
+/** A row's own inset (Reach's `ListItem`): what sits over or under a list starts and ends where its rows do. */
+const INSET = 'px-4.5 touch:px-4';
 /** Under 40rem of the screen's width: MT15's rows, no checkboxes, no buttons. */
 const deskOnly = '@max-[40rem]/approvals:hidden';
 /** The title's link stretched over its row, where the row holds nothing else to press. */
@@ -205,7 +207,7 @@ function Waiting({
   const chosen = data.clear.filter((item) => !unchecked.has(item.requestId));
   if (data.clear.length === 0 && data.lookCloser.length === 0) {
     return (
-      <Card>
+      <Card className={READ}>
         <EmptyState
           icon={<icons.success aria-hidden />}
           title={t('approvals.approvals.nothing_is_waiting_for_you', 'Nothing is waiting for you')}
@@ -245,7 +247,9 @@ function Waiting({
                   });
                 }}
               />
-            ) : null}
+            ) : (
+              <span aria-hidden className={`size-[1.125rem] shrink-0 ${deskOnly}`} />
+            )}
             <Avatar name={who} />
           </span>
         }
@@ -306,7 +310,7 @@ function Waiting({
     );
   };
   return (
-    <div className="flex flex-col gap-4">
+    <div className={`flex flex-col gap-7 ${READ}`}>
       {failed === null ? null : (
         <Alert tone="danger" title={t('approvals.approvals.nothing_changed', 'Nothing changed')}>
           {failed}
@@ -314,12 +318,12 @@ function Waiting({
       )}
       {data.clear.length === 0 ? null : (
         <section aria-labelledby="clear-heading" className="flex flex-col gap-2.5">
-          <div className="flex items-center gap-2 px-1">
+          <div className={`flex min-h-8 items-center gap-2 ${INSET}`}>
             <h2
               id="clear-heading"
               className="flex flex-1 items-center gap-2 text-sm font-semibold text-fg-muted"
             >
-              <icons.assistant aria-hidden className="size-3.5 text-accent-fg" />
+              <icons.success aria-hidden className="size-3.5 text-success-fg" />
               {t('approvals.approvals.clear_to_approve', 'Clear to approve')}
               <span className="text-fg-subtle">{data.clear.length}</span>
             </h2>
@@ -349,7 +353,7 @@ function Waiting({
         <section aria-labelledby="closer-heading" className="flex flex-col gap-2.5">
           <h2
             id="closer-heading"
-            className="flex items-center gap-2 px-1 text-sm font-semibold text-fg-muted"
+            className={`flex min-h-8 items-center gap-2 text-sm font-semibold text-fg-muted ${INSET}`}
           >
             <icons.visible aria-hidden className="size-3.5 text-warning-fg" />
             {t('approvals.approvals.look_closer', 'Look closer')}
@@ -358,7 +362,7 @@ function Waiting({
           <List>{data.lookCloser.map(({ item }) => row(item, false))}</List>
         </section>
       )}
-      <p className="flex items-center gap-1.5 text-xs text-fg-subtle">
+      <p className={`-mt-3 flex items-center gap-1.5 text-xs text-fg-subtle ${INSET}`}>
         <icons.info aria-hidden className="size-3.5" />
         {t(
           'approvals.approvals.sorted_by_kithena_using_coverage_balances',
@@ -562,7 +566,7 @@ function Decided({
   );
   if (data.items.length === 0) {
     return (
-      <Card padded className="text-center">
+      <Card padded className={`text-center ${READ}`}>
         <p className="text-md font-semibold">
           {data.tab === 'coming_up'
             ? t(
@@ -576,6 +580,7 @@ function Decided({
   }
   return (
     <VirtualList
+      className={READ}
       label={
         data.tab === 'coming_up'
           ? t('approvals.approvals.coming_up', 'Coming up')
@@ -598,8 +603,9 @@ function Decided({
             key={item.requestId}
             {...row}
             asChild
-            icon={look.icon}
-            iconTone={look.tone}
+            // A person first, as on Pending: the list is of people's time off. The row's
+            // link already says the name, so the face is not read a second time.
+            leading={<Avatar name={item.displayName} aria-hidden />}
             description={t('approvals.approvals.text', '{{name}} · {{spanLabel}} · {{dayCount}}', {
               name: look.name,
               spanLabel: spanLabel(item.span.from, item.span.to),

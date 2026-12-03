@@ -140,7 +140,7 @@ const sections = () => {
 describe('Time off in the shell', () => {
   it('lists an employee’s sections under Time off, without Insights, the current one marked', () => {
     renderShell({ hr: false, admin: false, finance: false });
-    expect(sections()).toEqual(['Overview', 'Calendar', 'Attendance']);
+    expect(sections()).toEqual(['Overview', 'Requests', 'Calendar', 'Attendance']);
     const list = within(screen.getByRole('navigation', { name: 'Time off sections' }));
     expect(list.getByRole('link', { name: 'Overview' }).getAttribute('aria-current')).toBe('page');
     // An employee's Attendance opens on their own week: Today is the team's.
@@ -164,6 +164,7 @@ describe('Time off in the shell', () => {
     // Each count is read out after its section: "Approvals 2 waiting".
     expect(sections()).toEqual([
       'Overview',
+      'Requests',
       'Approvals2 waiting',
       'Calendar',
       'Attendance1 waiting',
@@ -186,14 +187,29 @@ describe('Time off in the shell', () => {
         counts: { requestsWaiting: 0, attendanceExceptions: 0 },
       },
     );
-    expect(sections()).toEqual(['Overview', 'Calendar', 'Attendance']);
+    expect(sections()).toEqual(['Overview', 'Requests', 'Calendar', 'Attendance']);
     expect(screen.queryByText(/waiting/)).toBeNull();
   });
 
   it('gives HR Insights, and their Approvals open on what waits for them', () => {
     pathname = '/time-off/approvals/decided';
     renderShell({ hr: true, admin: false, finance: false });
-    expect(sections()).toEqual(['Overview', 'Approvals', 'Calendar', 'Attendance', 'Insights']);
+    expect(sections()).toEqual([
+      'Overview',
+      'Requests',
+      'Approvals',
+      'Calendar',
+      'Attendance',
+      'Insights',
+    ]);
+    // Two groups: time off itself under the flyout's own title, hours and reports under theirs.
+    const flyout = within(screen.getByRole('navigation', { name: 'Time off sections' }));
+    expect(
+      within(flyout.getByRole('list', { name: 'Hours and reports' }))
+        .getAllByRole('link')
+        .map((a) => a.textContent),
+    ).toEqual(['Attendance', 'Insights']);
+    expect(flyout.queryByRole('list', { name: 'Time off' })).toBeNull();
     const requests = within(
       screen.getByRole('navigation', { name: 'Time off sections' }),
     ).getByRole('link', { name: 'Approvals' });

@@ -774,9 +774,11 @@ export function AssistantActivity({
 export interface AssistantOfferProps extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
   /** What waits, in one short line: "61 new hires are waiting for their invitation". */
   children: ReactNode;
-  /** The button's words: what pressing it starts. */
-  action: string;
-  onAction: () => void;
+  /** One line under it on why it matters: "4 days off, 5–8 Dec, with the Tuesday holiday." */
+  detail?: ReactNode;
+  /** The button's words: what pressing it starts. Absent, the offer is something to know and nothing to press. */
+  action?: string;
+  onAction?: () => void;
   /** Puts the offer away. Whether it comes back, and when, is the caller's. */
   onDismiss: () => void;
 }
@@ -787,11 +789,15 @@ export interface AssistantOfferProps extends Omit<ComponentPropsWithoutRef<'div'
  * offer away so it stops asking. It floats at the foot of the window, where
  * `AssistantActivity`'s line sits, so show one or the other; it rises above
  * any pinned bar under it (`PINNED_BAR`). Pressing the button does nothing by
- * itself: it opens whatever asks and confirms. In a narrow window the line is
- * kept for a screen reader and the button stands alone.
+ * itself: it opens whatever asks and confirms. With a `detail` it says why
+ * under what waits, as `AssistantActivity`'s line does, on two lines at most. Without an
+ * `action` it only says something worth knowing. In a narrow window the
+ * words are kept for a screen reader and the button stands alone; with no
+ * button the words stay.
  */
 export function AssistantOffer({
   children,
+  detail,
   action,
   onAction,
   onDismiss,
@@ -805,25 +811,36 @@ export function AssistantOffer({
     <div
       ref={root}
       className={cn(
-        'assistant-offer fixed inset-x-0 bottom-3 z-35 mx-auto flex w-fit items-center gap-1 rounded-full p-1',
+        'assistant-offer fixed inset-x-0 bottom-3 z-35 mx-auto flex w-fit items-center gap-1 p-1',
+        // Two lines sit in a softer corner than a pill's.
+        detail == null ? 'rounded-full' : 'rounded-[1.5rem]',
         'max-w-[min(44rem,calc(100vw-10rem))] motion-safe:animate-enter',
         className,
       )}
       style={lift === 0 ? style : { ...style, translate: `0 ${String(-lift)}px` }}
       {...props}
     >
-      <p className="min-w-0 truncate ps-3.5 pe-2 text-sm font-medium text-fg max-sm:sr-only">
-        {children}
-      </p>
-      <Button
-        variant="primary"
-        size="sm"
-        startIcon={<Sparkles aria-hidden />}
-        onClick={onAction}
-        className="assistant-fill hover:brightness-110"
+      <p
+        className={cn(
+          'flex min-w-0 flex-col ps-3.5 pe-2',
+          detail != null && 'py-1',
+          action !== undefined && 'max-sm:sr-only',
+        )}
       >
-        {action}
-      </Button>
+        <span className="truncate text-sm font-medium text-fg">{children}</span>
+        {detail == null ? null : <span className="line-clamp-2 text-xs text-fg-muted">{detail}</span>}
+      </p>
+      {action === undefined ? null : (
+        <Button
+          variant="primary"
+          size="sm"
+          startIcon={<Sparkles aria-hidden />}
+          onClick={onAction}
+          className="assistant-fill hover:brightness-110"
+        >
+          {action}
+        </Button>
+      )}
       <Button
         variant="ghost"
         size="sm"

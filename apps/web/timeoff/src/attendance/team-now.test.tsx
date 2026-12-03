@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { axeViolations } from '../test/axe';
@@ -64,26 +64,39 @@ describe('team, right now', () => {
     ).toBe('/time-off/attendance/requests');
   });
 
-  it('says what is normal in a sentence, tagged AI only when a model wrote it', () => {
-    const { rerender } = render(<TeamNow load={ready()} />);
-    const card = () =>
-      within(
-        screen
-          .getByRole('heading', { name: 'Today, in a sentence' })
-          .closest('.flex-col') as HTMLElement,
-      );
-    expect(card().getByText(/Ravi started at 10:12, inside the team’s hours/)).toBeTruthy();
-    expect(card().queryByText('AI')).toBeNull();
-    rerender(
+  it('offers what needs doing, then today in a sentence, in the window’s foot', () => {
+    sessionStorage.clear();
+    render(<TeamNow load={ready()} />);
+    // Never a card on the page.
+    expect(screen.queryByRole('heading', { name: 'Today, in a sentence' })).toBeNull();
+    // What waits for a decision first, with the press that opens it.
+    expect(screen.getByText(/wait for you|waits for you/)).toBeTruthy();
+    expect(screen.getByText('Review', { selector: 'a.sr-only' }).getAttribute('href')).toBe(
+      '/time-off/attendance/requests',
+    );
+    // Put away, the sentence is said, with nothing to press but its cross.
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
+    expect(screen.getByText('Today, in a sentence')).toBeTruthy();
+    expect(screen.getByText(/Ravi started at 10:12, inside the team’s hours/)).toBeTruthy();
+    // A template, so no AI tag; a model's sentence carries one.
+    expect(screen.queryByText('AI')).toBeNull();
+    cleanup();
+    sessionStorage.clear();
+    render(
       <TeamNow
         load={{
           status: 'ready',
-          data: { ...marcoBoard(), sentence: { text: 'All in, as usual.', ai: true } },
+          data: {
+            ...marcoBoard(),
+            needsYou: [],
+            sentence: { text: 'All in, as usual.', ai: true },
+          },
         }}
       />,
     );
-    expect(card().getByText('All in, as usual.')).toBeTruthy();
-    expect(card().getByText('AI')).toBeTruthy();
+    expect(screen.getByText('All in, as usual.')).toBeTruthy();
+    expect(screen.getByText('AI')).toBeTruthy();
+    sessionStorage.clear();
   });
 
   it('draws its loading state in the page’s shape', async () => {
