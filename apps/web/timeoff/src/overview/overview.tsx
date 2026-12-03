@@ -509,7 +509,10 @@ function ClockCard({
             press('in', model, true);
           }}
         />
-      ) : state === 'in' ? (
+      ) : null}
+      {/* Kept while Time Off still has the person in, so a press that clocks out lets it close
+          as a sheet does rather than vanish with the state it changed. */}
+      {clock.state === 'in' ? (
         <ClockOutSheet
           open={closing}
           onOpenChange={setClosing}

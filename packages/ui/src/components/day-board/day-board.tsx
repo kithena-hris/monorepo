@@ -219,6 +219,10 @@ export function DayBoard({
     el.addEventListener('scroll', read, { passive: true });
     window.addEventListener('scroll', read, { passive: true });
     window.addEventListener('resize', read);
+    // A box that gets its width after it is drawn (a stylesheet landing, a panel opening
+    // beside it) is read again: no scroll or window resize says so.
+    const resized = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(read);
+    resized?.observe(el);
     const unlock = lockAxis(el);
     const unpin = head.current === null ? undefined : pinHead(el, head.current);
     return () => {
@@ -226,6 +230,7 @@ export function DayBoard({
       el.removeEventListener('scroll', read);
       window.removeEventListener('scroll', read);
       window.removeEventListener('resize', read);
+      resized?.disconnect();
       unlock();
       unpin?.();
     };

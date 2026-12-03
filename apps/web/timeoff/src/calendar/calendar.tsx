@@ -443,16 +443,18 @@ function Ready({
             ) : endless ? (
               // The board: every month and everybody, with only what is on screen drawn.
               <Suspense
+                // While the board's chunk is on its way, the month as it came: the same people
+                // and the same days, never a placeholder in their place.
                 fallback={
-                  <div
-                    role="status"
-                    className="rounded-[1.125rem] bg-surface"
-                    style={{ height: 56 + Math.min(view.people.length, 14) * 40 }}
-                  >
-                    <span className="sr-only">
-                      {tr('calendar.calendar.loading_the_timeline', 'Loading the timeline')}
-                    </span>
-                  </div>
+                  <TeamTimeline
+                    view={view}
+                    types={data.types}
+                    from={first}
+                    to={last}
+                    today={data.today}
+                    {...(data.clash === null ? {} : { highlight: data.clash.member.personId })}
+                    label={monthName(data.month)}
+                  />
                 }
               >
                 <Board
