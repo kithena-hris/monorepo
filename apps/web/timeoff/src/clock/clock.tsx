@@ -147,11 +147,18 @@ function Clock({
 }): JSX.Element {
   const zone = data.member.timeZone;
   const today = localDate(data.now, zone);
-  const mine = data.punches
+  // A press shows at once: the punch it makes is counted here until the shell answers with
+  // the day as Time Off has it, or says the clock did not change.
+  const [pressed, setPressed] = useState<Punch | null>(null);
+  useEffect(() => {
+    setPressed(null);
+  }, [data]);
+  const punches = pressed === null ? data.punches : [...data.punches, pressed];
+  const mine = punches
     .filter((p) => localDate(p.at, zone) === today)
     .toSorted((a, b) => a.at.localeCompare(b.at));
-  const state = stateAfter(data.punches);
-  const last = data.punches.toSorted((a, b) => a.at.localeCompare(b.at)).at(-1);
+  const state = stateAfter(punches);
+  const last = punches.toSorted((a, b) => a.at.localeCompare(b.at)).at(-1);
   const day = data.days.find((d) => d.date === today);
   const [open, setOpen] = useState(false);
   useScreenCommand({
@@ -171,6 +178,17 @@ function Clock({
   const press = (kind: PunchKind, where: WorkModel = workModel): void => {
     if (onPunch === undefined) return;
     setFailed(null);
+    const at = new Date().toISOString();
+    setPressed({
+      id: 'pressed',
+      at,
+      recordedAt: at,
+      kind,
+      source: coarse ? 'mobile' : 'web',
+      workModel: where,
+      supersedes: null,
+      reason: null,
+    });
     start(async () => {
       const outcome = await onPunch(
         kind,
@@ -178,7 +196,10 @@ function Clock({
         coarse ? 'mobile' : 'web',
         await insideFor(kind, data),
       );
-      if (!outcome.ok) setFailed(outcome.message);
+      if (!outcome.ok) {
+        setPressed(null);
+        setFailed(outcome.message);
+      }
     });
   };
   const keys = keysOf('clock', useShortcutKeys());

@@ -167,7 +167,7 @@ export function Insights({ load, onAsk, onSendNudges }: InsightsProps): JSX.Elem
                   )}
             </p>
             {/* One page, read top to bottom, one width throughout: the figures, the trends, every team beside who would lose days, then what to do about it. */}
-            <WidgetGrid size="sm" fill>
+            <WidgetGrid size="sm" fill className="max-w-none">
               <Stat
                 label={tr('insights.insights.unbooked_days', 'Unbooked days')}
                 href="/time-off/calendar/year"
@@ -180,7 +180,7 @@ export function Insights({ load, onAsk, onSendNudges }: InsightsProps): JSX.Elem
             </WidgetGrid>
             <Opened data={data} />
             <Trends data={data} />
-            <WidgetGrid>
+            <WidgetGrid className="max-w-none">
               <ByTeam data={data} />
               <Losing data={data} />
             </WidgetGrid>
@@ -281,7 +281,7 @@ function pointSuggestion(p: InsightsData['points'][number]): Suggestion {
 function Opened({ data }: { readonly data: InsightsData }): JSX.Element | null {
   const open = data.points.find((p) => p.kind === data.point && p.people > 0);
   return open === undefined ? null : (
-    <WidgetGrid>
+    <WidgetGrid className="max-w-none">
       <Behind data={data} point={open} />
     </WidgetGrid>
   );
@@ -430,7 +430,7 @@ function Trends({ data }: { readonly data: InsightsData }): JSX.Element {
   const now = data.months.at(-1);
   return (
     <PageSection title={tr('insights.insights.month_by_month', 'Month by month')}>
-      <WidgetGrid>
+      <WidgetGrid className="max-w-none">
         <DaysTaken data={data} />
         <ChartCard
           className={widgetSpan(2)}
