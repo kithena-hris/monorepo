@@ -1,5 +1,7 @@
-import { AssistantOffer } from '@reach/ui';
+import { AssistantOffer, Badge } from '@reach/ui';
 import { useEffect, useRef, useState, type JSX } from 'react';
+
+import { t } from './i18n';
 
 /**
  * What Kithena would do next on this page, in the assistant's own container
@@ -25,6 +27,8 @@ export interface Suggestion {
   /** The press that does it: its word, and the screen that asks and confirms. Absent, it is only said. */
   readonly action?: string;
   readonly href?: string;
+  /** A model wrote some of its words: said so, before them. Time Off's own templates are not tagged. */
+  readonly ai?: boolean;
 }
 
 const KEY = 'timeoff.suggestions.put-away';
@@ -84,6 +88,13 @@ export function Suggestions({
         // Clear of the tab bar under a finger.
         className="touch:bottom-24"
       >
+        {shown.ai === true ? (
+          <>
+            <Badge tone="assistant" size="sm">
+              {t('suggestions.ai', 'AI')}
+            </Badge>{' '}
+          </>
+        ) : null}
         {shown.title}
       </AssistantOffer>
     </>

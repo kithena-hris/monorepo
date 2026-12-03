@@ -253,6 +253,7 @@ function Ready({
       id: `attendance-sentence:${data.now.slice(0, 10)}`,
       title: t('attendance.team-now.today_in_a_sentence', 'Today, in a sentence'),
       detail: data.sentence.text,
+      ...(data.sentence.ai ? { ai: true } : {}),
     });
 
   return (

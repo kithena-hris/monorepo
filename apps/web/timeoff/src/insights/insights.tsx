@@ -222,7 +222,11 @@ export function Insights({ load, onAsk, onSendNudges }: InsightsProps): JSX.Elem
 
 /** What a point asks for: its name, its press, and where the press goes. */
 function pointSuggestion(p: InsightsData['points'][number]): Suggestion {
-  const base = { id: `insight:${p.kind}:${p.figure}`, detail: p.text };
+  const base = {
+    id: `insight:${p.kind}:${p.figure}`,
+    detail: p.text,
+    ...(p.ai === true ? { ai: true } : {}),
+  };
   switch (p.kind) {
     case 'unbooked':
       return {

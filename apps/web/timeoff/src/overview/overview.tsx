@@ -847,6 +847,7 @@ export function overviewSuggestions(data: OverviewData, today: string): Suggesti
           { bridgeDays: bridgeDays(b), count: b.used, days: String(b.away.days) },
         ),
         detail: b.text.text,
+        ...(b.text.ai ? { ai: true } : {}),
         action: t('overview.overview.request', 'Request'),
         href: `/time-off/request?type=${main.leaveTypeKey}&from=${b.from}&to=${b.to}`,
       });

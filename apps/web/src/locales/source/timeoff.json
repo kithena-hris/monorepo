@@ -7071,6 +7071,10 @@
     "text": "Split({{name}})",
     "context": "Time Off: leave, absences, time tracking, policies. split.tsx: text built in code. Filled in: {{name}}."
   },
+  "suggestions.ai": {
+    "text": "AI",
+    "context": "Time Off: leave, absences, time tracking, policies. suggestions.tsx, Suggestions: text inside <Badge>."
+  },
   "words.approved": {
     "text": "Approved",
     "context": "Time Off: leave, absences, time tracking, policies. words.ts, STATUS: a \"approved\" value."

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { axeViolations } from '../test/axe';
@@ -78,6 +78,24 @@ describe('team, right now', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
     expect(screen.getByText('Today, in a sentence')).toBeTruthy();
     expect(screen.getByText(/Ravi started at 10:12, inside the team’s hours/)).toBeTruthy();
+    // A template, so no AI tag; a model's sentence carries one.
+    expect(screen.queryByText('AI')).toBeNull();
+    cleanup();
+    sessionStorage.clear();
+    render(
+      <TeamNow
+        load={{
+          status: 'ready',
+          data: {
+            ...marcoBoard(),
+            needsYou: [],
+            sentence: { text: 'All in, as usual.', ai: true },
+          },
+        }}
+      />,
+    );
+    expect(screen.getByText('All in, as usual.')).toBeTruthy();
+    expect(screen.getByText('AI')).toBeTruthy();
     sessionStorage.clear();
   });
 

@@ -85,6 +85,8 @@ describe('the overview', () => {
     expect(screen.getByText('Take Mon 7 Dec: 1 day of leave for 4 days off')).toBeTruthy();
     expect(screen.getByText('4 days off, 5–8 Dec, with Inmaculada Concepción.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Request' })).toBeTruthy();
+    // A template, so no AI tag.
+    expect(screen.queryByText('AI')).toBeNull();
     expect(screen.getByText('Request', { selector: 'a' }).getAttribute('href')).toBe(
       '/time-off/request?type=vacation&from=2026-12-07&to=2026-12-07',
     );
