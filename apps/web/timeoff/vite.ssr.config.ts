@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
@@ -27,6 +28,15 @@ const shell = ['react', 'react/jsx-runtime', 'react-dom', '@reach/ui'];
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // The timeline's board is drawn in the browser only: the server's bundle takes a stand-in
+  // for Reach's, so it requires nothing but the three modules the shell shares with it.
+  resolve: {
+    alias: {
+      '@reach/ui/day-board': fileURLToPath(
+        new URL('./src/calendar/day-board.server.tsx', import.meta.url),
+      ),
+    },
+  },
   // A library build leaves `process.env.NODE_ENV` in place; fix it, so the
   // file is the production build whatever environment evaluates it.
   // The same stylesheet the browser build ships, scoped the same way.
@@ -45,7 +55,9 @@ export default defineConfig({
       cssFileName: 'timeoff',
     },
     rolldownOptions: {
-      external: (id) => shell.some((s) => id === s || id.startsWith(`${s}/`)),
+      // Everything of the shell's but the board, which is stood in for above.
+      external: (id) =>
+        id !== '@reach/ui/day-board' && shell.some((s) => id === s || id.startsWith(`${s}/`)),
       // One file, as the shell fetches and checks it: a part a screen fetches on a press
       // (the calendar's ways to solve a clash) is inlined here rather than split off.
       output: { codeSplitting: false },

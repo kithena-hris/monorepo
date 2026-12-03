@@ -151,6 +151,7 @@ export function TimeOffScreen({ route, load, frame }: TimeOffScreenProps): JSX.E
             noteInAddress(patch, 'push');
           },
           onSubscribe: actions.subscribeCalendar,
+          onLoadRange: actions.calendarRange,
           onSuggest: actions.suggestDates,
           onDecide: actions.decideRequest,
         };
