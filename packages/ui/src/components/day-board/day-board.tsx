@@ -175,10 +175,17 @@ export function DayBoard({
   const height = headH + rows.length * ROW;
 
   // What is on screen, and so what is drawn: read on every scroll, kept only when it moved a step.
+  const opened = useRef(false);
   const measure = useRef<() => void>(() => undefined);
   measure.current = () => {
     const el = box.current;
     if (el === null) return;
+    // Brought to the day it opens on the first time the box can scroll there: before the
+    // first paint where it can, and on the first reading after it otherwise.
+    if (!opened.current && el.scrollWidth > el.clientWidth) {
+      el.scrollLeft = (dayOf(anchor) - base) * COL;
+      opened.current = el.scrollLeft > 0;
+    }
     const first = Math.floor(el.scrollLeft / COL);
     const across = Math.ceil(Math.max(el.clientWidth - NAMES, COL) / COL);
     const top = el.getBoundingClientRect().top;
@@ -200,9 +207,6 @@ export function DayBoard({
 
   // Opened on its day, before the first paint; then read as the box or the window scrolls.
   useLayoutEffect(() => {
-    const el = box.current;
-    if (el === null) return;
-    el.scrollLeft = (dayOf(anchor) - base) * COL;
     measure.current();
     // The day it opens on is the caller's first word, not a prop to follow.
   }, []);
@@ -305,9 +309,13 @@ export function DayBoard({
     onPick?.(row, isoOf(base + Math.min(a, b)), isoOf(base + Math.max(a, b)));
   };
 
+  // Sideways scrolling is the box's own style, not a class: the day it opens on is a scroll
+  // position, and a stylesheet that lands after the first draw must not be what makes it one.
   const style: CSSProperties & Record<'--reach-table-h' | '--reach-head-h', string> = {
     '--reach-table-h': `${String(height)}px`,
     '--reach-head-h': `${String(headH)}px`,
+    position: 'relative',
+    overflowX: 'auto',
   };
 
   return (
@@ -317,7 +325,7 @@ export function DayBoard({
       aria-label={label}
       // A box that scrolls is reached and scrolled from the keyboard.
       tabIndex={0}
-      className={`table-pin-box relative overflow-x-auto overscroll-x-contain rounded-[1.125rem] bg-surface outline-none focus-visible:ring-2 focus-visible:ring-border-focus ${className ?? ''}`}
+      className={`table-pin-box overscroll-x-contain rounded-[1.125rem] bg-surface outline-none focus-visible:ring-2 focus-visible:ring-border-focus ${className ?? ''}`}
       style={style}
       onPointerDown={(event) => {
         if (event.button !== 0 || event.pointerType === 'touch') return;

@@ -1831,10 +1831,6 @@
     "text": "Loading the calendar",
     "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, TeamCalendarSkeleton: text inside <span>."
   },
-  "calendar.calendar.loading_the_timeline": {
-    "text": "Loading the timeline",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, Ready: the fallback of <span>."
-  },
   "calendar.calendar.me": {
     "text": "Me",
     "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, Ready: text inside <SegmentedControlItem>."

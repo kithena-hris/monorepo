@@ -72,7 +72,11 @@ it('scrolls through the months without a page, reading ahead of the scroll', asy
   await page.viewport(1280, 800);
   const { onLoadRange, onNavigate } = drawn();
   const box = await board();
-  expect(screen.getByRole('heading', { name: 'October 2026' })).toBeTruthy();
+  expect(await screen.findByRole('heading', { name: 'October 2026' })).toBeTruthy();
+  // It opens on today's days, not at the start of its twenty years.
+  await waitFor(() => {
+    expect(box.scrollLeft).toBeGreaterThan(100_000);
+  });
   // The month the page came with is never asked for again; the months either side are.
   await waitFor(() => {
     const months = onLoadRange.mock.calls.map(([asked]) =>
