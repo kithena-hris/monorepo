@@ -72,8 +72,6 @@ it('draws the overview as MT1: the clock, balances to swipe, one suggestion, wha
   expect(visible(/^Good afternoon, Adam$/)).toBe(true);
   expect(visible('Your requests')).toBe(true);
   expect(visible('Holidays')).toBe(true);
-  // What Kithena suggests is the page's last part, on a phone too.
-  expect(visible('Kithena suggests')).toBe(true);
   // The desk's: the team.
   expect(visible('Team today')).toBe(false);
   const balances = document.querySelector('[aria-label="Your balances"] [aria-live]');

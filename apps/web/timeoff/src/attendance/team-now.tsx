@@ -41,7 +41,8 @@ import { Suggestions, type Suggestion } from '../suggestions';
  * remote and today's bar. No location trail and no screen tracking: only the
  * punches people make. "Needs you" lists the first five corrections made late
  * and overtime waiting for a decision. Today in a sentence, and what Kithena
- * would do about it, is the last thing on the page (`Suggestions`).
+ * would do about it, are not content of the page: they are offered in the
+ * assistant's container at the window's foot (`Suggestions`).
  *
  * Drawn from the shell's read of the board and of today's team calendar, for
  * who is away and until when. One component at two widths: under 40rem of
@@ -207,8 +208,6 @@ function Ready({
   if (data.needsYou.length > 0)
     suggestions.push({
       id: `attendance-needs-you:${String(data.needsYou.length)}`,
-      kind: 'problem',
-      figure: String(data.needsYou.length),
       title: t(
         'attendance.team-now.suggest_review',
         {
@@ -232,8 +231,6 @@ function Ready({
   )
     suggestions.push({
       id: `attendance-not-in:${data.now.slice(0, 10)}`,
-      kind: 'problem',
-      figure: String(tally('waiting')),
       title: t(
         'attendance.team-now.suggest_not_in',
         {
@@ -248,6 +245,14 @@ function Ready({
       ),
       action: t('attendance.team-now.show_them', 'Show them'),
       href: '/time-off/attendance/now?show=waiting',
+    });
+
+  // Today in a sentence is something to know, with nothing to press: said after what needs doing.
+  if (data.sentence !== undefined)
+    suggestions.push({
+      id: `attendance-sentence:${data.now.slice(0, 10)}`,
+      title: t('attendance.team-now.today_in_a_sentence', 'Today, in a sentence'),
+      detail: data.sentence.text,
     });
 
   return (
@@ -457,20 +462,8 @@ function Ready({
           </PageSection>
         </div>
       </div>
-      <Suggestions
-        items={suggestions}
-        ai={data.sentence?.ai === true}
-        {...(data.sentence === undefined
-          ? {}
-          : {
-              title: t('attendance.team-now.today_in_a_sentence', 'Today, in a sentence'),
-              lead: data.sentence.text,
-            })}
-        note={t(
-          'attendance.team-now.suggestions_note',
-          'Worked out from the punches your team made today. Nothing changes until you decide it.',
-        )}
-      />
+      {/* Not content of the page: the assistant's container at the window's foot. */}
+      <Suggestions items={suggestions} />
     </>
   );
 }

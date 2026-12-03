@@ -33,10 +33,11 @@ import { Suggestions, type Suggestion } from '../suggestions';
 
 /**
  * Insights (T27, PRD §14.2): time off and attendance across the company for
- * HR, or a manager's reports, on one page read top to bottom: the trends
- * month by month beside who would lose days, every team in one table, and
- * last what changed this month with the press that acts on each point
- * (`Suggestions`).
+ * HR, or a manager's reports, on one page read top to bottom: the figures,
+ * the trends month by month, then every team in one table beside who would
+ * lose days. What changed this month, with the press that acts on each
+ * point, is not content of the page: it is offered in the assistant's
+ * container at the window's foot (`Suggestions`).
  *
  * Every number is Time Off's; the sentences are written from them (templated
  * until the assistant writes them). Every point links to the people behind
@@ -115,8 +116,6 @@ const body =
 
 const monthShort = (month: string): string =>
   dateFormat({ month: 'short', timeZone: 'UTC' }).format(new Date(`${month}-01T00:00:00Z`));
-const monthLong = (month: string): string =>
-  dateFormat({ month: 'long', timeZone: 'UTC' }).format(new Date(`${month}-01T00:00:00Z`));
 const n = (s: string): number => Number(s);
 const people = (count: number): string =>
   tr(
@@ -179,12 +178,14 @@ export function Insights({ load, onAsk, onSendNudges }: InsightsProps): JSX.Elem
                 value={formatNumber(data.losingCount)}
               />
             </WidgetGrid>
+            <Opened data={data} />
             <Trends data={data} />
             <WidgetGrid>
               <ByTeam data={data} />
               <Losing data={data} />
             </WidgetGrid>
-            <WhatChanged data={data} />
+            {/* What changed this month is not content of the page: the assistant's container at the window's foot. */}
+            <Suggestions items={data.points.map(pointSuggestion)} />
             <p className="text-xs text-fg-muted">
               {data.hiddenTeams === 0
                 ? tr(
@@ -221,14 +222,11 @@ export function Insights({ load, onAsk, onSendNudges }: InsightsProps): JSX.Elem
 
 /** What a point asks for: its name, its press, and where the press goes. */
 function pointSuggestion(p: InsightsData['points'][number]): Suggestion {
-  // A bare count gets its thousands marked; a figure with its unit comes written.
-  const figure = /^\d+(\.\d+)?$/.test(p.figure) ? amount(p.figure) : p.figure;
-  const base = { id: `insight:${p.kind}:${p.figure}`, figure, detail: p.text };
+  const base = { id: `insight:${p.kind}:${p.figure}`, detail: p.text };
   switch (p.kind) {
     case 'unbooked':
       return {
         ...base,
-        kind: 'problem',
         title: tr(
           'insights.insights.suggest_unbooked',
           {
@@ -240,12 +238,11 @@ function pointSuggestion(p: InsightsData['points'][number]): Suggestion {
         action: tr('insights.insights.see_the_2', 'See the {{length}}', {
           length: String(p.people),
         }),
-        href: `/time-off/insights?point=unbooked#${WHAT_CHANGED}`,
+        href: '/time-off/insights?point=unbooked',
       };
     case 'no_break':
       return {
         ...base,
-        kind: 'problem',
         title: tr(
           'insights.insights.suggest_no_break',
           {
@@ -257,12 +254,11 @@ function pointSuggestion(p: InsightsData['points'][number]): Suggestion {
         action: tr('insights.insights.nudge_the', 'Nudge the {{length}}', {
           length: String(p.people),
         }),
-        href: `/time-off/insights?point=no_break&nudge=no_break#${WHAT_CHANGED}`,
+        href: '/time-off/insights?point=no_break&nudge=no_break',
       };
     case 'missed_clock_outs':
       return {
         ...base,
-        kind: 'gain',
         title: tr('insights.insights.suggest_missed_clock_outs', 'Missed clock-outs this month'),
         action: tr('insights.insights.open_exceptions', 'Open exceptions'),
         href: '/time-off/attendance/exceptions',
@@ -270,7 +266,6 @@ function pointSuggestion(p: InsightsData['points'][number]): Suggestion {
     case 'overtime':
       return {
         ...base,
-        kind: 'gain',
         title: tr('insights.insights.suggest_overtime', 'Overtime this month'),
         action: tr('insights.insights.review_overtime', 'Review overtime'),
         href: '/time-off/attendance/requests',
@@ -278,39 +273,12 @@ function pointSuggestion(p: InsightsData['points'][number]): Suggestion {
   }
 }
 
-/** The card's id: a point's link names it, so the page lands on it. */
-const WHAT_CHANGED = 'what-changed';
-
-function WhatChanged({ data }: { readonly data: InsightsData }): JSX.Element {
-  const month = data.asOf.slice(0, 7);
+/** The people behind the point the address names, under the figures. */
+function Opened({ data }: { readonly data: InsightsData }): JSX.Element | null {
   const open = data.points.find((p) => p.kind === data.point && p.people > 0);
-  return (
-    // The people behind a point open beside it; until then the points have the width.
+  return open === undefined ? null : (
     <WidgetGrid>
-      <Suggestions
-        id={WHAT_CHANGED}
-        className={widgetSpan(open === undefined ? 4 : 2)}
-        title={tr(
-          'insights.insights.in',
-          { one: '{{monthLong}} in {{count}} point', other: '{{monthLong}} in {{count}} points' },
-          { count: data.points.length, monthLong: monthLong(month) },
-        )}
-        ai={data.points.some((p) => p.ai === true)}
-        items={data.points.map(pointSuggestion)}
-        {...(data.points.length === 0
-          ? {
-              lead: tr(
-                'insights.insights.nothing_changed_worth_saying_this_month',
-                'Nothing changed worth saying this month.',
-              ),
-            }
-          : {})}
-        note={tr(
-          'insights.insights.written_from_time_offs_own_numbers',
-          'Written from Time Off’s own numbers. Each point links to the people behind it.',
-        )}
-      />
-      {open === undefined ? null : <Behind data={data} point={open} />}
+      <Behind data={data} point={open} />
     </WidgetGrid>
   );
 }
@@ -332,7 +300,7 @@ function Behind({
           : tr('insights.insights.no_day_off_since', 'No day off since')
       }
       description={people(point.people)}
-      className={widgetSpan(2)}
+      className={widgetSpan(4)}
       actions={
         point.kind === 'no_break' ? (
           <Button asChild size="sm" variant="primary">

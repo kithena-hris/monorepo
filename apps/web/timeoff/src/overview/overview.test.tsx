@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { Overview as Framed } from '../index';
@@ -76,28 +76,36 @@ describe('the overview', () => {
     );
   });
 
-  it('suggests last, with the press that does it, and says who on the team is away', () => {
+  it('offers what Kithena suggests in the window’s foot, one at a time, never as content', () => {
+    sessionStorage.clear();
     render(<Overview load={ready(adam())} />);
-    const card = section('Kithena suggests');
-    expect(within(card).getByText('1 → 4')).toBeTruthy();
-    expect(within(card).getByText('4 days off, 5–8 Dec, with Inmaculada Concepción.')).toBeTruthy();
-    // A template, so no AI tag.
-    expect(within(card).queryByText('AI')).toBeNull();
-    expect(
-      within(card)
-        .getByRole('link', { name: /Take Mon 7 Dec/ })
-        .getAttribute('href'),
-    ).toBe('/time-off/request?type=vacation&from=2026-12-07&to=2026-12-07');
-    // From October, what is still unbooked is worth saying.
-    expect(
-      within(card)
-        .getByRole('link', { name: /11\.5 days of Vacation are still unbooked/ })
-        .getAttribute('href'),
-    ).toBe('/time-off/request?type=vacation');
-    // The suggestions are the page's last part.
-    expect(card.compareDocumentPosition(section('Team today'))).toBe(
-      Node.DOCUMENT_POSITION_PRECEDING,
+    // No card of suggestions on the page.
+    expect(screen.queryByRole('heading', { name: 'Kithena suggests' })).toBeNull();
+    // The first: the bridge, with why and the press that asks for it.
+    expect(screen.getByText('Take Mon 7 Dec: 1 day of leave for 4 days off')).toBeTruthy();
+    expect(screen.getByText('4 days off, 5–8 Dec, with Inmaculada Concepción.')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Request' })).toBeTruthy();
+    expect(screen.getByText('Request', { selector: 'a' }).getAttribute('href')).toBe(
+      '/time-off/request?type=vacation&from=2026-12-07&to=2026-12-07',
     );
+    // Put away, the next is offered: from October, what is still unbooked.
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
+    expect(screen.queryByText('Take Mon 7 Dec: 1 day of leave for 4 days off')).toBeNull();
+    expect(screen.getByText('11.5 days of Vacation are still unbooked')).toBeTruthy();
+    expect(screen.getByText('Request', { selector: 'a' }).getAttribute('href')).toBe(
+      '/time-off/request?type=vacation',
+    );
+    // And once that is put away too, nothing is offered, here or on the next visit.
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
+    expect(screen.queryByRole('button', { name: 'Dismiss' })).toBeNull();
+    cleanup();
+    render(<Overview load={ready(adam())} />);
+    expect(screen.queryByRole('button', { name: 'Dismiss' })).toBeNull();
+    sessionStorage.clear();
+  });
+
+  it('says who on the team is away', () => {
+    render(<Overview load={ready(adam())} />);
     const team = within(section('Team today'));
     expect(team.getByText('Hana Kim')).toBeTruthy();
     expect(team.getByText('Back Mon 5 Oct')).toBeTruthy();
@@ -230,7 +238,7 @@ describe('the overview', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Time off' })).toBeTruthy();
     expect(screen.queryByRole('timer')).toBeNull();
     expect(screen.queryByRole('region', { name: 'Your balances' })).toBeNull();
-    expect(screen.queryByText('Kithena suggests')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Dismiss' })).toBeNull();
     // Said plainly, not left as an empty page.
     expect(screen.getByText('Nothing here for you yet')).toBeTruthy();
     expect(await axeViolations(container)).toEqual([]);

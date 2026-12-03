@@ -48,7 +48,8 @@ Import and export · Insights (Summary · Workforce, each one page).
 Upcoming · History) · Calendar (Month · Timeline · Year); under Hours and
 reports, Attendance (Live · Timesheet · Exceptions) · Insights. One button
 (Request time off) and one Actions menu, grouped, on every page; what Kithena
-suggests is the last part of a page (December 2026).
+suggests is offered in the assistant's container at the window's foot, never
+as content of the page (December 2026).
 
 **Performance**: Overview · Reviews (Assigned · Received · Completed) ·
 Feedback (Received · Given · Requests) · Goals (Personal · Team · Company) ·

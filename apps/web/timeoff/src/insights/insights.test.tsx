@@ -19,28 +19,29 @@ const ready = (over: Parameters<typeof adaInsights>[0] = {}) => ({
 
 describe('insights', () => {
   it('says the month in points, each with where it came from and its people', async () => {
+    sessionStorage.clear();
     const { container } = render(<Insights load={ready()} />);
     expect(screen.getByRole('heading', { level: 1, name: 'Insights' })).toBeTruthy();
     expect(
       screen.getByText(/Across the company · 6 people · as of Thursday 1 October/),
     ).toBeTruthy();
-    // What changed is the page's last part, each point with the press that acts on it.
-    const card = screen.getByRole('heading', { name: 'October in 3 points' });
-    expect(card.compareDocumentPosition(screen.getByRole('table', { name: 'By team' }))).toBe(
-      Node.DOCUMENT_POSITION_PRECEDING,
+    // What changed is offered in the window's foot, a point at a time, each with the press
+    // that acts on it: never a card on the page.
+    expect(screen.queryByRole('heading', { name: /October in/ })).toBeNull();
+    expect(screen.getByText(/people would lose days at the year end/)).toBeTruthy();
+    expect(screen.getByText(/1240 days of vacation are still unbooked/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
+    expect(screen.getByText('4 people have gone without a day off')).toBeTruthy();
+    expect(screen.getByText('Nudge the 4', { selector: 'a.sr-only' }).getAttribute('href')).toBe(
+      '/time-off/insights?point=no_break&nudge=no_break',
     );
-    const points = within(screen.getByRole('list', { name: 'Suggestions' }));
-    expect(points.getAllByRole('listitem')).toHaveLength(3);
-    expect(points.getByText(/1240 days of vacation are still unbooked/)).toBeTruthy();
-    expect(
-      points
-        .getByRole('link', { name: /4 people have gone without a day off/ })
-        .getAttribute('href'),
-    ).toBe('/time-off/insights?point=no_break&nudge=no_break#what-changed');
     // A point about a count leads to the page that puts it right.
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
+    expect(screen.getByText('Missed clock-outs this month')).toBeTruthy();
     expect(
-      points.getByRole('link', { name: /Missed clock-outs this month/ }).getAttribute('href'),
+      screen.getByText('Open exceptions', { selector: 'a.sr-only' }).getAttribute('href'),
     ).toBe('/time-off/attendance/exceptions');
+    sessionStorage.clear();
     expect(screen.getByRole('heading', { name: 'Days taken by month' })).toBeTruthy();
     expect(await axeViolations(container)).toEqual([]);
   });

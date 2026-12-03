@@ -178,6 +178,8 @@ export function Approvals({
 
 /* ------------------------------------------------------------ waiting -- */
 
+/** A row's own inset (Reach's `ListItem`): what sits over or under a list starts and ends where its rows do. */
+const INSET = 'px-4.5 touch:px-4';
 /** Under 40rem of the screen's width: MT15's rows, no checkboxes, no buttons. */
 const deskOnly = '@max-[40rem]/approvals:hidden';
 /** The title's link stretched over its row, where the row holds nothing else to press. */
@@ -245,7 +247,9 @@ function Waiting({
                   });
                 }}
               />
-            ) : null}
+            ) : (
+              <span aria-hidden className={`size-[1.125rem] shrink-0 ${deskOnly}`} />
+            )}
             <Avatar name={who} />
           </span>
         }
@@ -306,7 +310,7 @@ function Waiting({
     );
   };
   return (
-    <div className={`flex flex-col gap-4 ${READ}`}>
+    <div className={`flex flex-col gap-7 ${READ}`}>
       {failed === null ? null : (
         <Alert tone="danger" title={t('approvals.approvals.nothing_changed', 'Nothing changed')}>
           {failed}
@@ -314,7 +318,7 @@ function Waiting({
       )}
       {data.clear.length === 0 ? null : (
         <section aria-labelledby="clear-heading" className="flex flex-col gap-2.5">
-          <div className="flex items-center gap-2 px-1">
+          <div className={`flex min-h-8 items-center gap-2 ${INSET}`}>
             <h2
               id="clear-heading"
               className="flex flex-1 items-center gap-2 text-sm font-semibold text-fg-muted"
@@ -349,7 +353,7 @@ function Waiting({
         <section aria-labelledby="closer-heading" className="flex flex-col gap-2.5">
           <h2
             id="closer-heading"
-            className="flex items-center gap-2 px-1 text-sm font-semibold text-fg-muted"
+            className={`flex min-h-8 items-center gap-2 text-sm font-semibold text-fg-muted ${INSET}`}
           >
             <icons.visible aria-hidden className="size-3.5 text-warning-fg" />
             {t('approvals.approvals.look_closer', 'Look closer')}
@@ -358,7 +362,7 @@ function Waiting({
           <List>{data.lookCloser.map(({ item }) => row(item, false))}</List>
         </section>
       )}
-      <p className="flex items-center gap-1.5 text-xs text-fg-subtle">
+      <p className={`-mt-3 flex items-center gap-1.5 text-xs text-fg-subtle ${INSET}`}>
         <icons.info aria-hidden className="size-3.5" />
         {t(
           'approvals.approvals.sorted_by_kithena_using_coverage_balances',

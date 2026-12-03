@@ -64,11 +64,12 @@ import { Suggestions, type Suggestion } from '../suggestions';
  * The balances lead: they are what a person comes to read. Under them four
  * widgets, two to a row, each about one thing with one way on: the clock,
  * your requests, who on the team is away (the first five) and the holidays
- * ahead. What Kithena suggests is the last thing on the page (`Suggestions`):
- * a request still waiting close to its start, a balance that went negative,
- * the days that turn one day off into four, days still unbooked as the year
- * ends. Under 40rem of its own width it is MT1: the balances to swipe, the
- * clock, two rows of each list and the suggestions; the team is the desk's.
+ * ahead. What Kithena suggests is not content of the page: it is offered in
+ * the assistant's container at the window's foot (`Suggestions`), one at a
+ * time: a request still waiting close to its start, a balance that went
+ * negative, the days that turn one day off into four, days still unbooked
+ * as the year ends. Under 40rem of its own width it is MT1: the balances to
+ * swipe, the clock and two rows of each list; the team is the desk's.
  */
 
 type ClockState = 'out' | 'in' | 'on_break';
@@ -242,16 +243,9 @@ function Ready({
         <Requests data={data} />
         <TeamToday data={data} today={today} />
         <Holidays data={data} today={today} />
-        <Suggestions
-          className={widgetSpan(4)}
-          items={suggestions}
-          ai={data.bridges.some((b) => b.text.ai)}
-          note={t(
-            'overview.overview.uses_your_working_week_and_the',
-            'Uses your working week and the holidays where you work. Nothing is booked until you send it.',
-          )}
-        />
       </WidgetGrid>
+      {/* Not content of the page: the assistant's container at the window's foot. */}
+      <Suggestions items={suggestions} />
     </>
   );
 }
@@ -791,18 +785,9 @@ export function overviewSuggestions(data: OverviewData, today: string): Suggesti
     .filter(({ days }) => days >= 0 && days <= WAITING_WITHIN_DAYS)
     .toSorted((a, b) => a.days - b.days)[0];
   if (waiting !== undefined) {
-    const { r, days } = waiting;
+    const { r } = waiting;
     out.push({
       id: `waiting:${r.requestId}`,
-      kind: 'problem',
-      figure:
-        days === 0
-          ? t('overview.overview.today', 'Today')
-          : t(
-              'overview.overview.count_days',
-              { one: '{{count}} day', other: '{{count}} days' },
-              { count: days },
-            ),
       title: t(
         'overview.overview.suggest_waiting',
         '{{leaveTypeName}} from {{date}} is not approved yet',
@@ -826,8 +811,6 @@ export function overviewSuggestions(data: OverviewData, today: string): Suggesti
     const over = amount(b.left.replace('-', ''));
     out.push({
       id: `negative:${b.leaveTypeKey}`,
-      kind: 'problem',
-      figure: b.unit === 'hour' ? `−${over}h` : `−${over}`,
       title:
         b.unit === 'hour'
           ? t('overview.overview.suggest_negative_hours', '{{name}} is {{over}} hours over', {
@@ -855,16 +838,7 @@ export function overviewSuggestions(data: OverviewData, today: string): Suggesti
     for (const b of data.bridges.filter((bridge) => bridge.used <= left).slice(0, 2)) {
       out.push({
         id: `bridge:${b.from}`,
-        kind: 'gain',
-        figure: t('overview.overview.text_3', '{{used}} → {{days}}', {
-          used: String(b.used),
-          days: String(b.away.days),
-        }),
-        title: t('overview.overview.take', 'Take {{bridgeDays}}', { bridgeDays: bridgeDays(b) }),
-        detail: b.text.text,
-        action: t('overview.overview.request', 'Request'),
-        href: `/time-off/request?type=${main.leaveTypeKey}&from=${b.from}&to=${b.to}`,
-        offer: t(
+        title: t(
           'overview.overview.suggest_bridge_offer',
           {
             one: 'Take {{bridgeDays}}: {{count}} day of leave for {{days}} days off',
@@ -872,14 +846,15 @@ export function overviewSuggestions(data: OverviewData, today: string): Suggesti
           },
           { bridgeDays: bridgeDays(b), count: b.used, days: String(b.away.days) },
         ),
+        detail: b.text.text,
+        action: t('overview.overview.request', 'Request'),
+        href: `/time-off/request?type=${main.leaveTypeKey}&from=${b.from}&to=${b.to}`,
       });
     }
     const remaining = daysBetween(today, `${today.slice(0, 4)}-12-31`);
     if (left >= 1 && Number(today.slice(5, 7)) >= YEAR_END_FROM_MONTH) {
       out.push({
         id: `unbooked:${main.leaveTypeKey}:${today.slice(0, 4)}`,
-        kind: 'gain',
-        figure: amount(main.left),
         title: t(
           'overview.overview.suggest_unbooked',
           {

@@ -64,32 +64,21 @@ describe('team, right now', () => {
     ).toBe('/time-off/attendance/requests');
   });
 
-  it('says what is normal in a sentence, tagged AI only when a model wrote it', () => {
-    const { rerender } = render(<TeamNow load={ready()} />);
-    const card = () =>
-      within(
-        screen
-          .getByRole('heading', { name: 'Today, in a sentence' })
-          .closest('.flex-col') as HTMLElement,
-      );
-    expect(card().getByText(/Ravi started at 10:12, inside the team’s hours/)).toBeTruthy();
-    expect(card().queryByText('AI')).toBeNull();
-    // The page's last part, with the press that does what it says.
-    expect(
-      card()
-        .getByRole('link', { name: /wait for you|waits for you/ })
-        .getAttribute('href'),
-    ).toBe('/time-off/attendance/requests');
-    rerender(
-      <TeamNow
-        load={{
-          status: 'ready',
-          data: { ...marcoBoard(), sentence: { text: 'All in, as usual.', ai: true } },
-        }}
-      />,
+  it('offers what needs doing, then today in a sentence, in the window’s foot', () => {
+    sessionStorage.clear();
+    render(<TeamNow load={ready()} />);
+    // Never a card on the page.
+    expect(screen.queryByRole('heading', { name: 'Today, in a sentence' })).toBeNull();
+    // What waits for a decision first, with the press that opens it.
+    expect(screen.getByText(/wait for you|waits for you/)).toBeTruthy();
+    expect(screen.getByText('Review', { selector: 'a.sr-only' }).getAttribute('href')).toBe(
+      '/time-off/attendance/requests',
     );
-    expect(card().getByText('All in, as usual.')).toBeTruthy();
-    expect(card().getByText('AI')).toBeTruthy();
+    // Put away, the sentence is said, with nothing to press but its cross.
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
+    expect(screen.getByText('Today, in a sentence')).toBeTruthy();
+    expect(screen.getByText(/Ravi started at 10:12, inside the team’s hours/)).toBeTruthy();
+    sessionStorage.clear();
   });
 
   it('draws its loading state in the page’s shape', async () => {
