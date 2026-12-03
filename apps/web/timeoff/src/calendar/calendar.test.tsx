@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { TeamCalendar as Framed } from '../index';
@@ -77,6 +77,71 @@ describe('the month (T12, T14)', () => {
     );
   });
 
+  it('switches scope and month from what it has read, without asking for a page', async () => {
+    const data = october();
+    const people = data.calendar?.people ?? [];
+    const entry = data.calendar?.entries[0];
+    if (entry === undefined) throw new Error('the fixture has nobody off');
+    const zoe = { personId: 'zoe', displayName: 'Zoe Quist', teamKey: 'ops', teamName: 'Ops' };
+    // The company in October has Zoe off on the 5th; everything else read is empty.
+    const onLoadRange = vi.fn(
+      (asked: { scope: string; from: string; people: boolean }): Promise<unknown> =>
+        Promise.resolve({
+          entries:
+            asked.scope === 'company' && asked.from === '2026-10-01'
+              ? [
+                  {
+                    ...entry,
+                    requestId: 'zoe-1',
+                    personId: 'zoe',
+                    span: { ...entry.span, from: '2026-10-05', to: '2026-10-05' },
+                  },
+                ]
+              : [],
+          holidays: [],
+          coverage: [],
+          ...(asked.people
+            ? { people: asked.scope === 'company' ? [...people, zoe] : people }
+            : {}),
+        }),
+    );
+    const onNavigate = vi.fn();
+    const onFilter = vi.fn();
+    render(
+      <Framed
+        load={ready(data)}
+        path="/time-off/calendar/month"
+        query={{}}
+        onLoadRange={onLoadRange}
+        onNavigate={onNavigate}
+        onFilter={onFilter}
+      />,
+    );
+    // Once the page's own code is in, the scopes and months beside this one are read ahead.
+    await waitFor(
+      () => {
+        expect(onLoadRange).toHaveBeenCalledWith(
+          expect.objectContaining({ scope: 'company', from: '2026-10-01', people: true }),
+        );
+        expect(onLoadRange).toHaveBeenCalledWith(
+          expect.objectContaining({ scope: 'team', from: '2026-11-01', people: false }),
+        );
+      },
+      { timeout: 4000 },
+    );
+    // The month that came with the page is never asked for again.
+    expect(onLoadRange).not.toHaveBeenCalledWith(
+      expect.objectContaining({ scope: 'team', from: '2026-10-01' }),
+    );
+    fireEvent.click(screen.getByRole('radio', { name: 'Company' }));
+    expect(onFilter).toHaveBeenCalledWith({ scope: 'company', team: null, request: null });
+    expect(await screen.findByText('Zoe')).toBeTruthy();
+    fireEvent.click(screen.getAllByRole('button', { name: 'Next month' })[0] as HTMLElement);
+    expect(onFilter).toHaveBeenCalledWith({ month: '2026-11', week: null });
+    expect(screen.getByRole('region', { name: 'November 2026' })).toBeTruthy();
+    expect(onNavigate).not.toHaveBeenCalled();
+  });
+
   it('gives a feed address to subscribe to', async () => {
     const onSubscribe = vi.fn(() =>
       Promise.resolve({ ok: true as const, url: 'https://acme.test/feed.ics?token=t' }),
@@ -104,7 +169,8 @@ describe('the timeline and a clash (T13, T15)', () => {
     );
     // Never a card on the page: the clash is offered in the window's foot, once, and opened from it.
     expect(screen.queryByRole('radiogroup', { name: 'Ways to solve it' })).toBeNull();
-    expect(screen.getByText('Wed 21 Oct is below the team minimum')).toBeTruthy();
+    // The offer is fetched only when there is a clash: it arrives a moment after the timeline.
+    expect(await screen.findByText('Wed 21 Oct is below the team minimum')).toBeTruthy();
     expect(
       screen.getByText(
         'Adam’s request would leave 4 of 7 in. Here are 3 ways to keep 5, with what each one costs.',

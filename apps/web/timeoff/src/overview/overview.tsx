@@ -18,6 +18,8 @@ import {
   type RangeBarSegment,
   Skeleton,
   Stat,
+  Timeline,
+  TimelineItem,
   useCoarsePointerAt,
 } from '@reach/ui';
 import {
@@ -28,6 +30,7 @@ import {
   useTransition,
   type JSX,
   type ReactNode,
+  type RefObject,
 } from 'react';
 
 import { ClockIn, ClockOutSheet } from '../clock/clock';
@@ -208,7 +211,44 @@ function Ready({
 }): JSX.Element {
   const zone = data.member?.timeZone ?? 'UTC';
   const today = localDate(data.now, zone);
-  const suggestions = overviewSuggestions(data, today);
+  // The planned day is done at an instant that can be worked out: said then, with no asking again.
+  const out = useRef<(() => void) | null>(null);
+  const untilDone = msUntilDone(data.clock);
+  const [done, setDone] = useState(untilDone !== null && untilDone <= 0);
+  useEffect(() => {
+    setDone(untilDone !== null && untilDone <= 0);
+    if (untilDone === null || untilDone <= 0) return;
+    const timer = setTimeout(
+      () => {
+        setDone(true);
+      },
+      untilDone - (Date.now() - Date.parse(data.now)),
+    );
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [untilDone, data.now]);
+  const suggestions = [
+    ...(done && data.clock !== null
+      ? [
+          {
+            id: `done:${today}`,
+            title: t(
+              'overview.overview.suggest_done',
+              'You have worked your {{planned}} for today',
+              { planned: duration(data.clock.today.plannedMinutes) },
+            ),
+            detail: t(
+              'overview.overview.suggest_done_detail',
+              'Your planned day is done. Clock out when you are ready; anything more counts as overtime.',
+            ),
+            action: t('overview.overview.clock_out', 'Clock out'),
+            onAction: () => out.current?.(),
+          } satisfies Suggestion,
+        ]
+      : []),
+    ...overviewSuggestions(data, today),
+  ];
   return (
     <>
       <Header
@@ -239,7 +279,7 @@ function Ready({
           The page's whole width: a wide window has no empty band down its side. */}
       <WidgetGrid className="max-w-none">
         {data.clock === null ? null : (
-          <ClockCard clock={data.clock} now={data.now} zone={zone} onPunch={onPunch} />
+          <ClockCard clock={data.clock} now={data.now} zone={zone} onPunch={onPunch} out={out} />
         )}
         <Requests data={data} />
         <TeamToday data={data} today={today} />
@@ -344,21 +384,26 @@ function ClockCard({
   now,
   zone,
   onPunch,
+  out,
 }: {
   readonly clock: NonNullable<OverviewData['clock']>;
   readonly now: string;
   readonly zone: string;
   readonly onPunch: OverviewProps['onPunch'];
+  /** Set to this card's clock-out, for a suggestion that offers it. */
+  readonly out?: RefObject<(() => void) | null>;
 }): JSX.Element {
   const { today } = clock;
   const workModel = clock.workModel ?? 'office';
   const [pending, start] = useTransition();
   const [failed, setFailed] = useState<string | null>(null);
-  // A press shows at once: the state it leads to and the seconds worked at that instant,
-  // until the page is drawn again with the day as Time Off has it, or the clock refuses.
+  // A press shows at once: the state it leads to, and the seconds worked and rested at that
+  // instant, until the page is drawn again with the day as Time Off has it, or the clock refuses.
   const [pressed, setPressed] = useState<{
+    readonly kind: PunchKind;
     readonly state: ClockState;
     readonly at: number;
+    /** Seconds worked today at `at`. */
     readonly seconds: number;
   } | null>(null);
   useEffect(() => {
@@ -371,25 +416,59 @@ function ClockCard({
   const coarse = useCoarsePointerAt(card);
   const [where, setWhere] = useState<WorkModel>(workModel);
   const [closing, setClosing] = useState(false);
-  // What the timer counts on from: Time Off's minutes at the server's instant, or the press's.
-  const timer =
+  const asked = Date.parse(now);
+  const askedMinute = minuteOfDay(now, zone);
+  // The minute it is, moved on while a stretch runs: the log's open row and the day bar follow it.
+  const [passed, setPassed] = useState(0);
+  useEffect(() => {
+    setPassed(0);
+    if (state === 'out') return;
+    const timer = setInterval(() => {
+      setPassed(Math.max(0, Math.floor((Date.now() - asked) / 60_000)));
+    }, 15_000);
+    return () => {
+      clearInterval(timer);
+    };
+  }, [asked, state]);
+  const minute = askedMinute + passed;
+  const pressedMinute =
+    pressed === null ? null : askedMinute + Math.max(0, Math.floor((pressed.at - asked) / 60_000));
+  const log = dayLog(
+    today.segments,
+    clock.state,
+    askedMinute,
+    minute,
+    pressed === null || pressedMinute === null
+      ? undefined
+      : { kind: pressed.kind, minute: pressedMinute },
+  );
+  const open = log.find((row) => row.open);
+  // Seconds worked today, and the instant they were true: Time Off's, or the press's.
+  const work =
     pressed === null
-      ? {
-          seconds: (today.workedMinutes ?? 0) * 60,
-          from: Date.parse(now),
-          running: clock.state === 'in',
-        }
+      ? { seconds: (today.workedMinutes ?? 0) * 60, from: asked, running: clock.state === 'in' }
       : { seconds: pressed.seconds, from: pressed.at, running: pressed.state === 'in' };
+  // On a break the clock counts the break: from its first minute, or from the press that began it.
+  const timer =
+    state !== 'on_break'
+      ? work
+      : pressed === null
+        ? {
+            seconds: Math.max(0, askedMinute - (open?.from ?? askedMinute)) * 60,
+            from: asked,
+            running: true,
+          }
+        : { seconds: 0, from: pressed.at, running: true };
   const press = (kind: PunchKind, model: WorkModel = workModel, mobile = false): void => {
     if (onPunch === undefined) return;
     setFailed(null);
     const at = Date.now();
     setPressed({
+      kind,
       state: AFTER[kind],
       at,
-      // What the timer shows at this instant, kept so a stop does not step back.
-      seconds:
-        timer.seconds + (timer.running ? Math.max(0, Math.floor((at - timer.from) / 1000)) : 0),
+      // What was worked at this instant, kept so a stop does not step back.
+      seconds: work.seconds + (work.running ? Math.max(0, Math.floor((at - work.from) / 1000)) : 0),
     });
     start(async () => {
       const outcome = await onPunch(
@@ -404,6 +483,17 @@ function ClockCard({
       }
     });
   };
+  // What the foot's "you have done your day" presses: the same clock-out as the button.
+  useEffect(() => {
+    if (out === undefined) return;
+    out.current = () => {
+      if (coarse) setClosing(true);
+      else press('out');
+    };
+    return () => {
+      out.current = null;
+    };
+  });
   const action = (kind: PunchKind, label: string, icon: IconName, primary: boolean): ReactNode => (
     <Button
       key={kind}
@@ -421,8 +511,12 @@ function ClockCard({
     </Button>
   );
   const first = today.segments.find((s) => s.kind !== 'planned' && s.kind !== 'missing');
-  const worked = today.workedMinutes ?? 0;
+  const worked = Math.floor(work.seconds / 60);
   const left = Math.max(0, today.plannedMinutes - worked);
+  const totals = {
+    work: log.filter((r) => r.kind === 'work').reduce((sum, r) => sum + r.to - r.from, 0),
+    rest: log.filter((r) => r.kind === 'break').reduce((sum, r) => sum + r.to - r.from, 0),
+  };
   const sub =
     state === 'in'
       ? t(
@@ -467,7 +561,12 @@ function ClockCard({
       </div>
       <div className="flex flex-wrap items-end gap-3">
         <div className="min-w-44 flex-1">
-          <LiveTimer seconds={timer.seconds} running={timer.running} from={timer.from} />
+          <LiveTimer
+            seconds={timer.seconds}
+            running={timer.running}
+            from={timer.from}
+            rest={state === 'on_break'}
+          />
           <p className="mt-2 text-sm text-fg-muted">{sub}</p>
         </div>
         <div ref={card} className="flex gap-2">
@@ -491,13 +590,54 @@ function ClockCard({
         domain={DAY}
         ticks={[420, 600, 780, 960, 1140]}
         format={clockTime}
-        now={minuteOfDay(now, zone)}
+        now={minute}
         segments={today.segments.map((s) => ({
           start: s.from,
           end: s.to,
           ...(SEGMENT[s.kind] ?? { label: s.kind }),
         }))}
       />
+      {log.length === 0 ? null : (
+        // The day as it went: each stretch of work and each break, when it began, when it
+        // ended and how long it was, and what they come to.
+        <div className="flex flex-col gap-3 border-t border-border pt-4">
+          <Timeline aria-label={t('overview.overview.todays_log', 'Today, stretch by stretch')}>
+            {log.map((row, index) => (
+              <TimelineItem
+                key={`${row.kind}${String(row.from)}`}
+                title={
+                  row.kind === 'break'
+                    ? t('overview.overview.break', 'Break')
+                    : t('overview.overview.work', 'Work')
+                }
+                tone={row.kind === 'break' ? 'warning' : 'success'}
+                status={row.open ? 'current' : 'past'}
+                timestamp={duration(row.to - row.from)}
+                last={index === log.length - 1}
+              >
+                {row.open
+                  ? t('overview.overview.from_until_now', '{{from}} – now', {
+                      from: clockTime(row.from),
+                    })
+                  : t('overview.overview.from_to', '{{from}} – {{to}}', {
+                      from: clockTime(row.from),
+                      to: clockTime(row.to),
+                    })}
+              </TimelineItem>
+            ))}
+          </Timeline>
+          <p className="flex items-baseline justify-between gap-3 border-t border-border pt-3 text-sm font-semibold text-fg">
+            <span>
+              {totals.rest > 0
+                ? t('overview.overview.total_with_breaks', 'Total worked · {{rest}} of breaks', {
+                    rest: duration(totals.rest),
+                  })
+                : t('overview.overview.total_worked', 'Total worked')}
+            </span>
+            <span className="tabular-nums">{duration(totals.work)}</span>
+          </p>
+        </div>
+      )}
       {state === 'out' ? (
         <ClockIn
           className="hidden touch:flex"
@@ -517,7 +657,7 @@ function ClockCard({
           open={closing}
           onOpenChange={setClosing}
           day={today}
-          minute={minuteOfDay(now, zone)}
+          minute={minute}
           disabled={onPunch === undefined || pending}
           onClockOut={() => {
             setClosing(false);
@@ -537,8 +677,67 @@ function ClockCard({
   );
 }
 
+/** One stretch of the day: work or a break, in minutes after midnight; `open` while it runs. */
+export interface LogRow {
+  readonly kind: 'work' | 'break';
+  readonly from: number;
+  readonly to: number;
+  readonly open: boolean;
+}
+
 /**
- * Time worked today, ticking each second while clocked in: its own state, so
+ * The day as a list of stretches, from Time Off's segments: work and breaks in
+ * the order they happened, the one still running open and reaching `minute`.
+ * A press not yet answered closes the open stretch at its minute and begins
+ * the next, so the log says what was pressed before Time Off does.
+ */
+export function dayLog(
+  segments: readonly { readonly kind: string; readonly from: number; readonly to: number }[],
+  state: ClockState,
+  /** The minute Time Off answered at. */
+  asked: number,
+  /** The minute it is. */
+  minute: number,
+  press?: { readonly kind: PunchKind; readonly minute: number },
+): LogRow[] {
+  const rows: LogRow[] = [];
+  for (const s of segments) {
+    if (!['worked', 'live', 'overtime', 'break'].includes(s.kind)) continue;
+    const kind = s.kind === 'break' ? 'break' : 'work';
+    const last = rows.at(-1);
+    // Overtime is the same stretch of work, split where the planned day ended.
+    if (last?.kind === kind && last.to === s.from) rows.splice(-1, 1, { ...last, to: s.to });
+    else rows.push({ kind, from: s.from, to: s.to, open: false });
+  }
+  const running = (kind: LogRow['kind'], from: number): void => {
+    const last = rows.at(-1);
+    // A stretch under a minute old is in no segment yet.
+    if (last?.kind === kind && last.to >= from)
+      rows.splice(-1, 1, { ...last, to: Math.max(last.to, minute), open: true });
+    else rows.push({ kind, from, to: Math.max(from, minute), open: true });
+  };
+  if (state !== 'out') running(state === 'on_break' ? 'break' : 'work', asked);
+  if (press !== undefined) {
+    const last = rows.at(-1);
+    if (last?.open === true) {
+      rows.pop();
+      if (press.minute > last.from) rows.push({ ...last, to: press.minute, open: false });
+    }
+    const next = AFTER[press.kind];
+    if (next !== 'out') {
+      rows.push({
+        kind: next === 'on_break' ? 'break' : 'work',
+        from: press.minute,
+        to: Math.max(press.minute, minute),
+        open: true,
+      });
+    }
+  }
+  return rows;
+}
+
+/**
+ * Time worked today, or on the break being taken, ticking each second: its own state, so
  * a tick redraws these digits and nothing else. It starts from the server's
  * `since`, so the server's HTML and the first browser render agree.
  */
@@ -546,12 +745,15 @@ function LiveTimer({
   seconds: base,
   running,
   from,
+  rest = false,
 }: {
-  /** Seconds worked at `from`. */
+  /** Seconds worked, or rested, at `from`. */
   readonly seconds: number;
   readonly running: boolean;
   /** The instant `seconds` was true, in ms: the server's, or a press's. */
   readonly from: number;
+  /** Counting a break rather than the day's work. */
+  readonly rest?: boolean;
 }): JSX.Element {
   const [at, setAt] = useState(from);
   useEffect(() => {
@@ -571,11 +773,19 @@ function LiveTimer({
   return (
     <p
       role="timer"
-      aria-label={t(
-        'overview.overview.hours_minutes_worked_today',
-        '{{h}} hours {{m}} minutes worked today',
-        { h: String(h), m: String(m) },
-      )}
+      aria-label={
+        rest
+          ? t(
+              'overview.overview.hours_minutes_on_this_break',
+              '{{h}} hours {{m}} minutes on this break',
+              { h: String(h), m: String(m) },
+            )
+          : t(
+              'overview.overview.hours_minutes_worked_today',
+              '{{h}} hours {{m}} minutes worked today',
+              { h: String(h), m: String(m) },
+            )
+      }
       className="font-display text-4xl leading-none font-bold tracking-[-0.04em] tabular-nums text-fg"
     >
       {`${String(h)}:${pad(m)}:${pad(s)}`}
@@ -679,19 +889,14 @@ function Requests({ data }: { readonly data: OverviewData }): JSX.Element {
       span={2}
       {...(data.comingUp.length === 0 ? {} : { meta: data.comingUp.length })}
       flush={rows.length > 0}
-      action={
-        <Button variant="ghost" size="sm" asChild endIcon={<icons.forward aria-hidden />}>
-          <a href="/time-off/requests">{t('overview.overview.all_requests', 'All requests')}</a>
-        </Button>
+      footer={
+        <SeeAll
+          href="/time-off/requests"
+          label={t('overview.overview.all_requests', 'All requests')}
+          shown={rows.length}
+          total={data.comingUp.length}
+        />
       }
-      {...(data.comingUp.length > rows.length
-        ? {
-            footer: t('overview.overview.showing_of', 'Showing {{shown}} of {{total}}', {
-              shown: String(rows.length),
-              total: String(data.comingUp.length),
-            }),
-          }
-        : {})}
     >
       {rows.length === 0 ? (
         <p className="text-sm text-fg-muted">
@@ -739,6 +944,44 @@ function Requests({ data }: { readonly data: OverviewData }): JSX.Element {
   );
 }
 
+/**
+ * A widget's foot: how much of the list is shown when it is not all of it, and
+ * the one way on to the rest, at the end of the line.
+ */
+function SeeAll({
+  href,
+  label,
+  shown,
+  total,
+}: {
+  readonly href: string;
+  readonly label: string;
+  readonly shown: number;
+  readonly total: number;
+}): JSX.Element {
+  return (
+    <>
+      {total > shown ? (
+        <span className="text-fg-muted">
+          {t('overview.overview.showing_of', 'Showing {{shown}} of {{total}}', {
+            shown: String(shown),
+            total: String(total),
+          })}
+        </span>
+      ) : null}
+      <Button
+        variant="ghost"
+        size="sm"
+        asChild
+        className="ms-auto -me-2"
+        endIcon={<icons.forward aria-hidden />}
+      >
+        <a href={href}>{label}</a>
+      </Button>
+    </>
+  );
+}
+
 /* ----------------------------------------------------------- holidays -- */
 
 function Holidays({
@@ -759,12 +1002,13 @@ function Holidays({
       tone="chart-2"
       span={2}
       flush={rows.length > 0}
-      action={
-        <Button variant="ghost" size="sm" asChild endIcon={<icons.forward aria-hidden />}>
-          <a href={`/time-off/holidays/${today.slice(0, 4)}`}>
-            {t('overview.overview.all_holidays', 'All holidays')}
-          </a>
-        </Button>
+      footer={
+        <SeeAll
+          href={`/time-off/holidays/${today.slice(0, 4)}`}
+          label={t('overview.overview.all_holidays', 'All holidays')}
+          shown={rows.length}
+          total={ahead.length}
+        />
       }
     >
       {rows.length === 0 ? (
@@ -807,6 +1051,16 @@ function Holidays({
 }
 
 /* -------------------------------------------------------- suggestions -- */
+
+/**
+ * How long after Time Off answered the planned day is worked, in ms: nothing or less when
+ * it already is, `null` when it will not be said (not clocked in, on a break,
+ * or a day with nothing planned).
+ */
+export function msUntilDone(clock: OverviewData['clock']): number | null {
+  if (clock === null || clock.state !== 'in' || clock.today.plannedMinutes <= 0) return null;
+  return (clock.today.plannedMinutes - (clock.today.workedMinutes ?? 0)) * 60_000;
+}
 
 /** How close to its first day a request still waiting is worth saying. */
 const WAITING_WITHIN_DAYS = 7;
@@ -950,25 +1204,20 @@ function TeamToday({
       {...(data.teamToday.length === 0 ? {} : { meta: data.teamToday.length })}
       flush={data.teamToday.length > 0}
       className={'@max-[40rem]/overview:hidden'}
-      action={
-        <Button variant="ghost" size="sm" asChild endIcon={<icons.forward aria-hidden />}>
-          <a href="/time-off/calendar/month">
-            {data.teamToday.length > rows.length
+      footer={
+        <SeeAll
+          href="/time-off/calendar/month"
+          label={
+            data.teamToday.length > rows.length
               ? t('overview.overview.see_all', 'See all {{count}}', {
                   count: data.teamToday.length,
                 })
-              : t('overview.overview.calendar', 'Calendar')}
-          </a>
-        </Button>
-      }
-      {...(data.teamToday.length > rows.length
-        ? {
-            footer: t('overview.overview.showing_of', 'Showing {{shown}} of {{total}}', {
-              shown: String(rows.length),
-              total: String(data.teamToday.length),
-            }),
+              : t('overview.overview.calendar', 'Calendar')
           }
-        : {})}
+          shown={rows.length}
+          total={data.teamToday.length}
+        />
+      }
     >
       {data.teamToday.length === 0 ? (
         <p className="text-sm text-fg-muted">

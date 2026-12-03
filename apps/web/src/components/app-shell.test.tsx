@@ -161,17 +161,17 @@ describe('Time off in the shell', () => {
         counts: { requestsWaiting: 2, attendanceExceptions: 1 },
       },
     );
-    // Each count is read out after its section: "Approvals 2 waiting".
+    // Each count is read out after its section: "Requests 2 waiting".
     expect(sections()).toEqual([
       'Overview',
-      'Requests',
-      'Approvals2 waiting',
+      'Requests2 waiting',
       'Calendar',
       'Attendance1 waiting',
       'Insights',
     ]);
+    // One section for his own requests and the ones he decides, opening on what waits for him.
     const list = within(screen.getByRole('navigation', { name: 'Time off sections' }));
-    expect(list.getByRole('link', { name: /^Approvals/ }).getAttribute('href')).toBe(
+    expect(list.getByRole('link', { name: /^Requests/ }).getAttribute('href')).toBe(
       '/time-off/approvals/waiting',
     );
   });
@@ -191,17 +191,10 @@ describe('Time off in the shell', () => {
     expect(screen.queryByText(/waiting/)).toBeNull();
   });
 
-  it('gives HR Insights, and their Approvals open on what waits for them', () => {
+  it('gives HR Insights, and their Requests open on what waits for them', () => {
     pathname = '/time-off/approvals/decided';
     renderShell({ hr: true, admin: false, finance: false });
-    expect(sections()).toEqual([
-      'Overview',
-      'Requests',
-      'Approvals',
-      'Calendar',
-      'Attendance',
-      'Insights',
-    ]);
+    expect(sections()).toEqual(['Overview', 'Requests', 'Calendar', 'Attendance', 'Insights']);
     // Two groups: time off itself under the flyout's own title, hours and reports under theirs.
     const flyout = within(screen.getByRole('navigation', { name: 'Time off sections' }));
     expect(
@@ -212,7 +205,7 @@ describe('Time off in the shell', () => {
     expect(flyout.queryByRole('list', { name: 'Time off' })).toBeNull();
     const requests = within(
       screen.getByRole('navigation', { name: 'Time off sections' }),
-    ).getByRole('link', { name: 'Approvals' });
+    ).getByRole('link', { name: 'Requests' });
     expect(requests.getAttribute('href')).toBe('/time-off/approvals/waiting');
     expect(requests.getAttribute('aria-current')).toBe('page');
   });

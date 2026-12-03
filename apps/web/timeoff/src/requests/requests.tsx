@@ -1,10 +1,13 @@
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Alert,
   Badge,
   Button,
   Calendar,
   Card,
-  cn,
   type DateRange,
   Dialog,
   DialogBody,
@@ -31,9 +34,11 @@ import {
   type TimelineItemProps,
   tallyFigures,
 } from '@reach/ui';
-import { useState, useTransition, type JSX, type ReactNode } from 'react';
+import { useEffect, useState, useTransition, type JSX, type ReactNode } from 'react';
 
+import { COLUMN } from '../approvals/approvals';
 import { Header } from '../frame';
+import { useOpened } from '../opened';
 import { Loaded, type Loadable, type Outcome } from '../load';
 import {
   addDays,
@@ -55,9 +60,16 @@ import { t } from '../i18n';
  * with what happened to it — sent, who approved it or who it waits on, a
  * change waiting, and what it does to pay (PRD §8.3, §8.4).
  *
- * At a desk the list and the request sit side by side: on a tab, its first
- * request; at `/time-off/requests/:id`, that one. Under 40rem of its own
- * width a tab is the list and a request's address is the request (MT10).
+ * One centred column: each request is a row that opens where it is, onto
+ * what happened to it and what can be done about it, so reading the next one
+ * is never a page away. The first is open to begin with; which row is open
+ * is in the address (`?open=`), and a request's own address
+ * (`/time-off/requests/:id`) is the list with that row open. Somebody else's
+ * request, opened by an approver or HR, is that request alone.
+ *
+ * What a row opens onto is read once (`useOpened`): the one open to begin
+ * with came with the page, the first few are read ahead when the browser is
+ * idle, and the rest when they are opened.
  *
  * From the request: take one of the dates a manager suggested in one tap,
  * or keep your own; and change or cancel it (T7). Moving the dates asks
@@ -136,6 +148,12 @@ export interface RequestsProps {
   readonly load: Loadable<RequestsData>;
   /** Another view of the list: the host puts it in the address and reads it again. */
   readonly onShow?: ((show: Tab) => void) | undefined;
+  /** The query as it is now: `open` is the row opened, `none` for none. */
+  readonly query?: Readonly<Record<string, string>> | undefined;
+  /** What the screen applies itself: the row open. */
+  readonly onFilter?: ((patch: Readonly<Record<string, string | null>>) => void) | undefined;
+  /** One request with what happened to it, or `null`: what a row opens onto. */
+  readonly onRead?: ((requestId: string) => Promise<unknown>) | undefined;
   readonly onCancel?: ((requestId: string) => Promise<Outcome>) | undefined;
   readonly onChange?: ((requestId: string, span: Span) => Promise<Outcome>) | undefined;
   readonly onShorten?: ((requestId: string, to: string) => Promise<Outcome>) | undefined;
@@ -170,10 +188,6 @@ export function MyRequests(props: RequestsProps): JSX.Element {
   );
 }
 
-/** The list beside the request at a desk; one or the other below 40rem. */
-const body =
-  'flex flex-col gap-5 @min-[56rem]/requests:grid @min-[56rem]/requests:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] @min-[56rem]/requests:items-start';
-
 const EMPTY: Record<Tab, string> = {
   get upcoming(): string {
     return t('requests.requests.nothing_booked_ahead', 'Nothing booked ahead');
@@ -198,11 +212,13 @@ function ListHeader({ count }: { readonly count?: number }): JSX.Element {
               value: count,
             }),
           })}
-      title={t('requests.requests.your_requests_title', 'Your requests')}
-      description={t(
-        'requests.requests.your_requests_description',
-        'Everything you asked for, and where each request stands',
-      )}
+      fallback={{
+        title: t('requests.requests.requests', 'Requests'),
+        description: t(
+          'requests.requests.description',
+          'Time off asked for, and where each request stands',
+        ),
+      }}
     />
   );
 }
@@ -223,15 +239,37 @@ const SHOW_LABEL: Record<Tab, string> = {
 function Ready({
   data,
   onShow,
+  query,
+  onFilter,
+  onRead,
   ...actions
 }: { readonly data: RequestsData } & RequestsProps): JSX.Element {
   const { selected, single } = data;
-  return (
-    <>
-      {single && selected !== null ? (
+  // The row open: the address's, shown at the press and told to the address after. The
+  // first is open to begin with, so the page says something before anything is pressed.
+  const asked =
+    query?.['open'] === 'none' ? null : (query?.['open'] ?? selected?.request.requestId ?? null);
+  const [open, setOpen] = useState(asked);
+  useEffect(() => {
+    setOpen(asked);
+  }, [asked]);
+  const details = useOpened<RequestDetailData>({
+    version: data,
+    seed: selected === null ? [] : [[selected.request.requestId, selected]],
+    ids: data.items.map((r) => r.requestId),
+    onRead,
+  });
+  useEffect(() => {
+    if (open !== null) details.want(open);
+    // `details.want` reads through refs: the row open is what this follows.
+  }, [open]);
+  // Somebody else's request, opened by an approver or HR: that request, and no list of theirs.
+  if (single && selected !== null && !selected.mine) {
+    return (
+      <>
         <Header
           title={t('requests.requests.text', '{{value}}{{leaveTypeName}} · {{spanLabel}}', {
-            value: selected.mine ? '' : `${selected.request.displayName} · `,
+            value: `${selected.request.displayName} · `,
             leaveTypeName: selected.request.leaveTypeName,
             spanLabel: spanLabel(selected.request.span.from, selected.request.span.to),
           })}
@@ -240,72 +278,78 @@ function Ready({
             status: statusOf(selected.request.status).label,
           })}
         />
-      ) : (
-        <ListHeader count={data.items.length} />
-      )}
-      <div className={body}>
-        {single && selected !== null && !selected.mine ? null : (
-          <div className={cn('flex flex-col gap-3', single && '@max-[40rem]/requests:hidden')}>
-            {single ? null : (
-              <SegmentedControl
-                fullWidth
-                aria-label={t('requests.requests.which_requests', 'Which requests')}
-                value={data.tab}
-                onValueChange={(next) => {
-                  const show = SHOWS.find((v) => v === next);
-                  if (show !== undefined) onShow?.(show);
-                }}
-              >
-                {SHOWS.map((v) => (
-                  <SegmentedControlItem key={v} value={v}>
-                    {SHOW_LABEL[v]}
-                  </SegmentedControlItem>
-                ))}
-              </SegmentedControl>
-            )}
-            {data.items.length === 0 ? (
-              // Said the way every other empty list here says it: on a card, in Reach's own words for nothing.
-              <Card>
-                <EmptyState icon={<icons.calendar aria-hidden />} title={EMPTY[data.tab]} />
-              </Card>
-            ) : (
-              <List navigable>
-                {data.items.map((r) => {
-                  const on = r.requestId === selected?.request.requestId;
-                  const status = statusOf(r.status);
-                  return (
-                    <ListItem
-                      key={r.requestId}
-                      asChild
-                      selected={on}
-                      icon={leaveIcon(iconFor(r))}
-                      description={t('requests.requests.text_2', '{{spanLabel}} · {{days}}', {
-                        spanLabel: spanLabel(r.span.from, r.span.to),
-                        days: days(r.workingDays),
-                      })}
-                      trailing={
-                        <Badge size="sm" tone={status.tone} dot>
-                          {status.label}
-                        </Badge>
-                      }
-                    >
-                      <a
-                        href={`/time-off/requests/${r.requestId}`}
-                        aria-current={on ? 'page' : undefined}
-                      >
-                        {r.leaveTypeName}
-                      </a>
-                    </ListItem>
-                  );
-                })}
-              </List>
-            )}
-          </div>
-        )}
-        {selected === null ? null : (
-          <div className={single ? undefined : '@max-[40rem]/requests:hidden'}>
-            <Detail detail={selected} today={data.today} {...actions} />
-          </div>
+        <div className={COLUMN}>
+          <Detail detail={selected} today={data.today} {...actions} />
+        </div>
+      </>
+    );
+  }
+  return (
+    <>
+      <ListHeader count={data.items.length} />
+      <div className={`flex flex-col gap-4 ${COLUMN}`}>
+        <SegmentedControl
+          className="self-start"
+          aria-label={t('requests.requests.which_requests', 'Which requests')}
+          value={data.tab}
+          onValueChange={(next) => {
+            const show = SHOWS.find((v) => v === next);
+            if (show !== undefined) onShow?.(show);
+          }}
+        >
+          {SHOWS.map((v) => (
+            <SegmentedControlItem key={v} value={v}>
+              {SHOW_LABEL[v]}
+            </SegmentedControlItem>
+          ))}
+        </SegmentedControl>
+        {data.items.length === 0 ? (
+          // Said the way every other empty list here says it: on a card, in Reach's own words for nothing.
+          <Card>
+            <EmptyState icon={<icons.calendar aria-hidden />} title={EMPTY[data.tab]} />
+          </Card>
+        ) : (
+          <Accordion
+            type="single"
+            collapsible
+            value={open ?? ''}
+            onValueChange={(next) => {
+              setOpen(next === '' ? null : next);
+              onFilter?.({ open: next === '' ? 'none' : next });
+            }}
+          >
+            {data.items.map((r) => {
+              const status = statusOf(r.status);
+              const detail = details.get(r.requestId);
+              return (
+                <AccordionItem key={r.requestId} value={r.requestId}>
+                  <AccordionTrigger
+                    level={2}
+                    icon={leaveIcon(iconFor(r))}
+                    description={t('requests.requests.text_2', '{{spanLabel}} · {{days}}', {
+                      spanLabel: spanLabel(r.span.from, r.span.to),
+                      days: days(r.workingDays),
+                    })}
+                    meta={
+                      <Badge size="sm" tone={status.tone} dot>
+                        {status.label}
+                      </Badge>
+                    }
+                  >
+                    {r.leaveTypeName}
+                  </AccordionTrigger>
+                  <AccordionContent className="pt-1 text-fg">
+                    {detail === undefined ? (
+                      // Not read yet: what the row itself knows, in the place the rest lands.
+                      <Off request={r} />
+                    ) : (
+                      <Detail bare detail={detail} today={data.today} {...actions} />
+                    )}
+                  </AccordionContent>
+                </AccordionItem>
+              );
+            })}
+          </Accordion>
         )}
       </div>
     </>
@@ -332,9 +376,30 @@ const role = (r: string | undefined): string =>
   ROLE[r ?? ''] ?? t('requests.requests.an_approver', 'an approver');
 const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** When a request has its person off and back: what its row knows before the rest is read. */
+function Off({ request }: { readonly request: RequestItem }): JSX.Element {
+  return (
+    <div className="grid gap-3 @min-[28rem]/requests:grid-cols-2">
+      <Stat
+        inset
+        label={t('requests.requests.youre_off', 'You’re off')}
+        icon={leaveIcon(iconFor(request))}
+        value={longSpan(request.span.from, request.span.to)}
+        description={days(request.workingDays)}
+      />
+      <Stat
+        inset
+        label={t('requests.requests.back_at_work', 'Back at work')}
+        value={shortDate(nextWorkingDay(request.span.to))}
+      />
+    </div>
+  );
+}
+
 function Detail({
   detail,
   today,
+  bare = false,
   onCancel,
   onChange,
   onShorten,
@@ -343,7 +408,9 @@ function Detail({
 }: {
   readonly detail: RequestDetailData;
   readonly today: string;
-} & Omit<RequestsProps, 'load'>): JSX.Element {
+  /** Under a row that already says what and when: no title or surface of its own. */
+  readonly bare?: boolean;
+} & Omit<RequestsProps, 'load' | 'query' | 'onFilter' | 'onRead' | 'onShow'>): JSX.Element {
   const { request } = detail;
   const status = statusOf(request.status);
   const [dialog, setDialog] = useState<Choice | null>(null);
@@ -351,32 +418,10 @@ function Detail({
     leaveTypeName: request.leaveTypeName,
     spanLabel: spanLabel(request.span.from, request.span.to),
   });
-  return (
-    <PageSection
-      title={label}
-      aria-label={label}
-      surface
-      actions={
-        <Badge tone={status.tone} dot>
-          {status.label}
-        </Badge>
-      }
-    >
+  const body = (
+    <>
       <div className="flex flex-col gap-5">
-        <div className="grid gap-3 @min-[28rem]/requests:grid-cols-2">
-          <Stat
-            inset
-            label={t('requests.requests.youre_off', 'You’re off')}
-            icon={leaveIcon(iconFor(request))}
-            value={longSpan(request.span.from, request.span.to)}
-            description={days(request.workingDays)}
-          />
-          <Stat
-            inset
-            label={t('requests.requests.back_at_work', 'Back at work')}
-            value={shortDate(nextWorkingDay(request.span.to))}
-          />
-        </div>
+        <Off request={request} />
         {detail.canAnswer && detail.proposals.length > 0 ? (
           <Suggestions detail={detail} onAnswer={onAnswer} />
         ) : null}
@@ -437,6 +482,22 @@ function Detail({
           onShorten={onShorten}
         />
       )}
+    </>
+  );
+  return bare ? (
+    body
+  ) : (
+    <PageSection
+      title={label}
+      aria-label={label}
+      surface
+      actions={
+        <Badge tone={status.tone} dot>
+          {status.label}
+        </Badge>
+      }
+    >
+      {body}
     </PageSection>
   );
 }
@@ -862,16 +923,13 @@ export function RequestsSkeleton(): JSX.Element {
   return (
     <div className="@container/requests flex flex-col gap-6">
       <ListHeader />
-      <div role="status" className={body}>
+      <div role="status" className={`flex flex-col gap-2 ${COLUMN}`}>
         <span className="sr-only">
           {t('requests.requests.loading_your_requests', 'Loading your requests')}
         </span>
-        <div className="flex flex-col gap-2">
-          {[0, 1, 2, 3, 4].map((n) => (
-            <Skeleton key={n} className="h-16 rounded-md" />
-          ))}
-        </div>
-        <Skeleton className="h-[30rem] rounded-lg @max-[40rem]/requests:hidden" />
+        {[0, 1, 2, 3, 4].map((n) => (
+          <Skeleton key={n} className="h-16 rounded-md" />
+        ))}
       </div>
     </div>
   );

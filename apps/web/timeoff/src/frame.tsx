@@ -192,7 +192,7 @@ function countOf(href: string, count: number | undefined): ReactNode {
  * The host's frame around a screen: its breadcrumb (a phone's bar under a
  * finger), its actions, and an umbrella page's tabs.
  *
- * At a desk the trail ends in one switcher, "Time off › Approvals ▾", whose
+ * At a desk the trail ends in one switcher, "Time off › Requests ▾", whose
  * menu lists the sections; the section's tabs are the row under the header
  * and nowhere else. Under a finger the bar's title is the section's switcher,
  * each section with its icon and count, and the tabs are a row of pills.

@@ -29,10 +29,15 @@ describe('routes.json', () => {
   });
 
   it('offers the same actions on every page of every section', () => {
+    // A tab's other view at an address of its own (the team's History) is a page of it too.
+    const views = (place: object): string[] =>
+      ('owns' in place ? (place.owns as readonly string[]) : []).filter(
+        (path) => !path.includes('/:'),
+      );
     const pages = manifest.sections.flatMap((s) =>
-      'tabs' in s ? s.tabs.map((t) => t.path) : [s.path],
+      'tabs' in s ? s.tabs.flatMap((t) => [t.path, ...views(t)]) : [s.path],
     );
-    for (const a of manifest.actions) expect(a.on).toEqual(pages);
+    for (const a of manifest.actions) expect([...a.on].toSorted()).toEqual(pages.toSorted());
   });
 
   it('puts every action but the one button under a heading in the menu', () => {

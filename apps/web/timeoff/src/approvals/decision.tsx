@@ -1,15 +1,4 @@
-import {
-  Card,
-  Alert,
-  Avatar,
-  Badge,
-  Button,
-  IconList,
-  IconListItem,
-  Skeleton,
-  Stat,
-  icons,
-} from '@reach/ui';
+import { Card, Alert, Avatar, Badge, Button, IconList, IconListItem, Stat, icons } from '@reach/ui';
 import { useState, useTransition, type JSX } from 'react';
 
 import type { Outcome } from '../load';
@@ -118,12 +107,19 @@ export function Decision({
   now,
   suggestHref,
   onDecide,
+  bare = false,
 }: {
   readonly data: DecisionData;
   readonly types: readonly LeaveTypeLook[];
   readonly now: string;
   readonly suggestHref: string;
   readonly onDecide?: ((decision: 'approve' | 'decline') => Promise<Outcome>) | undefined;
+  /**
+   * Under a row that already says who, what and when (the list's own, opened
+   * in place): no heading of its own, and the buttons where they fall rather
+   * than held to a phone's foot.
+   */
+  readonly bare?: boolean;
 }): JSX.Element {
   const { request, member } = data;
   const look = lookOf(types, request.leaveTypeKey);
@@ -143,62 +139,51 @@ export function Decision({
   const swap = data.alternatives.find((a) => a.kind === 'swap_days');
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <Avatar name={member.displayName} size="xl" />
-        <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-bold">
-            {t('approvals.decision.text', '{{displayName}} · {{name}}', {
-              displayName: member.displayName,
-              name: look.name.toLowerCase(),
+      {bare ? (
+        // The row above says when it was sent.
+        <p className="text-sm text-fg-muted">
+          {t('approvals.decision.decide_by_only', 'Decide by {{due}}', { due: shortDate(due) })}
+        </p>
+      ) : (
+        <div className="flex flex-wrap items-center gap-3">
+          <Avatar name={member.displayName} size="xl" />
+          <div className="min-w-0 flex-1">
+            <h2 className="text-lg font-bold">
+              {t('approvals.decision.text', '{{displayName}} · {{name}}', {
+                displayName: member.displayName,
+                name: look.name.toLowerCase(),
+              })}
+            </h2>
+            <p className="text-sm text-fg-muted">
+              {t('approvals.decision.decide_by', '{{sentLabel}} · decide by {{due}}', {
+                sentLabel: sentLabel(request.requestedAt, now, member.timeZone),
+                due: shortDate(due),
+              })}
+            </p>
+          </div>
+          <Badge size="lg">
+            {t('approvals.decision.text_2', '{{span}} · {{dayCount}}', {
+              span,
+              dayCount: dayCount(request.workingDays),
             })}
-          </h2>
-          <p className="text-sm text-fg-muted">
-            {t('approvals.decision.decide_by', '{{sentLabel}} · decide by {{due}}', {
-              sentLabel: sentLabel(request.requestedAt, now, member.timeZone),
-              due: shortDate(due),
-            })}
-          </p>
+          </Badge>
         </div>
-        <Badge size="lg">
-          {t('approvals.decision.text_2', '{{span}} · {{dayCount}}', {
-            span,
-            dayCount: dayCount(request.workingDays),
-          })}
-        </Badge>
-      </div>
+      )}
 
       {/* The decision first, where the eye lands; at the foot of a phone, under the thumb. */}
       {data.canDecide ? (
-        <div className="flex items-center gap-2 @max-[40rem]/approvals:sticky @max-[40rem]/approvals:bottom-0 @max-[40rem]/approvals:order-last @max-[40rem]/approvals:bg-surface @max-[40rem]/approvals:py-3">
-          <Button
-            variant="ghost"
-            startIcon={<icons.close aria-hidden />}
-            disabled={onDecide === undefined || pending}
-            onClick={() => {
-              decide('decline');
-            }}
-          >
-            {t('approvals.decision.decline', 'Decline')}
-          </Button>
-          <span className="ms-auto flex gap-2">
-            <Button asChild startIcon={<icons.calendar aria-hidden />}>
-              <a href={suggestHref}>
-                {t('approvals.decision.suggest_other_dates', 'Suggest other dates')}
-              </a>
-            </Button>
-            <Button
-              variant="primary"
-              startIcon={<icons.confirm aria-hidden />}
-              disabled={onDecide === undefined || pending}
-              loading={pending}
-              onClick={() => {
-                decide('approve');
-              }}
-            >
-              {t('approvals.decision.approve', 'Approve')}
-            </Button>
-          </span>
-        </div>
+        <DecideBar
+          suggestHref={suggestHref}
+          disabled={onDecide === undefined || pending}
+          loading={pending}
+          onDecide={decide}
+          {...(bare
+            ? {}
+            : {
+                className:
+                  '@max-[40rem]/approvals:sticky @max-[40rem]/approvals:bottom-0 @max-[40rem]/approvals:order-last @max-[40rem]/approvals:bg-surface @max-[40rem]/approvals:py-3',
+              })}
+        />
       ) : (
         <Alert
           className="@max-[40rem]/approvals:order-last"
@@ -316,6 +301,58 @@ export function Decision({
 }
 
 /**
+ * The three things an approver can do: decline, suggest other dates, approve.
+ * Its own part, so a row opened before its request has been read still has
+ * them: deciding needs nothing but which request.
+ */
+export function DecideBar({
+  suggestHref,
+  disabled,
+  loading = false,
+  onDecide,
+  className,
+}: {
+  readonly suggestHref: string;
+  readonly disabled: boolean;
+  readonly loading?: boolean;
+  readonly onDecide: (decision: 'approve' | 'decline') => void;
+  readonly className?: string;
+}): JSX.Element {
+  return (
+    <div className={`flex flex-wrap items-center gap-2 ${className ?? ''}`}>
+      <Button
+        variant="ghost"
+        startIcon={<icons.close aria-hidden />}
+        disabled={disabled}
+        onClick={() => {
+          onDecide('decline');
+        }}
+      >
+        {t('approvals.decision.decline', 'Decline')}
+      </Button>
+      <span className="ms-auto flex flex-wrap gap-2">
+        <Button asChild startIcon={<icons.calendar aria-hidden />}>
+          <a href={suggestHref}>
+            {t('approvals.decision.suggest_other_dates', 'Suggest other dates')}
+          </a>
+        </Button>
+        <Button
+          variant="primary"
+          startIcon={<icons.confirm aria-hidden />}
+          disabled={disabled}
+          loading={loading}
+          onClick={() => {
+            onDecide('approve');
+          }}
+        >
+          {t('approvals.decision.approve', 'Approve')}
+        </Button>
+      </span>
+    </div>
+  );
+}
+
+/**
  * What to know (T17's card): the days the team falls short and who is off
  * then, the balance after and the last break, all the domain's own numbers,
  * before the team they summarise. What Kithena makes of them (Time Off's
@@ -417,29 +454,5 @@ function WhatToKnow({ data }: { readonly data: DecisionData }): JSX.Element {
         )}
       </IconList>
     </Card>
-  );
-}
-
-/** One request beside the list while it loads: the list, the header, the stats, the team, the card. */
-export function DecisionSkeleton(): JSX.Element {
-  return (
-    <div className="@container flex flex-col gap-4 @4xl:grid @4xl:grid-cols-[23.75rem_minmax(0,1fr)]">
-      <Skeleton className="h-80 rounded-lg @max-4xl:hidden" />
-      <div className="flex flex-col gap-4">
-        <div className="flex items-center gap-3">
-          <Skeleton className="size-12 rounded-full" />
-          <div className="flex flex-1 flex-col gap-1.5">
-            <Skeleton className="h-5 w-56" />
-            <Skeleton className="h-3.5 w-44" />
-          </div>
-        </div>
-        <div className="grid grid-cols-2 gap-2.5">
-          <Skeleton className="h-20 rounded-lg" />
-          <Skeleton className="h-20 rounded-lg" />
-        </div>
-        <Skeleton className="h-96 rounded-lg" />
-        <Skeleton className="h-48 rounded-lg" />
-      </div>
-    </div>
   );
 }

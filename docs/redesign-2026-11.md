@@ -44,8 +44,8 @@ are open to it.
 **People**: Directory · Review (Pending · Flagged · Submitted · History) ·
 Import and export · Insights (Summary · Workforce, each one page).
 
-**Time Off**: under Time off, Overview · Requests · Approvals (Pending ·
-Upcoming · History) · Calendar (Month · Timeline · Year); under Hours and
+**Time Off**: under Time off, Overview · Requests (To approve · Mine ·
+Team, each row opening where it is) · Calendar (Month · Timeline · Year); under Hours and
 reports, Attendance (Live · Timesheet · Exceptions) · Insights. One button
 (Request time off) and one Actions menu, grouped, on every page; what Kithena
 suggests is offered in the assistant's container at the window's foot, never

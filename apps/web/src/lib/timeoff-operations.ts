@@ -69,21 +69,21 @@ export const OPERATIONS = {
   /** T14: one day — who is off, holidays and coverage */
   TimeOffCalendarDay: `query TimeOffCalendarDay($date: String!, $scope: String, $teamKey: String) {
     timeOffCalendarDay(date: $date, scope: $scope, teamKey: $teamKey) {
-      coverage { below checked date in of required } entries { leaveTypeKey personId requestId span { endsHalfDay from startsHalfDay to } status } from holidays { date locationKey name } people { displayName personId teamKey teamName } to
+      coverage { below checked date in of required } entries { leaveTypeKey personId requestId span { endsHalfDay from startsHalfDay to } status } from holidays { date locationKey locationName name } people { displayName personId teamKey teamName } to
     }
   }`,
 
   /** T12: a month of the team’s, the company’s or the caller’s time off */
   TimeOffCalendarMonth: `query TimeOffCalendarMonth($month: String!, $scope: String, $teamKey: String) {
     timeOffCalendarMonth(month: $month, scope: $scope, teamKey: $teamKey) {
-      coverage { below checked date in of required } entries { leaveTypeKey personId requestId span { endsHalfDay from startsHalfDay to } status } from holidays { date locationKey name } people { displayName personId teamKey teamName } to
+      coverage { below checked date in of required } entries { leaveTypeKey personId requestId span { endsHalfDay from startsHalfDay to } status } from holidays { date locationKey locationName name } people { displayName personId teamKey teamName } to
     }
   }`,
 
   /** T13: people by days over a range, with the coverage row */
   TimeOffCalendarTimeline: `query TimeOffCalendarTimeline($from: String!, $scope: String, $teamKey: String, $to: String!) {
     timeOffCalendarTimeline(from: $from, scope: $scope, teamKey: $teamKey, to: $to) {
-      coverage { below checked date in of required } entries { leaveTypeKey personId requestId span { endsHalfDay from startsHalfDay to } status } from holidays { date locationKey name } people { displayName personId teamKey teamName } to
+      coverage { below checked date in of required } entries { leaveTypeKey personId requestId span { endsHalfDay from startsHalfDay to } status } from holidays { date locationKey locationName name } people { displayName personId teamKey teamName } to
     }
   }`,
 
@@ -93,7 +93,7 @@ export const OPERATIONS = {
    */
   TimeOffCalendarDays: `query TimeOffCalendarDays($from: String!, $scope: String, $teamKey: String, $to: String!) {
     timeOffCalendarTimeline(from: $from, scope: $scope, teamKey: $teamKey, to: $to) {
-      coverage { below checked date in of required } entries { leaveTypeKey personId requestId span { endsHalfDay from startsHalfDay to } status } from holidays { date locationKey name } to
+      coverage { below checked date in of required } entries { leaveTypeKey personId requestId span { endsHalfDay from startsHalfDay to } status } from holidays { date locationKey locationName name } to
     }
   }`,
 
@@ -149,7 +149,7 @@ export const OPERATIONS = {
   /** MT21: the holidays the caller’s work location observes */
   TimeOffHolidays: `query TimeOffHolidays($year: Int!) {
     timeOffHolidays(year: $year) {
-      bridges { away { days from to } from holidays { date name } text { ai text } to used } holidays { date layer movedFrom name } locationKey year
+      bridges { away { days from to } from holidays { date name } text { ai text } to used } holidays { date layer movedFrom name } locationKey locationName year
     }
   }`,
 

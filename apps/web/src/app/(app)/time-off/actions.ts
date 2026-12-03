@@ -4,7 +4,7 @@ import { headers } from 'next/headers';
 
 import { currentTenant } from '../../../lib/branding';
 import { timeOff } from '../../../lib/people';
-import { requestAnswer as readRequestAnswer } from '../../../lib/timeoff-screens';
+import { decisionOf, requestAnswer as readRequestAnswer } from '../../../lib/timeoff-screens';
 import { serverWords } from '../../../lib/server-words';
 import { type T } from '@reach/ui';
 
@@ -262,6 +262,27 @@ const outcome = (a: { ok: true } | { ok: false; message: string }): Outcome =>
  */
 export async function approvalsPage(tab: 'coming_up' | 'decided', after: string): Promise<unknown> {
   const answer = await timeOff<unknown>('TimeOffApprovals', { tab, after });
+  return answer.ok ? answer.data : null;
+}
+
+const ID = /^[0-9a-zA-Z-]{1,64}$/;
+
+/**
+ * T16, T17: what a waiting request opens onto, read when its row is opened or
+ * ahead of that: the balance, the cover and the team around the dates. `null`
+ * when it is not the caller's to decide, or Time Off does not answer.
+ */
+export async function requestDecision(requestId: string): Promise<unknown> {
+  return ID.test(requestId) ? decisionOf(requestId) : null;
+}
+
+/**
+ * T6, T7: one of the caller's requests with what happened to it, read when
+ * its row is opened or ahead of that. `null` when Time Off does not answer.
+ */
+export async function requestDetail(requestId: string): Promise<unknown> {
+  if (!ID.test(requestId)) return null;
+  const answer = await timeOff<unknown>('TimeOffRequest', { requestId });
   return answer.ok ? answer.data : null;
 }
 

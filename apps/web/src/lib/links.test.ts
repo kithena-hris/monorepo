@@ -95,6 +95,21 @@ describe('pagesToWarm', () => {
     ],
   };
 
+  it('is also what the page leads with, and nothing kept under its Actions menu', () => {
+    const timeOff = {
+      places: [{ path: '/time-off/overview', label: 'Overview' }],
+      routes: ['/time-off/overview', '/time-off/request', '/time-off/insights'],
+      actions: [
+        { path: '/time-off/request', label: 'Request time off', on: ['/time-off/overview'] },
+        { path: '/time-off/delegation', label: 'Delegate', menu: true as const },
+      ],
+    };
+    expect(pagesToWarm('/time-off/overview', '', [timeOff])).toEqual(['/time-off/request']);
+    // Not where the action is not offered, and never the page it is.
+    expect(pagesToWarm('/time-off/insights', '', [timeOff])).toEqual([]);
+    expect(pagesToWarm('/time-off/request', '', [timeOff])).toEqual([]);
+  });
+
   it('is the other tabs of the place this page is under, not the other sections', () => {
     expect(pagesToWarm('/people/review/decided', '', [people])).toEqual(['/people/review/waiting']);
     expect(pagesToWarm('/people/import-export', '', [people])).toEqual([]);

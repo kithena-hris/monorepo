@@ -75,7 +75,7 @@ describe('approvals on a phone', () => {
     expect(underFloor(document.body)).toEqual([]);
   });
 
-  it('MT16: the request replaces the list, its working week and the actions', async () => {
+  it('MT16: the request opens under its row, with its working week and the actions', async () => {
     render(
       <Approvals
         load={{ status: 'ready', data: deciding() }}
@@ -84,7 +84,9 @@ describe('approvals on a phone', () => {
         frame={frame}
       />,
     );
-    expect(shown(screen.getByRole('heading', { name: 'Adam Novak · vacation' }))).toBe(true);
+    expect(screen.getByRole('button', { name: /^Adam Novak/ }).getAttribute('aria-expanded')).toBe(
+      'true',
+    );
     const week = screen.getByRole('region', { name: 'Platform, the week of Mon 19 Oct' });
     expect(shown(week)).toBe(true);
     // Five days, Monday to Friday: a phone is passed fewer, not a smaller picture.
