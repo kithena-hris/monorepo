@@ -789,8 +789,8 @@ export interface AssistantOfferProps extends Omit<ComponentPropsWithoutRef<'div'
  * offer away so it stops asking. It floats at the foot of the window, where
  * `AssistantActivity`'s line sits, so show one or the other; it rises above
  * any pinned bar under it (`PINNED_BAR`). Pressing the button does nothing by
- * itself: it opens whatever asks and confirms. With a `detail` it is two
- * lines, as `AssistantActivity`'s are: what waits, then why. Without an
+ * itself: it opens whatever asks and confirms. With a `detail` it says why
+ * under what waits, as `AssistantActivity`'s line does, on two lines at most. Without an
  * `action` it only says something worth knowing. In a narrow window the
  * words are kept for a screen reader and the button stands alone; with no
  * button the words stay.
@@ -828,7 +828,7 @@ export function AssistantOffer({
         )}
       >
         <span className="truncate text-sm font-medium text-fg">{children}</span>
-        {detail == null ? null : <span className="truncate text-xs text-fg-muted">{detail}</span>}
+        {detail == null ? null : <span className="line-clamp-2 text-xs text-fg-muted">{detail}</span>}
       </p>
       {action === undefined ? null : (
         <Button
