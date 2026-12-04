@@ -90,13 +90,14 @@ describe('requesting on a phone', () => {
 });
 
 describe('the rest on a phone', () => {
-  it('opens a request alone, MT10, with its timeline and the way to change it', async () => {
+  it('opens a request under its row, MT10, with its timeline and the way to change it', async () => {
     render(<RequestDetail load={ready(approved())} />);
     expect(shown('Approved by your manager')).toBe(true);
-    // The list is the desk's second column, not the phone's.
-    const rows = [...document.querySelectorAll('a[href^="/time-off/requests/"]')];
-    expect(rows.length).toBeGreaterThan(0);
-    expect(rows.every((a) => !a.checkVisibility())).toBe(true);
+    // The list is one column of rows that open where they are: none is a link to another page.
+    expect(
+      screen.getByRole('button', { name: /^Vacation\s*10–12 Nov/ }).getAttribute('aria-expanded'),
+    ).toBe('true');
+    expect(document.querySelectorAll('a[href^="/time-off/requests/"]')).toHaveLength(0);
     await clean();
   });
 

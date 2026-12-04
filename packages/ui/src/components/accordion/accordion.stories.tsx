@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Baby, CalendarDays, HeartPulse } from 'lucide-react';
+import { Baby, CalendarDays, Check, HeartPulse, X } from 'lucide-react';
 
+import { Avatar } from '../avatar/avatar';
 import { Badge } from '../badge/badge';
+import { Button } from '../button/button';
+import { Checkbox } from '../checkbox/checkbox';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './accordion';
 
 const meta = {
@@ -300,6 +303,69 @@ export const Disabled: Story = {
           </AccordionTrigger>
           <AccordionContent>{sections[1]?.body}</AccordionContent>
         </AccordionItem>
+      </Accordion>
+    </div>
+  ),
+};
+
+export const Rows: Story = {
+  name: 'A list whose rows open in place',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A queue to work through, each row a person: `leading` is their face, `supporting` the one line worth knowing before opening it, and what the row does without being opened sits beside the trigger (`before`, `actions`), never inside it. Opening a row shows the rest where it is, so deciding the next one is not a page away.',
+      },
+    },
+  },
+  args: { type: 'single', collapsible: true, defaultValue: 'adam' },
+  render: (args) => (
+    <div className="max-w-2xl">
+      <Accordion {...args}>
+        {[
+          {
+            id: 'adam',
+            name: 'Adam Novak',
+            what: 'Vacation · 19–23 Oct · 5 days',
+            why: 'The team is one short on the Wednesday.',
+          },
+          {
+            id: 'lena',
+            name: 'Lena Fischer',
+            what: 'Personal day · 6 Nov · 1 day',
+            why: 'Enough balance, and nobody else is off.',
+          },
+        ].map((row) => (
+          <AccordionItem key={row.id} value={row.id}>
+            <AccordionTrigger
+              leading={<Avatar name={row.name} />}
+              description={row.what}
+              supporting={row.why}
+              before={<Checkbox defaultChecked aria-label={`Include ${row.name}`} />}
+              actions={
+                <>
+                  <Button
+                    size="xs"
+                    aria-label={`Decline ${row.name}`}
+                    startIcon={<X aria-hidden />}
+                  />
+                  <Button
+                    size="xs"
+                    variant="primary"
+                    aria-label={`Approve ${row.name}`}
+                    startIcon={<Check aria-hidden />}
+                  />
+                </>
+              }
+            >
+              {row.name}
+            </AccordionTrigger>
+            <AccordionContent>
+              The balance before and after, who else is off around the dates, and the buttons to
+              decide.
+            </AccordionContent>
+          </AccordionItem>
+        ))}
       </Accordion>
     </div>
   ),

@@ -40,6 +40,8 @@ const DAY_MS = 86_400_000;
 /** A day's width, a row's height, the names' width, in px. */
 const COL = 36;
 const ROW = 40;
+/** Room under the last row, in px: the days end before the box does, clear of its scrollbar. */
+const FOOT = 16;
 const NAMES = 208;
 /** The months' line, the days' line and the counts' line of the header. */
 const MONTHS = 22;
@@ -172,7 +174,7 @@ export function DayBoard({
   const todayDay = today === undefined ? null : dayOf(today) - base;
   const counted = countLabel !== undefined;
   const headH = MONTHS + DAYS + (counted ? COUNTS : 0);
-  const height = headH + rows.length * ROW;
+  const height = headH + rows.length * ROW + FOOT;
 
   // What is on screen, and so what is drawn: read on every scroll, kept only when it moved a step.
   const opened = useRef(false);

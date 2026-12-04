@@ -87,6 +87,8 @@ export interface CalendarView {
     readonly date: string;
     readonly name: string;
     readonly locationKey: string;
+    /** The location as people call it; `null` or absent when Time Off holds no name for the key. */
+    readonly locationName?: string | null;
   }[];
   /** Every day of a team with a minimum; empty otherwise. */
   readonly coverage: readonly CoverageDay[];
@@ -301,3 +303,17 @@ export const swapWords = (swapped: {
     listOf: listOf(swapped.out.map(dayName)),
     listOf2: listOf(swapped.in.map(dayName)),
   });
+
+/**
+ * A work location as a person would say it. Its name where Time Off holds
+ * one; else its key, tidied ("madrid" as "Madrid") when the key is a word,
+ * and never shown when it is an identifier nobody could read.
+ */
+export function placeName(key: string, name?: string | null): string {
+  if (name != null && name.trim() !== '') return name;
+  if (/^[0-9a-f-]{16,}$/iu.test(key)) return tr('approvals.words.a_location', 'A location');
+  return key
+    .split(/[-_]/)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+}

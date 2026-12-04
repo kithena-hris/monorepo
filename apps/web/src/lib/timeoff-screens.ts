@@ -504,7 +504,7 @@ async function leaveTypes(): Promise<unknown[]> {
 }
 
 /** One request with its team around the dates (T17), or `null` when Time Off refuses it. */
-async function decisionOf(requestId: string): Promise<Record<string, unknown> | null> {
+export async function decisionOf(requestId: string): Promise<Record<string, unknown> | null> {
   const answer = await timeOff<DecisionAnswer>('TimeOffRequestDecision', { requestId });
   if (!answer.ok) return null;
   const { teamKey } = answer.data.member;
@@ -761,16 +761,28 @@ async function requestDetail(requestId: string): Promise<ScreenLoad> {
 }
 
 /**
- * MT21: the holidays where the caller works in a year (this year when the
- * address names none it can read), with the bridge days Time Off found.
+ * MT21: the holidays where the caller works: the year the address names (this
+ * year when it names none it can read), with last year and next beside it, so
+ * the screen moves between them without asking again. Each year comes with
+ * the bridge days Time Off found in it.
  */
 async function holidaysWhereYouWork(param: string | undefined): Promise<ScreenLoad> {
   const today = todayUtc();
-  const year = /^\d{4}$/.test(param ?? '') ? Number(param) : Number(today.slice(0, 4));
-  const answer = await read('TimeOffHolidays', { year });
-  return answer.status === 'ready'
-    ? { status: 'ready', data: { ...(answer.data as object), today } }
-    : answer;
+  const now = Number(today.slice(0, 4));
+  const year = /^\d{4}$/.test(param ?? '') ? Number(param) : now;
+  const beside = [...new Set([now - 1, now, now + 1, year])].toSorted((a, b) => a - b);
+  const answers = await Promise.all(beside.map((y) => read('TimeOffHolidays', { year: y })));
+  const asked = answers[beside.indexOf(year)] ?? (await read('TimeOffHolidays', { year }));
+  if (asked.status !== 'ready') return asked;
+  return {
+    status: 'ready',
+    data: {
+      ...(asked.data as object),
+      today,
+      // A year Time Off did not answer for is left out: its neighbours still draw.
+      years: answers.flatMap((a) => (a.status === 'ready' ? [a.data] : [])),
+    },
+  };
 }
 
 /* ------------------------------------------------------------- settings -- */

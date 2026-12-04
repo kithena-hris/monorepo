@@ -5,19 +5,13 @@ import {
   firstName,
   longDate,
   lookOf,
+  placeName,
   spanLabel,
   tentative,
   type CalendarView,
   type LeaveTypeLook,
 } from '../approvals/words';
 import { t as tr } from '../i18n';
-
-/** "madrid" as "Madrid": a location's key is all Time Off sends. ponytail: its name, when the view carries one. */
-const placeName = (key: string): string =>
-  key
-    .split(/[-_]/)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
 
 const STATUS: Record<string, { label: string; tone: 'success' | 'warning' | 'neutral' | 'info' }> =
   {
@@ -97,7 +91,7 @@ export function DayDetail({
               description={tr(
                 'calendar.calendar.public_holiday',
                 'Public holiday · {{placeName}}',
-                { placeName: placeName(h.locationKey) },
+                { placeName: placeName(h.locationKey, h.locationName) },
               )}
             >
               {h.name}

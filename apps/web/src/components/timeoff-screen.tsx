@@ -117,6 +117,12 @@ export function TimeOffScreen({ route, load, frame }: TimeOffScreenProps): JSX.E
         return {
           load: loadable,
           path: pathname,
+          query: Object.fromEntries(live),
+          // The row open is the screen's own: noted in the address, never a page.
+          onFilter: (patch: Readonly<Record<string, string | null>>) => {
+            noteInAddress(patch, 'push');
+          },
+          onRead: actions.requestDecision,
           onApprove: actions.approveRequests,
           onDecide: actions.decideRequest,
           onSuggest: actions.suggestDates,
@@ -177,6 +183,11 @@ export function TimeOffScreen({ route, load, frame }: TimeOffScreenProps): JSX.E
       case 'RequestDetail':
         return {
           load: loadable,
+          query: Object.fromEntries(live),
+          onFilter: (patch: Readonly<Record<string, string | null>>) => {
+            noteInAddress(patch, 'push');
+          },
+          onRead: actions.requestDetail,
           onShow: (show: string) => {
             goTo({ show: show === 'upcoming' ? null : show }, '/time-off/requests');
           },
@@ -199,7 +210,16 @@ export function TimeOffScreen({ route, load, frame }: TimeOffScreenProps): JSX.E
       case 'Balance':
         return { load: loadable };
       case 'Holidays':
-        return { load: loadable, onNavigate: go, onSubscribe: actions.subscribeToCalendar };
+        return {
+          load: loadable,
+          // The year the address names now: Back and Forward move it without a page.
+          year: Number(pathname.split('/')[3]) || undefined,
+          // Every year shown came with the page, so another year is the address told, no more.
+          onYear: (year: number) => {
+            window.history.pushState(null, '', `/time-off/holidays/${String(year)}`);
+          },
+          onSubscribe: actions.subscribeToCalendar,
+        };
       // TOF-074 to TOF-077: attendance.
       case 'Timesheet':
         return { load: loadable, onCorrect: actions.correctPunch };

@@ -518,7 +518,13 @@ export const holidays =
       await transact<Unwritten<HolidaysView>>(deps, caller.tenantId, async (tx) => {
         const me = caller.personId === null ? null : await tx.members.get(caller.personId);
         if (me?.locationKey == null) {
-          return ok({ year: query.year, locationKey: null, holidays: [], bridges: [] });
+          return ok({
+            year: query.year,
+            locationKey: null,
+            locationName: null,
+            holidays: [],
+            bridges: [],
+          });
         }
         const keys = await tx.holidays.assigned(me.locationKey);
         const layers = (await tx.holidays.layers())
@@ -531,6 +537,8 @@ export const holidays =
         return ok({
           year: query.year,
           locationKey: me.locationKey,
+          // The key is an identifier, often an opaque one: the name is what a screen shows.
+          locationName: (await tx.locations.get(me.locationKey))?.name ?? null,
           holidays: resolveHolidays(layers, query.year),
           bridges:
             from > last

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Overview as Framed } from '../index';
 import { axeViolations } from '../test/axe';
 import { adam } from './acme.fixture';
-import { Overview, overviewSuggestions, type OverviewData } from './overview';
+import { dayLog, Overview, overviewSuggestions, type OverviewData } from './overview';
 
 /**
  * The overview (T1, MT1) in each state it can be handed, on Acme's demo data:
@@ -186,6 +186,71 @@ describe('the overview', () => {
     expect(screen.getByRole('timer').textContent).toBe('3:42:05');
   });
 
+  it('logs a press before Time Off answers: the stretch it ends and the one it begins', () => {
+    const morning = [{ kind: 'live', from: 532, to: 753 }];
+    // Clocked in since 08:52, asked at 12:33, and it is now 12:40.
+    expect(dayLog(morning, 'in', 753, 760)).toEqual([
+      { kind: 'work', from: 532, to: 760, open: true },
+    ]);
+    // A break pressed at 12:35 closes the work there and runs since.
+    expect(dayLog(morning, 'in', 753, 760, { kind: 'break_start', minute: 755 })).toEqual([
+      { kind: 'work', from: 532, to: 755, open: false },
+      { kind: 'break', from: 755, to: 760, open: true },
+    ]);
+    // Clocking out leaves nothing running; overtime is the same stretch of work.
+    expect(
+      dayLog(
+        [
+          { kind: 'worked', from: 480, to: 960 },
+          { kind: 'overtime', from: 960, to: 1000 },
+        ],
+        'out',
+        1000,
+        1000,
+      ),
+    ).toEqual([{ kind: 'work', from: 480, to: 1000, open: false }]);
+    // A break under a minute old is in no segment yet, and is still said.
+    expect(dayLog([{ kind: 'worked', from: 532, to: 753 }], 'on_break', 753, 753).at(-1)).toEqual({
+      kind: 'break',
+      from: 753,
+      to: 753,
+      open: true,
+    });
+  });
+
+  it('says in the window’s foot when the planned day is worked, at the minute it is', () => {
+    sessionStorage.clear();
+    vi.useFakeTimers({ now: Date.parse(adam().now) });
+    const base = adam();
+    const onPunch = vi.fn(() => Promise.resolve({ ok: true as const }));
+    // Two minutes short of the 8 hours.
+    render(
+      <Overview
+        load={ready({
+          ...base,
+          clock: base.clock && {
+            ...base.clock,
+            today: { ...base.clock.today, workedMinutes: 478 },
+          },
+        })}
+        onPunch={onPunch}
+      />,
+    );
+    expect(screen.queryByText('You have worked your 8h for today')).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(121_000);
+    });
+    expect(screen.getByText('You have worked your 8h for today')).toBeTruthy();
+    // Its button is the card's own clock-out.
+    // The foot comes after the page: the last of the two.
+    const outs = screen.getAllByRole('button', { name: 'Clock out' });
+    expect(outs).toHaveLength(2);
+    const offered = outs.at(-1);
+    if (offered === undefined) throw new Error('no clock-out is offered');
+    fireEvent.click(offered);
+    expect(screen.getByText('Not clocked in')).toBeTruthy();
+  });
+
   it('punches through the shell, and says so when Time Off refuses', async () => {
     const onPunch = vi.fn(() =>
       Promise.resolve({ ok: false as const, message: 'Already on a break' }),
@@ -237,14 +302,40 @@ describe('the overview', () => {
       <Overview
         load={ready({
           ...onBreak,
-          clock: onBreak.clock && { ...onBreak.clock, state: 'on_break' },
+          // In at 08:52, on a break since 12:00, and it is 12:33.
+          clock: onBreak.clock && {
+            ...onBreak.clock,
+            state: 'on_break',
+            today: {
+              ...onBreak.clock.today,
+              workedMinutes: 188,
+              breakMinutes: 33,
+              segments: [
+                { kind: 'worked', from: 532, to: 720 },
+                { kind: 'break', from: 720, to: 753 },
+              ],
+            },
+          },
         })}
         onPunch={vi.fn()}
       />,
     );
     expect(screen.getByText('On a break')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'End break' })).toBeTruthy();
-    expect(screen.getByRole('timer').textContent).toBe('3:41:00');
+    // The clock counts the break; the work it interrupts is in the line under it and the log.
+    expect(screen.getByRole('timer').textContent).toBe('0:33:00');
+    expect(screen.getByRole('timer').getAttribute('aria-label')).toBe(
+      '0 hours 33 minutes on this break',
+    );
+    expect(screen.getByText('3h 8m worked of 8h')).toBeTruthy();
+    const log = within(screen.getByRole('list', { name: 'Today, stretch by stretch' }));
+    expect(log.getAllByRole('listitem').map((li) => li.textContent)).toEqual([
+      'Work3h 8m08:52 – 12:00',
+      'Break33m12:00 – now',
+    ]);
+    expect(screen.getByText('Total worked · 33m of breaks').parentElement?.textContent).toBe(
+      'Total worked · 33m of breaks3h 8m',
+    );
     expect(await axeViolations(container)).toEqual([]);
     rerender(
       <Overview

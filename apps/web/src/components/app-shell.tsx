@@ -791,11 +791,15 @@ export function AppShell({
       );
     },
   });
-  // The other tabs of this page's place, fetched whole once it has settled.
+  // The other tabs of this page's place and what it leads with, fetched whole once it has settled.
   const warmAreas = useMemo(
     () => [
       { places: [...shell.sections, ...shell.settings], routes: shell.routes },
-      ...remotes.map((r) => ({ places: [...r.sections, ...r.settings], routes: r.routes })),
+      ...remotes.map((r) => ({
+        places: [...r.sections, ...r.settings],
+        routes: r.routes,
+        actions: r.actions,
+      })),
     ],
     [shell, remotes],
   );

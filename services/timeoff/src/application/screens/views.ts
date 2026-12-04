@@ -314,6 +314,7 @@ export const HolidaysView = named(
   z.object({
     year: z.int(),
     locationKey: LocationKey.nullable(),
+    locationName: z.string().nullable(),
     holidays: z.array(
       named(
         'TimeOffHoliday',
@@ -548,7 +549,12 @@ export const CalendarView = named(
     holidays: z.array(
       named(
         'TimeOffCalendarHoliday',
-        z.object({ date: CalendarDate, name: z.string(), locationKey: LocationKey }),
+        z.object({
+          date: CalendarDate,
+          name: z.string(),
+          locationKey: LocationKey,
+          locationName: z.string().nullable(),
+        }),
       ),
     ),
     coverage: z.array(CoverageDay),

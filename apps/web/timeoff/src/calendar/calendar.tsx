@@ -31,6 +31,7 @@ import {
   isWeekend,
   lookOf,
   monthName,
+  placeName,
   spanLabel,
   tentative,
   type CalendarView,
@@ -39,8 +40,7 @@ import {
 } from '../approvals/words';
 import type { DayBoardHandle } from '@reach/ui/day-board';
 
-import type { LoadRange } from './board';
-import { ClashCard } from './clash';
+import type { LoadRange, Pages } from './pages';
 import { t as tr } from '../i18n';
 import { PeriodNav } from '../period';
 import { Header } from '../frame';
@@ -110,6 +110,11 @@ export interface TeamCalendarProps {
  */
 /** One day's panel: a chunk of its own, fetched when a day is opened. */
 const DayDetail = lazy(() => import('./day-detail').then((m) => ({ default: m.DayDetail })));
+/**
+ * What Kithena would do about a clash: a chunk of its own, with the assistant's
+ * container behind it, fetched only when the timeline has a clash to solve.
+ */
+const ClashCard = lazy(() => import('./clash').then((m) => ({ default: m.ClashCard })));
 const loadBoard = () => import('./board');
 const Board = lazy(() => loadBoard().then((m) => ({ default: m.Board })));
 
@@ -184,43 +189,122 @@ function Ready({
   useEffect(() => {
     setScope(data.scope);
   }, [data.scope]);
+  // The month shown: the page's, until the board is scrolled or the month's grid is stepped.
+  const [month, setMonth] = useState(data.month);
+  useEffect(() => {
+    setMonth(data.month);
+  }, [data.month]);
   // The timeline's board reads its own days: there a scope is a switch, not a page.
   const endless = data.view === 'timeline' && onLoadRange !== undefined;
   const board = useRef<DayBoardHandle>(null);
-  const [boardMonth, setBoardMonth] = useState(data.month);
   // Its chunk is asked for as the tab is drawn, not after it.
   if (endless && typeof window !== 'undefined') void loadBoard();
+
+  // The month's grid reads further months and scopes itself too, once the page's own code is
+  // in: what does that is fetched when the browser is next idle, never as part of a first load.
+  const load = useRef(onLoadRange);
+  load.current = onLoadRange;
+  const [pages, setPages] = useState<Pages | null>(null);
+  const [, redraw] = useState(0);
+  const reads = data.view === 'month' && onLoadRange !== undefined && onFilter !== undefined;
+  useEffect(() => {
+    if (!reads) return;
+    let gone = false;
+    const begin = (): void => {
+      void import('./pages').then((m) => {
+        if (gone) return;
+        setPages(
+          m.createPages(
+            () => load.current,
+            () => {
+              redraw((n) => n + 1);
+            },
+          ),
+        );
+      });
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(begin, { timeout: 3000 });
+      return () => {
+        gone = true;
+        window.cancelIdleCallback(id);
+      };
+    }
+    const timer = window.setTimeout(begin, 1500);
+    return () => {
+      gone = true;
+      window.clearTimeout(timer);
+    };
+  }, [reads]);
+  const local = reads && pages !== null;
+  // What came with the page is here already; and the months and scopes beside what is shown
+  // are read before they are asked for.
+  const seeded = useRef<unknown>(null);
+  if (local && data.calendar !== null && seeded.current !== data.calendar) {
+    seeded.current = data.calendar;
+    pages.seed(data.scope, data.teamKey, data.month, data.calendar);
+  }
+  useEffect(() => {
+    if (!local) return;
+    pages.ensure(scope, data.teamKey, month);
+    for (const by of [1, -1]) pages.ensure(scope, data.teamKey, shiftMonth(month, by));
+    for (const other of ['team', 'company', 'me'] as const)
+      pages.ensure(other, data.teamKey, month);
+  }, [local, pages, scope, month, data.teamKey]);
+  // Back and Forward move the address; the grid follows it without asking for a page.
+  const address = `${query['scope'] ?? ''}|${query['month'] ?? ''}`;
+  const followed = useRef(address);
+  useEffect(() => {
+    if (followed.current === address) return;
+    followed.current = address;
+    if (!local) return;
+    const [asked = '', at = ''] = address.split('|');
+    setScope(asked === 'company' || asked === 'me' ? asked : 'team');
+    setMonth(/^\d{4}-\d{2}$/.test(at) ? at : data.today.slice(0, 7));
+  }, [address, local, data.today]);
+  // Until what was asked for has come, what it replaces stays: nothing blinks.
+  const kept = useRef(data.calendar);
+  const read = local ? pages.month(scope, data.teamKey, month) : undefined;
+  if (!local) kept.current = data.calendar;
+  else if (read !== undefined) kept.current = read;
+  const calendar = kept.current;
+  /** A scope or a month: shown from what has been read where the grid reads, a page otherwise. */
+  const move = (patch: Readonly<Record<string, string | null>>): void => {
+    if (local || (endless && onFilter !== undefined)) onFilter(patch);
+    else go(patch);
+  };
   const shown = (query['types'] ?? '').split(',').filter(Boolean);
   const holidays = query['holidays'] ?? '';
   const day = /^\d{4}-\d{2}-\d{2}$/.test(query['day'] ?? '') ? (query['day'] ?? null) : null;
   // The types and holiday calendars asked for, applied to what Time Off sent.
   const view =
-    data.calendar === null
+    calendar === null
       ? null
       : {
-          ...data.calendar,
-          entries: data.calendar.entries.filter(
+          ...calendar,
+          entries: calendar.entries.filter(
             (e) =>
               shown.length === 0 || (e.leaveTypeKey !== null && shown.includes(e.leaveTypeKey)),
           ),
-          holidays: data.calendar.holidays.filter(
+          holidays: calendar.holidays.filter(
             (h) => holidays === '' || (holidays !== 'none' && h.locationKey === holidays),
           ),
         };
   const teams = [
     ...new Map(
-      (data.calendar?.people ?? [])
+      (calendar?.people ?? [])
         .filter((p) => p.teamKey !== null)
         .map((p) => [p.teamKey ?? '', p.teamName ?? p.teamKey ?? '']),
     ),
   ];
-  const locations = [...new Set((data.calendar?.holidays ?? []).map((h) => h.locationKey))];
-  const first = `${data.month}-01`;
-  const last = addDays(`${shiftMonth(data.month, 1)}-01`, -1);
+  // Each location once, with the name people call it: its key is an identifier, not a name.
+  const locations = [
+    ...new Map((calendar?.holidays ?? []).map((h) => [h.locationKey, h.locationName ?? null])),
+  ];
+  const first = `${month}-01`;
+  const last = addDays(`${shiftMonth(month, 1)}-01`, -1);
   const weekEnd = addDays(data.week, 4);
-  const present = data.types.filter((t) =>
-    data.calendar?.entries.some((e) => e.leaveTypeKey === t.key),
-  );
+  const present = data.types.filter((t) => calendar?.entries.some((e) => e.leaveTypeKey === t.key));
   const selectDay = (date: string): void => {
     onFilter?.({ day: date });
   };
@@ -269,27 +353,38 @@ function Ready({
             <PeriodNav
               className={deskOnly}
               label={tr('calendar.calendar.month', 'Month')}
-              title={monthName(endless ? boardMonth : data.month)}
+              title={monthName(month)}
               today={{
                 label: tr('calendar.calendar.today', 'Today'),
                 onPress: () => {
                   // On the board, a scroll: nothing is fetched to go where the days already are.
                   if (endless) board.current?.go(addDays(data.today, -3));
-                  else go({ month: null, week: null });
+                  else {
+                    if (local) setMonth(data.today.slice(0, 7));
+                    move({ month: null, week: null });
+                  }
                 },
               }}
               previous={{
                 label: tr('calendar.calendar.previous_month', 'Previous month'),
                 onPress: () => {
-                  if (endless) board.current?.go(`${shiftMonth(boardMonth, -1)}-01`);
-                  else go({ month: shiftMonth(data.month, -1), week: null });
+                  const to = shiftMonth(month, -1);
+                  if (endless) board.current?.go(`${to}-01`);
+                  else {
+                    if (local) setMonth(to);
+                    move({ month: to, week: null });
+                  }
                 },
               }}
               next={{
                 label: tr('calendar.calendar.next_month', 'Next month'),
                 onPress: () => {
-                  if (endless) board.current?.go(`${shiftMonth(boardMonth, 1)}-01`);
-                  else go({ month: shiftMonth(data.month, 1), week: null });
+                  const to = shiftMonth(month, 1);
+                  if (endless) board.current?.go(`${to}-01`);
+                  else {
+                    if (local) setMonth(to);
+                    move({ month: to, week: null });
+                  }
                 },
               }}
             />
@@ -321,27 +416,7 @@ function Ready({
           </>
         )}
         <span className="flex-1" />
-        <SegmentedControl
-          aria-label={tr('calendar.calendar.whose_time_off', 'Whose time off')}
-          size="sm"
-          value={scope}
-          onValueChange={(next) => {
-            if (next !== 'team' && next !== 'company' && next !== 'me') return;
-            setScope(next);
-            const patch = { scope: next === 'team' ? null : next, team: null, request: null };
-            // The board has the other scopes read ahead: the address is told, and no page is asked for.
-            if (endless && onFilter !== undefined) onFilter(patch);
-            else go(patch);
-          }}
-        >
-          <SegmentedControlItem value="team">
-            {tr('calendar.calendar.team', 'Team')}
-          </SegmentedControlItem>
-          <SegmentedControlItem value="company">
-            {tr('calendar.calendar.company', 'Company')}
-          </SegmentedControlItem>
-          <SegmentedControlItem value="me">{tr('calendar.calendar.me', 'Me')}</SegmentedControlItem>
-        </SegmentedControl>
+        {/* Before the control, which then stays where it is when this comes or goes with a scope. */}
         {teams.length > 1 || data.teamKey !== null ? (
           <Select
             value={scope === 'team' ? (data.teamKey ?? teams[0]?.[0] ?? '') : 'all'}
@@ -370,6 +445,25 @@ function Ready({
             </SelectContent>
           </Select>
         ) : null}
+        <SegmentedControl
+          aria-label={tr('calendar.calendar.whose_time_off', 'Whose time off')}
+          size="sm"
+          value={scope}
+          onValueChange={(next) => {
+            if (next !== 'team' && next !== 'company' && next !== 'me') return;
+            setScope(next);
+            // Where the other scopes are read ahead, the address is told and no page is asked for.
+            move({ scope: next === 'team' ? null : next, team: null, request: null });
+          }}
+        >
+          <SegmentedControlItem value="team">
+            {tr('calendar.calendar.team', 'Team')}
+          </SegmentedControlItem>
+          <SegmentedControlItem value="company">
+            {tr('calendar.calendar.company', 'Company')}
+          </SegmentedControlItem>
+          <SegmentedControlItem value="me">{tr('calendar.calendar.me', 'Me')}</SegmentedControlItem>
+        </SegmentedControl>
         {locations.length === 0 ? null : (
           <Select
             value={holidays === '' ? 'all' : holidays}
@@ -386,10 +480,10 @@ function Ready({
               <SelectItem value="all">
                 {tr('calendar.calendar.holidays_everywhere', 'Holidays: everywhere')}
               </SelectItem>
-              {locations.map((l) => (
-                <SelectItem key={l} value={l}>
+              {locations.map(([key, name]) => (
+                <SelectItem key={key} value={key}>
                   {tr('calendar.calendar.holidays_2', 'Holidays: {{placeName}}', {
-                    placeName: placeName(l),
+                    placeName: placeName(key, name),
                   })}
                 </SelectItem>
               ))}
@@ -431,7 +525,7 @@ function Ready({
             {data.view === 'month' ? (
               <Scheduler
                 view="month"
-                label={monthName(data.month)}
+                label={monthName(month)}
                 columns={calendarColumns(view, first, last)}
                 events={monthEvents(view, data.types, first, last)}
                 today={data.today}
@@ -474,7 +568,7 @@ function Ready({
                   highlight={data.clash?.member.personId}
                   label={tr('calendar.calendar.the_timeline', 'Time off by person and day')}
                   onLoadRange={onLoadRange}
-                  onMonth={setBoardMonth}
+                  onMonth={setMonth}
                   onPick={(from, to) => {
                     onNavigate?.(`/time-off/request?from=${from}&to=${to}`);
                   }}
@@ -512,7 +606,9 @@ function Ready({
           </div>
           {/* What Kithena would do about a clash: offered at the window's foot, once, at either width. */}
           {data.clash === null || data.view !== 'timeline' ? null : (
-            <ClashCard data={data.clash} onSuggest={onSuggest} onDecide={onDecide} />
+            <Suspense fallback={null}>
+              <ClashCard data={data.clash} onSuggest={onSuggest} onDecide={onDecide} />
+            </Suspense>
           )}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {present.length === 0 ? null : (
@@ -578,13 +674,6 @@ function monthEvents(
       }));
   });
 }
-
-/** "madrid" as "Madrid": a location's key is all Time Off sends. ponytail: its name, when the view carries one. */
-const placeName = (key: string): string =>
-  key
-    .split(/[-_]/)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
 
 /* ---------------------------------------------------------- subscribe -- */
 

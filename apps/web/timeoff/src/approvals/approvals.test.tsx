@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Approvals as Framed } from '../index';
@@ -26,19 +26,22 @@ describe('waiting for me (T16)', () => {
       <Approvals load={ready(waiting())} path="/time-off/approvals/waiting" />,
     );
     const clear = group(/Clear to approve/);
-    expect(clear.getAllByRole('listitem').map((li) => li.querySelector('a')?.textContent)).toEqual([
+    // Each row is a button that opens it where it is; none is a link to another page.
+    const rows = clear
+      .getAllByRole('heading', { level: 3 })
+      .map((h) => within(h).getByRole('button'));
+    expect(rows.map((b) => b.querySelector('.truncate')?.textContent)).toEqual([
       'Leo Rossi',
       'Ravi Patel',
       'Hana Kim',
     ]);
+    expect(rows.map((b) => b.getAttribute('aria-expanded'))).toEqual(['false', 'false', 'false']);
+    expect(screen.queryByRole('link', { name: 'Adam Novak' })).toBeNull();
     expect(clear.getByText('Vacation · 26–30 Oct · 5 days')).toBeTruthy();
     expect(clear.getByText('Self-certified, under the days that need a note.')).toBeTruthy();
     const closer = group(/Look closer/);
     expect(closer.getByText('Below the team minimum on Wed 21 Oct.')).toBeTruthy();
     expect(closer.getByText('Would take Omar to −1.5 days. Needs HR after you.')).toBeTruthy();
-    expect(closer.getByRole('link', { name: 'Adam Novak' }).getAttribute('href')).toBe(
-      `/time-off/approvals/waiting/${adam.requestId}`,
-    );
     expect(screen.getByText(/The order never decides for you/)).toBeTruthy();
     expect(screen.getByText('Today 08:10')).toBeTruthy();
     expect(await axeViolations(container)).toEqual([]);
@@ -59,7 +62,7 @@ describe('waiting for me (T16)', () => {
         path="/time-off/approvals/waiting"
       />,
     );
-    const rows = group(/Clear to approve/).getAllByRole('listitem');
+    const rows = group(/Clear to approve/).getAllByRole('heading', { level: 3 });
     expect(within(rows[0] as HTMLElement).getByText('AI')).toBeTruthy();
     expect(within(rows[1] as HTMLElement).queryByText('AI')).toBeNull();
     expect(group(/Look closer/).queryByText('AI')).toBeNull();
@@ -99,6 +102,61 @@ describe('waiting for me (T16)', () => {
     expect(screen.getByText('Likely fine: Leo can ship both.')).toBeTruthy();
     expect(screen.getByText('AI')).toBeTruthy();
     sessionStorage.clear();
+  });
+
+  it('opens a row where it is: the buttons at once, the rest when it is read, and no page', async () => {
+    const onFilter = vi.fn();
+    const onNavigate = vi.fn();
+    const onDecide = vi.fn(ok);
+    let answer: (decision: unknown) => void = () => undefined;
+    const onRead = vi.fn(
+      () =>
+        new Promise<unknown>((resolve) => {
+          answer = resolve;
+        }),
+    );
+    render(
+      <Approvals
+        load={ready(waiting())}
+        path="/time-off/approvals/waiting"
+        query={{}}
+        onFilter={onFilter}
+        onNavigate={onNavigate}
+        onRead={onRead}
+        onDecide={onDecide}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /^Adam Novak/ }));
+    expect(onFilter).toHaveBeenCalledWith({ open: adam.requestId });
+    expect(onNavigate).not.toHaveBeenCalled();
+    await vi.waitFor(() => {
+      expect(onRead).toHaveBeenCalledWith(adam.requestId);
+    });
+    // Before Time Off answers the row already has its three things to do.
+    const opened = within(screen.getByRole('region', { name: /^Adam Novak/ }));
+    expect(opened.getByRole('button', { name: 'Approve' })).toBeTruthy();
+    expect(opened.getByRole('button', { name: 'Decline' })).toBeTruthy();
+    expect(opened.getByRole('link', { name: 'Suggest other dates' }).getAttribute('href')).toBe(
+      `/time-off/approvals/waiting/${adam.requestId}/suggest`,
+    );
+    expect(opened.queryByText('Vacation balance')).toBeNull();
+    await act(async () => {
+      answer(adamsDecision());
+      await Promise.resolve();
+    });
+    expect(
+      within(screen.getByRole('region', { name: /^Adam Novak/ })).getByText('Vacation balance'),
+    ).toBeTruthy();
+    // Decided from under the row, the row closes: it is about to leave the list.
+    fireEvent.click(
+      within(screen.getByRole('region', { name: /^Adam Novak/ })).getByRole('button', {
+        name: 'Approve',
+      }),
+    );
+    expect(onDecide).toHaveBeenCalledWith(adam.requestId, 'approve');
+    await vi.waitFor(() => {
+      expect(onFilter).toHaveBeenLastCalledWith({ open: null });
+    });
   });
 
   it('approves all the clear ones and none of the rest, or the ones still ticked', async () => {
@@ -152,9 +210,12 @@ describe('deciding one request (T17)', () => {
     const { container } = render(
       <Approvals load={ready(deciding())} path={`/time-off/approvals/waiting/${adam.requestId}`} />,
     );
-    expect(screen.getByRole('heading', { level: 2, name: 'Adam Novak · vacation' })).toBeTruthy();
-    expect(screen.getByText('Sent yesterday · decide by Mon 5 Oct')).toBeTruthy();
-    expect(screen.getByText('19–23 Oct · 5 days')).toBeTruthy();
+    // The request's own address is the list with its row open.
+    expect(screen.getByRole('button', { name: /^Adam Novak/ }).getAttribute('aria-expanded')).toBe(
+      'true',
+    );
+    expect(screen.getByText('Decide by Mon 5 Oct')).toBeTruthy();
+    expect(screen.getByText('Vacation · 19–23 Oct · 5 days')).toBeTruthy();
     expect(screen.getByText('Vacation balance')).toBeTruthy();
     expect(screen.getByText('6.5')).toBeTruthy();
     // en-GB's September is "Sept".
@@ -165,9 +226,6 @@ describe('deciding one request (T17)', () => {
     expect(screen.getByText('Omar and Yuki are off. The team asks for 5.')).toBeTruthy();
     expect(screen.getByText('This might be fine if 4 people can cover on Wed 21.')).toBeTruthy();
     expect(screen.getByText('Suggest: swap Wed 21 for Mon 26')).toBeTruthy();
-    expect(container.querySelector('a[aria-current="page"]')?.getAttribute('href')).toBe(
-      `/time-off/approvals/waiting/${adam.requestId}`,
-    );
     expect(screen.getByRole('link', { name: 'Suggest other dates' }).getAttribute('href')).toBe(
       `/time-off/approvals/waiting/${adam.requestId}/suggest`,
     );
@@ -287,7 +345,7 @@ describe('the states around it', () => {
       />,
     );
     expect(screen.getByRole('status').textContent).toContain('Loading requests');
-    expect(screen.getByRole('heading', { level: 1, name: 'Approvals' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Requests' })).toBeTruthy();
     expect(await axeViolations(container)).toEqual([]);
     const retry = vi.fn();
     rerender(<Approvals load={{ status: 'error', message: 'Time Off did not answer', retry }} />);

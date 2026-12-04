@@ -334,36 +334,30 @@
       "owns": ["/time-off/balances/:type", "/time-off/holidays/:year", "/time-off/parental/:step"]
     },
     {
-      "path": "/time-off/requests",
+      "path": "/time-off/approvals/waiting",
       "label": "Requests",
       "group": "Time off",
       "icon": "list",
-      "for": ["member"],
-      "description": "Everything you asked for, and where each request stands",
-      "summary": "Your requests and where they stand",
-      "owns": ["/time-off/requests/:id"]
-    },
-    {
-      "path": "/time-off/approvals/waiting",
-      "label": "Approvals",
-      "group": "Time off",
-      "icon": "approve",
-      "for": ["manager", "hr"],
-      "description": "Time off waiting for your decision, coming up and decided",
-      "summary": "Decisions on other people's time off",
+      "description": "Time off asked for, and where each request stands",
+      "summary": "Your requests, and the ones you decide",
       "tabs": [
         {
           "path": "/time-off/approvals/waiting",
-          "label": "Pending",
+          "label": "To approve",
+          "for": ["manager", "hr"],
           "owns": ["/time-off/approvals/waiting/:id", "/time-off/approvals/waiting/:id/suggest"]
         },
         {
-          "path": "/time-off/approvals/coming-up",
-          "label": "Upcoming"
+          "path": "/time-off/requests",
+          "label": "Mine",
+          "for": ["member"],
+          "owns": ["/time-off/requests/:id"]
         },
         {
-          "path": "/time-off/approvals/decided",
-          "label": "History"
+          "path": "/time-off/approvals/coming-up",
+          "label": "Team",
+          "for": ["manager", "hr"],
+          "owns": ["/time-off/approvals/decided"]
         }
       ]
     },

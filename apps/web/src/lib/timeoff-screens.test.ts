@@ -164,22 +164,24 @@ describe('my requests', () => {
 });
 
 describe('holidays', () => {
-  it('reads the year in the address, this year for one it cannot read, with Time Off’s bridge days', async () => {
+  it('reads the year in the address, this year for one it cannot read, with the years beside it', async () => {
     const bridges = [{ from: '2026-12-07', to: '2026-12-07', used: 1 }];
     answering({
-      TimeOffHolidays: () => ({
+      TimeOffHolidays: (variables) => ({
         ok: true,
         data: {
+          year: (variables as { year: number }).year,
           holidays: [{ date: '2026-12-08', name: 'Inmaculada Concepción', layer: 'national' }],
           bridges,
         },
       }),
     });
     const load = await loadScreen('Holidays', { params: { year: 'soon' }, search: {} });
-    expect(asked('TimeOffHolidays')).toEqual([{ year: 2026 }]);
+    // Last year, this one and the next in one answer: the screen moves between them itself.
+    expect(asked('TimeOffHolidays')).toEqual([{ year: 2025 }, { year: 2026 }, { year: 2027 }]);
     expect(load).toMatchObject({
       status: 'ready',
-      data: { bridges },
+      data: { year: 2026, bridges, years: [{ year: 2025 }, { year: 2026 }, { year: 2027 }] },
     });
   });
 });
