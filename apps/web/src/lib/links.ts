@@ -114,6 +114,8 @@ export function useInAppLinks(isPage: (path: string) => boolean): void {
 export interface WarmArea {
   readonly places: readonly Place[];
   readonly routes: readonly string[];
+  /** What can be started from its pages: the one a page leads with is fetched ahead. */
+  readonly actions?: readonly Place[];
 }
 
 /**
@@ -121,9 +123,12 @@ export interface WarmArea {
  * them: the other tabs of the place this page is under (Review's queues,
  * Insights' charts, Organisation's settings) and, in the Directory, its other
  * views with the search and filters the address holds. Most are drawn from
- * the answer this page was, so each costs the server little. Not the
- * sidebar's sections: each is a screen with reads of its own, fetched on
- * intent (`useInAppLinks`).
+ * the answer this page was, so each costs the server little. And the one
+ * thing the page leads with (Time off's "Request time off"), which is a
+ * screen with reads of its own: a press on a page's main button is the press
+ * that is most often made, and it waited on the server each time. Not the
+ * sidebar's sections, nor what the header keeps under Actions: each is
+ * fetched on intent (`useInAppLinks`).
  */
 export function pagesToWarm(
   pathname: string,
@@ -131,9 +136,13 @@ export function pagesToWarm(
   areas: readonly WarmArea[],
 ): string[] {
   const pages = new Set<string>();
-  for (const { places, routes } of areas) {
+  for (const { places, routes, actions = [] } of areas) {
     const route = matchPath(routes, pathname)?.path ?? null;
     if (route === null) continue;
+    for (const action of actions) {
+      if (action.menu === true || action.path.includes('/:')) continue;
+      if (action.on === undefined || action.on.includes(route)) pages.add(action.path);
+    }
     for (const tab of currentPlace(places, route)?.tabs ?? []) {
       if (!tab.path.includes('/:')) pages.add(tab.path);
     }

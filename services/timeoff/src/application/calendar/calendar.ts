@@ -57,6 +57,8 @@ export interface CalendarView {
     readonly date: CalendarDate;
     readonly name: string;
     readonly locationKey: LocationKey;
+    /** The location as people call it; `null` when Time Off holds no name for the key. */
+    readonly locationName: string | null;
   }[];
   /** For a team with a minimum: every day, "4 of 7", for the timeline's coverage row. */
   readonly coverage: readonly DayCoverage[];
@@ -253,11 +255,14 @@ export async function holidaysFor(
   ];
   const out: CalendarView['holidays'][number][] = [];
   for (const locationKey of locations) {
+    // A key is an identifier, often an opaque one: the name is what a screen may show.
+    const locationName = (await tx.locations.get(locationKey))?.name ?? null;
     const keys = await tx.holidays.assigned(locationKey);
     const mine = keys.flatMap((k) => layers.filter((l) => l.key === k));
     for (let y = Number(from.slice(0, 4)); y <= Number(to.slice(0, 4)); y++) {
       for (const h of resolveHolidays(mine, y)) {
-        if (h.date >= from && h.date <= to) out.push({ date: h.date, name: h.name, locationKey });
+        if (h.date >= from && h.date <= to)
+          out.push({ date: h.date, name: h.name, locationKey, locationName });
       }
     }
   }

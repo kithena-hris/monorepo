@@ -68,6 +68,27 @@ export interface AccordionTriggerProps extends ComponentPropsWithoutRef<
   /** A leading glyph. Decorative; the title names the section. */
   icon?: ReactNode;
   /**
+   * What stands before the title instead of a glyph, at its own size: a face,
+   * for a row that is a person's. Decorative too; the title says who.
+   */
+  leading?: ReactNode;
+  /**
+   * A further line under the description that wraps, two lines at most: the
+   * one thing worth knowing before opening the row.
+   */
+  supporting?: ReactNode;
+  /**
+   * A control of the row's own before its title: a checkbox that includes the
+   * row in an action over several. Beside the trigger, never inside it, so
+   * it is pressed without opening the row.
+   */
+  before?: ReactNode;
+  /**
+   * What can be done to the row without opening it, after its title: one or
+   * two small buttons. Beside the trigger, never inside it.
+   */
+  actions?: ReactNode;
+  /**
    * The heading level the trigger sits in. Each header is a real heading, so
    * a screen reader can jump between sections; `3` suits an accordion under a
    * section title, `2` one directly under the page's `h1`. A level that skips
@@ -82,13 +103,17 @@ export function AccordionTrigger({
   meta,
   description,
   icon,
+  leading,
+  supporting,
+  before,
+  actions,
   level = 3,
   ...props
 }: AccordionTriggerProps): JSX.Element {
   const Heading = `h${String(level)}` as 'h3';
-  return (
+  const header = (
     <AccordionPrimitive.Header asChild>
-      <Heading className="flex">
+      <Heading className="flex min-w-0 flex-1">
         <AccordionPrimitive.Trigger
           className={cn(
             'group flex min-h-14 flex-1 items-center gap-3 px-5 py-3 text-left text-base font-semibold text-fg',
@@ -101,7 +126,11 @@ export function AccordionTrigger({
           )}
           {...props}
         >
-          {icon ? (
+          {leading ? (
+            <span aria-hidden className="flex shrink-0 items-center">
+              {leading}
+            </span>
+          ) : icon ? (
             <span aria-hidden className="shrink-0 text-fg-muted [&_svg]:size-[1.125rem]">
               {icon}
             </span>
@@ -110,6 +139,11 @@ export function AccordionTrigger({
             <span className="truncate">{children}</span>
             {description ? (
               <span className="truncate text-sm font-normal text-fg-muted">{description}</span>
+            ) : null}
+            {supporting ? (
+              <span className="mt-0.5 line-clamp-2 text-sm font-normal text-fg-muted">
+                {supporting}
+              </span>
             ) : null}
           </span>
           {meta ? <span className="shrink-0 text-sm font-normal text-fg-muted">{meta}</span> : null}
@@ -126,6 +160,19 @@ export function AccordionTrigger({
         </AccordionPrimitive.Trigger>
       </Heading>
     </AccordionPrimitive.Header>
+  );
+  if (before === undefined && actions === undefined) return header;
+  // The row's own controls sit beside its trigger: a button may not hold another.
+  return (
+    <div className="flex items-center">
+      {before === undefined ? null : (
+        <span className="flex shrink-0 items-center ps-5 touch:ps-4">{before}</span>
+      )}
+      {header}
+      {actions === undefined ? null : (
+        <span className="flex shrink-0 items-center gap-1.5 pe-5 touch:pe-4">{actions}</span>
+      )}
+    </div>
   );
 }
 

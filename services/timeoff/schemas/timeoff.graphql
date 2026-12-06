@@ -678,6 +678,7 @@ type TimeOffCalendarFeed {
 type TimeOffCalendarHoliday {
   date: String!
   locationKey: String!
+  locationName: String
   name: String!
 }
 
@@ -889,6 +890,7 @@ type TimeOffHolidays {
   bridges: [TimeOffBridge!]!
   holidays: [TimeOffHoliday!]!
   locationKey: String
+  locationName: String
   year: Int!
 }
 

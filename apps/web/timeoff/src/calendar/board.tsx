@@ -16,50 +16,34 @@ import {
   type LeaveTypeLook,
 } from '../approvals/words';
 import { t } from '../i18n';
+import {
+  createPages,
+  keyOf,
+  monthOf,
+  shiftMonth,
+  type LoadRange,
+  type Pages,
+  type Scope,
+} from './pages';
 
 /**
  * The timeline (T13) as a board that never ends: people by days, scrolled
  * sideways through the months and down through the people, with only what is
  * on screen drawn (Reach's `DayBoard`).
  *
- * It keeps what it has read, a month at a time, for each of the team, the
- * company and the caller alone, and reads ahead: the months in view first,
- * then the month before and the month after, so a scroll lands on days that
- * are already there. The month the page opened on came with the page and is
- * never asked for again. The other two scopes are read once the browser is
- * idle, so switching between them does not wait on Time Off.
- *
- * A further month is asked for without its people (`people: false`): the rows
- * came with the scope's first month, and the days alone are a fraction of the
- * answer. ponytail: somebody who joins or leaves the scope in a later month
- * is not a row until the page is opened on that month.
+ * It draws from what the calendar has read (`pages.ts`): a month at a time,
+ * for each of the team, the company and the caller alone, and reads ahead:
+ * the months in view first, then the month before and the month after, so a
+ * scroll lands on days that are already there. The month the page opened on
+ * came with the page and is never asked for again. The other two scopes are
+ * read once the browser is idle, so switching between them does not wait on
+ * Time Off.
  *
  * A file of its own, fetched with the Timeline tab: the month and the year
  * never load it, nor Reach's board behind it.
  */
 
-export type Scope = 'team' | 'company' | 'me';
-
-type Days = Pick<CalendarView, 'entries' | 'holidays' | 'coverage'>;
-type People = CalendarView['people'];
-
-export type LoadRange = (asked: {
-  readonly scope: Scope;
-  readonly teamKey: string | null;
-  readonly from: string;
-  readonly to: string;
-  readonly people: boolean;
-}) => Promise<unknown>;
-
-/** How long a month Time Off did not answer for waits before it is asked for again. */
-const AGAIN_MS = 5000;
-
-const monthOf = (date: string): string => date.slice(0, 7);
-function shiftMonth(month: string, by: number): string {
-  const [y = 0, m = 1] = month.split('-').map(Number);
-  return new Date(Date.UTC(y, m - 1 + by, 1)).toISOString().slice(0, 7);
-}
-const lastOf = (month: string): string => addDays(`${shiftMonth(month, 1)}-01`, -1);
+export type { LoadRange, Scope } from './pages';
 
 /** A leave type's colour as CSS, for a bar. */
 const colorOf = (tone: string): string =>
@@ -106,61 +90,26 @@ export function Board({
   onPick,
   handle,
 }: BoardProps): JSX.Element {
-  const keyOf = (s: Scope, team: string | null): string =>
-    `${s}|${s === 'team' ? (team ?? '') : ''}`;
-  // What has been read: a month of days per scope, the people per scope, and what is on its way.
-  const store = useRef({
-    days: new Map<string, Days>(),
-    people: new Map<string, People>(),
-    asked: new Map<string, number | 'loading'>(),
-  });
+  // What has been read. A month landing draws the board again.
   const [, redraw] = useState(0);
   const load = useRef(onLoadRange);
   load.current = onLoadRange;
+  const pages = useRef<Pages | null>(null);
+  pages.current ??= createPages(
+    () => load.current,
+    () => {
+      redraw((n) => n + 1);
+    },
+  );
+  const store = pages.current;
 
   // The page's own month is here already.
   const seeded = useRef<CalendarView | null>(null);
   if (seeded.current !== seed.calendar) {
     seeded.current = seed.calendar;
-    const key = keyOf(seed.scope, seed.teamKey);
-    store.current.days.set(`${key}|${seed.month}`, seed.calendar);
-    store.current.people.set(key, seed.calendar.people);
+    store.seed(seed.scope, seed.teamKey, seed.month, seed.calendar);
   }
-
-  const ensure = useCallback((s: Scope, team: string | null, month: string): void => {
-    const key = keyOf(s, team);
-    const page = `${key}|${month}`;
-    const { days, people, asked } = store.current;
-    const was = asked.get(page);
-    if (days.has(page) || was === 'loading') return;
-    if (typeof was === 'number' && Date.now() - was < AGAIN_MS) return;
-    if (load.current === undefined) return;
-    asked.set(page, 'loading');
-    const withPeople = !people.has(key);
-    void load
-      .current({
-        scope: s,
-        teamKey: team,
-        from: `${month}-01`,
-        to: lastOf(month),
-        people: withPeople,
-      })
-      .then(
-        (answer) => answer as (Days & { people?: People }) | null,
-        () => null,
-      )
-      .then((answer) => {
-        if (answer === null) {
-          asked.set(page, Date.now());
-          return;
-        }
-        asked.delete(page);
-        days.set(page, answer);
-        if (answer.people !== undefined && !people.has(key)) people.set(key, answer.people);
-        redraw((n) => n + 1);
-      });
-    // `keyOf` is a pure function of its arguments.
-  }, []);
+  const ensure = store.ensure;
 
   // The months in view first, then the one before and the one after.
   const range = useRef<{ from: string; to: string } | null>(null);
@@ -203,11 +152,11 @@ export function Board({
   const key = keyOf(scope, teamKey);
   // Until a scope's people have come, the rows it replaces stay: nothing blinks.
   const kept = useRef(key);
-  if (store.current.people.has(key)) kept.current = key;
+  if (store.people.has(key)) kept.current = key;
   const drawn = kept.current;
-  const people = store.current.people.get(drawn) ?? [];
-  const me = store.current.people.get(keyOf('me', null))?.[0]?.personId ?? null;
-  const version = store.current.days.size;
+  const people = store.people.get(drawn) ?? [];
+  const me = store.people.get(keyOf('me', null))?.[0]?.personId ?? null;
+  const version = store.days.size;
 
   const { bars, marks, counted } = useMemo(() => {
     const seen = new Set<string>();
@@ -215,7 +164,7 @@ export function Board({
     const days = new Map<string, DayBoardDay>();
     const names = new Map<string, Set<string>>();
     let anyCount = false;
-    for (const [page, value] of store.current.days) {
+    for (const [page, value] of store.days) {
       if (!page.startsWith(`${drawn}|`)) continue;
       for (const e of value.entries) {
         const id = `${e.requestId}:${e.span.from}`;

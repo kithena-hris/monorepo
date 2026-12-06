@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DateSpan, LeaveTypeKey, type PersonId } from '@kithena/contracts';
 
 import { sendRequest } from '../request/request.js';
-import { caller, d, hr, people, PLATFORM, world } from '../testing/world.js';
+import { caller, d, hr, people, PLATFORM, TENANT, world } from '../testing/world.js';
 import { dayDetail, teamCalendar, yearHeatmap } from './calendar.js';
 import { calendarFeed, issueFeedToken, revokeFeeds } from './ical.js';
 
@@ -57,6 +57,18 @@ describe('calendar queries (TOF-040)', () => {
     const view = await teamCalendar(app.deps)(caller(people.adam), october);
     if (!view.ok) throw new Error(view.error.message);
     expect(view.value.holidays.map((h) => h.date)).toEqual(['2026-10-12']);
+    // A location Time Off holds no name for is said to have none: the key is never a name.
+    expect(view.value.holidays[0]?.locationName).toBeNull();
+    const key = view.value.holidays[0]?.locationKey;
+    if (key === undefined) throw new Error('the holiday has no location');
+    app.state(TENANT).locations.set(key, {
+      locationKey: key,
+      name: 'Madrid office',
+      country: 'ES',
+      timeZone: 'Europe/Madrid',
+    });
+    const named = await teamCalendar(app.deps)(caller(people.adam), october);
+    expect(named.ok && named.value.holidays[0]?.locationName).toBe('Madrid office');
     expect(view.value.coverage.find((c) => c.date === '2026-10-19')).toMatchObject({
       in: 6,
       of: 7,

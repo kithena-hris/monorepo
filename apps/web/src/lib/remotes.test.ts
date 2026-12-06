@@ -412,13 +412,15 @@ describe('the Time Off manifest', () => {
   it('frames a screen as Time off › section, with the section’s tabs', () => {
     const frame = headerFrame(hr, '/time-off/approvals/decided', '/time-off', {}, 'Time off');
     expect(frame).toMatchObject({
-      section: 'Approvals',
+      section: 'Requests',
       // The section's line, the same on each of its tabs.
-      description: 'Time off waiting for your decision, coming up and decided',
+      description: 'Time off asked for, and where each request stands',
       siblingsLabel: 'Time off sections',
     });
-    expect(frame.tabs?.map((t) => t.label)).toEqual(['Pending', 'Upcoming', 'History']);
-    expect(frame.tabs?.find((t) => t.current)?.label).toBe('History');
+    // HR who is not an employee has no requests of their own: what waits, and the team's.
+    expect(frame.tabs?.map((t) => t.label)).toEqual(['To approve', 'Team']);
+    // The team's History is the Team tab's other view.
+    expect(frame.tabs?.find((t) => t.current)?.label).toBe('Team');
     // Everything but the one button is the page's Actions menu, the same on every page of
     // Time Off, each action under the heading of what it is about.
     expect(frame.actions.filter((a) => a.menu === true).map((a) => [a.group, a.label])).toEqual([
@@ -432,7 +434,7 @@ describe('the Time Off manifest', () => {
     expect(frame.actions.filter((a) => a.menu !== true)).toEqual([]);
     // The sections under two headings: time off itself, then hours and reports.
     expect(frame.siblings.map((g) => [g.label, g.items.map((i) => i.label)])).toEqual([
-      ['Time off', ['Overview', 'Approvals', 'Calendar']],
+      ['Time off', ['Overview', 'Requests', 'Calendar']],
       ['Hours and reports', ['Attendance', 'Insights']],
     ]);
   });

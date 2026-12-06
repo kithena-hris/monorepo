@@ -219,10 +219,6 @@
     "text": "AI",
     "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Waiting: the supporting of <Badge>."
   },
-  "approvals.approvals.approvals": {
-    "text": "Approvals",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Approvals: the fallback of <Header>."
-  },
   "approvals.approvals.approve": {
     "text": "Approve {{length}}",
     "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Waiting: text inside <Button>. Filled in: {{length}}."
@@ -263,6 +259,10 @@
     "text": "Declined",
     "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, STATUS: a \"declined\" value."
   },
+  "approvals.approvals.description": {
+    "text": "Time off asked for, and where each request stands",
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, DESCRIPTION: text built in code."
+  },
   "approvals.approvals.figure_clear": {
     "text": "clear to approve",
     "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Approvals: text inside <Header>."
@@ -275,13 +275,17 @@
     "text": "waiting for you",
     "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Approvals: text inside <Header>."
   },
+  "approvals.approvals.history": {
+    "text": "History",
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Decided: text inside <SegmentedControlItem>."
+  },
   "approvals.approvals.include_s_request_in_approve_all": {
     "text": "Include {{who}}’s request in Approve all",
     "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Waiting: the aria-label of <Checkbox>. Filled in: {{who}}."
   },
   "approvals.approvals.it_may_have_been_decided_already": {
     "text": "It may have been decided already, or it is not one you decide.",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Opened: the detail of <Alert>."
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Waiting: text inside <Alert>."
   },
   "approvals.approvals.loading_requests": {
     "text": "Loading requests",
@@ -315,9 +319,9 @@
     "text": "Nothing is waiting for you",
     "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Waiting: the title of <EmptyState>."
   },
-  "approvals.approvals.request": {
-    "text": "Request",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Opened: the detailLabel of <ListDetail>."
+  "approvals.approvals.requests": {
+    "text": "Requests",
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Approvals: the fallback of <Header>."
   },
   "approvals.approvals.sorted_by_kithena_using_coverage_balances": {
     "text": "Sorted by Kithena using coverage, balances and deadlines. The order never decides for you.",
@@ -329,31 +333,23 @@
   },
   "approvals.approvals.text": {
     "text": "{{name}} · {{spanLabel}} · {{dayCount}}",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Waiting: the description of <ListItem>. Filled in: {{name}}, {{spanLabel}}, {{dayCount}}."
-  },
-  "approvals.approvals.text_2": {
-    "text": "{{name}} · {{spanLabel}}",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Opened: the description of <ListItem>. Filled in: {{name}}, {{spanLabel}}."
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Waiting: the description of <AccordionTrigger>. Filled in: {{name}}, {{spanLabel}}, {{dayCount}}."
   },
   "approvals.approvals.this_request_is_not_waiting_for": {
     "text": "This request is not waiting for you",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Opened: the title of <Alert>."
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Waiting: the title of <Alert>."
+  },
+  "approvals.approvals.upcoming": {
+    "text": "Upcoming",
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Decided: text inside <SegmentedControlItem>."
   },
   "approvals.approvals.waiting": {
     "text": "Waiting",
     "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, STATUS: a \"pending\" value."
   },
-  "approvals.approvals.waiting_for_me": {
-    "text": "Waiting for me",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Opened: the backLabel of <ListDetail>."
-  },
-  "approvals.approvals.waiting_for_you": {
-    "text": "Waiting for you",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Opened: the listLabel of <ListDetail>."
-  },
-  "approvals.approvals.waiting_for_your_decision": {
-    "text": "Time off waiting for your decision, coming up and decided",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, DESCRIPTION: text built in code."
+  "approvals.approvals.which_of_the_teams": {
+    "text": "Which of the team’s time off",
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/approvals.tsx, Decided: the aria-label of <SegmentedControl>."
   },
   "approvals.decision.ai": {
     "text": "AI",
@@ -361,7 +357,7 @@
   },
   "approvals.decision.approve": {
     "text": "Approve",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, Decision: text inside <Button>."
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, DecideBar: text inside <Button>."
   },
   "approvals.decision.around": {
     "text": "{{value}} around {{span}}",
@@ -395,9 +391,13 @@
     "text": "{{sentLabel}} · decide by {{due}}",
     "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, Decision: text inside <p>. Filled in: {{sentLabel}}, {{due}}."
   },
+  "approvals.decision.decide_by_only": {
+    "text": "Decide by {{due}}",
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, Decision: text inside <p>. Filled in: {{due}}."
+  },
   "approvals.decision.decline": {
     "text": "Decline",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, Decision: text inside <Button>."
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, DecideBar: text inside <Button>."
   },
   "approvals.decision.enough_balance": {
     "text": "Enough balance",
@@ -445,7 +445,7 @@
   },
   "approvals.decision.suggest_other_dates": {
     "text": "Suggest other dates",
-    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, Decision: text inside <a>."
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/decision.tsx, DecideBar: text inside <a>."
   },
   "approvals.decision.suggest_swap": {
     "text": "Suggest: swap {{swapWords}}",
@@ -706,6 +706,10 @@
   "approvals.timeline.waiting_for_approval": {
     "text": "Waiting for approval",
     "context": "Time Off: leave, absences, time tracking, policies. approvals/timeline.tsx, TeamTimeline: a \"detail\" value."
+  },
+  "approvals.words.a_location": {
+    "text": "A location",
+    "context": "Time Off: leave, absences, time tracking, policies. approvals/words.ts: text built in code."
   },
   "approvals.words.count_days_one": {
     "text": "{{count}} day",
@@ -1917,7 +1921,7 @@
   },
   "calendar.calendar.team": {
     "text": "Team",
-    "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, Ready: text inside <SegmentedControlItem>."
+    "context": "Time Off: leave, absences, time tracking, policies. calendar/calendar.tsx, Ready: the aria-label of <SelectTrigger>."
   },
   "calendar.calendar.text": {
     "text": "{{name}} · {{spanLabel}}",
@@ -2283,9 +2287,17 @@
     "text": "Add to my calendar",
     "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Subscribe: text inside <Button>."
   },
+  "holidays.holidays.city": {
+    "text": "City",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, LAYER: a \"city\" value."
+  },
   "holidays.holidays.copy_the_feed_address": {
     "text": "Copy the feed address",
     "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Subscribe: the label of <CopyField>."
+  },
+  "holidays.holidays.date_moved": {
+    "text": "{{date}} · {{note}} · moved from {{movedFrom}}",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Ready: the description of <ListItem>. Filled in: {{date}}, {{note}}, {{movedFrom}}."
   },
   "holidays.holidays.figure_holidays": {
     "text": "holidays",
@@ -2299,10 +2311,6 @@
     "text": "Holidays",
     "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Holidays: the title of <PageHeader>."
   },
-  "holidays.holidays.holidays_2": {
-    "text": "{{capital}} · {{join}} holidays",
-    "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Ready: the description of <PageHeader>. Filled in: {{capital}}, {{join}}."
-  },
   "holidays.holidays.holidays_in": {
     "text": "Holidays in {{year}}",
     "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Ready: the title of <PageHeader>. Filled in: {{year}}."
@@ -2311,13 +2319,21 @@
     "text": "Loading the holidays",
     "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, HolidaysSkeleton: text inside <span>."
   },
-  "holidays.holidays.moved_from": {
-    "text": "Moved from {{movedFrom}}",
-    "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Ready: text inside <List>. Filled in: {{movedFrom}}."
+  "holidays.holidays.national": {
+    "text": "National",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, LAYER: a \"national\" value."
+  },
+  "holidays.holidays.next_holiday": {
+    "text": "Next holiday · {{when}}",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, NextHoliday: text inside <p>. Filled in: {{when}}."
   },
   "holidays.holidays.no_calendar_feed": {
     "text": "No calendar feed",
     "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Subscribe: the title of <Alert>."
+  },
+  "holidays.holidays.no_holidays_on_record": {
+    "text": "No public holidays are on record for {{year}}.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Ready: text inside <p>. Filled in: {{year}}."
   },
   "holidays.holidays.no_public_holidays_on_your_calendar": {
     "text": "No public holidays on your calendar this year.",
@@ -2335,13 +2351,25 @@
     "text": "Passed",
     "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Ready: text inside <List>."
   },
+  "holidays.holidays.place_and_layers": {
+    "text": "{{place}} · {{layers}} holidays",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Ready: the description of <PageHeader>. Filled in: {{place}}, {{layers}}."
+  },
+  "holidays.holidays.regional": {
+    "text": "Regional",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, LAYER: a \"regional\" value."
+  },
   "holidays.holidays.subscribe_to_it_in_your_calendar": {
     "text": "Subscribe to it in your calendar app: your time off and these holidays, kept up to date.",
     "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Subscribe: text inside <p>."
   },
   "holidays.holidays.take_days_off": {
     "text": "Take {{bridgeDays}} → {{days}} days off",
-    "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Ready: text inside <List>. Filled in: {{bridgeDays}}, {{days}}."
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Ready: the trailing of <a>. Filled in: {{bridgeDays}}, {{days}}."
+  },
+  "holidays.holidays.take_for_days_off": {
+    "text": "Take {{bridgeDays}} for {{days}} days off",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, NextHoliday: text inside <a>. Filled in: {{bridgeDays}}, {{days}}."
   },
   "holidays.holidays.text": {
     "text": "{{date}} · {{note}}",
@@ -2354,6 +2382,242 @@
   "holidays.holidays.year": {
     "text": "Year",
     "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Ready: the aria-label of <SegmentedControl>."
+  },
+  "holidays.holidays.year_is_over": {
+    "text": "{{year}} is over",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Ready: the title of <Alert>. Filled in: {{year}}."
+  },
+  "holidays.holidays.year_is_over_detail": {
+    "text": "These are the holidays that were kept that year, to look back on.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Ready: text inside <Alert>."
+  },
+  "holidays.holidays.year_past": {
+    "text": "{{year}} · past",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/holidays.tsx, Ready: text inside <SegmentedControlItem>. Filled in: {{year}}."
+  },
+  "holidays.why.all_saints": {
+    "text": "A day to remember the saints and, by custom, to visit the graves of family.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.almudena": {
+    "text": "The feast of the Virgin of Almudena, patron of the city of Madrid.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.ascension": {
+    "text": "Forty days after Easter, marking the ascension of Jesus. In Germany it is also Father’s Day.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.assumption": {
+    "text": "The Catholic feast of the Assumption of Mary, at the height of summer.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.boxing_day": {
+    "text": "The day after Christmas, traditionally for visiting family and giving gifts.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.canada_day": {
+    "text": "Marks 1 July 1867, when Canada became a country.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.christmas": {
+    "text": "Christmas Day, celebrating the birth of Jesus, and for many a day with family.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.city": {
+    "text": "A public holiday in your city.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts: a \"text\" value."
+  },
+  "holidays.why.civic_holiday": {
+    "text": "A summer day off on the first Monday of August, named differently from province to province.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.columbus": {
+    "text": "Marks Columbus reaching the Americas in 1492. Many places now keep it as Indigenous Peoples’ Day.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.constitution_es": {
+    "text": "Marks the 1978 referendum in which Spain approved its democratic constitution.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.corpus_christi": {
+    "text": "A Catholic feast sixty days after Easter, often marked with street processions.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.day_after_thanksgiving": {
+    "text": "The Friday after Thanksgiving, given by many employers so the weekend runs four days.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.deepavali": {
+    "text": "The festival of lights, celebrating the victory of light over darkness.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.diada": {
+    "text": "Catalonia’s national day, remembering the fall of Barcelona in 1714.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.dos_de_mayo": {
+    "text": "Remembers 2 May 1808, when Madrid rose against Napoleon’s troops.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.early_may": {
+    "text": "A bank holiday on the first Monday of May, the United Kingdom’s May Day.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.easter_monday": {
+    "text": "The day after Easter Sunday, which celebrates the resurrection of Jesus.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.epiphany": {
+    "text": "Marks the visit of the Three Kings to the infant Jesus. In Spain it is the day children get their presents.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.family_day": {
+    "text": "A winter day off set aside for time with family.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.fiesta_nacional": {
+    "text": "Spain’s national day, on the date Columbus first reached the Americas in 1492.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.gandhi_jayanti": {
+    "text": "The birthday of Mahatma Gandhi, who led India’s non-violent struggle for independence.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.ganesh_chaturthi": {
+    "text": "Celebrates the birth of Ganesha, the elephant-headed god of new beginnings.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.german_unity": {
+    "text": "Marks 3 October 1990, when East and West Germany became one country again.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.good_friday": {
+    "text": "The Friday before Easter, when Christians remember the crucifixion of Jesus.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.immaculate": {
+    "text": "A Catholic feast honouring Mary, who is the patron saint of Spain.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.independence_day": {
+    "text": "Marks the day the country declared its independence.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.juneteenth": {
+    "text": "Marks 19 June 1865, when the last enslaved people in Texas learned they were free.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.la_merce": {
+    "text": "Barcelona’s biggest festival, for its patron, Our Lady of Mercy.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.labour_day": {
+    "text": "Honours workers and the labour movement.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.maundy_thursday": {
+    "text": "The Thursday before Easter, remembering the Last Supper.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.memorial_day": {
+    "text": "Remembers those who died serving in the United States armed forces.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.mlk": {
+    "text": "Honours Martin Luther King Jr. and the civil rights movement he led.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.national": {
+    "text": "A public holiday across the country.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts: a \"text\" value."
+  },
+  "holidays.why.new_year": {
+    "text": "The first day of the year. Most of the world begins the calendar with a day off.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.other": {
+    "text": "A public holiday where you work.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts: a \"text\" value."
+  },
+  "holidays.why.rajyotsava": {
+    "text": "Marks 1 November 1956, when the state of Karnataka was formed.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.reformation": {
+    "text": "Remembers Martin Luther publishing his ninety-five theses in 1517, the start of the Reformation.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.regional": {
+    "text": "A public holiday in your region.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts: a \"text\" value."
+  },
+  "holidays.why.republic_day": {
+    "text": "Marks 26 January 1950, when India’s constitution came into force.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.san_isidro": {
+    "text": "Saint Isidore, a farm labourer, is the patron saint of Madrid. The city celebrates with open-air festivities.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.san_jose": {
+    "text": "The feast of Saint Joseph, a carpenter. In Spain it is also Father’s Day.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.sankranti": {
+    "text": "A harvest festival marking the sun’s turn northward, celebrated with kites.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.sant_joan": {
+    "text": "Midsummer in Catalonia, celebrated the night before with bonfires and fireworks.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.second_january": {
+    "text": "Scotland keeps a second day off after Hogmanay, its New Year celebration.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.spring_bank": {
+    "text": "A day off on the last Monday of May. It replaced the older Whit Monday holiday.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.st_andrew": {
+    "text": "The feast of Saint Andrew, the patron saint of Scotland.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.summer_bank": {
+    "text": "A late-summer day off, one of the original bank holidays of 1871.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.thanksgiving": {
+    "text": "A harvest holiday for giving thanks, kept with a shared family meal.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.ugadi": {
+    "text": "New Year’s Day in Karnataka, Andhra Pradesh and Telangana.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.veterans_day": {
+    "text": "Honours everyone who has served in the armed forces, on the anniversary of the end of the First World War.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.victoria_day": {
+    "text": "Marks Queen Victoria’s birthday, and by custom the start of summer in Canada.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.vijayadashami": {
+    "text": "The end of Navaratri, celebrating the victory of good over evil.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.whit_monday": {
+    "text": "The day after Pentecost, which falls fifty days after Easter.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.womens_day": {
+    "text": "International Women’s Day. Berlin made it a public holiday in 2019.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
+  },
+  "holidays.why.world_cup": {
+    "text": "A one-off bank holiday for the World Cup.",
+    "context": "Time Off: leave, absences, time tracking, policies. holidays/why.ts, KINDS: text built in code."
   },
   "insights.insights.above_the_carry_over_at_the": {
     "text": "Above the carry-over at the year end, if nothing more is booked",
@@ -2932,12 +3196,8 @@
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, an action the area offers (/time-off/approvals/adjustments): its name in the sidebar, the breadcrumb and the menus."
   },
   "nav./time-off/approvals/coming-up.label": {
-    "text": "Upcoming",
-    "context": "Time Off: leave, absences, time tracking, policies. Navigation, a tab of Approvals (/time-off/approvals/coming-up): its name in the sidebar, the breadcrumb and the menus."
-  },
-  "nav./time-off/approvals/decided.label": {
-    "text": "History",
-    "context": "Time Off: leave, absences, time tracking, policies. Navigation, a tab of Approvals (/time-off/approvals/decided): its name in the sidebar, the breadcrumb and the menus."
+    "text": "Team",
+    "context": "Time Off: leave, absences, time tracking, policies. Navigation, a tab of Requests (/time-off/approvals/coming-up): its name in the sidebar, the breadcrumb and the menus."
   },
   "nav./time-off/approvals/delegation.group": {
     "text": "Time off",
@@ -2948,7 +3208,7 @@
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, an action the area offers (/time-off/approvals/delegation): its name in the sidebar, the breadcrumb and the menus."
   },
   "nav./time-off/approvals/waiting.description": {
-    "text": "Time off waiting for your decision, coming up and decided",
+    "text": "Time off asked for, and where each request stands",
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, a section of the area (/time-off/approvals/waiting): one sentence under its name in a menu or on a card."
   },
   "nav./time-off/approvals/waiting.group": {
@@ -2956,16 +3216,16 @@
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, a section of the area (/time-off/approvals/waiting): the heading of the group it is listed under."
   },
   "nav./time-off/approvals/waiting.label": {
-    "text": "Approvals",
+    "text": "Requests",
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, a section of the area (/time-off/approvals/waiting): its name in the sidebar, the breadcrumb and the menus."
   },
   "nav./time-off/approvals/waiting.summary": {
-    "text": "Decisions on other people's time off",
+    "text": "Your requests, and the ones you decide",
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, a section of the area (/time-off/approvals/waiting): a short line under its name on a phone’s row."
   },
   "nav./time-off/approvals/waiting.tab_label": {
-    "text": "Pending",
-    "context": "Time Off: leave, absences, time tracking, policies. Navigation, a tab of Approvals (/time-off/approvals/waiting): its name in the sidebar, the breadcrumb and the menus."
+    "text": "To approve",
+    "context": "Time Off: leave, absences, time tracking, policies. Navigation, a tab of Requests (/time-off/approvals/waiting): its name in the sidebar, the breadcrumb and the menus."
   },
   "nav./time-off/attendance/exceptions.label": {
     "text": "Exceptions",
@@ -3099,21 +3359,9 @@
     "text": "Request time off",
     "context": "Time Off: leave, absences, time tracking, policies. Navigation, an action the area offers (/time-off/request): its name in the sidebar, the breadcrumb and the menus."
   },
-  "nav./time-off/requests.description": {
-    "text": "Everything you asked for, and where each request stands",
-    "context": "Time Off: leave, absences, time tracking, policies. Navigation, a section of the area (/time-off/requests): one sentence under its name in a menu or on a card."
-  },
-  "nav./time-off/requests.group": {
-    "text": "Time off",
-    "context": "Time Off: leave, absences, time tracking, policies. Navigation, a section of the area (/time-off/requests): the heading of the group it is listed under."
-  },
   "nav./time-off/requests.label": {
-    "text": "Requests",
-    "context": "Time Off: leave, absences, time tracking, policies. Navigation, a section of the area (/time-off/requests): its name in the sidebar, the breadcrumb and the menus."
-  },
-  "nav./time-off/requests.summary": {
-    "text": "Your requests and where they stand",
-    "context": "Time Off: leave, absences, time tracking, policies. Navigation, a section of the area (/time-off/requests): a short line under its name on a phone’s row."
+    "text": "Mine",
+    "context": "Time Off: leave, absences, time tracking, policies. Navigation, a tab of Requests (/time-off/requests): its name in the sidebar, the breadcrumb and the menus."
   },
   "overview.overview.a_year": {
     "text": "{{yearly}} a year",
@@ -3121,11 +3369,11 @@
   },
   "overview.overview.all_holidays": {
     "text": "All holidays",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Holidays: the action of <a>."
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Holidays: the label of <SeeAll>."
   },
   "overview.overview.all_requests": {
     "text": "All requests",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Requests: the action of <a>."
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Requests: the label of <SeeAll>."
   },
   "overview.overview.at_a_client": {
     "text": "At a client",
@@ -3149,7 +3397,7 @@
   },
   "overview.overview.calendar": {
     "text": "Calendar",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, TeamToday: the action of <a>."
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, TeamToday: the label of <SeeAll>."
   },
   "overview.overview.clock_in": {
     "text": "Clock in",
@@ -3157,7 +3405,7 @@
   },
   "overview.overview.clock_out": {
     "text": "Clock out",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ClockCard: text inside <div>."
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Ready: a \"action\" value."
   },
   "overview.overview.clocked_in": {
     "text": "Clocked in",
@@ -3183,6 +3431,14 @@
     "text": "Everybody is in today.",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, TeamToday: text inside <p>."
   },
+  "overview.overview.from_to": {
+    "text": "{{from}} – {{to}}",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ClockCard: text inside <TimelineItem>. Filled in: {{from}}, {{to}}."
+  },
+  "overview.overview.from_until_now": {
+    "text": "{{from}} – now",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ClockCard: text inside <TimelineItem>. Filled in: {{from}}."
+  },
   "overview.overview.good": {
     "text": "Good {{partOfDay}}, {{firstName}}",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Ready: the title of <Header>. Filled in: {{partOfDay}}, {{firstName}}."
@@ -3198,6 +3454,10 @@
   "overview.overview.holidays": {
     "text": "Holidays",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Holidays: the title of <Widget>."
+  },
+  "overview.overview.hours_minutes_on_this_break": {
+    "text": "{{h}} hours {{m}} minutes on this break",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, LiveTimer: the aria-label of <p>. Filled in: {{h}}, {{m}}."
   },
   "overview.overview.hours_minutes_worked_today": {
     "text": "{{h}} hours {{m}} minutes worked today",
@@ -3273,7 +3533,7 @@
   },
   "overview.overview.see_all": {
     "text": "See all {{count}}",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, TeamToday: the action of <a>. Filled in: {{count}}."
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, TeamToday: the label of <SeeAll>. Filled in: {{count}}."
   },
   "overview.overview.see_the_days": {
     "text": "See the days",
@@ -3281,7 +3541,7 @@
   },
   "overview.overview.showing_of": {
     "text": "Showing {{shown}} of {{total}}",
-    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Requests: text inside <Widget>. Filled in: {{shown}}, {{total}}."
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, SeeAll: text inside <span>. Filled in: {{shown}}, {{total}}."
   },
   "overview.overview.since_left_of_your_day": {
     "text": "Since {{clockTime}} · {{left}} left of your {{plannedMinutes}} day",
@@ -3298,6 +3558,14 @@
   "overview.overview.suggest_bridge_offer_other": {
     "text": "Take {{bridgeDays}}: {{count}} days of leave for {{days}} days off",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx: a \"title\" value. Filled in: {{bridgeDays}}, {{count}}, {{days}}. Plural: the words for any other {{count}}."
+  },
+  "overview.overview.suggest_done": {
+    "text": "You have worked your {{planned}} for today",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Ready: a \"title\" value. Filled in: {{planned}}."
+  },
+  "overview.overview.suggest_done_detail": {
+    "text": "Your planned day is done. Clock out when you are ready; anything more counts as overtime.",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Ready: a \"detail\" value."
   },
   "overview.overview.suggest_negative_days_one": {
     "text": "{{name}} is {{over}} day over",
@@ -3367,9 +3635,21 @@
     "text": "Today",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ClockCard: the label of <RangeBar>."
   },
+  "overview.overview.todays_log": {
+    "text": "Today, stretch by stretch",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ClockCard: the aria-label of <Timeline>."
+  },
   "overview.overview.tomorrow": {
     "text": "Tomorrow",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Holidays: the trailing of <span>."
+  },
+  "overview.overview.total_with_breaks": {
+    "text": "Total worked · {{rest}} of breaks",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ClockCard: text inside <span>. Filled in: {{rest}}."
+  },
+  "overview.overview.total_worked": {
+    "text": "Total worked",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ClockCard: text inside <span>."
   },
   "overview.overview.used": {
     "text": "{{used}} used",
@@ -3382,6 +3662,10 @@
   "overview.overview.where_the_days_went_2": {
     "text": "{{name}}: where the days went",
     "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, Balances: the aria-label of <a>. Filled in: {{name}}."
+  },
+  "overview.overview.work": {
+    "text": "Work",
+    "context": "Time Off: leave, absences, time tracking, policies. overview/overview.tsx, ClockCard: the title of <TimelineItem>."
   },
   "overview.overview.worked": {
     "text": "Worked",
@@ -4845,7 +5129,7 @@
   },
   "requests.requests.back_at_work": {
     "text": "Back at work",
-    "context": "Time Off: leave, absences, time tracking, policies. requests/requests.tsx, Detail: the label of <Stat>."
+    "context": "Time Off: leave, absences, time tracking, policies. requests/requests.tsx, Off: the label of <Stat>."
   },
   "requests.requests.booked_now": {
     "text": "Booked now",
@@ -4882,6 +5166,10 @@
   "requests.requests.declined_by": {
     "text": "Declined by {{role}}",
     "context": "Time Off: leave, absences, time tracking, policies. requests/requests.tsx: a \"title\" value. Filled in: {{role}}."
+  },
+  "requests.requests.description": {
+    "text": "Time off asked for, and where each request stands",
+    "context": "Time Off: leave, absences, time tracking, policies. requests/requests.tsx, ListHeader: the fallback of <Header>."
   },
   "requests.requests.escalated_nobody_answered_in_time": {
     "text": "Escalated: nobody answered in time.",
@@ -4971,6 +5259,10 @@
     "text": "{{days}} · {{status}}",
     "context": "Time Off: leave, absences, time tracking, policies. requests/requests.tsx, Ready: the description of <Header>. Filled in: {{days}}, {{status}}."
   },
+  "requests.requests.requests": {
+    "text": "Requests",
+    "context": "Time Off: leave, absences, time tracking, policies. requests/requests.tsx, ListHeader: the fallback of <Header>."
+  },
   "requests.requests.sent": {
     "text": "Sent",
     "context": "Time Off: leave, absences, time tracking, policies. requests/requests.tsx: a \"title\" value."
@@ -5005,7 +5297,7 @@
   },
   "requests.requests.text_2": {
     "text": "{{spanLabel}} · {{days}}",
-    "context": "Time Off: leave, absences, time tracking, policies. requests/requests.tsx, Ready: the description of <ListItem>. Filled in: {{spanLabel}}, {{days}}."
+    "context": "Time Off: leave, absences, time tracking, policies. requests/requests.tsx, Ready: the description of <AccordionTrigger>. Filled in: {{spanLabel}}, {{days}}."
   },
   "requests.requests.text_3": {
     "text": "{{leaveTypeName}} · {{spanLabel}}",
@@ -5091,17 +5383,9 @@
     "text": "your requests",
     "context": "Time Off: leave, absences, time tracking, policies. requests/requests.tsx, MyRequests: the what of <Loaded>."
   },
-  "requests.requests.your_requests_description": {
-    "text": "Everything you asked for, and where each request stands",
-    "context": "Time Off: leave, absences, time tracking, policies. requests/requests.tsx, ListHeader: the description of <Header>."
-  },
-  "requests.requests.your_requests_title": {
-    "text": "Your requests",
-    "context": "Time Off: leave, absences, time tracking, policies. requests/requests.tsx, ListHeader: the title of <Header>."
-  },
   "requests.requests.youre_off": {
     "text": "You’re off",
-    "context": "Time Off: leave, absences, time tracking, policies. requests/requests.tsx, Detail: the label of <Stat>."
+    "context": "Time Off: leave, absences, time tracking, policies. requests/requests.tsx, Off: the label of <Stat>."
   },
   "settings.add-leave-type.a_kind_of_time_off_people": {
     "text": "A kind of time off people can ask for. Its policy says how much they earn.",

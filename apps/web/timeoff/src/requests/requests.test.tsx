@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { axeViolations } from '../test/axe';
@@ -23,22 +23,19 @@ describe('my requests', () => {
     expect(onShow).toHaveBeenCalledWith('past');
   });
 
-  it('lists the tab, and draws the first request beside it with its timeline', async () => {
+  it('lists the tab as rows that open in place, the first open with its timeline', async () => {
     const { container } = render(<MyRequests load={ready(upcoming())} />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Your requests' })).toBeTruthy();
-    const rows = screen.getAllByRole('link');
-    expect(rows.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
-      [
-        'Vacation19–23 Oct · 5 daysWaiting for approval',
-        '/time-off/requests/0199a000-0000-7000-8000-000000000020',
-      ],
-      [
-        'Vacation10–12 Nov · 3 daysApproved',
-        '/time-off/requests/0199a000-0000-7000-8000-000000000011',
-      ],
+    expect(screen.getByRole('heading', { level: 1, name: 'Requests' })).toBeTruthy();
+    // No row is a link to another page: each is a button that opens it where it is.
+    expect(screen.queryAllByRole('link')).toEqual([]);
+    const rows = screen
+      .getAllByRole('heading', { level: 2 })
+      .map((h) => within(h).getByRole('button'));
+    expect(rows.map((b) => [b.textContent, b.getAttribute('aria-expanded')])).toEqual([
+      ['Vacation19–23 Oct · 5 daysWaiting for approval', 'true'],
+      ['Vacation10–12 Nov · 3 daysApproved', 'false'],
     ]);
-    expect(rows[0]).toHaveAttribute('aria-current', 'page');
-    const detail = within(screen.getByRole('region', { name: 'Vacation · 19–23 Oct' }));
+    const detail = within(screen.getByRole('region', { name: /^Vacation19–23 Oct/ }));
     expect(detail.getByText('Mon 26 Oct')).toBeTruthy();
     const timeline = within(detail.getByRole('list', { name: 'What happened' }));
     expect(
@@ -50,9 +47,48 @@ describe('my requests', () => {
     expect(await axeViolations(container)).toEqual([]);
   });
 
-  it('draws an approved request at its own address, with approval and the way to change it', async () => {
+  it('opens another row at the press: what the row knows at once, the rest when it is read', async () => {
+    const onFilter = vi.fn();
+    let answer: (detail: unknown) => void = () => undefined;
+    const onRead = vi.fn(
+      () =>
+        new Promise<unknown>((resolve) => {
+          answer = resolve;
+        }),
+    );
+    const data = upcoming();
+    render(<MyRequests load={ready(data)} query={{}} onFilter={onFilter} onRead={onRead} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Vacation10–12 Nov/ }));
+    // The address is told, and no page is asked for.
+    expect(onFilter).toHaveBeenCalledWith({ open: november.requestId });
+    await vi.waitFor(() => {
+      expect(onRead).toHaveBeenCalledWith(november.requestId);
+    });
+    const opened = within(screen.getByRole('region', { name: /^Vacation10–12 Nov/ }));
+    // Before Time Off answers: when they are off and back, from the row itself.
+    expect(opened.getByText('Fri 13 Nov')).toBeTruthy();
+    expect(opened.queryByRole('list', { name: 'What happened' })).toBeNull();
+    const detail = approved().selected;
+    await act(async () => {
+      answer(detail);
+      await Promise.resolve();
+    });
+    expect(
+      within(screen.getByRole('region', { name: /^Vacation10–12 Nov/ })).getByRole('list', {
+        name: 'What happened',
+      }),
+    ).toBeTruthy();
+    // Closing the open row is said too, so the first does not open again by itself.
+    fireEvent.click(screen.getByRole('button', { name: /^Vacation10–12 Nov/ }));
+    expect(onFilter).toHaveBeenLastCalledWith({ open: 'none' });
+  });
+
+  it('draws a request at its own address as its row open in the list', async () => {
     const { container } = render(<MyRequests load={ready(approved())} />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Vacation · 10–12 Nov' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Requests' })).toBeTruthy();
+    expect(
+      screen.getByRole('button', { name: /^Vacation10–12 Nov/ }).getAttribute('aria-expanded'),
+    ).toBe('true');
     const timeline = within(screen.getByRole('list', { name: 'What happened' }));
     expect(timeline.getByText('Approved by your manager')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Change dates' })).toBeTruthy();
@@ -81,7 +117,11 @@ describe('my requests', () => {
     );
     expect(screen.getByText('Nothing cancelled')).toBeTruthy();
     rerender(<MyRequests load={ready(past())} />);
-    expect(screen.getAllByRole('link').map((a) => a.textContent)).toEqual([
+    expect(
+      screen
+        .getAllByRole('heading', { level: 2 })
+        .map((h) => within(h).getByRole('button').textContent),
+    ).toEqual([
       'Personal day4 Sept · 1 dayTaken',
       'Vacation3–7 Aug · 5 daysTaken',
       'Vacation10 Jul · 0.5 daysTaken',

@@ -343,8 +343,8 @@ describe('Moving between Time Off’s sections and tabs', () => {
     await move(sidebar('Time off'), /\/time-off\/overview/);
     await move(sidebar('Calendar'), /\/time-off\/calendar\/month/);
     await move(tab('Calendar', 'Timeline'), /\/time-off\/calendar\/timeline/);
-    await move(sidebar('Approvals'), /\/time-off\/approvals\/waiting/);
-    await move(tab('Approvals', 'History'), /\/time-off\/approvals\/decided/);
+    await move(sidebar('Requests'), /\/time-off\/approvals\/waiting/);
+    await move(tab('Requests', 'Team'), /\/time-off\/approvals\/coming-up/);
     await move(sidebar('Attendance'), /\/time-off\/attendance\/now/);
     await move(tab('Attendance', 'Timesheet'), /\/time-off\/attendance\/timesheet/);
     await move(sidebar('Insights'), /\/time-off\/insights/);
