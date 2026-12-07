@@ -39,17 +39,17 @@
     "reach-mobile:import-design": "node tools/reach-mobile/import-design.mjs"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
+    "@changesets/cli": "^3.1.0",
     "@types/node": "^24.19.2",
     "@typescript/typescript6": "npm:@typescript/typescript6@^6.0.2",
-    "dependency-cruiser": "^18.7.0",
+    "dependency-cruiser": "^18.9.0",
     "eslint": "^10.13.0",
     "oxlint": "^1.89.0",
     "playwright": "^1.64.0",
     "prettier": "^3.9.10",
-    "syncpack": "^15.3.3",
+    "syncpack": "^15.3.5",
     "tsx": "^4.23.15",
-    "turbo": "^2.11.10",
+    "turbo": "^2.11.13",
     "typescript": "^7.0.2",
     "vitest": "^5.0.5"
   },
