@@ -18,13 +18,13 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@apollo/subgraph": "^2.15.1",
-    "@escape.tech/graphql-armor": "^3.2.0",
+    "@apollo/subgraph": "^2.17.0",
+    "@escape.tech/graphql-armor": "^3.2.1",
     "@kithena/auth-kit": "workspace:*",
     "@kithena/contracts": "workspace:*",
     "@kithena/domain-kit": "workspace:*",
     "@kithena/telemetry": "workspace:*",
-    "@pothos/core": "^4.16.0",
+    "@pothos/core": "^4.18.1",
     "@pothos/plugin-directives": "^4.3.3",
     "@pothos/plugin-federation": "^4.5.4",
     "@pothos/plugin-zod": "^4.3.2",
