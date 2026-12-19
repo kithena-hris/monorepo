@@ -89,7 +89,8 @@ export interface Review {
    * The `performance.rating.finalized` event that last told the other modules
    * this review's score (§17.6, PRF-202): what the next one supersedes.
    */
-  readonly rated?: { readonly eventId: string; readonly hundredths: number; readonly at: string } | undefined;
+  readonly rated?:
+    { readonly eventId: string; readonly hundredths: number; readonly at: string } | undefined;
   /** Goals attached at launch, rated in a generated section when the cycle scores them (§14.6). */
   readonly goals: readonly string[];
   readonly createdAt: string;

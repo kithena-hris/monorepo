@@ -261,10 +261,15 @@ export function stillRuns(ends: Ends | undefined, runs: number, start: CalendarD
  * forms, peers, who sees what, reminders. Every date is a number of days
  * from the start, because the start is the one thing that changes.
  */
-export interface Blueprint
-  extends Pick<Cycle, 'description' | 'goals' | 'activities' | 'peer' | 'nominations' | 'reminders'> {
+export interface Blueprint extends Pick<
+  Cycle,
+  'description' | 'goals' | 'activities' | 'peer' | 'nominations' | 'reminders'
+> {
   readonly visibility: Omit<Cycle['visibility'], 'release'> & {
-    readonly release: { readonly mode: Cycle['visibility']['release']['mode']; readonly days: number | null };
+    readonly release: {
+      readonly mode: Cycle['visibility']['release']['mode'];
+      readonly days: number | null;
+    };
   };
   /**
    * How long the review period is, ending the day before the start: whole
@@ -334,7 +339,10 @@ export function fromBlueprint(base: Cycle, b: Blueprint): Cycle {
       ...b.visibility,
       release: {
         mode: b.visibility.release.mode,
-        date: b.visibility.release.days === null ? null : addDays(base.start.date, b.visibility.release.days),
+        date:
+          b.visibility.release.days === null
+            ? null
+            : addDays(base.start.date, b.visibility.release.days),
       },
     },
   };

@@ -14,7 +14,6 @@ import {
   PopoverContent,
   PopoverTrigger,
   Toolbar,
-  Checkbox,
   Chip,
   ChipRow,
   Combobox,
@@ -40,6 +39,7 @@ import {
   PageHeader,
   tallyFigures,
   Progress,
+  Reveal,
   RadioCard,
   RadioGroup,
   SearchField,
@@ -67,6 +67,7 @@ import {
 } from '@reach/ui';
 import { useEffect, useRef, useState, type JSX } from 'react';
 
+import { RepeatDialog } from './automations';
 import { FilterChips, filterFields, IS, type Cond } from './filters';
 
 import {
@@ -2563,11 +2564,13 @@ export interface OverviewData {
     readonly goals: string;
   };
   readonly hr: boolean;
+  /** The company has Documents: a person's reviews can be filed to them (the shell). */
+  readonly documents?: boolean;
   /** On the Analytics tab: each view of this cycle's analytics HR may read. */
   readonly analytics?: CycleAnalyticsData;
 }
 
-type Dialog = 'extend' | 'close' | 'export' | 'add' | 'remove' | null;
+type Dialog = 'extend' | 'close' | 'export' | 'add' | 'remove' | 'repeat' | null;
 
 const REMINDER_LABEL: Readonly<Record<string, string>> = Object.fromEntries(REMINDERS());
 const RELEASE_LABEL: Readonly<Record<string, string>> = {
@@ -3655,6 +3658,13 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
                             {tr('cycles.open_calibration', 'Open calibration')}
                           </DropdownMenuItem>
                         ) : null}
+                        <DropdownMenuItem
+                          onSelect={() => {
+                            setDialog('repeat');
+                          }}
+                        >
+                          {tr('cycles.repeat_this_cycle', 'Repeat this cycle…')}
+                        </DropdownMenuItem>
                         {c.state === 'closed' ? (
                           <DropdownMenuItem
                             onSelect={() => {
@@ -3857,6 +3867,16 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
                       >
                         {tr('cycles.release', 'Release')}
                       </Button>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        startIcon={<icons.download aria-hidden />}
+                        onClick={() => {
+                          setDialog('export');
+                        }}
+                      >
+                        {tr('cycles.export', 'Export')}
+                      </Button>
                     </>
                   }
                 />
@@ -3927,8 +3947,23 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
                 act={act}
                 id={id}
                 kinds={c.kinds}
+                people={chosen}
+                documents={data.documents === true}
                 onDone={() => {
                   setDialog(null);
+                }}
+              />
+            ) : null}
+            {dialog === 'repeat' ? (
+              <RepeatDialog
+                act={act}
+                cycle={{ id, name: c.name }}
+                onClose={() => {
+                  setDialog(null);
+                }}
+                onDone={(automationId) => {
+                  setDialog(null);
+                  props.onNavigate?.(`/performance/automations/${automationId}`);
                 }}
               />
             ) : null}
@@ -4163,115 +4198,283 @@ function CloseDialog({
   );
 }
 
+type ExportAs = 'xlsx' | 'csv' | 'pdf' | 'zip' | 'documents';
+
+/**
+ * PF5h v3: one page, three choices. What comes out (a workbook, a CSV, one
+ * PDF, a zip of PDFs, or a PDF filed to each person in Documents), which
+ * reviews go in, and whose view of them. For the people ticked in the table,
+ * or everybody when nobody is.
+ */
 function ExportDialog({
   act,
   id,
   kinds,
+  people,
+  documents,
   onDone,
 }: {
   readonly act: Act;
   readonly id: string;
   readonly kinds: readonly string[];
+  /** Whose reviews; none is everyone's. */
+  readonly people: readonly string[];
+  /** The company has Documents, so a person's reviews can be filed to them. */
+  readonly documents: boolean;
   readonly onDone: () => void;
 }): JSX.Element {
-  const [step, setStep] = useState(0);
+  const [format, setFormat] = useState<ExportAs>('xlsx');
   const [full, setFull] = useState('subject');
-  const [format, setFormat] = useState('pdf');
   const [include, setInclude] = useState<readonly string[]>(kinds.filter((k) => k !== 'goals'));
+  const [filing, setFiling] = useState<{
+    readonly of: number;
+    readonly filed: number;
+    readonly skipped: number;
+    readonly done: boolean;
+  } | null>(null);
+  const [refused, setRefused] = useState<string | null>(null);
+  const toDocuments = format === 'documents';
+  const file = async (): Promise<void> => {
+    setRefused(null);
+    let ids = people;
+    if (ids.length === 0) {
+      const all = await act.call('PerformanceCycleSubjects', { id });
+      if (!all.ok) {
+        setRefused(all.message);
+        return;
+      }
+      ids = (all.data as { rows: readonly { personId: string }[] }).rows.map((r) => r.personId);
+    }
+    let filed = 0;
+    let skipped = 0;
+    setFiling({ of: ids.length, filed, skipped, done: ids.length === 0 });
+    // One person at a time: each is a PDF drawn and a file uploaded, and a
+    // hundred at once would be a hundred of both.
+    for (const subjectPersonId of ids) {
+      // eslint-disable-next-line no-await-in-loop -- in turn, on purpose
+      const got = await act.call('FilePerformanceReviewToDocuments', {
+        cycleId: id,
+        subjectPersonId,
+      });
+      if (got.ok) filed += 1;
+      else skipped += 1;
+      setFiling({ of: ids.length, filed, skipped, done: filed + skipped === ids.length });
+    }
+  };
+  const card = (
+    value: ExportAs,
+    icon: JSX.Element,
+    title: string,
+    description: string,
+  ): JSX.Element => (
+    <RadioCard value={value} icon={icon} description={description}>
+      {title}
+    </RadioCard>
+  );
   return (
-    <StepDialog
+    <Modal
       open
       onClose={onDone}
       title={tr('cycles.export_reviews', 'Export reviews')}
-      steps={[
-        tr('cycles.whose_view', 'Whose view'),
-        tr('cycles.what', 'What'),
-        tr('cycles.as', 'As'),
-      ]}
-      step={step}
-      onStep={setStep}
-      finishLabel={tr('cycles.export', 'Export')}
-      pending={act.pending}
-      finish={() => {
-        act.run(
-          'ExportPerformanceCycle',
-          { id, input: { full: full === 'full', kinds: include, format } },
-          (d) => {
-            download(d as { filename: string; base64: string; mediaType: string });
-            onDone();
-          },
-        );
-      }}
+      description={
+        people.length === 0
+          ? tr('cycles.export_everyone', 'Every submitted review in this cycle.')
+          : tr(
+              'cycles.export_selected',
+              {
+                one: 'The submitted reviews about the {{count}} person you ticked.',
+                other: 'The submitted reviews about the {{count}} people you ticked.',
+              },
+              { count: people.length },
+            )
+      }
+      footer={
+        filing === null ? (
+          <>
+            <Button variant="secondary" onClick={onDone}>
+              {tr('cycles.cancel', 'Cancel')}
+            </Button>
+            <Button
+              variant="primary"
+              disabled={include.length === 0}
+              loading={act.pending}
+              startIcon={
+                toDocuments ? <icons.folder aria-hidden /> : <icons.download aria-hidden />
+              }
+              onClick={() => {
+                if (toDocuments) {
+                  void file();
+                  return;
+                }
+                act.run(
+                  'ExportPerformanceCycle',
+                  {
+                    id,
+                    input: {
+                      full: full === 'full',
+                      kinds: include,
+                      format,
+                      ...(people.length === 0 ? {} : { personIds: people }),
+                    },
+                  },
+                  (d) => {
+                    download(d as { filename: string; base64: string; mediaType: string });
+                    onDone();
+                  },
+                );
+              }}
+            >
+              {toDocuments
+                ? tr('cycles.file_to_documents', 'File to Documents')
+                : tr('cycles.export', 'Export')}
+            </Button>
+          </>
+        ) : (
+          <Button variant="primary" disabled={!filing.done} onClick={onDone}>
+            {tr('cycles.done', 'Done')}
+          </Button>
+        )
+      }
     >
-      <Refusal error={act.error} />
-      {step === 0 ? (
-        <RadioGroup
-          aria-label={tr('cycles.whose_view', 'Whose view')}
-          value={full}
-          onValueChange={setFull}
-        >
-          <RadioCard
-            value="subject"
-            description={tr(
-              'cycles.private_questions_and_confidential_names_removed',
-              'Private questions and confidential names removed.',
-            )}
+      <Refusal error={act.error ?? refused} />
+      {filing === null ? (
+        <>
+          <RadioGroup
+            aria-label={tr('cycles.as', 'As')}
+            className="flex flex-col gap-2"
+            value={format}
+            onValueChange={(v) => {
+              setFormat(v as ExportAs);
+            }}
           >
-            {tr('cycles.as_each_subject_would_see_it', 'As each subject would see it')}
-          </RadioCard>
-          <RadioCard
-            value="full"
-            description={tr(
-              'cycles.every_answer_and_name_logged_as',
-              'Every answer and name. Logged as a sensitive read.',
+            {card(
+              'xlsx',
+              <icons.spreadsheet aria-hidden />,
+              tr('cycles.a_workbook', 'Excel workbook'),
+              tr(
+                'cycles.a_workbook_description',
+                'A summary of every person and their score, then a sheet for each kind of review with a column a question.',
+              ),
             )}
-          >
-            {tr('cycles.full_for_hr', 'Full, for HR')}
-          </RadioCard>
-        </RadioGroup>
-      ) : null}
-      {step === 1 ? (
-        <div className="flex flex-col gap-1.5">
-          {kinds
-            .filter((k) => k !== 'goals')
-            .map((k) => (
-              <Field key={k} orientation="horizontal">
-                <FieldControl>
-                  <Checkbox
-                    checked={include.includes(k)}
-                    onCheckedChange={(on) => {
-                      setInclude(on === true ? [...include, k] : include.filter((x) => x !== k));
-                    }}
-                  />
-                </FieldControl>
-                <FieldLabel>{kindLabel(k)}</FieldLabel>
+            {card(
+              'csv',
+              <icons.table aria-hidden />,
+              tr('cycles.a_csv', 'CSV'),
+              tr('cycles.a_csv_description', 'One row a review, for anything that reads a table.'),
+            )}
+            {card(
+              'pdf',
+              <icons.document aria-hidden />,
+              tr('cycles.one_pdf', 'One PDF'),
+              tr(
+                'cycles.every_submitted_review_a_page_each',
+                'Every submitted review, a page each, in one file.',
+              ),
+            )}
+            {card(
+              'zip',
+              <icons.archive aria-hidden />,
+              tr('cycles.a_zip_of_pdfs', 'A zip of PDFs'),
+              tr(
+                'cycles.each_review_its_own_pdf_named',
+                'Each review its own PDF, named for whose it is, with an index of them all.',
+              ),
+            )}
+            {documents
+              ? card(
+                  'documents',
+                  <icons.folder aria-hidden />,
+                  tr('cycles.to_each_person_in_documents', 'To each person, in Documents'),
+                  tr(
+                    'cycles.to_each_person_in_documents_description',
+                    'One PDF a person, as they may read it, filed to them under Performance and development.',
+                  ),
+                )
+              : null}
+          </RadioGroup>
+          <Reveal open={!toDocuments}>
+            <div className="flex flex-col gap-4">
+              <Field>
+                <FieldLabel>{tr('cycles.which_reviews', 'Which reviews')}</FieldLabel>
+                <ChipRow role="group" aria-label={tr('cycles.which_reviews', 'Which reviews')}>
+                  {kinds
+                    .filter((k) => k !== 'goals')
+                    .map((k) => (
+                      <Chip
+                        key={k}
+                        selected={include.includes(k)}
+                        onClick={() => {
+                          setInclude(
+                            include.includes(k) ? include.filter((x) => x !== k) : [...include, k],
+                          );
+                        }}
+                      >
+                        {kindLabel(k)}
+                      </Chip>
+                    ))}
+                </ChipRow>
               </Field>
-            ))}
+              <Field>
+                <FieldLabel>{tr('cycles.whose_view', 'Whose view')}</FieldLabel>
+                <SegmentedControl
+                  aria-label={tr('cycles.whose_view', 'Whose view')}
+                  value={full}
+                  onValueChange={setFull}
+                >
+                  <SegmentedControlItem value="subject">
+                    {tr('cycles.as_each_person_sees_it', 'As each person sees it')}
+                  </SegmentedControlItem>
+                  <SegmentedControlItem value="full">
+                    {tr('cycles.full_for_hr', 'Full, for HR')}
+                  </SegmentedControlItem>
+                </SegmentedControl>
+                <FieldDescription>
+                  {full === 'full'
+                    ? tr(
+                        'cycles.every_answer_and_name_logged_as',
+                        'Every answer and name. Logged as a sensitive read.',
+                      )
+                    : tr(
+                        'cycles.private_questions_and_confidential_names_removed',
+                        'Private questions and confidential names removed.',
+                      )}
+                </FieldDescription>
+              </Field>
+            </div>
+          </Reveal>
+        </>
+      ) : (
+        <div className="flex flex-col gap-3" role="status">
+          <Progress
+            label={tr('cycles.filing_to_documents', 'Filing to Documents')}
+            value={filing.filed + filing.skipped}
+            max={Math.max(1, filing.of)}
+            valueLabel={tr('cycles.filed_of', '{{done}} of {{of}}', {
+              done: String(filing.filed + filing.skipped),
+              of: String(filing.of),
+            })}
+          />
+          {filing.done ? (
+            <p className="text-sm">
+              {filing.skipped === 0
+                ? tr(
+                    'cycles.filed_count',
+                    {
+                      one: 'Filed for {{count}} person.',
+                      other: 'Filed for {{count}} people.',
+                    },
+                    { count: filing.filed },
+                  )
+                : tr(
+                    'cycles.filed_count_skipped',
+                    'Filed for {{filed}}. {{skipped}} had nothing submitted, or could not be filed.',
+                    { filed: String(filing.filed), skipped: String(filing.skipped) },
+                  )}
+            </p>
+          ) : null}
         </div>
-      ) : null}
-      {step === 2 ? (
-        <RadioGroup aria-label={tr('cycles.as', 'As')} value={format} onValueChange={setFormat}>
-          <RadioCard
-            value="pdf"
-            description={tr(
-              'cycles.every_submitted_review_a_page_each',
-              'Every submitted review, a page each, in one file.',
-            )}
-          >
-            {tr('cycles.one_pdf', 'One PDF')}
-          </RadioCard>
-          <RadioCard
-            value="zip"
-            description={tr(
-              'cycles.each_review_its_own_pdf_named',
-              'Each review its own PDF, named for whose it is, with an index of them all.',
-            )}
-          >
-            {tr('cycles.a_zip_of_pdfs', 'A zip of PDFs')}
-          </RadioCard>
-        </RadioGroup>
-      ) : null}
-    </StepDialog>
+      )}
+    </Modal>
   );
 }
 

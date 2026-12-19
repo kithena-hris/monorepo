@@ -224,6 +224,31 @@ const distinct = (xs: readonly (string | null)[]): string[] =>
   [...new Set(xs.filter((x): x is string => x !== null))].toSorted();
 
 /**
+ * What a filter builder offers, as the members hold it: names where
+ * Performance knows them, ids the shell names from People (locations,
+ * entities). A cycle's People step and a rule's audience ask the same.
+ */
+export function fieldsOf(members: readonly Person[]): {
+  departments: string[];
+  statuses: string[];
+  locations: string[];
+  legalEntities: string[];
+  managers: { value: string; label: string }[];
+} {
+  const byId = new Map(members.map((m) => [m.personId, m]));
+  return {
+    departments: distinct(members.map((m) => m.department)),
+    statuses: ['active', 'on_leave', 'notice', 'pre_hire', 'onboarding'],
+    locations: distinct(members.map((m) => m.locationId)),
+    legalEntities: distinct(members.map((m) => m.legalEntityId)),
+    managers: distinct(members.map((m) => m.managerId)).map((id) => ({
+      value: id,
+      label: byId.get(id)?.name ?? 'Someone who left',
+    })),
+  };
+}
+
+/**
  * The setup dialog's data (PF4): the draft, its options, who is in, and the
  * checks. Who is in comes a page at a time, searched by name or title: the
  * screen asks for the next page as the list nears its end.
@@ -262,9 +287,6 @@ export async function setupScreen(
         ? 'Included by hand'
         : null,
   }));
-  const departments = [
-    ...new Set(members.map((m) => m.department).filter((d): d is string => d !== null)),
-  ].toSorted();
   const action = startAction(c, ctx.today);
   return ok({
     cycle: c,
@@ -289,18 +311,7 @@ export async function setupScreen(
         title: subtitle(byId.get(p)),
       })),
     },
-    // What the filter builder offers, as the members hold it: names where
-    // Performance knows them, ids the shell names from People (locations, entities).
-    fields: {
-      departments,
-      statuses: ['active', 'on_leave', 'notice', 'pre_hire', 'onboarding'],
-      locations: distinct(members.map((m) => m.locationId)),
-      legalEntities: distinct(members.map((m) => m.legalEntityId)),
-      managers: distinct(members.map((m) => m.managerId)).map((id) => ({
-        value: id,
-        label: byId.get(id)?.name ?? 'Someone who left',
-      })),
-    },
+    fields: fieldsOf(members),
     due: dueDates(c),
     checks: await checksOf(ctx, c),
     action: action.ok ? action.value : 'past',

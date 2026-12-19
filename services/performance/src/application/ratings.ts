@@ -70,7 +70,11 @@ export async function announceClosed(ctx: Ctx, c: Cycle): Promise<number> {
 /** Scores as other modules read them: one row a person a cycle, newest period first. */
 export async function ratings(
   ctx: Ctx,
-  filter: { personId?: string | undefined; cycleId?: string | undefined; all?: boolean | undefined },
+  filter: {
+    personId?: string | undefined;
+    cycleId?: string | undefined;
+    all?: boolean | undefined;
+  },
 ): Promise<Result<{ rows: PerformanceRating[] }>> {
   const may = hrOnly(ctx);
   if (!may.ok) return may;

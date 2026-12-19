@@ -736,7 +736,8 @@ export function PersonPicker({
     onChange(
       ids,
       [...first, ...known].filter(
-        (x, i, all) => ids.includes(x.personId) && all.findIndex((y) => y.personId === x.personId) === i,
+        (x, i, all) =>
+          ids.includes(x.personId) && all.findIndex((y) => y.personId === x.personId) === i,
       ),
     );
   };
@@ -750,7 +751,11 @@ export function PersonPicker({
     ...known.filter((x) => value.includes(x.personId)),
   ].filter((x, i, all) => all.findIndex((y) => y.personId === x.personId) === i);
   const sub = (x: Found): string =>
-    x.why === undefined || x.why === '' ? x.title : x.title === '' ? x.why : `${x.title} · ${x.why}`;
+    x.why === undefined || x.why === ''
+      ? x.title
+      : x.title === ''
+        ? x.why
+        : `${x.title} · ${x.why}`;
   return (
     <div className="flex flex-col gap-2">
       <SearchField
@@ -781,7 +786,9 @@ export function PersonPicker({
                   checked={value.includes(x.personId)}
                   onCheckedChange={(on) => {
                     pick(
-                      on === true ? [...value, x.personId] : value.filter((id) => id !== x.personId),
+                      on === true
+                        ? [...value, x.personId]
+                        : value.filter((id) => id !== x.personId),
                     );
                   }}
                 />

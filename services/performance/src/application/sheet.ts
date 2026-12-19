@@ -54,7 +54,11 @@ export function column(index: number): string {
 function sheetNames(sheets: readonly Sheet[]): string[] {
   const used = new Set<string>();
   return sheets.map((s, i) => {
-    const base = s.name.replaceAll(/[[\]:*?/\\]/gu, ' ').trim().slice(0, 31) || `Sheet ${String(i + 1)}`;
+    const base =
+      s.name
+        .replaceAll(/[[\]:*?/\\]/gu, ' ')
+        .trim()
+        .slice(0, 31) || `Sheet ${String(i + 1)}`;
     let name = base;
     for (let n = 2; used.has(name.toLowerCase()); n += 1) {
       const tail = ` (${String(n)})`;
@@ -78,7 +82,8 @@ export function sheetXml(rows: Sheet['rows']): string {
           widths[c] = Math.max(widths[c] ?? 8, wide + 2);
           if (v === null || text === '') return '';
           const ref = `${column(c)}${String(r + 1)}`;
-          const style = r === 0 ? ' s="1"' : typeof v === 'string' && text.length > 60 ? ' s="2"' : '';
+          const style =
+            r === 0 ? ' s="1"' : typeof v === 'string' && text.length > 60 ? ' s="2"' : '';
           return typeof v === 'number' && Number.isFinite(v)
             ? `<c r="${ref}"${style}><v>${String(v)}</v></c>`
             : `<c r="${ref}"${style} t="inlineStr"><is><t xml:space="preserve">${xml(text)}</t></is></c>`;
@@ -88,7 +93,10 @@ export function sheetXml(rows: Sheet['rows']): string {
     })
     .join('');
   const cols = widths
-    .map((w, i) => `<col min="${String(i + 1)}" max="${String(i + 1)}" width="${String(w)}" customWidth="1"/>`)
+    .map(
+      (w, i) =>
+        `<col min="${String(i + 1)}" max="${String(i + 1)}" width="${String(w)}" customWidth="1"/>`,
+    )
     .join('');
   return (
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +

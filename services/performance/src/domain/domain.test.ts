@@ -523,7 +523,12 @@ describe('the score other modules read', () => {
   it('is nobody’s without a submitted, scored manager review still in the cycle', () => {
     expect(ratingOf([review({ kind: 'manager' })], true)).toBeNull();
     expect(ratingOf([scored({ detached: { at: AT, keep: null } })], true)).toBeNull();
-    expect(ratingOf([scored({ submitted: [{ at: AT, answers: {}, scoreHundredths: null }] as never })], true)).toBeNull();
+    expect(
+      ratingOf(
+        [scored({ submitted: [{ at: AT, answers: {}, scoreHundredths: null }] as never })],
+        true,
+      ),
+    ).toBeNull();
   });
 });
 
@@ -925,7 +930,10 @@ describe('automations', () => {
     const b = blueprintOf(first);
     expect(b.activities.self.due).toEqual({ kind: 'relative', days: 10, from: 'start' });
     expect(b.visibility.release.days).toBe(45);
-    const next = fromBlueprint({ ...made, id: 'c2', start: { ...made.start, date: day('2027-01-01') } }, b);
+    const next = fromBlueprint(
+      { ...made, id: 'c2', start: { ...made.start, date: day('2027-01-01') } },
+      b,
+    );
     expect(next.description).toBe('Twice a year');
     expect(next.visibility.release.date).toBe('2027-02-15');
     expect(next.period).toEqual({ from: '2026-07-01', to: '2026-12-31' });

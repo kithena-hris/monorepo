@@ -777,6 +777,14 @@ export const ROUTES: readonly Route[] = [
       }),
   }),
   route({
+    name: 'performanceCycleSubjects',
+    method: 'GET',
+    path: `${V1}/cycles/{id}/subjects`,
+    summary: 'Everybody in a cycle with a submitted review about them',
+    params: z.object({ id: Id }),
+    run: (ctx, { params }) => pdf.filable(ctx, params.id),
+  }),
+  route({
     name: 'performanceSubjectPdf',
     method: 'POST',
     path: `${V1}/cycles/{id}/people/{personId}/pdf`,

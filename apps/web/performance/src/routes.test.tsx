@@ -1,7 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import manifest from '../public/routes.json';
+import type { AutomationData } from './automations';
 import type { FeedbackData } from './feedback';
 import type { GoalsData } from './goals';
 import type { HomeData } from './home';
@@ -179,6 +180,75 @@ describe('PF14, feedback', () => {
     const { container } = render(<screens.Feedback load={ready(feedback)} />);
     expect(screen.getByText('Someone at the company')).toBeTruthy();
     expect(screen.getByText('Clear write-up.')).toBeTruthy();
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
+describe('PF14b, giving feedback', () => {
+  it('lists who it is likely for before a letter is typed, each with why', () => {
+    render(
+      <screens.Feedback
+        load={ready({
+          ...feedback,
+          suggested: [
+            { personId: 'p7', name: 'Priya Nair', title: 'Designer', why: ['wrote_to_you'] },
+            { personId: 'p8', name: 'Omar Haddad', title: 'Engineer', why: ['report', 'team'] },
+          ],
+        })}
+        search={{ give: '1' }}
+      />,
+    );
+    expect(screen.getByText('Priya Nair')).toBeTruthy();
+    expect(screen.getByText('Designer · Gave you feedback')).toBeTruthy();
+    expect(screen.getByText('Suggested')).toBeTruthy();
+    expect(screen.getByText('Engineer · Reports to you')).toBeTruthy();
+    // Typing narrows the people already listed at once, before the directory answers.
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'oma' } });
+    expect(screen.queryByText('Priya Nair')).toBeNull();
+    expect(screen.getByText('Omar Haddad')).toBeTruthy();
+  });
+});
+
+const rule: AutomationData = {
+  automation: {
+    id: 'a1',
+    name: 'Sales quarterly',
+    trigger: { kind: 'calendar', every: 'quarter', startMonth: 1, leadDays: 14 },
+    activities: ['self', 'manager'],
+    templates: {},
+    dueDays: {},
+    skip: [],
+    paused: false,
+    by: 'Lena',
+    at: '2026-11-01T09:00:00.000Z',
+    ends: { kind: 'after', runs: 4 },
+    audience: {
+      filter: [{ field: 'department', value: 'Sales' }],
+      attached: [{ personId: 'p9' }],
+      excluded: [],
+      membership: 'ask',
+    },
+  },
+  people: [
+    { personId: 'p9', name: 'Ines Costa', subtitle: 'Finance', attached: true },
+    { personId: 'p1', name: 'Adam Novak', subtitle: 'Sales' },
+  ],
+  waiting: [{ personId: 'p5', name: 'Noor Malik', subtitle: 'Sales' }],
+  rows: [],
+};
+
+describe('PF16, a rule', () => {
+  it('says when, who and when it stops in words, and asks about a new match', async () => {
+    const { container } = render(<screens.Automation load={ready(rule)} />);
+    expect(
+      screen.getByText(
+        'Every quarter: self review, manager review. New matches wait for your yes. Stops after 4 cycles.',
+      ),
+    ).toBeTruthy();
+    expect(screen.getByText('Started matching')).toBeTruthy();
+    expect(screen.getByText('Noor Malik')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Leave out' })).toBeTruthy();
+    expect(screen.getByText('By name')).toBeTruthy();
     expect(await axeViolations(container)).toEqual([]);
   });
 });

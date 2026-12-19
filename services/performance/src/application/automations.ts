@@ -27,7 +27,7 @@ import {
   type PersonChoice,
 } from '../domain/cycle.js';
 import { audit, event, hrOnly, names, notFound, publish, type Ctx } from './context.js';
-import { filterable } from './cycles.js';
+import { fieldsOf, filterable } from './cycles.js';
 import { people, subtitle, type Person } from './members.js';
 import { settingsOf } from './settings.js';
 import { ensureSeeded } from './templates.js';
@@ -62,7 +62,8 @@ const span = (days: number): string =>
 const label = (t: Trigger): string => {
   if (t.kind === 'calendar')
     return `Every ${t.every === 'half' ? 'half-year' : t.every}, ${String(t.leadDays)} days ahead`;
-  const first = t.offsetDays === 0 ? `When ${SINCE[t.event]}` : `${span(t.offsetDays)} after ${SINCE[t.event]}`;
+  const first =
+    t.offsetDays === 0 ? `When ${SINCE[t.event]}` : `${span(t.offsetDays)} after ${SINCE[t.event]}`;
   const again =
     t.times === 0
       ? t.repeatDays > 0
@@ -94,9 +95,7 @@ function cover(
   const who = audienceOf(audienceFor(a), all.map(filterable));
   if (!a.skip.includes('probation')) return who;
   const probation = new Set(
-    all
-      .filter((p) => p.probationEnd !== null && p.probationEnd > ctx.today)
-      .map((p) => p.personId),
+    all.filter((p) => p.probationEnd !== null && p.probationEnd > ctx.today).map((p) => p.personId),
   );
   return {
     in: who.in.filter((id) => !probation.has(id)),
@@ -292,6 +291,7 @@ export async function automationsScreen(ctx: Ctx): Promise<Result<unknown>> {
     overlaps: overlaps.slice(0, 10),
     from: ctx.today,
     until,
+    fields: fieldsOf(all),
     templates: (await ctx.tx.templates.find())
       .filter((t) => !t.archived)
       .map((t) => ({ id: t.id, name: t.name, purpose: t.purpose })),
@@ -331,7 +331,7 @@ export async function automationScreen(ctx: Ctx, id: string): Promise<Result<unk
       .toSorted((x, y) => Number(y.attached) - Number(x.attached) || x.name.localeCompare(y.name)),
     waiting: who.waiting.map(person),
     excluded: au.excluded.map((p) => ({ ...person(p.personId), reason: p.reason })),
-    departments: [...new Set(all.map((p) => p.department).filter((d): d is string => d !== null))].toSorted(),
+    fields: fieldsOf(all),
     templates: (await ctx.tx.templates.find())
       .filter((t) => !t.archived)
       .map((t) => ({ id: t.id, name: t.name, purpose: t.purpose })),
@@ -367,8 +367,10 @@ export async function automationScreen(ctx: Ctx, id: string): Promise<Result<unk
 }
 
 /** What HR sends to save a rule: people by id; who added them and when is the server's to say. */
-export interface AutomationInput
-  extends Omit<Automation, 'id' | 'created' | 'by' | 'at' | 'audience' | 'blueprint'> {
+export interface AutomationInput extends Omit<
+  Automation,
+  'id' | 'created' | 'by' | 'at' | 'audience' | 'blueprint'
+> {
   readonly audience?:
     | {
         readonly filter: readonly Condition[];
@@ -448,7 +450,8 @@ export async function saveAutomation(
     at: old?.at ?? ctx.at,
   };
   await ctx.tx.automations.save(a);
-  await audit(ctx, { kind: 'automation',
+  await audit(ctx, {
+    kind: 'automation',
     action: id === null ? 'Created an automation' : 'Edited an automation',
     target: a.name,
     targetId: a.id,
@@ -467,7 +470,8 @@ export async function pauseAutomation(
   const a = await ctx.tx.automations.get(id);
   if (a === null) return err(notFound('automation'));
   await ctx.tx.automations.save({ ...a, paused });
-  await audit(ctx, { kind: 'automation',
+  await audit(ctx, {
+    kind: 'automation',
     action: paused ? 'Paused an automation' : 'Turned on an automation',
     target: a.name,
     targetId: id,
@@ -481,7 +485,12 @@ export async function deleteAutomation(ctx: Ctx, id: string): Promise<Result<{ o
   const a = await ctx.tx.automations.get(id);
   if (a === null) return err(notFound('automation'));
   await ctx.tx.automations.remove(id);
-  await audit(ctx, { kind: 'automation', action: 'Deleted an automation', target: a.name, targetId: id });
+  await audit(ctx, {
+    kind: 'automation',
+    action: 'Deleted an automation',
+    target: a.name,
+    targetId: id,
+  });
   return ok({ ok: true });
 }
 
@@ -532,7 +541,9 @@ export async function repeatCycle(
     blueprint,
     activities: on,
     templates: Object.fromEntries(
-      on.flatMap((k) => (c.activities[k].templateId === null ? [] : [[k, c.activities[k].templateId]])),
+      on.flatMap((k) =>
+        c.activities[k].templateId === null ? [] : [[k, c.activities[k].templateId]],
+      ),
     ),
     dueDays: Object.fromEntries(
       on.map((k) => {
@@ -573,7 +584,12 @@ export async function attachPeople(
     ...a,
     audience: {
       ...au,
-      attached: choices(ctx, [...au.attached.map((p) => p.personId), ...personIds], au.attached, reason),
+      attached: choices(
+        ctx,
+        [...au.attached.map((p) => p.personId), ...personIds],
+        au.attached,
+        reason,
+      ),
       excluded: au.excluded.filter((p) => !personIds.includes(p.personId)),
     },
   });
@@ -606,7 +622,12 @@ export async function detachPerson(
     audience: still
       ? {
           ...without,
-          excluded: choices(ctx, [...au.excluded.map((p) => p.personId), personId], au.excluded, reason),
+          excluded: choices(
+            ctx,
+            [...au.excluded.map((p) => p.personId), personId],
+            au.excluded,
+            reason,
+          ),
         }
       : without,
   });
@@ -640,7 +661,9 @@ export async function decideMatches(
   });
   await audit(ctx, {
     kind: 'automation',
-    action: include ? 'Added new matches to an automation' : 'Left new matches out of an automation',
+    action: include
+      ? 'Added new matches to an automation'
+      : 'Left new matches out of an automation',
     target: a.name,
     targetId: id,
     fields: [String(asked.length)],
@@ -727,16 +750,16 @@ async function cycleFrom(
               keepInStep: true,
             }
           : {
-            filter: [],
-            include: o.people.map((personId) => ({
-              personId,
-              reason: 'From the automation',
-              by: 'Kithena',
-              at: ctx.at,
-            })),
-            exclude: [],
-            keepInStep: false,
-          },
+              filter: [],
+              include: o.people.map((personId) => ({
+                personId,
+                reason: 'From the automation',
+                by: 'Kithena',
+                at: ctx.at,
+              })),
+              exclude: [],
+              keepInStep: false,
+            },
   };
   await ctx.tx.cycles.save(c);
   await publish(
@@ -748,7 +771,12 @@ async function cycleFrom(
       { cycleId: c.id, from: null, to: 'scheduled', reviews: 0 },
     ),
   );
-  await audit(ctx, { kind: 'cycle', action: 'An automation scheduled a cycle', target: c.name, targetId: c.id });
+  await audit(ctx, {
+    kind: 'cycle',
+    action: 'An automation scheduled a cycle',
+    target: c.name,
+    targetId: c.id,
+  });
   ctx.touched.add(c.id);
   return c;
 }

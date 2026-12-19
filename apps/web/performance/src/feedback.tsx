@@ -459,10 +459,7 @@ export function Feedback(props: ScreenProps<FeedbackData>): JSX.Element {
                     title: tr('feedback.offer_back', '{{name}} gave you feedback', {
                       name: x.name,
                     }),
-                    detail: tr(
-                      'feedback.offer_back_detail',
-                      'You have not written to them since.',
-                    ),
+                    detail: tr('feedback.offer_back_detail', 'You have not written to them since.'),
                     action: tr('feedback.give_feedback', 'Give feedback'),
                     onAction: () => {
                       setGiving({ to: x.personId, requestId: null, templateId: null });

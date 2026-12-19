@@ -55,6 +55,9 @@ export const OPERATIONS = {
   PerformanceAttachGoals: `query PerformanceAttachGoals($id: String!) {
     performanceAttachGoals(id: $id)
   }`,
+  PerformanceCycleSubjects: `query PerformanceCycleSubjects($id: String!) {
+    performanceCycleSubjects(id: $id)
+  }`,
   PerformanceAutomation: `query PerformanceAutomation($id: String!) {
     performanceAutomation(id: $id)
   }`,

@@ -688,6 +688,8 @@ type Query {
   performanceCycle(filter: String, group: String, id: String!, match: String, page: Int, q: String, size: Int, tab: String): JSON
   """PF4: setup"""
   performanceCycleSetup(id: String!, page: Int, q: String, size: Int): JSON
+  """Everybody in a cycle with a submitted review about them"""
+  performanceCycleSubjects(id: String!): JSON
   """PF6: cycles"""
   performanceCycles(q: String, state: String): JSON
   """People to pick"""

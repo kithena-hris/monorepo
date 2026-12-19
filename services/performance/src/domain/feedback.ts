@@ -176,7 +176,10 @@ export function suggestRecipients(input: {
     readonly managerId: string | null;
     readonly status: string;
   }[];
-  readonly feedback: readonly Pick<Feedback, 'from' | 'to' | 'showName' | 'kind' | 'undone' | 'at'>[];
+  readonly feedback: readonly Pick<
+    Feedback,
+    'from' | 'to' | 'showName' | 'kind' | 'undone' | 'at'
+  >[];
   readonly requests: readonly Pick<FeedbackRequest, 'about' | 'to' | 'answered'>[];
   readonly limit?: number;
 }): { readonly personId: string; readonly why: Why[] }[] {

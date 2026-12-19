@@ -170,7 +170,12 @@ export async function reviewPdf(
   if (!loaded.ok) return loaded;
   const page = await pageOf(ctx, loaded.value.review, loaded.value.access === 'subject');
   if (page === null) return err(notFound('form'));
-  await audit(ctx, { kind: 'review', action: 'Downloaded a review as PDF', target: page.title, targetId: id });
+  await audit(ctx, {
+    kind: 'review',
+    action: 'Downloaded a review as PDF',
+    target: page.title,
+    targetId: id,
+  });
   return ok({
     filename: `${page.title.replaceAll(/[^\w -]+/gu, '')}.pdf`,
     base64: (await draw([page])).toString('base64'),
@@ -178,7 +183,8 @@ export async function reviewPdf(
 }
 
 /** A file name without what a file system would refuse. */
-const safe = (name: string): string => name.replaceAll(/[^\p{L}\p{N} ._-]+/gu, '').trim() || 'Review';
+const safe = (name: string): string =>
+  name.replaceAll(/[^\p{L}\p{N} ._-]+/gu, '').trim() || 'Review';
 
 /** The zip: each review its own PDF, named for whose it is, and `index.csv` listing them. */
 async function zipOf(pages: readonly Page[]): Promise<Buffer> {
@@ -208,9 +214,24 @@ const cap = (kind: string): string => {
 };
 
 /** What every row says before its answers: who, where they sit, which review, by whom, the score. */
-const LEAD = ['Person', 'Job title', 'Department', 'Manager', 'Review', 'Written by', 'Submitted', 'Performance score', 'Rating', 'Calibrated'];
+const LEAD = [
+  'Person',
+  'Job title',
+  'Department',
+  'Manager',
+  'Review',
+  'Written by',
+  'Submitted',
+  'Performance score',
+  'Rating',
+  'Calibrated',
+];
 
-function lead(p: Page, who: ReadonlyMap<string, Person>, name: (id: string | null) => string): Cell[] {
+function lead(
+  p: Page,
+  who: ReadonlyMap<string, Person>,
+  name: (id: string | null) => string,
+): Cell[] {
   const person = who.get(p.row.subjectId);
   return [
     name(p.row.subjectId),
@@ -232,7 +253,10 @@ function answersOf(p: Page): Map<string, Cell> {
   for (const q of p.definition.sections.flatMap((s) => s.questions)) {
     if (q.type === 'performance_score') continue;
     const v = p.answers[q.id]?.value;
-    out.set(q.prompt, typeof v === 'number' && q.type === 'number' ? v : answerText(p.definition, q.id, p.answers));
+    out.set(
+      q.prompt,
+      typeof v === 'number' && q.type === 'number' ? v : answerText(p.definition, q.id, p.answers),
+    );
     const comment = p.answers[q.id]?.comment;
     if (comment) out.set(`${q.prompt} (comment)`, plainText(comment));
   }
@@ -249,7 +273,10 @@ function tableOf(
   const prompts = [...new Set(answered.flatMap((a) => [...a.keys()]))];
   return [
     [...LEAD, ...prompts],
-    ...pages.map((p, i) => [...lead(p, who, name), ...prompts.map((q) => answered[i]?.get(q) ?? null)]),
+    ...pages.map((p, i) => [
+      ...lead(p, who, name),
+      ...prompts.map((q) => answered[i]?.get(q) ?? null),
+    ]),
   ];
 }
 
@@ -266,12 +293,22 @@ function sheetsOf(
   const kinds = [...new Set(pages.map((p) => p.row.kind))];
   const subjects = [...new Set(pages.map((p) => p.row.subjectId))];
   const summary: Cell[][] = [
-    ['Person', 'Job title', 'Department', 'Manager', ...kinds.map(cap), 'Performance score', 'Rating'],
+    [
+      'Person',
+      'Job title',
+      'Department',
+      'Manager',
+      ...kinds.map(cap),
+      'Performance score',
+      'Rating',
+    ],
     ...subjects.map((id) => {
       const mine = pages.filter((p) => p.row.subjectId === id);
       const person = who.get(id);
       // The manager's score is the one that stands; without one, whichever review carries a score.
-      const scored = mine.find((p) => p.row.kind === 'manager' && p.row.score !== null) ?? mine.find((p) => p.row.score !== null);
+      const scored =
+        mine.find((p) => p.row.kind === 'manager' && p.row.score !== null) ??
+        mine.find((p) => p.row.score !== null);
       return [
         name(id),
         person?.title ?? '',
@@ -287,7 +324,11 @@ function sheetsOf(
     { name: 'Summary', rows: summary },
     ...kinds.map((k) => ({
       name: `${cap(k)} reviews`,
-      rows: tableOf(pages.filter((p) => p.row.kind === k), who, name),
+      rows: tableOf(
+        pages.filter((p) => p.row.kind === k),
+        who,
+        name,
+      ),
     })),
   ];
 }
@@ -315,14 +356,13 @@ export async function cyclePdf(
     format?: ExportFormat | undefined;
     personIds?: readonly string[] | undefined;
   },
-): Promise<
-  Result<{ filename: string; base64: string; count: number; mediaType: string }>
-> {
+): Promise<Result<{ filename: string; base64: string; count: number; mediaType: string }>> {
   const may = hrOnly(ctx);
   if (!may.ok) return may;
   const c = await ctx.tx.cycles.get(cycleId);
   if (c === null) return err(notFound('cycle'));
-  const only = input.personIds === undefined || input.personIds.length === 0 ? null : new Set(input.personIds);
+  const only =
+    input.personIds === undefined || input.personIds.length === 0 ? null : new Set(input.personIds);
   const pages: Page[] = [];
   for (const r of await ctx.tx.reviews.find({ cycleId })) {
     if (
@@ -336,7 +376,8 @@ export async function cyclePdf(
     if (p !== null) pages.push(p);
   }
   const format = input.format ?? 'pdf';
-  await audit(ctx, { kind: 'cycle',
+  await audit(ctx, {
+    kind: 'cycle',
     action: input.full
       ? 'Exported full reviews (sensitive read)'
       : 'Exported reviews as subjects see them',
@@ -353,7 +394,8 @@ export async function cyclePdf(
     // By person, then by kind, so one person's reviews sit together in a table.
     const sorted = pages.toSorted(
       (a, b) =>
-        name(a.row.subjectId).localeCompare(name(b.row.subjectId)) || a.row.kind.localeCompare(b.row.kind),
+        name(a.row.subjectId).localeCompare(name(b.row.subjectId)) ||
+        a.row.kind.localeCompare(b.row.kind),
     );
     bytes =
       format === 'csv'
@@ -403,5 +445,25 @@ export async function subjectPdf(
     filename: `${safe(`${name(subjectId)} - ${c.name}`)}.pdf`,
     base64: (await draw(pages)).toString('base64'),
     count: pages.length,
+  });
+}
+
+/** Who has something to file: everybody in the cycle with a submitted review about them. */
+export async function filable(
+  ctx: Ctx,
+  cycleId: string,
+): Promise<Result<{ rows: { personId: string; name: string }[] }>> {
+  const may = hrOnly(ctx);
+  if (!may.ok) return may;
+  const name = await names(ctx);
+  const subjects = new Set(
+    (await ctx.tx.reviews.find({ cycleId }))
+      .filter((r) => isSubmitted(r) && r.detached === null)
+      .map((r) => r.subjectId),
+  );
+  return ok({
+    rows: [...subjects]
+      .map((personId) => ({ personId, name: name(personId) }))
+      .toSorted((a, b) => a.name.localeCompare(b.name)),
   });
 }
