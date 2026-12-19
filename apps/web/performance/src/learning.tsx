@@ -33,6 +33,7 @@ import { useState, type JSX } from 'react';
 
 import { FormView } from './form-view';
 import { Loaded } from './load';
+import { Suggestions } from './suggestions';
 import {
   Choose,
   Modal,
@@ -299,6 +300,29 @@ export function Learning(props: ScreenProps<LearningData>): JSX.Element {
     <Loaded load={props.load} what="learning">
       {(data) => (
         <div className="flex flex-col gap-4">
+          <Suggestions
+            onNavigate={props.onNavigate}
+            items={data.assigned
+              .filter((a) => a.state !== 'done' && a.due !== null)
+              .toSorted((a, b) => (a.due ?? '').localeCompare(b.due ?? ''))
+              .slice(0, 1)
+              .map((a) => ({
+                id: `learn:${a.id}`,
+                title:
+                  (a.due ?? '') < new Date().toISOString().slice(0, 10)
+                    ? tr('learning.offer_overdue', '{{title}} was due {{due}}', {
+                        title: a.title,
+                        due: day(a.due),
+                      })
+                    : tr('learning.offer_due', '{{title}} is due {{due}}', {
+                        title: a.title,
+                        due: day(a.due),
+                      }),
+                detail: a.why,
+                action: tr('learning.open', 'Open'),
+                href: `/performance/learning/items/${a.itemId}`,
+              }))}
+          />
           <PageHeader
             title={tr('learning.learning', 'Learning')}
             figures={[

@@ -111,3 +111,18 @@ export function Suggestions({
     </AssistantOffer>
   );
 }
+
+/**
+ * Kithena at work for a page with nothing else at its foot: mounted only
+ * while the work runs. A page with `Suggestions` hands it `working` instead,
+ * so the two never sit on each other.
+ */
+export function Working({
+  label,
+  detail,
+}: {
+  readonly label: string;
+  readonly detail?: string | undefined;
+}): JSX.Element {
+  return <Suggestions items={[]} working={{ label, detail }} />;
+}

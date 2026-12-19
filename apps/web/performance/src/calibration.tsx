@@ -26,6 +26,7 @@ import {
 import { useState, type JSX } from 'react';
 
 import { Loaded } from './load';
+import { Suggestions } from './suggestions';
 import {
   Choose,
   Modal,
@@ -144,6 +145,40 @@ export function Calibrations(props: ScreenProps<CalibrationsData>): JSX.Element 
     <Loaded load={props.load} what="calibration">
       {(data) => (
         <div className="flex flex-col gap-4">
+          <Suggestions
+            onNavigate={props.onNavigate}
+            items={data.rows
+              .filter((s) => s.state !== 'finalised' && s.meetsOn !== null)
+              .toSorted((a, b) => (a.meetsOn ?? '').localeCompare(b.meetsOn ?? ''))
+              .slice(0, 1)
+              .map((s) => ({
+                id: `session:${s.id}:${s.state}`,
+                title: t('calibration.offer_meets', '{{name}} meets {{on}}', {
+                  name: s.name,
+                  on: day(s.meetsOn),
+                }),
+                detail:
+                  s.state === 'not_started'
+                    ? t(
+                        'calibration.offer_not_started',
+                        {
+                          one: 'Nobody has looked at its {{count}} person yet.',
+                          other: 'Nobody has looked at its {{count}} people yet.',
+                        },
+                        { count: s.people },
+                      )
+                    : t(
+                        'calibration.offer_in_progress',
+                        {
+                          one: '{{count}} person to agree on.',
+                          other: '{{count}} people to agree on.',
+                        },
+                        { count: s.people },
+                      ),
+                action: t('calibration.open', 'Open'),
+                href: `/performance/calibration/${s.id}`,
+              }))}
+          />
           <PageHeader
             title={t('calibration.calibration', 'Calibration')}
             description={t(

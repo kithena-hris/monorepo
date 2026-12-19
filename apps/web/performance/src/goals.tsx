@@ -35,6 +35,7 @@ import { useState, type JSX } from 'react';
 
 import { CONFIDENCE } from './home';
 import { Loaded } from './load';
+import { Suggestions } from './suggestions';
 import { Choose, Modal, Refusal, StepDialog, SwitchRow, To, day, useAct, type Act } from './shared';
 import type { ScreenProps } from './types';
 import { t } from './i18n';
@@ -200,6 +201,26 @@ export function Goals(props: ScreenProps<GoalsData>): JSX.Element {
           .reduce((n, r) => n + (r.weight ?? 0), 0);
         return (
           <div className="flex flex-col gap-4">
+            <Suggestions
+              onNavigate={props.onNavigate}
+              items={data.due.slice(0, 1).map((g) => ({
+                id: `checkin:${g.id}:${g.dueOn}`,
+                title:
+                  data.due.length === 1
+                    ? t('goals.offer_check_in', '“{{title}}” is due a check-in', { title: g.title })
+                    : t(
+                        'goals.offer_check_ins',
+                        '{{count}} goals are due a check-in, starting with “{{title}}”',
+                        { count: String(data.due.length), title: g.title },
+                      ),
+                detail: t('goals.offer_check_in_detail', 'At {{progress}}%. The check-in was due {{on}}.', {
+                  progress: String(g.progress),
+                  on: day(g.dueOn),
+                }),
+                action: t('goals.check_in', 'Check in'),
+                href: `/performance/goals/${g.id}`,
+              }))}
+            />
             <PageHeader
               title={t('goals.goals', 'Goals')}
               figures={tallyFigures(
