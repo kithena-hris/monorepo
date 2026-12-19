@@ -1,6 +1,7 @@
 import * as z from 'zod';
 
 import { asInternal, asPublic, policy } from '../classification.js';
+import { CalendarDate } from '../primitives.js';
 
 /**
  * Performance's vocabulary (Performance PRD §6, PRF-010): its ids, a cycle's
@@ -110,3 +111,30 @@ export const PerformanceInboxDetail = z.discriminatedUnion('kind', [
   }),
 ]);
 export type PerformanceInboxDetail = z.infer<typeof PerformanceInboxDetail>;
+
+/**
+ * A person's performance score in a cycle, as another module reads it
+ * (Performance PRD §17.6, PRF-202): the row `GET /v1/ratings` answers with,
+ * and the same facts `performance.rating.finalized` announces. The score is
+ * in hundredths on the company's scale, never a float: 380 on a 1 to 5 scale
+ * is 3.80, and `scoreHundredths / 100` against `scaleMin` and `scaleMax` is
+ * all a consumer needs to place it. `label` is the scale's own word for it.
+ * `final` is false while the manager may still change it; act on true only.
+ */
+export const PerformanceRating = z.object({
+  cycleId: CycleId,
+  cycleName: z.string().max(200).register(policy, asInternal()),
+  reviewId: ReviewId,
+  personId: z.uuid().register(policy, asPublic()),
+  scoreHundredths: z.int().register(policy, asInternal()),
+  scaleMin: z.int().register(policy, asPublic()),
+  scaleMax: z.int().register(policy, asPublic()),
+  label: z.string().max(100).register(policy, asInternal()),
+  periodFrom: CalendarDate,
+  periodTo: CalendarDate,
+  /** Calibration changed the manager's score; this is calibration's. */
+  calibrated: z.boolean().register(policy, asPublic()),
+  final: z.boolean().register(policy, asPublic()),
+  finalAt: z.iso.datetime().nullable().register(policy, asPublic()),
+});
+export type PerformanceRating = z.infer<typeof PerformanceRating>;

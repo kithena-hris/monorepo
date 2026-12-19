@@ -8,6 +8,7 @@ import {
   FormAnswers,
   FormDefinition,
   InboxAnswer,
+  PerformanceRating,
   PersonId,
 } from '@kithena/contracts';
 
@@ -26,6 +27,7 @@ import * as learning from '../application/learning.js';
 import { importMembers } from '../application/import.js';
 import * as pdf from '../application/pdf.js';
 import type { Caller, Deps, UnitOfWork } from '../application/ports.js';
+import * as ratings from '../application/ratings.js';
 import * as retention from '../application/retention.js';
 import * as reviews from '../application/reviews.js';
 import * as webhooks from '../application/webhooks.js';
@@ -755,6 +757,24 @@ export const ROUTES: readonly Route[] = [
       personIds: z.array(PersonId).max(5000).optional(),
     }),
     run: (ctx, { params, body }) => pdf.cyclePdf(ctx, params.id, body),
+  }),
+  route({
+    name: 'performanceRatings',
+    method: 'GET',
+    path: `${V1}/ratings`,
+    summary: 'Performance scores as other modules read them: final ones, or every one with all',
+    params: z.object({
+      personId: PersonId.optional(),
+      cycleId: Id.optional(),
+      all: flag,
+    }),
+    answer: z.object({ rows: z.array(PerformanceRating) }),
+    run: (ctx, { params }) =>
+      ratings.ratings(ctx, {
+        personId: params.personId,
+        cycleId: params.cycleId,
+        all: params.all === 'true',
+      }),
   }),
   route({
     name: 'performanceSubjectPdf',

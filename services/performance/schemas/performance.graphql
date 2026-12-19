@@ -61,6 +61,13 @@ type Mutation {
     """The REST body"""
     input: JSON!
   ): JSON
+  """Attach people to an automation"""
+  attachPerformanceAutomationPeople(
+    id: String!
+    idempotencyKey: String!
+    """The REST body"""
+    input: JSON!
+  ): JSON
   """PF18f: attach goals"""
   attachPerformanceGoals(
     id: String!
@@ -150,6 +157,13 @@ type Mutation {
     """The REST body"""
     input: JSON!
   ): JSON
+  """Add or leave out people who started matching"""
+  decidePerformanceAutomationMatches(
+    id: String!
+    idempotencyKey: String!
+    """The REST body"""
+    input: JSON!
+  ): JSON
   """PF9c: approve, decline, replace"""
   decidePerformanceNominations(
     id: String!
@@ -179,6 +193,14 @@ type Mutation {
   deletePerformanceNote(id: String!, idempotencyKey: String!): JSON
   """Delete a template no cycle used"""
   deletePerformanceTemplate(id: String!, idempotencyKey: String!): JSON
+  """Take somebody out of an automation"""
+  detachPerformanceAutomationPerson(
+    id: String!
+    idempotencyKey: String!
+    """The REST body"""
+    input: JSON!
+    personId: String!
+  ): JSON
   """§8.8: a former manager deletes the review they can no longer submit"""
   discardPerformanceReview(id: String!, idempotencyKey: String!): JSON
   """Copy a template"""
@@ -188,7 +210,9 @@ type Mutation {
     """The REST body"""
     input: JSON!
   ): JSON
-  """PF5h: the reviews as one PDF, or a zip of a PDF each"""
+  """
+  PF5h: the reviews as one PDF, a zip of a PDF each, or a table as CSV or XLSX
+  """
   exportPerformanceCycle(
     id: String!
     idempotencyKey: String!
@@ -311,6 +335,8 @@ type Mutation {
     """The REST body"""
     input: JSON!
   ): JSON
+  """One person’s reviews in a cycle as one PDF, as they may read them"""
+  performanceSubjectPdf(id: String!, idempotencyKey: String!, personId: String!): JSON
   """PF14b: tone check"""
   performanceToneCheck(
     idempotencyKey: String!
@@ -365,6 +391,13 @@ type Mutation {
   ): JSON
   """Remove a webhook endpoint"""
   removePerformanceWebhook(id: String!, idempotencyKey: String!): JSON
+  """PF16e: repeat a cycle by a rule"""
+  repeatPerformanceCycle(
+    id: String!
+    idempotencyKey: String!
+    """The REST body"""
+    input: JSON!
+  ): JSON
   """
   PF10c: an answer rephrased in the tones asked for, links and formatting kept
   """
@@ -613,6 +646,26 @@ type PerformanceperformanceInboxItemsTeam {
   takenBy: PerformanceperformanceInboxItemsFrom
 }
 
+type PerformanceperformanceRatings {
+  rows: [PerformanceperformanceRatingsRows!]!
+}
+
+type PerformanceperformanceRatingsRows {
+  calibrated: Boolean!
+  cycleId: String!
+  cycleName: String!
+  final: Boolean!
+  finalAt: String
+  label: String!
+  periodFrom: String!
+  periodTo: String!
+  personId: String!
+  reviewId: String!
+  scaleMax: Int!
+  scaleMin: Int!
+  scoreHundredths: Int!
+}
+
 type Query {
   _service: _Service!
   """S7b: the AI output log"""
@@ -667,6 +720,10 @@ type Query {
   performancePicker(id: String!, q: String): JSON
   """PF2d: which cycles a publish moves"""
   performancePublishImpact(id: String!): JSON
+  """
+  Performance scores as other modules read them: final ones, or every one with all
+  """
+  performanceRatings(all: String, cycleId: String, personId: String): PerformanceperformanceRatings!
   """Who feedback to a person reaches"""
   performanceRecipient(personId: String!): JSON
   """PF11b: a released review"""

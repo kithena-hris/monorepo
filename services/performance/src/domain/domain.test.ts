@@ -60,6 +60,7 @@ import {
   hold,
   nominate,
   onManagerChange,
+  ratingOf,
   reattach,
   releaseHold,
   requestUnlock,
@@ -483,6 +484,46 @@ describe('calibration', () => {
     };
     expect(changeScore(s, change).ok).toBe(false);
     expect(changeScore(s, { ...change, reason: 'Impact under-weighted' }).ok).toBe(true);
+  });
+});
+
+describe('the score other modules read', () => {
+  const scored = (patch: Partial<Review> = {}): Review =>
+    review({
+      kind: 'manager',
+      status: 'locked',
+      submitted: [{ at: AT, answers: {}, scoreHundredths: 380 }] as never,
+      ...patch,
+    });
+
+  it('is the manager review’s score, and final once the cycle closes', () => {
+    expect(ratingOf([review({ kind: 'self' }), scored()], false)).toMatchObject({
+      scoreHundredths: 380,
+      final: false,
+      calibrated: false,
+    });
+    expect(ratingOf([scored()], true)?.final).toBe(true);
+  });
+
+  it('is calibration’s score when calibration changed it, final when the session let go', () => {
+    const calibrated = { hundredths: 420, was: 380, reason: 'r', by: 'hr', at: AT, sessionId: 's' };
+    expect(ratingOf([scored({ calibrated })], false)).toMatchObject({
+      scoreHundredths: 420,
+      final: true,
+      calibrated: true,
+    });
+    expect(ratingOf([scored({ calibrated, status: 'in_review' })], false)?.final).toBe(false);
+  });
+
+  it('remembers the event that said so, for the next one to supersede', () => {
+    const rated = { eventId: 'e1', hundredths: 380, at: AT };
+    expect(ratingOf([scored({ rated })], false)).toMatchObject({ final: true, eventId: 'e1' });
+  });
+
+  it('is nobody’s without a submitted, scored manager review still in the cycle', () => {
+    expect(ratingOf([review({ kind: 'manager' })], true)).toBeNull();
+    expect(ratingOf([scored({ detached: { at: AT, keep: null } })], true)).toBeNull();
+    expect(ratingOf([scored({ submitted: [{ at: AT, answers: {}, scoreHundredths: null }] as never })], true)).toBeNull();
   });
 });
 

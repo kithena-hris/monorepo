@@ -44,6 +44,7 @@ import {
 } from './context.js';
 import type { LiveChange } from './ports.js';
 import { people, subtitle, team, type Person } from './members.js';
+import { announceClosed } from './ratings.js';
 import { settingsOf } from './settings.js';
 import { ensureSeeded, publishedTemplates } from './templates.js';
 
@@ -634,6 +635,8 @@ export async function closeCycle(
   if (!closed.ok) return closed;
   await ctx.tx.cycles.save({ ...closed.value, closedAt: ctx.at });
   await stateEvent(ctx, c, 'closed');
+  // Closing is what makes a score final where no calibration did (§17.6).
+  await announceClosed(ctx, c);
   await audit(ctx, {
     kind: 'cycle',
     action: 'Closed a cycle',
