@@ -1,7 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import type { CalendarDate } from '@kithena/contracts';
 
-import { calendarStarts, groups, isoWeek, weekOf } from './automation.js';
+import {
+  admit,
+  audienceOf,
+  blueprintOf,
+  calendarStarts,
+  decline,
+  eventDates,
+  freeze,
+  fromBlueprint,
+  groups,
+  isoWeek,
+  stillRuns,
+  weekOf,
+  type Audience,
+} from './automation.js';
 import {
   blocked,
   checks,
@@ -697,6 +711,136 @@ describe('automations', () => {
     ]);
     expect(weekOf(day('2026-10-14'))).toBe('2026-10-12');
     expect(isoWeek(day('2026-10-14'))).toBe(42);
+  });
+
+  it('starts every month from a day of its own', () => {
+    expect(
+      calendarStarts(
+        { kind: 'calendar', every: 'month', startMonth: 1, leadDays: 7, anchor: day('2026-11-15') },
+        day('2026-12-19'),
+        3,
+      ),
+    ).toEqual(['2027-01-15', '2027-02-15', '2027-03-15']);
+  });
+
+  it('repeats for as long as the person is here when no number of times is set', () => {
+    const t = {
+      kind: 'event',
+      event: 'attached',
+      offsetDays: 0,
+      repeatDays: 90,
+      times: 0,
+      group: 'person',
+      leadDays: 0,
+    } as const;
+    expect(eventDates(t, day('2026-01-01'), day('2026-08-01'))).toEqual([
+      '2026-01-01',
+      '2026-04-01',
+      '2026-06-30',
+    ]);
+    // A number of times still ends it.
+    expect(eventDates({ ...t, times: 2 }, day('2026-01-01'), day('2030-01-01'))).toHaveLength(2);
+  });
+
+  describe('who a rule covers', () => {
+    const member = (personId: string, department: string, status = 'active') => ({
+      personId,
+      status,
+      department,
+      managerPersonId: null,
+      title: null,
+      hiredOn: null,
+      legalEntityId: null,
+      locationId: null,
+    });
+    const choice = (personId: string) => ({ personId, reason: null, by: 'hr', at: AT });
+    const sales: Audience = {
+      filter: [{ field: 'department', value: 'Sales' }],
+      attached: [],
+      excluded: [],
+      membership: 'follow',
+      roster: [],
+      declined: [],
+    };
+    const before = [member('ana', 'Sales'), member('ben', 'Sales'), member('cho', 'Design')];
+    const after = [...before, member('dev', 'Sales')];
+
+    it('follows the filter: whoever matches at each run is in', () => {
+      expect(audienceOf(sales, before)).toEqual({ in: ['ana', 'ben'], waiting: [] });
+      expect(audienceOf(sales, after).in).toEqual(['ana', 'ben', 'dev']);
+    });
+
+    it('keeps to the people matched when it was fixed', () => {
+      const fixed = freeze({ ...sales, membership: 'fixed' }, before);
+      expect(fixed.roster).toEqual(['ana', 'ben']);
+      expect(audienceOf(fixed, after)).toEqual({ in: ['ana', 'ben'], waiting: [] });
+    });
+
+    it('asks before a new match joins, once', () => {
+      const ask = freeze({ ...sales, membership: 'ask' }, before);
+      expect(audienceOf(ask, after)).toEqual({ in: ['ana', 'ben'], waiting: ['dev'] });
+      expect(audienceOf(admit(ask, ['dev']), after)).toEqual({
+        in: ['ana', 'ben', 'dev'],
+        waiting: [],
+      });
+      expect(audienceOf(decline(ask, ['dev']), after)).toEqual({ in: ['ana', 'ben'], waiting: [] });
+    });
+
+    it('attaches anybody by hand, leaves out the excluded, and drops leavers', () => {
+      const a = freeze(
+        { ...sales, membership: 'fixed', attached: [choice('cho')], excluded: [choice('ben')] },
+        before,
+      );
+      expect(audienceOf(a, before).in).toEqual(['ana', 'cho']);
+      const left = before.map((m) => (m.personId === 'ana' ? { ...m, status: 'terminated' } : m));
+      expect(audienceOf(a, left).in).toEqual(['cho']);
+    });
+
+    it('with no filter covers only the people attached to it', () => {
+      expect(audienceOf({ ...sales, filter: [], attached: [choice('cho')] }, before).in).toEqual([
+        'cho',
+      ]);
+    });
+  });
+
+  it('repeats a whole cycle: every date becomes days from the start', () => {
+    const made = draftCycle({
+      id: 'c1',
+      name: 'H2 review',
+      owner: 'hr',
+      ownerName: 'HR',
+      start: day('2026-07-01'),
+      zone: 'Europe/Madrid',
+      at: AT,
+      templates: {},
+    });
+    const first = {
+      ...made,
+      description: 'Twice a year',
+      activities: {
+        ...made.activities,
+        self: { ...made.activities.self, due: { kind: 'exact' as const, date: day('2026-07-11') } },
+      },
+      visibility: {
+        ...made.visibility,
+        release: { mode: 'hr_date' as const, date: day('2026-08-15') },
+      },
+    };
+    const b = blueprintOf(first);
+    expect(b.activities.self.due).toEqual({ kind: 'relative', days: 10, from: 'start' });
+    expect(b.visibility.release.days).toBe(45);
+    const next = fromBlueprint({ ...made, id: 'c2', start: { ...made.start, date: day('2027-01-01') } }, b);
+    expect(next.description).toBe('Twice a year');
+    expect(next.visibility.release.date).toBe('2027-02-15');
+    expect(next.period).toEqual({ from: '2026-07-01', to: '2026-12-31' });
+  });
+
+  it('stops after a number of runs or on a date', () => {
+    expect(stillRuns(undefined, 9, day('2030-01-01'))).toBe(true);
+    expect(stillRuns({ kind: 'after', runs: 2 }, 1, day('2027-01-01'))).toBe(true);
+    expect(stillRuns({ kind: 'after', runs: 2 }, 2, day('2027-01-01'))).toBe(false);
+    expect(stillRuns({ kind: 'on', date: day('2027-06-30') }, 5, day('2027-06-30'))).toBe(true);
+    expect(stillRuns({ kind: 'on', date: day('2027-06-30') }, 5, day('2027-07-01'))).toBe(false);
   });
 });
 

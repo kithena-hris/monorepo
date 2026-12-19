@@ -272,31 +272,56 @@ const ItemIn = z.object({
   skills: z.array(text(40)).max(20),
   url: z.url().nullable(),
 });
-const AutomationIn = z.object({
-  name: text(200).min(1),
-  trigger: z.union([
-    z.object({
-      kind: z.literal('calendar'),
-      every: z.enum(['quarter', 'half', 'year']),
-      startMonth: z.int().min(1).max(12),
-      leadDays: z.int().min(0).max(90),
-    }),
-    z.object({
-      kind: z.literal('event'),
-      event: z.enum(['hired', 'probation_end', 'anniversary']),
-      offsetDays: z.int().min(0).max(730),
-      repeatDays: z.int().min(0).max(730),
-      times: z.int().min(1).max(6),
-      group: z.enum(['week', 'person']),
-      leadDays: z.int().min(0).max(90),
-    }),
-  ]),
-  activities: z.array(ActivityKind).min(1),
-  templates: z.record(z.string(), Id),
-  dueDays: z.record(z.string(), z.int().min(0).max(365)),
-  skip: z.array(z.enum(['on_leave', 'in_review', 'probation'])),
-  paused: z.boolean(),
-});
+const TriggerIn = z.union([
+  z.object({
+    kind: z.literal('calendar'),
+    every: z.enum(['month', 'quarter', 'half', 'year']),
+    startMonth: z.int().min(1).max(12),
+    leadDays: z.int().min(0).max(90),
+    anchor: CalendarDate.optional(),
+  }),
+  z.object({
+    kind: z.literal('event'),
+    event: z.enum(['hired', 'probation_end', 'anniversary', 'attached']),
+    offsetDays: z.int().min(0).max(730),
+    repeatDays: z.int().min(0).max(730),
+    // 0 repeats for as long as the person is here (PRD §16.5).
+    times: z.int().min(0).max(24),
+    group: z.enum(['week', 'person']),
+    leadDays: z.int().min(0).max(90),
+  }),
+]);
+const EndsIn = z.union([
+  z.object({ kind: z.literal('never') }),
+  z.object({ kind: z.literal('after'), runs: z.int().min(1).max(200) }),
+  z.object({ kind: z.literal('on'), date: CalendarDate }),
+]);
+const MembershipIn = z.enum(['follow', 'ask', 'fixed']);
+const AutomationIn = z
+  .object({
+    name: text(200).min(1),
+    trigger: TriggerIn,
+    activities: z.array(ActivityKind).min(1),
+    templates: z.record(z.string(), Id),
+    dueDays: z.record(z.string(), z.int().min(0).max(365)),
+    skip: z.array(z.enum(['on_leave', 'in_review', 'probation'])),
+    paused: z.boolean(),
+    audience: z
+      .object({
+        filter: z.array(ConditionIn).max(40),
+        match: z.enum(['all', 'any']).optional(),
+        attached: z.array(PersonId).max(2000),
+        excluded: z.array(PersonId).max(2000),
+        membership: MembershipIn,
+      })
+      .optional(),
+    ends: EndsIn.optional(),
+  })
+  // Repeating with no end and nothing to repeat on would be one review, said as forever.
+  .refine((a) => a.trigger.kind !== 'event' || a.trigger.times > 0 || a.trigger.repeatDays > 0, {
+    message: 'Say how often it repeats, or how many times',
+    path: ['trigger', 'repeatDays'],
+  });
 const MemberIn = z.object({
   personId: PersonId,
   accountId: Id.nullable(),
@@ -1395,6 +1420,52 @@ export const ROUTES: readonly Route[] = [
     summary: 'Delete an automation',
     params: z.object({ id: Id }),
     run: (ctx, { params }) => automations.deleteAutomation(ctx, params.id),
+  }),
+  route({
+    name: 'repeatPerformanceCycle',
+    method: 'POST',
+    path: `${V1}/cycles/{id}/repeat`,
+    summary: 'PF16e: repeat a cycle by a rule',
+    status: 201,
+    params: z.object({ id: Id }),
+    body: z.object({
+      name: text(200).min(1),
+      trigger: TriggerIn,
+      membership: MembershipIn,
+      ends: EndsIn.optional(),
+      paused: z.boolean(),
+    }),
+    run: (ctx, { params, body }) => automations.repeatCycle(ctx, params.id, body),
+  }),
+  route({
+    name: 'attachPerformanceAutomationPeople',
+    method: 'POST',
+    path: `${V1}/automations/{id}/people`,
+    summary: 'Attach people to an automation',
+    params: z.object({ id: Id }),
+    body: z.object({ personIds: z.array(PersonId).min(1).max(500), reason: text(500).nullable() }),
+    run: (ctx, { params, body }) =>
+      automations.attachPeople(ctx, params.id, body.personIds, body.reason),
+  }),
+  route({
+    name: 'detachPerformanceAutomationPerson',
+    method: 'POST',
+    path: `${V1}/automations/{id}/people/{personId}/remove`,
+    summary: 'Take somebody out of an automation',
+    params: z.object({ id: Id, personId: PersonId }),
+    body: z.object({ reason: text(500).nullable() }),
+    run: (ctx, { params, body }) =>
+      automations.detachPerson(ctx, params.id, params.personId, body.reason),
+  }),
+  route({
+    name: 'decidePerformanceAutomationMatches',
+    method: 'POST',
+    path: `${V1}/automations/{id}/matches`,
+    summary: 'Add or leave out people who started matching',
+    params: z.object({ id: Id }),
+    body: z.object({ personIds: z.array(PersonId).min(1).max(500), include: z.boolean() }),
+    run: (ctx, { params, body }) =>
+      automations.decideMatches(ctx, params.id, body.personIds, body.include),
   }),
   route({
     name: 'performanceAutomationInWords',
