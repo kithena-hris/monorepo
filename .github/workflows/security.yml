@@ -109,6 +109,20 @@ jobs:
       # only at `optimizationLevel >= 2`, which minimatch has had since 9. The
       # copies left are 3.1.5 and 5.1.9, which have neither, and no patched 3.x
       # or 5.x exists; every 9.x and 10.x is overridden to 11.0.1 (package.json).
+      #
+      # Two more of that kind: shipped, the code the advisory is about never run,
+      # and the only patched release a major the dependant cannot take.
+      #   GHSA-c6wh-w8c3-cv3g  glob <=14.0.5        services/people > exceljs > archiver > archiver-utils
+      # glob 7.2.3, in `archiver-utils`' `file.expand`. exceljs appends streams to
+      # an archive and never globs, and People passes no `ignore` pattern to
+      # anything. Every 9.x and later is overridden to 14.0.6.
+      #   GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff
+      #                        css-what <8.1.0      apps/mobile > react-native-svg > css-select
+      # Reached only from `react-native-svg/css` (`SvgCss`, `SvgXml` with a
+      # stylesheet), which no app imports: every SVG the phone draws is built
+      # from components, with no CSS to parse. css-select 5 needs css-what 6, so
+      # 8.1.0 cannot be forced under it. Remove all three the day an app imports
+      # `react-native-svg/css`, or react-native-svg moves to css-select 7.
       - name: audit production deps
         run: pnpm audit --prod --audit-level low
 
