@@ -138,7 +138,7 @@ export interface CyclesData {
 type CycleRow = CyclesData['rows'][number];
 
 /** What a cycle waits for, in a line under its name. */
-export function nextWords(c: Pick<CycleRow, 'next'>): string | null {
+export function nextWords(c: { readonly next?: CycleRow['next'] | undefined }): string | null {
   const n = c.next;
   if (n === undefined) return null;
   const on = n.date == null ? '' : day(n.date);
@@ -2596,6 +2596,7 @@ export interface OverviewData {
       readonly at: string | null;
     };
     readonly kinds: readonly string[];
+    readonly next?: NonNullable<CycleRow['next']>;
   };
   readonly tiles: readonly {
     readonly kind: string;
@@ -3155,7 +3156,13 @@ function PeopleToolbar({
   data,
   act,
   ...props
-}: ScreenProps<OverviewData> & { readonly data: OverviewData; readonly act: Act }): JSX.Element {
+}: ScreenProps<OverviewData> & {
+  readonly data: OverviewData;
+  readonly act: Act;
+  /** What was asked in words while Kithena works it out, then null: said at the window's foot. */
+  readonly onWorking?: (asked: string | null) => void;
+}): JSX.Element {
+  const { onWorking } = props;
   const match: 'all' | 'any' = props.search?.['match'] === 'any' ? 'any' : 'all';
   const stored = ((): Cond[] => {
     try {
@@ -3210,6 +3217,7 @@ function PeopleToolbar({
   const ask = (): void => {
     if (words.trim().length < 3) return;
     setAsking(true);
+    onWorking?.(words);
     setRefused(null);
     void act
       .call('PerformanceOverviewInWords', {
@@ -3222,6 +3230,7 @@ function PeopleToolbar({
       })
       .then((d) => {
         setAsking(false);
+        onWorking?.(null);
         if (!d.ok) {
           setRefused(d.message);
           return;
@@ -3640,6 +3649,7 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
   const [dialog, setDialog] = useState<Dialog>(null);
   // An extension started from the plan: for everyone, at that kind and date.
   const [preset, setPreset] = useState<{ kind: string; due: string } | null>(null);
+  const [asked, setAsked] = useState<string | null>(null);
   const tab = props.search?.['tab'] ?? 'overview';
   return (
     <Loaded load={props.load} what={tr('cycles.the_cycle', 'the cycle')}>
@@ -3647,6 +3657,11 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
         const c = data.cycle;
         const id = c.id;
         const chosen = [...selected];
+        const overdue = data.tiles.reduce((n, t) => n + t.overdue, 0);
+        // The department with the most reviews past their date, when any has one.
+        const behind = (data.insights?.byDepartment ?? [])
+          .filter((d) => d.overdue > 0)
+          .toSorted((a, b) => b.overdue - a.overdue)[0];
         const run = (name: string, input: Record<string, unknown>, after?: () => void): void => {
           act.run(name, { id, input }, () => {
             setSelected(new Set());
@@ -3658,29 +3673,58 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
             <PageHeader
               title={c.name}
               meta={<CycleBadge state={c.state} />}
-              description={tr('cycles.text_3', '{{who}} · {{dates}}{{value}}', {
-                who: c.who,
-                dates: c.dates,
-                value: c.versions === '' ? '' : ` · ${c.versions}`,
-              })}
+              description={[
+                // What it waits for first: the one line that says where the cycle is.
+                nextWords(c),
+                tr('cycles.text_3', '{{who}} · {{dates}}{{value}}', {
+                  who: c.who,
+                  dates: c.dates,
+                  value: c.versions === '' ? '' : ` · ${c.versions}`,
+                }),
+              ]
+                .filter((x) => x !== null)
+                .join(' · ')}
               actions={
                 data.hr ? (
                   <>
                     <Live />
-                    {['in_progress', 'closed', 'archived'].includes(c.state) ? (
-                      <Button
-                        variant="secondary"
-                        startIcon={<icons.download aria-hidden />}
-                        onClick={() => {
-                          setDialog('export');
-                        }}
-                      >
-                        {tr('cycles.export', 'Export')}
+                    {/* One primary: what this cycle needs next. The rest is under More. */}
+                    {['draft', 'scheduled'].includes(c.state) ? (
+                      <Button asChild variant="primary">
+                        <To
+                          href={`/performance/cycles/${id}/setup`}
+                          onNavigate={props.onNavigate}
+                          className=""
+                        >
+                          {tr('cycles.edit_setup', 'Edit setup')}
+                        </To>
                       </Button>
                     ) : null}
-                    {c.state === 'in_progress' ? (
+                    {c.state === 'launch_failed' ? (
                       <Button
-                        variant="secondary"
+                        variant="primary"
+                        startIcon={<icons.refresh aria-hidden />}
+                        loading={act.pending}
+                        onClick={() => {
+                          act.run('RetryPerformanceLaunch', { id });
+                        }}
+                      >
+                        {tr('cycles.retry_launch', 'Retry launch')}
+                      </Button>
+                    ) : null}
+                    {c.state === 'in_progress' && c.next?.kind === 'close' ? (
+                      <Button
+                        variant="primary"
+                        onClick={() => {
+                          setDialog('close');
+                        }}
+                      >
+                        {tr('cycles.close_the_cycle', 'Close the cycle')}
+                      </Button>
+                    ) : null}
+                    {c.state === 'in_progress' && c.next?.kind !== 'close' ? (
+                      <Button
+                        variant="primary"
                         startIcon={<icons.notifications aria-hidden />}
                         loading={act.pending}
                         onClick={() => {
@@ -3688,6 +3732,17 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
                         }}
                       >
                         {tr('cycles.remind', 'Remind')}
+                      </Button>
+                    ) : null}
+                    {['closed', 'archived'].includes(c.state) ? (
+                      <Button
+                        variant="primary"
+                        startIcon={<icons.download aria-hidden />}
+                        onClick={() => {
+                          setDialog('export');
+                        }}
+                      >
+                        {tr('cycles.export', 'Export')}
                       </Button>
                     ) : null}
                     <DropdownMenu>
@@ -3699,13 +3754,22 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
                         />
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        {['draft', 'scheduled', 'launch_failed'].includes(c.state) ? (
+                        {c.state === 'launch_failed' ? (
                           <DropdownMenuItem
                             onSelect={() => {
                               props.onNavigate?.(`/performance/cycles/${id}/setup`);
                             }}
                           >
                             {tr('cycles.edit_setup', 'Edit setup')}
+                          </DropdownMenuItem>
+                        ) : null}
+                        {c.state === 'in_progress' ? (
+                          <DropdownMenuItem
+                            onSelect={() => {
+                              setDialog('export');
+                            }}
+                          >
+                            {tr('cycles.export_reviews_menu', 'Export reviews…')}
                           </DropdownMenuItem>
                         ) : null}
                         {c.state === 'scheduled' ? (
@@ -3904,7 +3968,7 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
                       }
                     : {})}
                 />
-                <PeopleToolbar data={data} act={act} {...props} />
+                <PeopleToolbar data={data} act={act} onWorking={setAsked} {...props} />
                 <OverviewTable
                   data={data}
                   act={act}
@@ -4038,6 +4102,85 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
                 onDone={() => {
                   setDialog(null);
                 }}
+              />
+            ) : null}
+            {data.hr && tab === 'overview' ? (
+              <Suggestions
+                onNavigate={props.onNavigate}
+                working={
+                  asked === null
+                    ? undefined
+                    : {
+                        label: tr('cycles.finding_who_you_mean', 'Finding who you mean'),
+                        detail: asked,
+                      }
+                }
+                items={[
+                  ...(c.state === 'in_progress' && c.next?.kind === 'close'
+                    ? [
+                        {
+                          id: `close:${id}`,
+                          title: tr(
+                            'cycles.offer_every_deadline_passed',
+                            'Every deadline of this cycle has passed',
+                          ),
+                          detail:
+                            overdue > 0
+                              ? tr(
+                                  'cycles.offer_close_detail_overdue',
+                                  {
+                                    one: '{{count}} review is still not in. Extend it, or close the cycle.',
+                                    other:
+                                      '{{count}} reviews are still not in. Extend them, or close the cycle.',
+                                  },
+                                  { count: overdue },
+                                )
+                              : tr(
+                                  'cycles.offer_close_detail',
+                                  'Every review is in. It can be closed.',
+                                ),
+                          action: tr('cycles.close_the_cycle', 'Close the cycle'),
+                          onAction: () => {
+                            setDialog('close');
+                          },
+                        },
+                      ]
+                    : []),
+                  ...(c.state === 'in_progress' && c.next?.kind !== 'close' && overdue > 0
+                    ? [
+                        {
+                          id: `overdue:${id}:${String(overdue)}`,
+                          title: tr(
+                            'cycles.offer_overdue',
+                            {
+                              one: '{{count}} review is overdue',
+                              other: '{{count}} reviews are overdue',
+                            },
+                            { count: overdue },
+                          ),
+                          ...(behind === undefined
+                            ? {}
+                            : {
+                                detail: tr(
+                                  'cycles.offer_overdue_detail',
+                                  '{{department}} has the most, with {{count}}.',
+                                  { department: behind.department, count: String(behind.overdue) },
+                                ),
+                              }),
+                          action: tr('cycles.show_who', 'Show who'),
+                          onAction: () => {
+                            props.onFilter?.({
+                              filter: JSON.stringify([
+                                { field: 'overdue', op: 'is', value: 'yes' },
+                              ]),
+                              match: null,
+                              page: null,
+                            });
+                          },
+                        },
+                      ]
+                    : []),
+                ]}
               />
             ) : null}
             {dialog === 'repeat' ? (

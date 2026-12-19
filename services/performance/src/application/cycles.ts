@@ -1367,6 +1367,7 @@ export async function overviewScreen(
       launch: c.launch,
       release: c.visibility.release,
       kinds: KINDS.filter((k) => c.activities[k].on),
+      next: nextStep(c, ctx.today),
     },
     tiles: REVIEW_KINDS.filter((k) => c.activities[k].on).map((k) => ({
       kind: k,
