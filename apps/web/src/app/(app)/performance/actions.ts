@@ -21,13 +21,21 @@ import { serverWords } from '../../../lib/server-words';
 async function fileToDocuments(variables: Readonly<Record<string, unknown>>): Promise<Done> {
   const t = await serverWords();
   const reviewId = typeof variables['id'] === 'string' ? variables['id'] : '';
+  const cycleId = typeof variables['cycleId'] === 'string' ? variables['cycleId'] : '';
   const subjectPersonId =
     typeof variables['subjectPersonId'] === 'string' ? variables['subjectPersonId'] : null;
-  if (reviewId === '' || subjectPersonId === null)
+  if ((reviewId === '' && cycleId === '') || subjectPersonId === null)
     return { ok: false, message: t('app.app.performance.actions.which_review', 'Which review?') };
-  const pdf = await performance<{ filename: string; base64: string }>('PerformanceReviewPdf', {
-    id: reviewId,
-  });
+  // One review, or with a cycle every review about the person in it as one file (PRF-201).
+  const pdf =
+    cycleId === ''
+      ? await performance<{ filename: string; base64: string }>('PerformanceReviewPdf', {
+          id: reviewId,
+        })
+      : await performance<{ filename: string; base64: string }>('PerformanceSubjectPdf', {
+          id: cycleId,
+          personId: subjectPersonId,
+        });
   if (!pdf.ok) return { ok: false, message: pdf.message };
   const bytes = Buffer.from(pdf.data.base64, 'base64');
   const file = { name: pdf.data.filename, mediaType: 'application/pdf', size: bytes.length };

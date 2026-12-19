@@ -1,0 +1,1 @@
+{"version":1,"body":"mutation AttachPerformanceAutomationPeople($id: String!, $key: String!, $input: JSON!) {\n    attachPerformanceAutomationPeople(id: $id, idempotencyKey: $key, input: $input)\n  }"}
