@@ -310,6 +310,49 @@ NOBYPASSRLS` and RLS on `tenant_id`.
 - [x] **PRF-195** Phone screens PFM1–PFM9 and the `desktop-only.json` reasons.
       PRD §27.3.
 
+## Phase 6 — the redesign (December 2026)
+
+One pull request from `performance-redesign`. The screens follow
+`apps/web/DESIGN.md`, "Performance".
+
+- [x] **PRF-196** Rules for anybody: attach and exclude by name, the `attached`
+      trigger, repeating for as long as somebody is here. PRD §16.5.
+- [x] **PRF-197** New matches: include, ask first, or keep to who matches
+      today; the roster, letting in and declining. PRD §16.6.
+- [x] **PRF-198** A rule's end (never, after N, on a date), a monthly cadence,
+      and Repeat this cycle from a cycle's blueprint. PRD §16.7.
+- [x] **PRF-199** A rule leaves out people on leave and people a running cycle
+      already reviews, as well as people on probation. PRD §16.6.
+- [x] **PRF-200** Feedback: who it is likely for, listed before a letter is
+      typed, with why; the phone too. PRD §12.7.
+- [x] **PRF-201** Export dialog: XLSX, CSV, one PDF, a zip, and filing to
+      Documents in bulk; a PDF per person; `GET /v1/cycles/{id}/subjects`.
+      PRD §20.
+- [x] **PRF-202** The score as other modules read it: `PerformanceRating`,
+      `performance.rating.finalized` at calibration or close, `GET /v1/ratings`.
+      PRD §17.6.
+- [x] **PRF-203** What a cycle waits for (`nextStep`), on the list, the
+      cycle's header and its one action. PRD §19.4.
+- [x] **PRF-204** Overview: Your team (a review to write, no feedback lately)
+      and what waits, offered at the window's foot. PRD §27.
+- [x] **PRF-205** Analytics: what stands out, tiles against the cycle before,
+      kept charts drawn live and removable (`DELETE /v1/charts/{id}`).
+      PRD §18.7.
+- [x] **PRF-206** Kithena at work at the window's foot while a review is
+      drafted, a summary read, a chart chosen, a form checked or scores
+      compared; the next thing due offered on Reviews, Goals, Learning and
+      Calibration. PRD §22.
+- [x] **PRF-207** Reach: `AnimatedNumber`, a figure that travels to its new
+      value; Performance's tables arrive row by row. PRD §28.
+- [x] **PRF-208** A rule in words says who it is for, what happens to new
+      matches and when it stops. PRD §16.7.
+- [ ] **PRF-209** Translations of the new words in every language (the
+      translations workflow on the pull request; what it leaves is done by
+      hand).
+- [ ] **PRF-210** The phone: rules, the export dialog and kept charts are
+      desk only (`desktop-only.json`); the team widget is not on the phone's My
+      reviews yet.
+
 ## Progress notes
 
 - **2026-10-17.** Requirements written and proposed. Nothing is built.
@@ -381,3 +424,28 @@ otherwise, the item says what was built instead.
     module the company has, whenever either happened (identity). People's
     Roles page shows an administrator's HR and Finance as held. Removing
     somebody as People administrator does not remove them elsewhere.
+17. **Redesign, December 2026: who joins a rule later is a choice of three**
+    (include, ask first, keep to today's), and `ask` and `fixed` run on a
+    roster taken when chosen (PRF-197).
+18. **A score is final at calibration's Finalise, or at close when there is no
+    calibration** (PRF-202). Other modules read it from the event or
+    `GET /v1/ratings`, never from a review.
+19. **The spreadsheet is written without a library** (PRF-201): one sheet of
+    text, numbers and dates. Formulas, styles and several sheets would need
+    one.
+20. **Filing to Documents uses each person's own view** of their reviews, and
+    runs from the browser one person at a time (PRF-201), so a large cycle
+    cannot time out and a failure skips one person.
+21. **Picking somebody in the feedback dialog moves straight to writing**
+    (PRF-200).
+22. **A cycle's header has one action** (PRF-203). While a cycle runs that is
+    Remind, and Export is under More; Copy a cycle moved to the list's row
+    menu.
+23. **A kept chart is drawn again from today's data**, not a picture of the
+    day it was kept, and only whoever kept it can remove it (PRF-205).
+24. **What stands out uses fixed thresholds** (PRF-204, PRF-205): a manager
+    half a point from the company's average, an average that moved three
+    tenths, a report with no feedback from their manager in 30 days.
+25. **"Already in a cycle" leaves a person out of a rule's next cycle while
+    any running cycle reviews them** (PRF-199), the rule's own last cycle
+    included: a quarterly rule whose last cycle is still open skips them.
