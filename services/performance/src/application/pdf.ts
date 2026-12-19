@@ -156,7 +156,7 @@ async function pageOf(ctx: Ctx, r: Review, asSubject: boolean): Promise<Page | n
       submitted,
       score: s === null ? null : s / 100,
       word,
-      calibrated: r.calibrated !== undefined && r.calibrated !== null,
+      calibrated: r.calibrated !== null,
     },
   };
 }

@@ -56,6 +56,10 @@ describe('a cycle', () => {
       },
     });
     const load = await loadScreen('Overview', { params: { id: 'c1' }, search: {} }, '/c1');
-    expect(load).toEqual({ status: 'ready', data: { id: 'c1', away: { p1: '2026-10-24' } } });
+    expect(load).toEqual({
+      status: 'ready',
+      // No Documents entitlement on the caller, so the cycle cannot offer filing.
+      data: { id: 'c1', away: { p1: '2026-10-24' }, documents: false },
+    });
   });
 });
