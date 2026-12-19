@@ -12,6 +12,7 @@ import {
   fromBlueprint,
   groups,
   isoWeek,
+  leftOut,
   stillRuns,
   type Audience,
   type Automation,
@@ -93,14 +94,22 @@ function cover(
   all: readonly Person[],
 ): { readonly in: string[]; readonly waiting: string[] } {
   const who = audienceOf(audienceFor(a), all.map(filterable));
-  if (!a.skip.includes('probation')) return who;
-  const probation = new Set(
-    all.filter((p) => p.probationEnd !== null && p.probationEnd > ctx.today).map((p) => p.personId),
-  );
+  if (a.skip.length === 0) return who;
+  const out = new Set(all.filter((p) => leftOut(a.skip, p, ctx.today)).map((p) => p.personId));
   return {
-    in: who.in.filter((id) => !probation.has(id)),
-    waiting: who.waiting.filter((id) => !probation.has(id)),
+    in: who.in.filter((id) => !out.has(id)),
+    waiting: who.waiting.filter((id) => !out.has(id)),
   };
+}
+
+/** Everybody, each marked when a running cycle already reviews them: what "already in a cycle" leaves out. */
+async function everybody(ctx: Ctx): Promise<Person[]> {
+  const busy = new Set(
+    (await ctx.tx.cycles.find())
+      .filter((c) => c.state === 'in_progress')
+      .flatMap((c) => c.snapshot?.subjects ?? []),
+  );
+  return (await people(ctx)).map((p) => ({ ...p, inCycle: busy.has(p.personId) }));
 }
 
 async function ensureSeededAutomations(ctx: Ctx): Promise<void> {
@@ -238,7 +247,7 @@ export async function automationsScreen(ctx: Ctx): Promise<Result<unknown>> {
   const until = addDays(ctx.today, 183);
   const list = await ctx.tx.automations.find();
   const name = await names(ctx);
-  const all = await people(ctx);
+  const all = await everybody(ctx);
   const rows = [];
   const windows: {
     id: string;
@@ -316,7 +325,7 @@ export async function automationScreen(ctx: Ctx, id: string): Promise<Result<unk
   if (a === null) return err(notFound('automation'));
   const name = await names(ctx);
   const cycles = await ctx.tx.cycles.find();
-  const all = await people(ctx);
+  const all = await everybody(ctx);
   const byId = new Map(all.map((p) => [p.personId, p]));
   const next = occurrences(ctx, a, addDays(ctx.today, 183), all);
   const who = cover(ctx, a, all);
@@ -664,7 +673,7 @@ export async function decideMatches(
   if (a === null) return err(notFound('automation'));
   const au = audienceFor(a);
   // Only somebody who is waiting can be answered about.
-  const waiting = new Set(cover(ctx, a, await people(ctx)).waiting);
+  const waiting = new Set(cover(ctx, a, await everybody(ctx)).waiting);
   const asked = personIds.filter((p) => waiting.has(p));
   await ctx.tx.automations.save({
     ...a,
@@ -687,7 +696,7 @@ export async function runAutomations(ctx: Ctx): Promise<void> {
   const last = (await ctx.tx.settings.get('automationsRun')) as { day?: string } | null;
   if (last?.day === ctx.today) return;
   await ctx.tx.settings.set('automationsRun', { day: ctx.today });
-  const all = await people(ctx);
+  const all = await everybody(ctx);
   for (const a of await ctx.tx.automations.find()) {
     if (a.paused) continue;
     for (const o of occurrences(ctx, a, addDays(ctx.today, 366), all)) {

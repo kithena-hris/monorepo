@@ -229,6 +229,23 @@ export function audienceOf(
   };
 }
 
+/** Whether the rule leaves this person out today (§16.1): away, already being reviewed, or still on probation. */
+export function leftOut(
+  skip: Automation['skip'],
+  p: {
+    readonly status: string;
+    readonly probationEnd: CalendarDate | string | null;
+    readonly inCycle?: boolean | undefined;
+  },
+  today: CalendarDate,
+): boolean {
+  return (
+    (skip.includes('on_leave') && p.status === 'on_leave') ||
+    (skip.includes('in_review') && p.inCycle === true) ||
+    (skip.includes('probation') && p.probationEnd !== null && p.probationEnd > today)
+  );
+}
+
 /** The roster as the filter matches it now: taken when a rule stops following. */
 export function freeze(a: Audience, members: readonly Filterable[]): Audience {
   return { ...a, roster: matched(a, members), declined: [] };

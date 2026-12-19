@@ -15,6 +15,7 @@ import {
   stillRuns,
   weekOf,
   type Audience,
+  leftOut,
 } from './automation.js';
 import {
   blocked,
@@ -1139,5 +1140,25 @@ describe('a manager change (§8.8)', () => {
       null,
     );
     expect(done.ok ? null : done.error.code).toBe('NOT_THE_MANAGER');
+  });
+});
+
+describe('who a rule leaves out (§16.1)', () => {
+  const today = '2026-12-01' as CalendarDate;
+  const on = { status: 'active', probationEnd: null, inCycle: false };
+  it('leaves out only what the rule names', () => {
+    const away = { ...on, status: 'on_leave' };
+    const busy = { ...on, inCycle: true };
+    const new_ = { ...on, probationEnd: '2027-01-15' as CalendarDate };
+    expect(leftOut([], away, today) || leftOut([], busy, today) || leftOut([], new_, today)).toBe(
+      false,
+    );
+    expect(leftOut(['on_leave'], away, today)).toBe(true);
+    expect(leftOut(['in_review'], busy, today)).toBe(true);
+    expect(leftOut(['probation'], new_, today)).toBe(true);
+    expect(leftOut(['on_leave', 'in_review', 'probation'], on, today)).toBe(false);
+  });
+  it('probation that has ended is no longer probation', () => {
+    expect(leftOut(['probation'], { ...on, probationEnd: today }, today)).toBe(false);
   });
 });
