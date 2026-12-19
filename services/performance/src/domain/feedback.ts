@@ -143,3 +143,81 @@ export interface Note {
   readonly shared: boolean;
   readonly at: string;
 }
+
+/* -------------------------------------------------------- who it is for -- */
+
+/**
+ * Why somebody is offered as who feedback could be for (§12.7, PRF-199):
+ * `asked` (a request about them waits on you), `wrote_to_you` (they gave you
+ * feedback under their name and you have not written back), your `report`,
+ * your `manager`, your `team`, and `you_wrote` (you gave them feedback before).
+ */
+export type Why = 'asked' | 'wrote_to_you' | 'report' | 'manager' | 'team' | 'you_wrote';
+
+const WEIGHT: Readonly<Record<Why, number>> = {
+  asked: 100,
+  wrote_to_you: 60,
+  report: 40,
+  manager: 30,
+  team: 25,
+  you_wrote: 10,
+};
+
+/**
+ * The people a piece of feedback is most likely for, most likely first:
+ * every reason that holds, the strongest first. Computed from what the
+ * writer can already see. Feedback sent without a name is never a reason:
+ * offering its writer would say who wrote it.
+ */
+export function suggestRecipients(input: {
+  readonly me: string;
+  readonly members: readonly {
+    readonly personId: string;
+    readonly managerId: string | null;
+    readonly status: string;
+  }[];
+  readonly feedback: readonly Pick<Feedback, 'from' | 'to' | 'showName' | 'kind' | 'undone' | 'at'>[];
+  readonly requests: readonly Pick<FeedbackRequest, 'about' | 'to' | 'answered'>[];
+  readonly limit?: number;
+}): { readonly personId: string; readonly why: Why[] }[] {
+  const here = new Map(
+    input.members.filter((m) => m.status !== 'terminated').map((m) => [m.personId, m]),
+  );
+  const mine = here.get(input.me);
+  const why = new Map<string, Set<Why>>();
+  const add = (personId: string, reason: Why): void => {
+    if (personId === input.me || !here.has(personId)) return;
+    why.set(personId, (why.get(personId) ?? new Set<Why>()).add(reason));
+  };
+  for (const r of input.requests)
+    if (r.to.includes(input.me) && !r.answered.some((a) => a.personId === input.me))
+      add(r.about, 'asked');
+  const lastTo = new Map<string, string>();
+  for (const f of input.feedback)
+    if (f.from === input.me && !f.undone && f.at > (lastTo.get(f.to) ?? '')) lastTo.set(f.to, f.at);
+  for (const f of input.feedback) {
+    if (f.to !== input.me || f.undone) continue;
+    // Named only: praise always is, feedback when its writer chose to be.
+    if (!(f.showName || f.kind === 'praise')) continue;
+    if (f.at > (lastTo.get(f.from) ?? '')) add(f.from, 'wrote_to_you');
+  }
+  for (const m of here.values()) {
+    if (m.managerId === input.me) add(m.personId, 'report');
+    if (mine?.managerId != null && m.managerId === mine.managerId) add(m.personId, 'team');
+  }
+  if (mine?.managerId != null) add(mine.managerId, 'manager');
+  for (const to of lastTo.keys()) if (!why.get(to)?.has('wrote_to_you')) add(to, 'you_wrote');
+  const order = input.members.map((m) => m.personId);
+  return [...why]
+    .map(([personId, reasons]) => ({
+      personId,
+      why: [...reasons].toSorted((a, b) => WEIGHT[b] - WEIGHT[a]),
+    }))
+    .toSorted(
+      (a, b) =>
+        WEIGHT[b.why[0] ?? 'you_wrote'] - WEIGHT[a.why[0] ?? 'you_wrote'] ||
+        b.why.length - a.why.length ||
+        order.indexOf(a.personId) - order.indexOf(b.personId),
+    )
+    .slice(0, input.limit ?? 12);
+}

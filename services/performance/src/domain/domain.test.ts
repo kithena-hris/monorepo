@@ -35,6 +35,7 @@ import {
   checkGive,
   DEFAULT_FEEDBACK,
   readerOf,
+  suggestRecipients,
   undo,
   type Feedback,
 } from './feedback.js';
@@ -486,6 +487,60 @@ describe('calibration', () => {
 });
 
 describe('feedback', () => {
+  describe('who feedback could be for', () => {
+    const members = [
+      { personId: 'me', managerId: 'boss', status: 'active' },
+      { personId: 'boss', managerId: null, status: 'active' },
+      { personId: 'peer', managerId: 'boss', status: 'active' },
+      { personId: 'gone', managerId: 'boss', status: 'terminated' },
+      { personId: 'report', managerId: 'me', status: 'active' },
+      { personId: 'far', managerId: 'other', status: 'active' },
+      { personId: 'shy', managerId: 'other', status: 'active' },
+      { personId: 'asked', managerId: 'other', status: 'active' },
+    ];
+    const gave = (from: string, to: string, showName: boolean, at = AT) => ({
+      from,
+      to,
+      showName,
+      kind: 'feedback' as const,
+      undone: false,
+      at,
+    });
+    const got = suggestRecipients({
+      me: 'me',
+      members,
+      feedback: [gave('far', 'me', true), gave('shy', 'me', false)],
+      requests: [{ about: 'asked', to: ['me'], answered: [] }],
+    });
+
+    it('leads with who was asked for, then who wrote to you, then your own team', () => {
+      expect(got.map((s) => s.personId)).toEqual(['asked', 'far', 'report', 'boss', 'peer']);
+      expect(got[0]?.why).toEqual(['asked']);
+      expect(got[1]?.why).toEqual(['wrote_to_you']);
+      expect(got[2]?.why).toEqual(['report']);
+    });
+
+    it('never gives away somebody who wrote without their name, nor offers a leaver or yourself', () => {
+      const ids = got.map((s) => s.personId);
+      expect(ids).not.toContain('shy');
+      expect(ids).not.toContain('gone');
+      expect(ids).not.toContain('me');
+    });
+
+    it('stops suggesting a writer once you have written back', () => {
+      const back = suggestRecipients({
+        me: 'me',
+        members,
+        feedback: [
+          gave('far', 'me', true, '2026-11-01T09:00:00.000Z'),
+          gave('me', 'far', true, '2026-11-02T09:00:00.000Z'),
+        ],
+        requests: [],
+      });
+      expect(back.find((s) => s.personId === 'far')?.why).toEqual(['you_wrote']);
+    });
+  });
+
   it('offers the audiences the company allows, and praise is always named', () => {
     expect(audiences(DEFAULT_FEEDBACK, false)).toEqual(['recipient_manager', 'manager_only']);
     const praise = checkGive(DEFAULT_FEEDBACK, {

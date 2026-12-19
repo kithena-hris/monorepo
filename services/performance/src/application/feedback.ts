@@ -6,6 +6,7 @@ import {
   audiences,
   checkGive,
   readerOf,
+  suggestRecipients,
   undo,
   UNDO_MS,
   type Audience,
@@ -114,6 +115,21 @@ export async function feedbackScreen(ctx: Ctx, tab: string): Promise<Result<unkn
   const templates = (await ctx.tx.templates.find())
     .filter((t) => !t.archived && t.purpose.includes('feedback') && published(t) !== undefined)
     .map((t) => ({ id: t.id, name: t.name, definition: published(t)?.definition ?? null }));
+  // Who this could be for, before a letter is typed (§12.7): Performance's own reading of
+  // what the writer already sees, never a guess at somebody who wrote without their name.
+  const everyone = await people(ctx);
+  const byId = new Map(everyone.map((p) => [p.personId, p]));
+  const suggested = suggestRecipients({
+    me: who.value,
+    members: everyone,
+    feedback: all,
+    requests,
+  }).map((s) => ({
+    personId: s.personId,
+    name: name(s.personId),
+    title: subtitle(byId.get(s.personId)),
+    why: s.why,
+  }));
   return ok({
     tab,
     received: await Promise.all(received),
@@ -122,6 +138,7 @@ export async function feedbackScreen(ctx: Ctx, tab: string): Promise<Result<unkn
     asked,
     praise,
     templates,
+    suggested,
     settings: {
       names: settings.feedback.names,
       sees: settings.feedback.sees,
