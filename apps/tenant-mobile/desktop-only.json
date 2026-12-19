@@ -133,5 +133,12 @@
   "TimeOffWorkingWeeks": "Read by the web host for Recruiting's Schedule screen, to draw interview times inside each interviewer's week; the phone app has no Recruiting screens.",
   "PersonInvitation": "Sent from a hire's candidate profile in Recruiting, which the phone app does not have; the hire signs up on the auth page either way.",
   "InvitePerson": "Sent from a hire's candidate profile in Recruiting, which the phone app does not have; the hire signs up on the auth page either way.",
-  "InvitationPlan": "Planning many hires' invitations from one sentence is reviewed in a table, hire by hire, before anything goes: the web Inbox's job. On a phone each hire is invited from their own task (InvitePerson)."
+  "InvitationPlan": "Planning many hires' invitations from one sentence is reviewed in a table, hire by hire, before anything goes: the web Inbox's job. On a phone each hire is invited from their own task (InvitePerson).",
+  "PerformanceCycleSubjects": "Performance Mobile v2 PFM10: \"Running a cycle is desktop only\": the overview's table, bulk actions and release wizard; the phone shows a manager their team's progress (PFM8).",
+  "RepeatPerformanceCycle": "Performance Mobile v2 PFM10: \"Automations are desktop only\".",
+  "AttachPerformanceAutomationPeople": "Performance Mobile v2 PFM10: \"Automations are desktop only\".",
+  "DecidePerformanceAutomationMatches": "Performance Mobile v2 PFM10: \"Automations are desktop only\".",
+  "DetachPerformanceAutomationPerson": "Performance Mobile v2 PFM10: \"Automations are desktop only\".",
+  "PerformanceSubjectPdf": "Performance Mobile v2 PFM10: \"No PDF on a phone\": the released review is read in place (PFM2).",
+  "RemovePerformanceChart": "Performance Mobile v2 PFM10: \"Analytics are desktop only\"."
 }

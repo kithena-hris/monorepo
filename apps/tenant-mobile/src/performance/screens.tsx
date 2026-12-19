@@ -1669,6 +1669,8 @@ export function PerformanceNominate({
 /* ------------------------------------------------------------ feedback -- */
 
 interface Feedback {
+  /** Who feedback is likely for, ranked by Performance, with why. */
+  readonly suggested?: readonly (Pick & { readonly why: readonly string[] })[];
   readonly received: readonly {
     id: string;
     from: string | null;
@@ -1849,16 +1851,39 @@ export function PerformanceFeedback({
 }
 
 /** Search Performance's directory and pick one person. */
+/** Why somebody is offered before a letter is typed, in the order Performance ranks them. */
+const whyWords = (why: readonly string[]): string | null => {
+  const words: Readonly<Record<string, string>> = {
+    asked: tr('performance.screens.why_asked', 'Asked for your feedback'),
+    wrote_to_you: tr('performance.screens.why_wrote_to_you', 'Gave you feedback'),
+    report: tr('performance.screens.why_report', 'Reports to you'),
+    manager: tr('performance.screens.why_manager', 'Your manager'),
+    team: tr('performance.screens.why_team', 'On your team'),
+    you_wrote: tr('performance.screens.why_you_wrote', 'You wrote to them before'),
+  };
+  return words[why[0] ?? ''] ?? null;
+};
+
 function PickPerson({
   onPick,
   label,
+  first = [],
 }: {
   readonly onPick: (p: Pick) => void;
   readonly label: string;
+  /** Who it is likely for, listed before a letter is typed (web's give dialog, PF14b). */
+  readonly first?: readonly (Pick & { readonly why?: readonly string[] })[];
 }): React.JSX.Element {
   const signed = useSigned();
   const [q, setQ] = useState('');
-  const [found, setFound] = useState<readonly Pick[]>([]);
+  const [searched, setSearched] = useState<readonly Pick[]>([]);
+  // The likely people narrow at once as a name is typed; the directory's answer follows them.
+  const needle = q.trim().toLowerCase();
+  const likely = first.filter((p) => p.name.toLowerCase().includes(needle));
+  const found: readonly (Pick & { readonly why?: readonly string[] })[] =
+    needle === ''
+      ? likely
+      : [...likely, ...searched.filter((p) => !likely.some((l) => l.personId === p.personId))];
   return (
     <>
       <SearchField
@@ -1873,7 +1898,7 @@ function PickPerson({
             { q: v },
             'performance',
           ).then((r) => {
-            if (r.ok) setFound(r.data.rows);
+            if (r.ok) setSearched(r.data.rows);
           });
         }}
       />
@@ -1882,7 +1907,7 @@ function PickPerson({
           <ListItem
             key={p.personId}
             chevron
-            description={p.title}
+            description={[p.title, whyWords(p.why ?? [])].filter(Boolean).join(' · ')}
             onPress={() => {
               onPick(p);
             }}
@@ -1925,6 +1950,7 @@ export function PerformanceGive({
     >
       {to === null ? (
         <PickPerson
+          first={settings.status === 'ready' ? (settings.data.suggested ?? []) : []}
           label={tr('performance.screens.who_is_it_for', 'Who is it for?')}
           onPick={(p) => {
             setTo({ id: p.personId, name: p.name });
