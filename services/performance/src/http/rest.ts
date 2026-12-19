@@ -1614,6 +1614,14 @@ export const ROUTES: readonly Route[] = [
     body: z.object({ title: text(120).min(1), plan: z.unknown() }),
     run: (ctx, { body }) => ai.saveChart(ctx, body),
   }),
+  route({
+    name: 'removePerformanceChart',
+    method: 'DELETE',
+    path: `${V1}/charts/{id}`,
+    summary: 'Take a saved chart off the dashboard',
+    params: z.object({ id: Id }),
+    run: (ctx, { params }) => ai.removeChart(ctx, params.id),
+  }),
 
   /* ---------------------------------------------------------- retention -- */
   route({

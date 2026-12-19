@@ -382,6 +382,8 @@ type Mutation {
     """The REST body"""
     input: JSON!
   ): JSON
+  """Take a saved chart off the dashboard"""
+  removePerformanceChart(id: String!, idempotencyKey: String!): JSON
   """PF5e: remove someone"""
   removePerformanceParticipant(
     id: String!

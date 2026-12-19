@@ -375,6 +375,9 @@ export const OPERATIONS = {
   SavePerformanceAutomation: `mutation SavePerformanceAutomation($id: String!, $key: String!, $input: JSON!) {
     savePerformanceAutomation(id: $id, idempotencyKey: $key, input: $input)
   }`,
+  RemovePerformanceChart: `mutation RemovePerformanceChart($id: String!, $key: String!) {
+    removePerformanceChart(id: $id, idempotencyKey: $key)
+  }`,
   SavePerformanceChart: `mutation SavePerformanceChart($key: String!, $input: JSON!) {
     savePerformanceChart(idempotencyKey: $key, input: $input)
   }`,

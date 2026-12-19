@@ -937,6 +937,15 @@ export async function saveChart(
   return ok({ id });
 }
 
+/** Take a saved chart off the dashboard: its owner's alone to do. */
+export async function removeChart(ctx: Ctx, id: string): Promise<Result<{ id: string }>> {
+  const chart = await ctx.tx.charts.get(id);
+  if (chart === null || chart.owner !== (ctx.viewer.personId ?? ctx.viewer.accountId))
+    return err(notFound('Chart'));
+  await ctx.tx.charts.remove(id);
+  return ok({ id });
+}
+
 /* ------------------------------------------- learning and calibration -- */
 
 export async function learningSuggestions(ctx: Ctx, personId: string): Promise<Result<unknown>> {

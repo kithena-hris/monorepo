@@ -140,6 +140,7 @@ export async function analyticsScreen(
         average: round2(mean(scores.map((s) => s / 100))),
         acknowledged: manager.filter((r) => r.acknowledged !== null).length,
         released: manager.filter((r) => r.released !== null).length,
+        overdue: reviews.filter((r) => !isSubmitted(r) && r.due < ctx.today).length,
       },
       byDepartment: await metric(ctx, {
         metric: 'completion',
@@ -260,12 +261,31 @@ export async function analyticsScreen(
       ],
     });
   }
-  return ok({
-    ...base,
-    saved: (await ctx.tx.charts.find({ ownerId: ctx.viewer.personId ?? ctx.viewer.accountId })).map(
-      (c) => ({ id: c.id, title: c.title, plan: c.plan }),
-    ),
-  });
+  // A saved chart is its plan, so it is drawn again from today's answers: no model, no stale figure.
+  const saved = [];
+  for (const c of await ctx.tx.charts.find({
+    ownerId: ctx.viewer.personId ?? ctx.viewer.accountId,
+  })) {
+    const plan = c.plan as Partial<Parameters<typeof metric>[1]> | null;
+    const known =
+      ['completion', 'score', 'onTime', 'submitted'].includes(plan?.metric ?? '') &&
+      ['department', 'manager', 'kind', 'none'].includes(plan?.by ?? '');
+    saved.push({
+      id: c.id,
+      title: c.title,
+      plan: c.plan,
+      data:
+        known && plan?.metric !== undefined && plan.by !== undefined
+          ? await metric(ctx, {
+              metric: plan.metric,
+              by: plan.by,
+              cycleId: cycle.id,
+              ...(typeof plan.kind === 'string' ? { kind: plan.kind } : {}),
+            })
+          : [],
+    });
+  }
+  return ok({ ...base, saved });
 }
 
 /** PF7c: everything performance about one person, in order. */

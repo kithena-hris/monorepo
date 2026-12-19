@@ -1,4 +1,4 @@
-import { AssistantOffer, Badge } from '@reach/ui';
+import { AssistantActivity, AssistantOffer, Badge } from '@reach/ui';
 import { useEffect, useState, type JSX } from 'react';
 
 import { t } from './i18n';
@@ -47,9 +47,15 @@ function putAway(): string[] {
 export function Suggestions({
   items,
   onNavigate,
+  working,
 }: {
   readonly items: readonly Suggestion[];
   readonly onNavigate?: ((to: string) => void) | undefined;
+  /**
+   * Kithena is at work on something for this page: said in the same place,
+   * over its waves, in place of an offer for as long as the work takes.
+   */
+  readonly working?: { readonly label: string; readonly detail?: string | undefined } | undefined;
 }): JSX.Element | null {
   // Known once the browser has the page: the server never knows what was put away,
   // and a page drawn inside another (the Inbox's pane) has no window foot of its own.
@@ -57,6 +63,14 @@ export function Suggestions({
   useEffect(() => {
     if (window.self === window.top) setAway(putAway());
   }, []);
+  if (working !== undefined)
+    return (
+      <AssistantActivity
+        label={working.label}
+        {...(working.detail === undefined ? {} : { detail: working.detail })}
+        className="touch:bottom-24"
+      />
+    );
   const shown = away === null ? undefined : items.find((s) => !away.includes(s.id));
   if (shown === undefined) return null;
   const { href } = shown;

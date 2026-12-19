@@ -1,0 +1,1 @@
+{"version":1,"body":"mutation RemovePerformanceChart($id: String!, $key: String!) {\n    removePerformanceChart(id: $id, idempotencyKey: $key)\n  }"}
