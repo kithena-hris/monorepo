@@ -220,6 +220,17 @@ function audienceLine(a: Automation, covered: number): string {
       : `${who}, and nobody new`;
 }
 
+/** The rules with people who started matching and wait for HR's yes: what the overview offers. */
+export async function waitingRules(
+  ctx: Ctx,
+  all: readonly Person[],
+): Promise<{ id: string; name: string; waiting: number }[]> {
+  return (await ctx.tx.automations.find())
+    .filter((a) => !a.paused)
+    .map((a) => ({ id: a.id, name: a.name, waiting: cover(ctx, a, all).waiting.length }))
+    .filter((a) => a.waiting > 0);
+}
+
 export async function automationsScreen(ctx: Ctx): Promise<Result<unknown>> {
   const may = hrOnly(ctx);
   if (!may.ok) return may;

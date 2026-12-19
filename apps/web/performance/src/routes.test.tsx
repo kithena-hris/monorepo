@@ -84,6 +84,46 @@ describe('PF1, home', () => {
     );
     expect(await axeViolations(container)).toEqual([]);
   });
+
+  it('shows a manager their team, who is owed a review and who has not heard from them', async () => {
+    const { container } = render(
+      <screens.Home
+        load={ready({
+          ...home,
+          team: [
+            {
+              personId: 'p4',
+              name: 'Priya Nair',
+              title: 'Designer',
+              reviewId: 'r9',
+              review: 'draft',
+              due: '2026-11-02',
+              sinceDays: 41,
+            },
+            {
+              personId: 'p5',
+              name: 'Omar Haddad',
+              title: 'Engineer',
+              reviewId: null,
+              review: null,
+              due: null,
+              sinceDays: 3,
+            },
+          ],
+          rules: [{ id: 'a1', name: 'Sales quarterly', waiting: 2 }],
+        })}
+      />,
+    );
+    expect(screen.getByText('Feedback from you 41 days ago')).toBeTruthy();
+    expect(screen.getByText('1 of 2 heard from you lately')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /^Write their review by/ }).getAttribute('href')).toBe(
+      '/performance/reviews/r9',
+    );
+    expect(
+      screen.getAllByRole('link', { name: 'Give feedback' }).map((a) => a.getAttribute('href')),
+    ).toContain('/performance/feedback?give=1&to=p4');
+    expect(await axeViolations(container)).toEqual([]);
+  });
 });
 
 const reviews: MyReviewsData = {
