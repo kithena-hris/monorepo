@@ -192,6 +192,37 @@ export function resolve(c: Pick<Cycle, 'start' | 'nominations'>, d: Deadline): C
   return addDays(base, d.days);
 }
 
+/** What happens to a cycle next, as one step a list can say in a line. */
+export type NextStep =
+  | { readonly kind: 'setup' | 'launching' | 'failed' | 'close' }
+  | { readonly kind: 'launches'; readonly date: CalendarDate }
+  | {
+      readonly kind: 'due';
+      readonly what: ActivityKind | 'nominations';
+      readonly date: CalendarDate;
+    }
+  | { readonly kind: 'closed'; readonly date: CalendarDate | null };
+
+/**
+ * The one thing a cycle is waiting for: its setup, its start, the nearest
+ * deadline still ahead, or its close once every deadline is behind it.
+ */
+export function nextStep(c: Cycle, today: CalendarDate): NextStep {
+  if (c.state === 'draft') return { kind: 'setup' };
+  if (c.state === 'scheduling' || c.state === 'scheduled')
+    return { kind: 'launches', date: c.start.date };
+  if (c.state === 'launching') return { kind: 'launching' };
+  if (c.state === 'launch_failed') return { kind: 'failed' };
+  if (c.state === 'closed' || c.state === 'archived')
+    return { kind: 'closed', date: (c.closedAt?.slice(0, 10) as CalendarDate | undefined) ?? null };
+  const [ahead] = Object.entries(c.snapshot?.due ?? dueDates(c))
+    .filter(([, date]) => date >= today)
+    .toSorted(([, a], [, b]) => a.localeCompare(b));
+  return ahead === undefined
+    ? { kind: 'close' }
+    : { kind: 'due', what: ahead[0] as ActivityKind | 'nominations', date: ahead[1] };
+}
+
 export function dueDates(c: Cycle): Partial<Record<ActivityKind | 'nominations', CalendarDate>> {
   const out: Partial<Record<ActivityKind | 'nominations', CalendarDate>> = {};
   for (const k of KINDS) if (c.activities[k].on) out[k] = resolve(c, c.activities[k].due);

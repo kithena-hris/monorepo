@@ -23,6 +23,7 @@ import {
   dueDates,
   matches,
   move,
+  nextStep,
   remindersFor,
   remindsOn,
   startAction,
@@ -155,6 +156,33 @@ describe('a cycle', () => {
     expect(due.self).toBe('2026-11-30');
     expect(due.nominations).toBe('2026-11-19');
     expect(due.peer).toBe('2026-12-08');
+  });
+
+  it('says what happens next in one step, whatever state it is in', () => {
+    expect(nextStep(cycle(), day('2026-11-01'))).toEqual({ kind: 'setup' });
+    expect(nextStep(cycle({ state: 'scheduled' }), day('2026-11-01'))).toEqual({
+      kind: 'launches',
+      date: '2026-11-16',
+    });
+    expect(nextStep(cycle({ state: 'launch_failed' }), day('2026-11-16'))).toEqual({
+      kind: 'failed',
+    });
+    // Running: the nearest deadline still ahead, nominations among them.
+    expect(nextStep(cycle({ state: 'in_progress' }), day('2026-11-17'))).toEqual({
+      kind: 'due',
+      what: 'nominations',
+      date: '2026-11-19',
+    });
+    expect(nextStep(cycle({ state: 'in_progress' }), day('2026-11-20'))).toEqual({
+      kind: 'due',
+      what: 'self',
+      date: '2026-11-30',
+    });
+    // Every deadline behind it: what is left is to close.
+    expect(nextStep(cycle({ state: 'in_progress' }), day('2027-03-01'))).toEqual({ kind: 'close' });
+    expect(
+      nextStep(cycle({ state: 'closed', closedAt: '2026-12-20T10:00:00.000Z' }), day('2027-01-01')),
+    ).toEqual({ kind: 'closed', date: '2026-12-20' });
   });
 
   it('blocks a launch with nobody, and only flags people with no manager', () => {

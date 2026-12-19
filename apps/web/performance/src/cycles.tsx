@@ -68,6 +68,7 @@ import {
 import { useEffect, useRef, useState, type JSX } from 'react';
 
 import { RepeatDialog } from './automations';
+import { Suggestions, type Suggestion } from './suggestions';
 import { FilterChips, filterFields, IS, type Cond } from './filters';
 
 import {
@@ -123,8 +124,93 @@ export interface CyclesData {
     readonly kinds: readonly string[];
     readonly dates: string;
     readonly progress: number;
+    /** The one thing the cycle waits for (Performance's `nextStep`). */
+    readonly next?: {
+      readonly kind: 'setup' | 'launching' | 'failed' | 'close' | 'launches' | 'due' | 'closed';
+      readonly what?: string;
+      readonly date?: string | null;
+    };
+    readonly overdue?: number;
   }[];
   readonly hr: boolean;
+}
+
+type CycleRow = CyclesData['rows'][number];
+
+/** What a cycle waits for, in a line under its name. */
+export function nextWords(c: Pick<CycleRow, 'next'>): string | null {
+  const n = c.next;
+  if (n === undefined) return null;
+  const on = n.date == null ? '' : day(n.date);
+  switch (n.kind) {
+    case 'setup':
+      return tr('cycles.next_setup', 'Not launched yet: finish its setup');
+    case 'launches':
+      return tr('cycles.next_launches', 'Launches {{on}}', { on });
+    case 'launching':
+      return tr('cycles.next_launching', 'Launching now');
+    case 'failed':
+      return tr('cycles.next_failed', 'The launch stopped part-way: retry it');
+    case 'due':
+      return n.what === 'nominations'
+        ? tr('cycles.next_nominations', 'Next: peer nominations by {{on}}', { on })
+        : tr('cycles.next_due', 'Next: {{what}} due {{on}}', {
+            what: kindLabel(n.what ?? '').toLowerCase(),
+            on,
+          });
+    case 'close':
+      return tr('cycles.next_close', 'Every deadline has passed: ready to close');
+    case 'closed':
+      return on === '' ? null : tr('cycles.next_closed', 'Closed {{on}}', { on });
+  }
+}
+
+/** What Kithena would see to first across the cycles. */
+function cycleOffers(rows: readonly CycleRow[]): Suggestion[] {
+  const href = (c: CycleRow): string => `/performance/cycles/${c.id}`;
+  return [
+    ...rows
+      .filter((c) => c.next?.kind === 'failed')
+      .map((c) => ({
+        id: `failed:${c.id}`,
+        title: tr('cycles.offer_failed', 'The launch of {{name}} stopped part-way', {
+          name: c.name,
+        }),
+        detail: tr('cycles.offer_failed_detail', 'Retrying continues where it stopped.'),
+        action: tr('cycles.open', 'Open'),
+        href: href(c),
+      })),
+    ...rows
+      .filter((c) => c.next?.kind === 'close')
+      .map((c) => ({
+        id: `close:${c.id}`,
+        title: tr('cycles.offer_close', 'Every deadline of {{name}} has passed', { name: c.name }),
+        detail:
+          (c.overdue ?? 0) > 0
+            ? tr(
+                'cycles.offer_close_detail_overdue',
+                {
+                  one: '{{count}} review is still not in. Extend it, or close the cycle.',
+                  other: '{{count}} reviews are still not in. Extend them, or close the cycle.',
+                },
+                { count: c.overdue ?? 0 },
+              )
+            : tr('cycles.offer_close_detail', 'Every review is in. It can be closed.'),
+        action: tr('cycles.open', 'Open'),
+        href: href(c),
+      })),
+    ...rows
+      .filter((c) => c.next?.kind === 'setup')
+      .slice(0, 1)
+      .map((c) => ({
+        id: `setup:${c.id}`,
+        title: tr('cycles.offer_setup', '{{name}} is a draft nobody has been told about', {
+          name: c.name,
+        }),
+        action: tr('cycles.finish_setup', 'Finish setup'),
+        href: `${href(c)}/setup`,
+      })),
+  ];
 }
 
 const STATES = () =>
@@ -139,9 +225,8 @@ const STATES = () =>
 
 export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
   const act = useAct(props);
-  const [copying, setCopying] = useState(false);
   const [starting, setStarting] = useState(false);
-  const [from, setFrom] = useState('');
+  const [repeating, setRepeating] = useState<CycleRow | null>(null);
   const state = props.search?.['state'] ?? '';
   // Straight into setup: its Basics step names the cycle and sets its start.
   const create = (name: string, copyFrom: string | null): void => {
@@ -160,22 +245,19 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
               value: data.rows.length,
             })}
             description={tr(
-              'cycles.a_cycle_is_a_set_of',
-              'A cycle is a set of review activities for a group of people, with deadlines. Filters are in the address.',
+              'cycles.a_cycle_is_reviews_for_a_group',
+              'A cycle is a round of reviews for a group of people, each kind with its own deadline.',
             )}
             actions={
               data.hr ? (
                 <>
-                  <Button
-                    variant="secondary"
-                    startIcon={<icons.copy aria-hidden />}
-                    onClick={() => {
-                      setCopying(true);
-                    }}
-                  >
-                    {tr('cycles.copy_a_cycle', 'Copy a cycle')}
+                  <Button asChild variant="secondary" startIcon={<icons.refresh aria-hidden />}>
+                    <To href="/performance/automations" onNavigate={props.onNavigate} className="">
+                      {tr('cycles.cycles_that_repeat', 'Cycles that repeat')}
+                    </To>
                   </Button>
                   <Button
+                    variant="primary"
                     startIcon={<icons.add aria-hidden />}
                     onClick={() => {
                       setStarting(true);
@@ -187,7 +269,7 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
               ) : undefined
             }
           />
-          {copying ? null : <Refusal error={act.error} />}
+          <Refusal error={act.error} />
           {/* One surface: what narrows the list is the head of the list. */}
           <Card>
             <CardToolbar className="flex-row flex-wrap items-center">
@@ -227,6 +309,35 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
               describeRow={(c) => c.name}
               estimateRowHeight={57}
               fill
+              {...(data.hr
+                ? {
+                    rowActions: (c: CycleRow) => [
+                      {
+                        id: 'copy',
+                        label: tr('cycles.copy_into_a_new_cycle', 'Copy into a new cycle'),
+                        icon: <icons.copy aria-hidden />,
+                        onSelect: () => {
+                          create(
+                            tr('cycles.copy_of', 'Copy of {{value}}', { value: c.name }),
+                            c.id,
+                          );
+                        },
+                      },
+                      ...(c.state === 'draft'
+                        ? []
+                        : [
+                            {
+                              id: 'repeat',
+                              label: tr('cycles.repeat_this_cycle', 'Repeat this cycle…'),
+                              icon: <icons.refresh aria-hidden />,
+                              onSelect: () => {
+                                setRepeating(c);
+                              },
+                            },
+                          ]),
+                    ],
+                  }
+                : {})}
               columns={[
                 {
                   id: 'cycle',
@@ -243,10 +354,17 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
                       >
                         {c.name}
                       </To>
-                      <span className="text-xs text-fg-muted">
-                        {c.owner === 'Automation'
-                          ? tr('cycles.from_an_automation', 'From an automation')
-                          : tr('cycles.owner', 'Owner: {{owner}}', { owner: c.owner })}
+                      <span
+                        className={
+                          c.next?.kind === 'failed'
+                            ? 'text-xs text-danger-fg'
+                            : 'text-xs text-fg-muted'
+                        }
+                      >
+                        {nextWords(c) ??
+                          (c.owner === 'Automation'
+                            ? tr('cycles.from_an_automation', 'From an automation')
+                            : tr('cycles.owner', 'Owner: {{owner}}', { owner: c.owner }))}
                       </span>
                     </span>
                   ),
@@ -259,7 +377,16 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
                 {
                   id: 'who',
                   header: tr('cycles.who', 'Who'),
-                  cell: (c) => <span className="text-sm text-fg-muted">{c.who}</span>,
+                  cell: (c) => (
+                    <span className="flex flex-col text-sm text-fg-muted">
+                      {c.who}
+                      <span className="text-xs">
+                        {c.owner === 'Automation'
+                          ? tr('cycles.from_an_automation', 'From an automation')
+                          : tr('cycles.owner', 'Owner: {{owner}}', { owner: c.owner })}
+                      </span>
+                    </span>
+                  ),
                 },
                 {
                   id: 'kinds',
@@ -314,63 +441,22 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
               onNavigate={props.onNavigate}
             />
           ) : null}
-          <Modal
-            open={copying}
-            onClose={() => {
-              setCopying(false);
-            }}
-            title={tr('cycles.copy_a_cycle', 'Copy a cycle')}
-            description={tr(
-              'cycles.its_settings_are_copied_setup_opens',
-              'Its settings are copied; setup opens next, where you name it and set its start.',
-            )}
-            footer={
-              <>
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    setCopying(false);
-                  }}
-                >
-                  {tr('cycles.cancel', 'Cancel')}
-                </Button>
-                <Button
-                  disabled={from === ''}
-                  loading={act.pending}
-                  onClick={() => {
-                    const source = data.rows.find((c) => c.id === from);
-                    create(
-                      source?.name == null
-                        ? tr('cycles.copy_of_a_cycle', 'Copy of a cycle')
-                        : tr('cycles.copy_of', 'Copy of {{value}}', { value: source.name }),
-                      from,
-                    );
-                  }}
-                >
-                  {tr('cycles.continue_to_setup', 'Continue to setup')}
-                </Button>
-              </>
-            }
-          >
-            <Refusal error={act.error} />
-            <Field required>
-              <FieldLabel>{tr('cycles.copy_settings_from', 'Copy settings from')}</FieldLabel>
-              <Select value={from} onValueChange={setFrom}>
-                <FieldControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder={tr('cycles.pick_a_cycle', 'Pick a cycle')} />
-                  </SelectTrigger>
-                </FieldControl>
-                <SelectContent>
-                  {data.rows.map((c) => (
-                    <SelectItem key={c.id} value={c.id}>
-                      {c.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
-          </Modal>
+          {repeating === null ? null : (
+            <RepeatDialog
+              act={act}
+              cycle={{ id: repeating.id, name: repeating.name }}
+              onClose={() => {
+                setRepeating(null);
+              }}
+              onDone={(automationId) => {
+                setRepeating(null);
+                props.onNavigate?.(`/performance/automations/${automationId}`);
+              }}
+            />
+          )}
+          {data.hr ? (
+            <Suggestions onNavigate={props.onNavigate} items={cycleOffers(data.rows)} />
+          ) : null}
         </div>
       )}
     </Loaded>

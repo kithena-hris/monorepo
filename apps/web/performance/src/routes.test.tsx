@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import manifest from '../public/routes.json';
 import { CycleAnalytics, type AnalyticsData } from './analytics';
 import type { AutomationData } from './automations';
+import { nextWords } from './cycles';
 import type { FeedbackData } from './feedback';
 import type { GoalsData } from './goals';
 import type { HomeData } from './home';
@@ -124,6 +125,47 @@ describe('PF1, home', () => {
     expect(
       screen.getAllByRole('link', { name: 'Give feedback' }).map((a) => a.getAttribute('href')),
     ).toContain('/performance/feedback?give=1&to=p4');
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
+describe('PF4, cycles', () => {
+  it('says under each cycle the one thing it waits for', async () => {
+    const row = {
+      owner: 'Lena',
+      who: '42 people',
+      kinds: ['self', 'manager'],
+      dates: '1 Nov – 20 Dec',
+      progress: 40,
+    };
+    const { container } = render(
+      <screens.Cycles
+        load={ready({
+          hr: true,
+          rows: [
+            {
+              ...row,
+              id: 'c1',
+              name: 'H2 2026',
+              state: 'in_progress',
+              next: { kind: 'due', what: 'self', date: '2026-11-30' },
+            },
+            { ...row, id: 'c2', name: 'Sales Q4', state: 'draft', next: { kind: 'setup' } },
+          ],
+        })}
+      />,
+      { wrapper: TooltipProvider },
+    );
+    // The table draws only the rows in view, and a test window has none: the words themselves.
+    expect(nextWords({ next: { kind: 'due', what: 'self', date: '2026-11-30' } })).toBe(
+      'Next: self review due Mon 30 Nov',
+    );
+    expect(nextWords({ next: { kind: 'close' } })).toBe(
+      'Every deadline has passed: ready to close',
+    );
+    expect(screen.getByRole('link', { name: 'Cycles that repeat' }).getAttribute('href')).toBe(
+      '/performance/automations',
+    );
     expect(await axeViolations(container)).toEqual([]);
   });
 });

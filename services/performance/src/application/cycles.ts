@@ -13,6 +13,7 @@ import {
   label,
   matches,
   move,
+  nextStep,
   REVIEW_KINDS,
   startAction,
   subjectsOf,
@@ -153,6 +154,8 @@ export async function cyclesScreen(
       kinds: KINDS.filter((k) => c.activities[k].on),
       dates: datesOf(c),
       progress: counts.reviews === 0 ? 0 : Math.round((counts.submitted / counts.reviews) * 100),
+      next: nextStep(c, ctx.today),
+      overdue: counts.overdue,
       version: c.version,
     });
   }
