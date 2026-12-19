@@ -672,6 +672,8 @@ export { Slider } from './components/slider/slider';
 export type { SliderProps } from './components/slider/slider';
 
 export { Stat } from './components/stat/stat';
+export { AnimatedNumber } from './components/stat/animated-number';
+export type { AnimatedNumberProps } from './components/stat/animated-number';
 export type { StatProps } from './components/stat/stat';
 
 export { Spinner } from './components/spinner/spinner';

@@ -55,6 +55,9 @@ export const OPERATIONS = {
   PerformanceAttachGoals: `query PerformanceAttachGoals($id: String!) {
     performanceAttachGoals(id: $id)
   }`,
+  PerformanceCycleSubjects: `query PerformanceCycleSubjects($id: String!) {
+    performanceCycleSubjects(id: $id)
+  }`,
   PerformanceAutomation: `query PerformanceAutomation($id: String!) {
     performanceAutomation(id: $id)
   }`,
@@ -234,6 +237,21 @@ export const OPERATIONS = {
   DeletePerformanceAutomation: `mutation DeletePerformanceAutomation($id: String!, $key: String!) {
     deletePerformanceAutomation(id: $id, idempotencyKey: $key)
   }`,
+  AttachPerformanceAutomationPeople: `mutation AttachPerformanceAutomationPeople($id: String!, $key: String!, $input: JSON!) {
+    attachPerformanceAutomationPeople(id: $id, idempotencyKey: $key, input: $input)
+  }`,
+  DecidePerformanceAutomationMatches: `mutation DecidePerformanceAutomationMatches($id: String!, $key: String!, $input: JSON!) {
+    decidePerformanceAutomationMatches(id: $id, idempotencyKey: $key, input: $input)
+  }`,
+  DetachPerformanceAutomationPerson: `mutation DetachPerformanceAutomationPerson($id: String!, $personId: String!, $key: String!, $input: JSON!) {
+    detachPerformanceAutomationPerson(id: $id, personId: $personId, idempotencyKey: $key, input: $input)
+  }`,
+  PerformanceSubjectPdf: `mutation PerformanceSubjectPdf($id: String!, $personId: String!, $key: String!) {
+    performanceSubjectPdf(id: $id, personId: $personId, idempotencyKey: $key)
+  }`,
+  RepeatPerformanceCycle: `mutation RepeatPerformanceCycle($id: String!, $key: String!, $input: JSON!) {
+    repeatPerformanceCycle(id: $id, idempotencyKey: $key, input: $input)
+  }`,
   DeletePerformanceNote: `mutation DeletePerformanceNote($id: String!, $key: String!) {
     deletePerformanceNote(id: $id, idempotencyKey: $key)
   }`,
@@ -356,6 +374,9 @@ export const OPERATIONS = {
   }`,
   SavePerformanceAutomation: `mutation SavePerformanceAutomation($id: String!, $key: String!, $input: JSON!) {
     savePerformanceAutomation(id: $id, idempotencyKey: $key, input: $input)
+  }`,
+  RemovePerformanceChart: `mutation RemovePerformanceChart($id: String!, $key: String!) {
+    removePerformanceChart(id: $id, idempotencyKey: $key)
   }`,
   SavePerformanceChart: `mutation SavePerformanceChart($key: String!, $input: JSON!) {
     savePerformanceChart(idempotencyKey: $key, input: $input)

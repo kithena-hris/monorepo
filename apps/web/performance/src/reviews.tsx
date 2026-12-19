@@ -44,6 +44,7 @@ import { useEffect, useMemo, useRef, useState, type JSX } from 'react';
 import { CONFIDENCE } from './home';
 import { FormView } from './form-view';
 import { Loaded } from './load';
+import { Suggestions, Working } from './suggestions';
 import {
   CycleBadge,
   KindBadge,
@@ -191,6 +192,37 @@ export function MyReviews(props: ScreenProps<MyReviewsData>): JSX.Element {
     <Loaded load={props.load} what={t('reviews.your_reviews', 'your reviews')}>
       {(data) => (
         <div className="flex flex-col gap-4">
+          <Suggestions
+            onNavigate={props.onNavigate}
+            items={data.rows
+              .filter(
+                (r) => r.state === 'overdue' || r.state === 'not_started' || r.state === 'draft',
+              )
+              .toSorted((a, b) => a.due.localeCompare(b.due))
+              .slice(0, 1)
+              .map((r) => ({
+                id: `write:${r.id}:${r.state}`,
+                title:
+                  r.state === 'overdue'
+                    ? t('reviews.offer_overdue', 'Your {{title}} about {{about}} is overdue', {
+                        title: r.title.toLowerCase(),
+                        about: r.about,
+                      })
+                    : t('reviews.offer_due', 'Your {{title}} about {{about}} is due {{due}}', {
+                        title: r.title.toLowerCase(),
+                        about: r.about,
+                        due: day(r.due),
+                      }),
+                ...(r.savedAt === null
+                  ? {}
+                  : { detail: t('reviews.offer_started', 'You have started it.') }),
+                action:
+                  r.savedAt === null
+                    ? t('reviews.offer_write', 'Write it')
+                    : t('reviews.offer_continue', 'Continue'),
+                href: `/performance/reviews/${r.id}`,
+              }))}
+          />
           <PageHeader
             title={t('reviews.reviews', 'Reviews')}
             figures={tallyFigures({
@@ -262,6 +294,7 @@ export function MyReviews(props: ScreenProps<MyReviewsData>): JSX.Element {
                 />
               ) : (
                 <DataTable<ReviewRow>
+                  arrive
                   label={t('reviews.reviews', 'Reviews')}
                   rows={data.rows}
                   rowId={reviewId}
@@ -646,11 +679,21 @@ function Writing({
   };
   // What was typed is saved first, so the server works from it and the
   // revision it answers with is the one this form goes on from.
+  // What Kithena is doing for this review, said at the window's foot while it does it.
+  const [working, setWorking] = useState<string | null>(null);
   const ai = (name: string, after?: (d: unknown) => void): void => {
+    setWorking(
+      t('reviews.working_prefill', 'Drafting answers from what is on record about {{name}}', {
+        name: data.review.subject.name,
+      }),
+    );
     void flush().then(() => {
       act.run(name, { id: data.review.id }, after);
     });
   };
+  useEffect(() => {
+    if (!act.pending) setWorking(null);
+  }, [act.pending]);
   const [summary, setSummary] = useState<{
     sentences: { text: string; cites: string[] }[];
     sources: { id: string; label: string }[];
@@ -941,6 +984,16 @@ function Writing({
         </Card>
       </div>
       <Refusal error={act.error} />
+      {working !== null || asking.summary ? (
+        <Working
+          label={
+            working ??
+            t('reviews.working_summary', 'Reading what was written about {{name}}', {
+              name: data.review.subject.name,
+            })
+          }
+        />
+      ) : null}
       {saving.state === 'stale' ? (
         <Alert
           tone="warning"
@@ -1088,11 +1141,15 @@ function Writing({
                   below: (q: string) => flagList(flags.filter((f) => whereIs(f) === q)),
                   // Said again in the tones chosen; what was typed is saved first.
                   onRephrase: async (_q: string, html: string, tones: readonly string[]) => {
+                    setWorking(
+                      t('reviews.working_rephrase', 'Saying it again in the tone you chose'),
+                    );
                     await flush();
                     const d = await act.call('RephrasePerformanceAnswer', {
                       id: data.review.id,
                       input: { html, tones },
                     });
+                    setWorking(null);
                     return d.ok
                       ? { ok: true as const, html: (d.data as { html: string }).html }
                       : { ok: false as const, message: d.message };
@@ -2656,6 +2713,7 @@ export function Unlocks(props: ScreenProps<UnlocksData>): JSX.Element {
                 />
               ) : (
                 <DataTable<UnlockRow>
+                  arrive
                   label={t('reviews.unlock_requests_2', 'Unlock requests')}
                   rows={data.rows}
                   rowId={unlockId}

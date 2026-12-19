@@ -26,6 +26,7 @@ import {
 import { useState, type JSX } from 'react';
 
 import { Loaded } from './load';
+import { Suggestions, Working } from './suggestions';
 import {
   Choose,
   Modal,
@@ -144,6 +145,40 @@ export function Calibrations(props: ScreenProps<CalibrationsData>): JSX.Element 
     <Loaded load={props.load} what="calibration">
       {(data) => (
         <div className="flex flex-col gap-4">
+          <Suggestions
+            onNavigate={props.onNavigate}
+            items={data.rows
+              .filter((s) => s.state !== 'finalised' && s.meetsOn !== null)
+              .toSorted((a, b) => (a.meetsOn ?? '').localeCompare(b.meetsOn ?? ''))
+              .slice(0, 1)
+              .map((s) => ({
+                id: `session:${s.id}:${s.state}`,
+                title: t('calibration.offer_meets', '{{name}} meets {{on}}', {
+                  name: s.name,
+                  on: day(s.meetsOn),
+                }),
+                detail:
+                  s.state === 'not_started'
+                    ? t(
+                        'calibration.offer_not_started',
+                        {
+                          one: 'Nobody has looked at its {{count}} person yet.',
+                          other: 'Nobody has looked at its {{count}} people yet.',
+                        },
+                        { count: s.people },
+                      )
+                    : t(
+                        'calibration.offer_in_progress',
+                        {
+                          one: '{{count}} person to agree on.',
+                          other: '{{count}} people to agree on.',
+                        },
+                        { count: s.people },
+                      ),
+                action: t('calibration.open', 'Open'),
+                href: `/performance/calibration/${s.id}`,
+              }))}
+          />
           <PageHeader
             title={t('calibration.calibration', 'Calibration')}
             description={t(
@@ -176,6 +211,7 @@ export function Calibrations(props: ScreenProps<CalibrationsData>): JSX.Element 
             />
           ) : (
             <DataTable<SessionRow>
+              arrive
               label={t('calibration.calibration_sessions', 'Calibration sessions')}
               rows={data.rows}
               rowId={sessionId}
@@ -431,6 +467,7 @@ export function Calibration(props: ScreenProps<CalibrationData>): JSX.Element {
   const act = useAct(props);
   const [changing, setChanging] = useState<Row | null>(null);
   const [finalising, setFinalising] = useState(false);
+  const [asking, setAsking] = useState(false);
   const [proposals, setProposals] = useState<
     readonly { personId: string; now: number; reason: string }[] | null
   >(null);
@@ -458,9 +495,11 @@ export function Calibration(props: ScreenProps<CalibrationData>): JSX.Element {
                       variant="secondary"
                       loading={act.pending}
                       onClick={() => {
+                        setAsking(true);
                         void act
                           .call('PerformanceCalibrationSuggestions', { id: data.session.id })
                           .then((d) => {
+                            setAsking(false);
                             if (d.ok)
                               setProposals(
                                 (d.data as { proposals: NonNullable<typeof proposals> }).proposals,
@@ -484,6 +523,12 @@ export function Calibration(props: ScreenProps<CalibrationData>): JSX.Element {
               }
             />
             <Refusal error={act.error} />
+            {asking ? (
+              <Working
+                label={t('calibration.comparing_scores', 'Comparing scores with their evidence')}
+                detail={data.session.name}
+              />
+            ) : null}
             {proposals === null ? null : (
               <Alert
                 tone="info"
@@ -625,6 +670,7 @@ export function Calibration(props: ScreenProps<CalibrationData>): JSX.Element {
             <Card>
               <CardContent className="overflow-x-auto">
                 <DataTable<Row>
+                  arrive
                   label={t('calibration.people', 'People')}
                   rows={data.rows}
                   rowId={rowPerson}

@@ -85,6 +85,12 @@ export interface Review {
     readonly at: string;
     readonly sessionId: string;
   } | null;
+  /**
+   * The `performance.rating.finalized` event that last told the other modules
+   * this review's score (§17.6, PRF-202): what the next one supersedes.
+   */
+  readonly rated?:
+    { readonly eventId: string; readonly hundredths: number; readonly at: string } | undefined;
   /** Goals attached at launch, rated in a generated section when the cycle scores them (§14.6). */
   readonly goals: readonly string[];
   readonly createdAt: string;
@@ -303,6 +309,36 @@ export function reattach(r: Review): Review {
 /** The score that stands: calibration's, else the last submission's. */
 export const scoreOf = (r: Review): number | null =>
   r.calibrated?.hundredths ?? r.submitted.at(-1)?.scoreHundredths ?? null;
+
+/**
+ * A person's performance score in a cycle (§17.6, PRF-202): the score that
+ * stands on their manager's review. Final once the cycle has closed or
+ * calibration has let it go; until then it is still the manager's to change.
+ * One place decides this, so the event, the API and an export never disagree.
+ */
+export interface Rating {
+  readonly reviewId: string;
+  readonly personId: string;
+  readonly scoreHundredths: number;
+  readonly calibrated: boolean;
+  readonly final: boolean;
+  /** The event that last announced it, null when none has. */
+  readonly eventId: string | null;
+}
+
+export function ratingOf(reviews: readonly Review[], closed: boolean): Rating | null {
+  const r = reviews.find((x) => x.kind === 'manager' && isSubmitted(x) && x.detached === null);
+  const score = r === undefined ? null : scoreOf(r);
+  if (r === undefined || score === null) return null;
+  return {
+    reviewId: r.id,
+    personId: r.subjectId,
+    scoreHundredths: score,
+    calibrated: r.calibrated !== null,
+    final: closed || r.rated != null || (r.calibrated !== null && r.status !== 'in_review'),
+    eventId: r.rated?.eventId ?? null,
+  };
+}
 
 /* -------------------------------------------------------------- reading -- */
 

@@ -56,6 +56,12 @@ Feedback (Received · Given · Requests) · Goals (Personal · Team · Company) 
 Learning (Enrolled · Catalogue · Sessions) · Cycles · Calibration. Recognition,
 private notes, unlock requests, form templates and automations are in the
 header's More menu.
+Redesigned in December 2026: a cycle says what it waits for and offers the one
+action that moves it; rules can be put on anybody, ask before letting new
+matches in, and end; feedback opens on the people it is likely for; one export
+dialog covers spreadsheets, PDFs and filing to Documents; what Kithena suggests
+and what it is working on are at the window's foot (`apps/web/DESIGN.md`,
+"Performance").
 
 **Recruiting**: Overview · Jobs (All jobs · Requisitions) · Candidates
 (All candidates · Talent pools) · Interviews · Offers · Analytics (one

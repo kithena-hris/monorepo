@@ -1,0 +1,1 @@
+{"version":1,"body":"mutation DetachPerformanceAutomationPerson($id: String!, $personId: String!, $key: String!, $input: JSON!) {\n    detachPerformanceAutomationPerson(id: $id, personId: $personId, idempotencyKey: $key, input: $input)\n  }"}

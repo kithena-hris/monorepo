@@ -34,7 +34,6 @@ import {
   ModalPageBody,
   ModalPageContent,
   ModalPageHeader,
-  Tooltip,
   ChangeDiff,
   icons,
   Separator,
@@ -44,6 +43,7 @@ import { useEffect, useState, type JSX } from 'react';
 
 import { FormView, QuestionBlock } from './form-view';
 import { Loaded } from './load';
+import { Working } from './suggestions';
 import {
   Choose,
   Modal,
@@ -684,6 +684,7 @@ function Building({
   const [device, setDevice] = useState<'web' | 'phone'>('web');
   const [answers, setAnswers] = useState<Answers>({});
   const [previewing, setPreviewing] = useState(false);
+  const [checking, setChecking] = useState(false);
   const [issues, setIssues] = useState<
     readonly { questionId: string; level: string; title: string }[] | null
   >(null);
@@ -775,32 +776,42 @@ function Building({
         actions={
           data.hr ? (
             <>
-              <Tooltip content={tr('templates.preview_the_form', 'Preview the form')}>
-                <Button
-                  variant="secondary"
-                  aria-label={tr('templates.preview_the_form', 'Preview the form')}
-                  startIcon={<icons.visible aria-hidden />}
-                  onClick={() => {
-                    setPreviewing(true);
-                  }}
-                />
-              </Tooltip>
-              <Button variant="secondary" asChild>
-                <a href={`/performance/templates/${data.id}/history`}>
-                  {tr('templates.history', 'History')}
-                </a>
-              </Button>
-              <Button
-                variant="secondary"
-                loading={act.pending}
-                onClick={() => {
-                  void act.call('CheckPerformanceTemplate', { id: data.id }).then((d) => {
-                    if (d.ok) setIssues((d.data as { issues: typeof issues }).issues);
-                  });
-                }}
-              >
-                {tr('templates.check_with_ai', 'Check with AI')}
-              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="secondary"
+                    aria-label={tr('templates.more_actions', 'More actions')}
+                    startIcon={<icons.more aria-hidden />}
+                  />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem
+                    onSelect={() => {
+                      setPreviewing(true);
+                    }}
+                  >
+                    {tr('templates.preview_the_form', 'Preview the form')}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onSelect={() => {
+                      setChecking(true);
+                      void act.call('CheckPerformanceTemplate', { id: data.id }).then((d) => {
+                        setChecking(false);
+                        if (d.ok) setIssues((d.data as { issues: typeof issues }).issues);
+                      });
+                    }}
+                  >
+                    {tr('templates.check_with_ai', 'Check with AI')}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onSelect={() => {
+                      props.onNavigate?.(`/performance/templates/${data.id}/history`);
+                    }}
+                  >
+                    {tr('templates.history', 'History')}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
               <Button
                 variant="secondary"
                 disabled={!dirty}
@@ -825,6 +836,15 @@ function Building({
         }
       />
       <Refusal error={act.error} />
+      {checking ? (
+        <Working
+          label={tr('templates.reading_the_form', 'Reading the form')}
+          detail={tr(
+            'templates.for_questions_that_lead',
+            'For questions that lead, ask two things at once or have a scale with no anchors',
+          )}
+        />
+      ) : null}
       {removed === null ? null : (
         <Alert
           tone="info"

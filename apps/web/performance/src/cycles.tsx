@@ -1,5 +1,6 @@
 import {
   Alert,
+  AnimatedNumber,
   Badge,
   Button,
   Card,
@@ -10,18 +11,10 @@ import {
   ChartCard,
   DonutChart,
   StackedBarChart,
-  Dialog,
-  DialogBody,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
   Popover,
   PopoverContent,
   PopoverTrigger,
   Toolbar,
-  Checkbox,
   Chip,
   ChipRow,
   Combobox,
@@ -47,6 +40,7 @@ import {
   PageHeader,
   tallyFigures,
   Progress,
+  Reveal,
   RadioCard,
   RadioGroup,
   SearchField,
@@ -68,15 +62,15 @@ import {
   TimePicker,
   usePages,
   icons,
-  FilterBuilder,
-  isConditionComplete,
-  type FilterCondition,
   type FilterField,
-  type FilterGroup,
   WidgetGrid,
   widgetSpan,
 } from '@reach/ui';
 import { useEffect, useRef, useState, type JSX } from 'react';
+
+import { RepeatDialog } from './automations';
+import { Suggestions, type Suggestion } from './suggestions';
+import { FilterChips, filterFields, IS, type Cond } from './filters';
 
 import {
   addDays,
@@ -131,8 +125,93 @@ export interface CyclesData {
     readonly kinds: readonly string[];
     readonly dates: string;
     readonly progress: number;
+    /** The one thing the cycle waits for (Performance's `nextStep`). */
+    readonly next?: {
+      readonly kind: 'setup' | 'launching' | 'failed' | 'close' | 'launches' | 'due' | 'closed';
+      readonly what?: string;
+      readonly date?: string | null;
+    };
+    readonly overdue?: number;
   }[];
   readonly hr: boolean;
+}
+
+type CycleRow = CyclesData['rows'][number];
+
+/** What a cycle waits for, in a line under its name. */
+export function nextWords(c: { readonly next?: CycleRow['next'] | undefined }): string | null {
+  const n = c.next;
+  if (n === undefined) return null;
+  const on = n.date == null ? '' : day(n.date);
+  switch (n.kind) {
+    case 'setup':
+      return tr('cycles.next_setup', 'Not launched yet: finish its setup');
+    case 'launches':
+      return tr('cycles.next_launches', 'Launches {{on}}', { on });
+    case 'launching':
+      return tr('cycles.next_launching', 'Launching now');
+    case 'failed':
+      return tr('cycles.next_failed', 'The launch stopped part-way: retry it');
+    case 'due':
+      return n.what === 'nominations'
+        ? tr('cycles.next_nominations', 'Next: peer nominations by {{on}}', { on })
+        : tr('cycles.next_due', 'Next: {{what}} due {{on}}', {
+            what: kindLabel(n.what ?? '').toLowerCase(),
+            on,
+          });
+    case 'close':
+      return tr('cycles.next_close', 'Every deadline has passed: ready to close');
+    case 'closed':
+      return on === '' ? null : tr('cycles.next_closed', 'Closed {{on}}', { on });
+  }
+}
+
+/** What Kithena would see to first across the cycles. */
+function cycleOffers(rows: readonly CycleRow[]): Suggestion[] {
+  const href = (c: CycleRow): string => `/performance/cycles/${c.id}`;
+  return [
+    ...rows
+      .filter((c) => c.next?.kind === 'failed')
+      .map((c) => ({
+        id: `failed:${c.id}`,
+        title: tr('cycles.offer_failed', 'The launch of {{name}} stopped part-way', {
+          name: c.name,
+        }),
+        detail: tr('cycles.offer_failed_detail', 'Retrying continues where it stopped.'),
+        action: tr('cycles.open', 'Open'),
+        href: href(c),
+      })),
+    ...rows
+      .filter((c) => c.next?.kind === 'close')
+      .map((c) => ({
+        id: `close:${c.id}`,
+        title: tr('cycles.offer_close', 'Every deadline of {{name}} has passed', { name: c.name }),
+        detail:
+          (c.overdue ?? 0) > 0
+            ? tr(
+                'cycles.offer_close_detail_overdue',
+                {
+                  one: '{{count}} review is still not in. Extend it, or close the cycle.',
+                  other: '{{count}} reviews are still not in. Extend them, or close the cycle.',
+                },
+                { count: c.overdue ?? 0 },
+              )
+            : tr('cycles.offer_close_detail', 'Every review is in. It can be closed.'),
+        action: tr('cycles.open', 'Open'),
+        href: href(c),
+      })),
+    ...rows
+      .filter((c) => c.next?.kind === 'setup')
+      .slice(0, 1)
+      .map((c) => ({
+        id: `setup:${c.id}`,
+        title: tr('cycles.offer_setup', '{{name}} is a draft nobody has been told about', {
+          name: c.name,
+        }),
+        action: tr('cycles.finish_setup', 'Finish setup'),
+        href: `${href(c)}/setup`,
+      })),
+  ];
 }
 
 const STATES = () =>
@@ -147,9 +226,8 @@ const STATES = () =>
 
 export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
   const act = useAct(props);
-  const [copying, setCopying] = useState(false);
   const [starting, setStarting] = useState(false);
-  const [from, setFrom] = useState('');
+  const [repeating, setRepeating] = useState<CycleRow | null>(null);
   const state = props.search?.['state'] ?? '';
   // Straight into setup: its Basics step names the cycle and sets its start.
   const create = (name: string, copyFrom: string | null): void => {
@@ -168,22 +246,19 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
               value: data.rows.length,
             })}
             description={tr(
-              'cycles.a_cycle_is_a_set_of',
-              'A cycle is a set of review activities for a group of people, with deadlines. Filters are in the address.',
+              'cycles.a_cycle_is_reviews_for_a_group',
+              'A cycle is a round of reviews for a group of people, each kind with its own deadline.',
             )}
             actions={
               data.hr ? (
                 <>
-                  <Button
-                    variant="secondary"
-                    startIcon={<icons.copy aria-hidden />}
-                    onClick={() => {
-                      setCopying(true);
-                    }}
-                  >
-                    {tr('cycles.copy_a_cycle', 'Copy a cycle')}
+                  <Button asChild variant="secondary" startIcon={<icons.refresh aria-hidden />}>
+                    <To href="/performance/automations" onNavigate={props.onNavigate} className="">
+                      {tr('cycles.cycles_that_repeat', 'Cycles that repeat')}
+                    </To>
                   </Button>
                   <Button
+                    variant="primary"
                     startIcon={<icons.add aria-hidden />}
                     onClick={() => {
                       setStarting(true);
@@ -195,7 +270,7 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
               ) : undefined
             }
           />
-          {copying ? null : <Refusal error={act.error} />}
+          <Refusal error={act.error} />
           {/* One surface: what narrows the list is the head of the list. */}
           <Card>
             <CardToolbar className="flex-row flex-wrap items-center">
@@ -226,6 +301,7 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
             </CardToolbar>
             {/* Every cycle, drawn only where it is in view. */}
             <DataTable
+              arrive
               label={tr('cycles.cycles', 'Cycles')}
               rows={data.rows}
               endLabel={tr('cycles.thats_every_cycle', 'That’s every cycle · {{length}}', {
@@ -235,6 +311,35 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
               describeRow={(c) => c.name}
               estimateRowHeight={57}
               fill
+              {...(data.hr
+                ? {
+                    rowActions: (c: CycleRow) => [
+                      {
+                        id: 'copy',
+                        label: tr('cycles.copy_into_a_new_cycle', 'Copy into a new cycle'),
+                        icon: <icons.copy aria-hidden />,
+                        onSelect: () => {
+                          create(
+                            tr('cycles.copy_of', 'Copy of {{value}}', { value: c.name }),
+                            c.id,
+                          );
+                        },
+                      },
+                      ...(c.state === 'draft'
+                        ? []
+                        : [
+                            {
+                              id: 'repeat',
+                              label: tr('cycles.repeat_this_cycle', 'Repeat this cycle…'),
+                              icon: <icons.refresh aria-hidden />,
+                              onSelect: () => {
+                                setRepeating(c);
+                              },
+                            },
+                          ]),
+                    ],
+                  }
+                : {})}
               columns={[
                 {
                   id: 'cycle',
@@ -251,10 +356,17 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
                       >
                         {c.name}
                       </To>
-                      <span className="text-xs text-fg-muted">
-                        {c.owner === 'Automation'
-                          ? tr('cycles.from_an_automation', 'From an automation')
-                          : tr('cycles.owner', 'Owner: {{owner}}', { owner: c.owner })}
+                      <span
+                        className={
+                          c.next?.kind === 'failed'
+                            ? 'text-xs text-danger-fg'
+                            : 'text-xs text-fg-muted'
+                        }
+                      >
+                        {nextWords(c) ??
+                          (c.owner === 'Automation'
+                            ? tr('cycles.from_an_automation', 'From an automation')
+                            : tr('cycles.owner', 'Owner: {{owner}}', { owner: c.owner }))}
                       </span>
                     </span>
                   ),
@@ -267,7 +379,16 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
                 {
                   id: 'who',
                   header: tr('cycles.who', 'Who'),
-                  cell: (c) => <span className="text-sm text-fg-muted">{c.who}</span>,
+                  cell: (c) => (
+                    <span className="flex flex-col text-sm text-fg-muted">
+                      {c.who}
+                      <span className="text-xs">
+                        {c.owner === 'Automation'
+                          ? tr('cycles.from_an_automation', 'From an automation')
+                          : tr('cycles.owner', 'Owner: {{owner}}', { owner: c.owner })}
+                      </span>
+                    </span>
+                  ),
                 },
                 {
                   id: 'kinds',
@@ -322,63 +443,22 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
               onNavigate={props.onNavigate}
             />
           ) : null}
-          <Modal
-            open={copying}
-            onClose={() => {
-              setCopying(false);
-            }}
-            title={tr('cycles.copy_a_cycle', 'Copy a cycle')}
-            description={tr(
-              'cycles.its_settings_are_copied_setup_opens',
-              'Its settings are copied; setup opens next, where you name it and set its start.',
-            )}
-            footer={
-              <>
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    setCopying(false);
-                  }}
-                >
-                  {tr('cycles.cancel', 'Cancel')}
-                </Button>
-                <Button
-                  disabled={from === ''}
-                  loading={act.pending}
-                  onClick={() => {
-                    const source = data.rows.find((c) => c.id === from);
-                    create(
-                      source?.name == null
-                        ? tr('cycles.copy_of_a_cycle', 'Copy of a cycle')
-                        : tr('cycles.copy_of', 'Copy of {{value}}', { value: source.name }),
-                      from,
-                    );
-                  }}
-                >
-                  {tr('cycles.continue_to_setup', 'Continue to setup')}
-                </Button>
-              </>
-            }
-          >
-            <Refusal error={act.error} />
-            <Field required>
-              <FieldLabel>{tr('cycles.copy_settings_from', 'Copy settings from')}</FieldLabel>
-              <Select value={from} onValueChange={setFrom}>
-                <FieldControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder={tr('cycles.pick_a_cycle', 'Pick a cycle')} />
-                  </SelectTrigger>
-                </FieldControl>
-                <SelectContent>
-                  {data.rows.map((c) => (
-                    <SelectItem key={c.id} value={c.id}>
-                      {c.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
-          </Modal>
+          {repeating === null ? null : (
+            <RepeatDialog
+              act={act}
+              cycle={{ id: repeating.id, name: repeating.name }}
+              onClose={() => {
+                setRepeating(null);
+              }}
+              onDone={(automationId) => {
+                setRepeating(null);
+                props.onNavigate?.(`/performance/automations/${automationId}`);
+              }}
+            />
+          )}
+          {data.hr ? (
+            <Suggestions onNavigate={props.onNavigate} items={cycleOffers(data.rows)} />
+          ) : null}
         </div>
       )}
     </Loaded>
@@ -499,13 +579,6 @@ interface Reminders {
   readonly rules: readonly string[];
   readonly email: boolean;
   readonly chat: boolean;
-}
-
-/** One condition of who is in, as Performance stores it. */
-interface Cond {
-  readonly field: string;
-  readonly value: string;
-  readonly op?: string;
 }
 
 interface CycleSetup {
@@ -946,260 +1019,6 @@ function Basics({
   );
 }
 
-const IS = [
-  {
-    id: 'is',
-    get label(): string {
-      return tr('cycles.is_any_of', 'is any of');
-    },
-    value: 'options',
-  },
-  {
-    id: 'not',
-    get label(): string {
-      return tr('cycles.is_none_of', 'is none of');
-    },
-    value: 'options',
-  },
-] as const;
-const STATUS_LABEL: Readonly<Record<string, string>> = {
-  get active(): string {
-    return tr('cycles.active', 'Active');
-  },
-  get on_leave(): string {
-    return tr('cycles.on_leave', 'On leave');
-  },
-  get notice(): string {
-    return tr('cycles.on_notice', 'On notice');
-  },
-  get pre_hire(): string {
-    return tr('cycles.starting_soon', 'Starting soon');
-  },
-};
-
-/** What the People step filters on: what Performance knows of each person. */
-function filterFields(data: {
-  readonly fields: SetupData['fields'];
-  readonly places?: SetupData['places'] | undefined;
-}): FilterField[] {
-  const f = data.fields;
-  const named = (
-    ids: readonly string[] | undefined,
-    names: Readonly<Record<string, string>> | undefined,
-  ) =>
-    (ids ?? [])
-      .map((id) => ({ value: id, label: names?.[id] ?? id }))
-      .toSorted((a, b) => a.label.localeCompare(b.label));
-  return [
-    {
-      id: 'department',
-      label: tr('cycles.department', 'Department'),
-      operators: IS,
-      options: f.departments.map((d) => ({ value: d, label: d })),
-    },
-    {
-      id: 'location',
-      label: tr('cycles.work_location', 'Work location'),
-      operators: IS,
-      options: named(f.locations, data.places?.locations),
-    },
-    {
-      id: 'legalEntity',
-      label: tr('cycles.legal_entity', 'Legal entity'),
-      operators: IS,
-      options: named(f.legalEntities, data.places?.entities),
-    },
-    {
-      id: 'manager',
-      label: tr('cycles.manager', 'Manager'),
-      operators: IS,
-      options: f.managers ?? [],
-    },
-    {
-      id: 'status',
-      label: tr('cycles.status', 'Status'),
-      operators: IS,
-      options: f.statuses.map((x) => ({ value: x, label: STATUS_LABEL[x] ?? x })),
-    },
-    {
-      id: 'title',
-      label: tr('cycles.job_title', 'Job title'),
-      operators: [{ id: 'contains', label: tr('cycles.contains', 'contains'), value: 'text' }],
-    },
-    {
-      id: 'hiredOn',
-      label: tr('cycles.start_date', 'Start date'),
-      operators: [
-        { id: 'before', label: tr('cycles.is_before', 'is before'), value: 'date' },
-        { id: 'after', label: tr('cycles.is_after', 'is after'), value: 'date' },
-        { id: 'between', label: tr('cycles.is_between', 'is between'), value: 'date-range' },
-      ],
-    },
-  ];
-}
-
-/** Stored conditions as the builder shows them: one row per field and operator. */
-function groupOf(filter: readonly Cond[], match: 'all' | 'any'): FilterGroup {
-  const conditions: FilterCondition[] = [];
-  for (const x of filter) {
-    const field = x.field === 'startedBefore' ? 'hiredOn' : x.field;
-    const op =
-      x.op ?? (x.field === 'startedBefore' ? 'before' : x.field === 'title' ? 'contains' : 'is');
-    const same = conditions.findIndex(
-      (c) => c.field === field && c.operator === op && (op === 'is' || op === 'not'),
-    );
-    const at = conditions[same];
-    if (at !== undefined) conditions[same] = { ...at, values: [...at.values, x.value] };
-    else
-      conditions.push({
-        id: `${field}-${op}-${String(conditions.length)}`,
-        field,
-        operator: op,
-        values: [x.value],
-      });
-  }
-  return { match, conditions };
-}
-
-/** The builder's rows as Performance stores them: a start date "between" is an after and a before. */
-function conditionsOf(group: FilterGroup): Cond[] {
-  return group.conditions.flatMap((c): Cond[] => {
-    if (c.operator === 'between') {
-      const [from = '', to = ''] = c.values;
-      return [
-        ...(from === '' ? [] : [{ field: 'hiredOn', op: 'after', value: from }]),
-        ...(to === '' ? [] : [{ field: 'hiredOn', op: 'before', value: to }]),
-      ];
-    }
-    return c.values
-      .filter((v) => v !== '')
-      .map((value) => ({ field: c.field, op: c.operator, value }));
-  });
-}
-
-/**
- * The filters in force as chips, and Add filter, which opens the builder in a
- * dialog applied on Apply. The cycle overview's toolbar and the setup's People
- * step share it: one holds a view in the address, the other who is in.
- */
-function FilterChips({
-  fields,
-  value,
-  match,
-  onApply,
-  title,
-  description,
-}: {
-  readonly fields: readonly FilterField[];
-  readonly value: readonly Cond[];
-  readonly match: 'all' | 'any';
-  readonly onApply: (filter: Cond[], match: 'all' | 'any') => void;
-  readonly title: string;
-  readonly description: string;
-}): JSX.Element {
-  const [open, setOpen] = useState(false);
-  const [draft, setDraft] = useState<FilterGroup>(() => groupOf(value, match));
-  const chips = chipsOf(fields, value);
-  return (
-    <>
-      <ChipRow role="group" aria-label={tr('cycles.filters_in_force', 'Filters in force')}>
-        {match === 'any' && chips.length > 1 ? (
-          <span className="text-xs text-fg-muted">{tr('cycles.any_of', 'Any of:')}</span>
-        ) : null}
-        {chips.map((chip) => (
-          <Chip
-            key={chip.key}
-            field={chip.field}
-            onRemove={() => {
-              onApply(
-                value.filter((_, i) => !chip.at.includes(i)),
-                match,
-              );
-            }}
-            removeLabel={tr('cycles.remove', 'Remove {{field}} {{text}}', {
-              field: chip.field,
-              text: chip.text,
-            })}
-          >
-            {chip.text}
-          </Chip>
-        ))}
-        <Chip
-          variant="dashed"
-          startIcon={<icons.add aria-hidden />}
-          onClick={() => {
-            setDraft(groupOf(value, match));
-            setOpen(true);
-          }}
-        >
-          {tr('cycles.add_filter', 'Add filter')}
-        </Chip>
-        {chips.length === 0 ? null : (
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={() => {
-              onApply([], 'all');
-            }}
-          >
-            {tr('cycles.clear_all', 'Clear all')}
-          </Button>
-        )}
-      </ChipRow>
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-170">
-          <DialogHeader>
-            <DialogTitle>{title}</DialogTitle>
-            <DialogDescription>{description}</DialogDescription>
-          </DialogHeader>
-          <DialogBody>
-            <FilterBuilder
-              label={tr('cycles.conditions', 'Conditions')}
-              fields={[...fields]}
-              value={draft}
-              onChange={setDraft}
-              maxConditions={20}
-            />
-          </DialogBody>
-          <DialogFooter>
-            <Button
-              variant="ghost"
-              className="me-auto"
-              onClick={() => {
-                setDraft({ match: 'all', conditions: [] });
-              }}
-            >
-              {tr('cycles.clear', 'Clear')}
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => {
-                setOpen(false);
-              }}
-            >
-              {tr('cycles.cancel', 'Cancel')}
-            </Button>
-            <Button
-              onClick={() => {
-                onApply(
-                  conditionsOf({
-                    ...draft,
-                    conditions: draft.conditions.filter((x) => isConditionComplete(fields, x)),
-                  }),
-                  draft.match,
-                );
-                setOpen(false);
-              }}
-            >
-              {tr('cycles.apply', 'Apply')}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </>
-  );
-}
-
 type Participant = SetupData['participants']['rows'][number];
 
 /**
@@ -1492,6 +1311,7 @@ function Participants({
       </p>
       {/* A page at a time, only the rows in view drawn; the next page comes at 70%. */}
       <DataTable
+        arrive
         label={tr('cycles.who_is_in', 'Who is in')}
         rows={pages.items}
         rowId={(r) => r.personId}
@@ -2779,6 +2599,7 @@ export interface OverviewData {
       readonly at: string | null;
     };
     readonly kinds: readonly string[];
+    readonly next?: NonNullable<CycleRow['next']>;
   };
   readonly tiles: readonly {
     readonly kind: string;
@@ -2833,11 +2654,13 @@ export interface OverviewData {
     readonly goals: string;
   };
   readonly hr: boolean;
+  /** The company has Documents: a person's reviews can be filed to them (the shell). */
+  readonly documents?: boolean;
   /** On the Analytics tab: each view of this cycle's analytics HR may read. */
   readonly analytics?: CycleAnalyticsData;
 }
 
-type Dialog = 'extend' | 'close' | 'export' | 'add' | 'remove' | null;
+type Dialog = 'extend' | 'close' | 'export' | 'add' | 'remove' | 'repeat' | null;
 
 const REMINDER_LABEL: Readonly<Record<string, string>> = Object.fromEntries(REMINDERS());
 const RELEASE_LABEL: Readonly<Record<string, string>> = {
@@ -3287,7 +3110,7 @@ function Insights({
                   ];
             }),
           }))}
-          center={`${String(done)}%`}
+          center={<AnimatedNumber value={done} format={(n) => `${String(Math.round(n))}%`} />}
           centerLabel={tr('cycles.submitted_center', 'submitted')}
           showLegend
         />
@@ -3326,32 +3149,6 @@ function Insights({
   );
 }
 
-/** What a filter's chip says: "Department: Engineering, Sales". */
-function chipsOf(
-  fields: readonly FilterField[],
-  conds: readonly Cond[],
-): {
-  readonly key: string;
-  readonly field: string;
-  readonly text: string;
-  readonly at: number[];
-}[] {
-  const groups = groupOf(conds, 'all').conditions;
-  let at = 0;
-  return groups.map((g) => {
-    const f = fields.find((x) => x.id === g.field);
-    const op = f?.operators.find((o) => o.id === g.operator);
-    const named = g.values.map((v) => f?.options?.find((o) => o.value === v)?.label ?? v);
-    const taken = g.values.map(() => at++);
-    return {
-      key: g.id,
-      field: f?.label ?? g.field,
-      text: `${op !== undefined && op.id !== 'is' ? `${op.label} ` : ''}${named.join(', ')}`,
-      at: taken,
-    };
-  });
-}
-
 /**
  * The people table's controls, as People's directory has them: a question in
  * words above; then one toolbar with the search, the filters in force as
@@ -3362,7 +3159,13 @@ function PeopleToolbar({
   data,
   act,
   ...props
-}: ScreenProps<OverviewData> & { readonly data: OverviewData; readonly act: Act }): JSX.Element {
+}: ScreenProps<OverviewData> & {
+  readonly data: OverviewData;
+  readonly act: Act;
+  /** What was asked in words while Kithena works it out, then null: said at the window's foot. */
+  readonly onWorking?: (asked: string | null) => void;
+}): JSX.Element {
+  const { onWorking } = props;
   const match: 'all' | 'any' = props.search?.['match'] === 'any' ? 'any' : 'all';
   const stored = ((): Cond[] => {
     try {
@@ -3417,6 +3220,7 @@ function PeopleToolbar({
   const ask = (): void => {
     if (words.trim().length < 3) return;
     setAsking(true);
+    onWorking?.(words);
     setRefused(null);
     void act
       .call('PerformanceOverviewInWords', {
@@ -3429,6 +3233,7 @@ function PeopleToolbar({
       })
       .then((d) => {
         setAsking(false);
+        onWorking?.(null);
         if (!d.ok) {
           setRefused(d.message);
           return;
@@ -3743,6 +3548,7 @@ function OverviewTable({
   ];
   return (
     <DataTable
+      arrive
       label={tr('cycles.people_in_this_cycle', 'People in this cycle')}
       rows={pages.items}
       rowId={(r) => r.personId}
@@ -3847,6 +3653,7 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
   const [dialog, setDialog] = useState<Dialog>(null);
   // An extension started from the plan: for everyone, at that kind and date.
   const [preset, setPreset] = useState<{ kind: string; due: string } | null>(null);
+  const [asked, setAsked] = useState<string | null>(null);
   const tab = props.search?.['tab'] ?? 'overview';
   return (
     <Loaded load={props.load} what={tr('cycles.the_cycle', 'the cycle')}>
@@ -3854,6 +3661,11 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
         const c = data.cycle;
         const id = c.id;
         const chosen = [...selected];
+        const overdue = data.tiles.reduce((n, t) => n + t.overdue, 0);
+        // The department with the most reviews past their date, when any has one.
+        const behind = (data.insights?.byDepartment ?? [])
+          .filter((d) => d.overdue > 0)
+          .toSorted((a, b) => b.overdue - a.overdue)[0];
         const run = (name: string, input: Record<string, unknown>, after?: () => void): void => {
           act.run(name, { id, input }, () => {
             setSelected(new Set());
@@ -3865,29 +3677,58 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
             <PageHeader
               title={c.name}
               meta={<CycleBadge state={c.state} />}
-              description={tr('cycles.text_3', '{{who}} · {{dates}}{{value}}', {
-                who: c.who,
-                dates: c.dates,
-                value: c.versions === '' ? '' : ` · ${c.versions}`,
-              })}
+              description={[
+                // What it waits for first: the one line that says where the cycle is.
+                nextWords(c),
+                tr('cycles.text_3', '{{who}} · {{dates}}{{value}}', {
+                  who: c.who,
+                  dates: c.dates,
+                  value: c.versions === '' ? '' : ` · ${c.versions}`,
+                }),
+              ]
+                .filter((x) => x !== null)
+                .join(' · ')}
               actions={
                 data.hr ? (
                   <>
                     <Live />
-                    {['in_progress', 'closed', 'archived'].includes(c.state) ? (
-                      <Button
-                        variant="secondary"
-                        startIcon={<icons.download aria-hidden />}
-                        onClick={() => {
-                          setDialog('export');
-                        }}
-                      >
-                        {tr('cycles.export', 'Export')}
+                    {/* One primary: what this cycle needs next. The rest is under More. */}
+                    {['draft', 'scheduled'].includes(c.state) ? (
+                      <Button asChild variant="primary">
+                        <To
+                          href={`/performance/cycles/${id}/setup`}
+                          onNavigate={props.onNavigate}
+                          className=""
+                        >
+                          {tr('cycles.edit_setup', 'Edit setup')}
+                        </To>
                       </Button>
                     ) : null}
-                    {c.state === 'in_progress' ? (
+                    {c.state === 'launch_failed' ? (
                       <Button
-                        variant="secondary"
+                        variant="primary"
+                        startIcon={<icons.refresh aria-hidden />}
+                        loading={act.pending}
+                        onClick={() => {
+                          act.run('RetryPerformanceLaunch', { id });
+                        }}
+                      >
+                        {tr('cycles.retry_launch', 'Retry launch')}
+                      </Button>
+                    ) : null}
+                    {c.state === 'in_progress' && c.next?.kind === 'close' ? (
+                      <Button
+                        variant="primary"
+                        onClick={() => {
+                          setDialog('close');
+                        }}
+                      >
+                        {tr('cycles.close_the_cycle', 'Close the cycle')}
+                      </Button>
+                    ) : null}
+                    {c.state === 'in_progress' && c.next?.kind !== 'close' ? (
+                      <Button
+                        variant="primary"
                         startIcon={<icons.notifications aria-hidden />}
                         loading={act.pending}
                         onClick={() => {
@@ -3895,6 +3736,17 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
                         }}
                       >
                         {tr('cycles.remind', 'Remind')}
+                      </Button>
+                    ) : null}
+                    {['closed', 'archived'].includes(c.state) ? (
+                      <Button
+                        variant="primary"
+                        startIcon={<icons.download aria-hidden />}
+                        onClick={() => {
+                          setDialog('export');
+                        }}
+                      >
+                        {tr('cycles.export', 'Export')}
                       </Button>
                     ) : null}
                     <DropdownMenu>
@@ -3906,13 +3758,22 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
                         />
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        {['draft', 'scheduled', 'launch_failed'].includes(c.state) ? (
+                        {c.state === 'launch_failed' ? (
                           <DropdownMenuItem
                             onSelect={() => {
                               props.onNavigate?.(`/performance/cycles/${id}/setup`);
                             }}
                           >
                             {tr('cycles.edit_setup', 'Edit setup')}
+                          </DropdownMenuItem>
+                        ) : null}
+                        {c.state === 'in_progress' ? (
+                          <DropdownMenuItem
+                            onSelect={() => {
+                              setDialog('export');
+                            }}
+                          >
+                            {tr('cycles.export_reviews_menu', 'Export reviews…')}
                           </DropdownMenuItem>
                         ) : null}
                         {c.state === 'scheduled' ? (
@@ -3951,6 +3812,13 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
                             {tr('cycles.open_calibration', 'Open calibration')}
                           </DropdownMenuItem>
                         ) : null}
+                        <DropdownMenuItem
+                          onSelect={() => {
+                            setDialog('repeat');
+                          }}
+                        >
+                          {tr('cycles.repeat_this_cycle', 'Repeat this cycle…')}
+                        </DropdownMenuItem>
                         {c.state === 'closed' ? (
                           <DropdownMenuItem
                             onSelect={() => {
@@ -4104,7 +3972,7 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
                       }
                     : {})}
                 />
-                <PeopleToolbar data={data} act={act} {...props} />
+                <PeopleToolbar data={data} act={act} onWorking={setAsked} {...props} />
                 <OverviewTable
                   data={data}
                   act={act}
@@ -4152,6 +4020,16 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
                         }}
                       >
                         {tr('cycles.release', 'Release')}
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        startIcon={<icons.download aria-hidden />}
+                        onClick={() => {
+                          setDialog('export');
+                        }}
+                      >
+                        {tr('cycles.export', 'Export')}
                       </Button>
                     </>
                   }
@@ -4223,8 +4101,102 @@ export function Overview(props: ScreenProps<OverviewData>): JSX.Element {
                 act={act}
                 id={id}
                 kinds={c.kinds}
+                people={chosen}
+                documents={data.documents === true}
                 onDone={() => {
                   setDialog(null);
+                }}
+              />
+            ) : null}
+            {data.hr && tab === 'overview' ? (
+              <Suggestions
+                onNavigate={props.onNavigate}
+                working={
+                  asked === null
+                    ? undefined
+                    : {
+                        label: tr('cycles.finding_who_you_mean', 'Finding who you mean'),
+                        detail: asked,
+                      }
+                }
+                items={[
+                  ...(c.state === 'in_progress' && c.next?.kind === 'close'
+                    ? [
+                        {
+                          id: `close:${id}`,
+                          title: tr(
+                            'cycles.offer_every_deadline_passed',
+                            'Every deadline of this cycle has passed',
+                          ),
+                          detail:
+                            overdue > 0
+                              ? tr(
+                                  'cycles.offer_close_detail_overdue',
+                                  {
+                                    one: '{{count}} review is still not in. Extend it, or close the cycle.',
+                                    other:
+                                      '{{count}} reviews are still not in. Extend them, or close the cycle.',
+                                  },
+                                  { count: overdue },
+                                )
+                              : tr(
+                                  'cycles.offer_close_detail',
+                                  'Every review is in. It can be closed.',
+                                ),
+                          action: tr('cycles.close_the_cycle', 'Close the cycle'),
+                          onAction: () => {
+                            setDialog('close');
+                          },
+                        },
+                      ]
+                    : []),
+                  ...(c.state === 'in_progress' && c.next?.kind !== 'close' && overdue > 0
+                    ? [
+                        {
+                          id: `overdue:${id}:${String(overdue)}`,
+                          title: tr(
+                            'cycles.offer_overdue',
+                            {
+                              one: '{{count}} review is overdue',
+                              other: '{{count}} reviews are overdue',
+                            },
+                            { count: overdue },
+                          ),
+                          ...(behind === undefined
+                            ? {}
+                            : {
+                                detail: tr(
+                                  'cycles.offer_overdue_detail',
+                                  '{{department}} has the most, with {{count}}.',
+                                  { department: behind.department, count: String(behind.overdue) },
+                                ),
+                              }),
+                          action: tr('cycles.show_who', 'Show who'),
+                          onAction: () => {
+                            props.onFilter?.({
+                              filter: JSON.stringify([
+                                { field: 'overdue', op: 'is', value: 'yes' },
+                              ]),
+                              match: null,
+                              page: null,
+                            });
+                          },
+                        },
+                      ]
+                    : []),
+                ]}
+              />
+            ) : null}
+            {dialog === 'repeat' ? (
+              <RepeatDialog
+                act={act}
+                cycle={{ id, name: c.name }}
+                onClose={() => {
+                  setDialog(null);
+                }}
+                onDone={(automationId) => {
+                  setDialog(null);
+                  props.onNavigate?.(`/performance/automations/${automationId}`);
                 }}
               />
             ) : null}
@@ -4459,115 +4431,283 @@ function CloseDialog({
   );
 }
 
+type ExportAs = 'xlsx' | 'csv' | 'pdf' | 'zip' | 'documents';
+
+/**
+ * PF5h v3: one page, three choices. What comes out (a workbook, a CSV, one
+ * PDF, a zip of PDFs, or a PDF filed to each person in Documents), which
+ * reviews go in, and whose view of them. For the people ticked in the table,
+ * or everybody when nobody is.
+ */
 function ExportDialog({
   act,
   id,
   kinds,
+  people,
+  documents,
   onDone,
 }: {
   readonly act: Act;
   readonly id: string;
   readonly kinds: readonly string[];
+  /** Whose reviews; none is everyone's. */
+  readonly people: readonly string[];
+  /** The company has Documents, so a person's reviews can be filed to them. */
+  readonly documents: boolean;
   readonly onDone: () => void;
 }): JSX.Element {
-  const [step, setStep] = useState(0);
+  const [format, setFormat] = useState<ExportAs>('xlsx');
   const [full, setFull] = useState('subject');
-  const [format, setFormat] = useState('pdf');
   const [include, setInclude] = useState<readonly string[]>(kinds.filter((k) => k !== 'goals'));
+  const [filing, setFiling] = useState<{
+    readonly of: number;
+    readonly filed: number;
+    readonly skipped: number;
+    readonly done: boolean;
+  } | null>(null);
+  const [refused, setRefused] = useState<string | null>(null);
+  const toDocuments = format === 'documents';
+  const file = async (): Promise<void> => {
+    setRefused(null);
+    let ids = people;
+    if (ids.length === 0) {
+      const all = await act.call('PerformanceCycleSubjects', { id });
+      if (!all.ok) {
+        setRefused(all.message);
+        return;
+      }
+      ids = (all.data as { rows: readonly { personId: string }[] }).rows.map((r) => r.personId);
+    }
+    let filed = 0;
+    let skipped = 0;
+    setFiling({ of: ids.length, filed, skipped, done: ids.length === 0 });
+    // One person at a time: each is a PDF drawn and a file uploaded, and a
+    // hundred at once would be a hundred of both.
+    for (const subjectPersonId of ids) {
+      // eslint-disable-next-line no-await-in-loop -- in turn, on purpose
+      const got = await act.call('FilePerformanceReviewToDocuments', {
+        cycleId: id,
+        subjectPersonId,
+      });
+      if (got.ok) filed += 1;
+      else skipped += 1;
+      setFiling({ of: ids.length, filed, skipped, done: filed + skipped === ids.length });
+    }
+  };
+  const card = (
+    value: ExportAs,
+    icon: JSX.Element,
+    title: string,
+    description: string,
+  ): JSX.Element => (
+    <RadioCard value={value} icon={icon} description={description}>
+      {title}
+    </RadioCard>
+  );
   return (
-    <StepDialog
+    <Modal
       open
       onClose={onDone}
       title={tr('cycles.export_reviews', 'Export reviews')}
-      steps={[
-        tr('cycles.whose_view', 'Whose view'),
-        tr('cycles.what', 'What'),
-        tr('cycles.as', 'As'),
-      ]}
-      step={step}
-      onStep={setStep}
-      finishLabel={tr('cycles.export', 'Export')}
-      pending={act.pending}
-      finish={() => {
-        act.run(
-          'ExportPerformanceCycle',
-          { id, input: { full: full === 'full', kinds: include, format } },
-          (d) => {
-            download(d as { filename: string; base64: string; mediaType: string });
-            onDone();
-          },
-        );
-      }}
+      description={
+        people.length === 0
+          ? tr('cycles.export_everyone', 'Every submitted review in this cycle.')
+          : tr(
+              'cycles.export_selected',
+              {
+                one: 'The submitted reviews about the {{count}} person you ticked.',
+                other: 'The submitted reviews about the {{count}} people you ticked.',
+              },
+              { count: people.length },
+            )
+      }
+      footer={
+        filing === null ? (
+          <>
+            <Button variant="secondary" onClick={onDone}>
+              {tr('cycles.cancel', 'Cancel')}
+            </Button>
+            <Button
+              variant="primary"
+              disabled={include.length === 0}
+              loading={act.pending}
+              startIcon={
+                toDocuments ? <icons.folder aria-hidden /> : <icons.download aria-hidden />
+              }
+              onClick={() => {
+                if (toDocuments) {
+                  void file();
+                  return;
+                }
+                act.run(
+                  'ExportPerformanceCycle',
+                  {
+                    id,
+                    input: {
+                      full: full === 'full',
+                      kinds: include,
+                      format,
+                      ...(people.length === 0 ? {} : { personIds: people }),
+                    },
+                  },
+                  (d) => {
+                    download(d as { filename: string; base64: string; mediaType: string });
+                    onDone();
+                  },
+                );
+              }}
+            >
+              {toDocuments
+                ? tr('cycles.file_to_documents', 'File to Documents')
+                : tr('cycles.export', 'Export')}
+            </Button>
+          </>
+        ) : (
+          <Button variant="primary" disabled={!filing.done} onClick={onDone}>
+            {tr('cycles.done', 'Done')}
+          </Button>
+        )
+      }
     >
-      <Refusal error={act.error} />
-      {step === 0 ? (
-        <RadioGroup
-          aria-label={tr('cycles.whose_view', 'Whose view')}
-          value={full}
-          onValueChange={setFull}
-        >
-          <RadioCard
-            value="subject"
-            description={tr(
-              'cycles.private_questions_and_confidential_names_removed',
-              'Private questions and confidential names removed.',
-            )}
+      <Refusal error={act.error ?? refused} />
+      {filing === null ? (
+        <>
+          <RadioGroup
+            aria-label={tr('cycles.as', 'As')}
+            className="flex flex-col gap-2"
+            value={format}
+            onValueChange={(v) => {
+              setFormat(v as ExportAs);
+            }}
           >
-            {tr('cycles.as_each_subject_would_see_it', 'As each subject would see it')}
-          </RadioCard>
-          <RadioCard
-            value="full"
-            description={tr(
-              'cycles.every_answer_and_name_logged_as',
-              'Every answer and name. Logged as a sensitive read.',
+            {card(
+              'xlsx',
+              <icons.spreadsheet aria-hidden />,
+              tr('cycles.a_workbook', 'Excel workbook'),
+              tr(
+                'cycles.a_workbook_description',
+                'A summary of every person and their score, then a sheet for each kind of review with a column a question.',
+              ),
             )}
-          >
-            {tr('cycles.full_for_hr', 'Full, for HR')}
-          </RadioCard>
-        </RadioGroup>
-      ) : null}
-      {step === 1 ? (
-        <div className="flex flex-col gap-1.5">
-          {kinds
-            .filter((k) => k !== 'goals')
-            .map((k) => (
-              <Field key={k} orientation="horizontal">
-                <FieldControl>
-                  <Checkbox
-                    checked={include.includes(k)}
-                    onCheckedChange={(on) => {
-                      setInclude(on === true ? [...include, k] : include.filter((x) => x !== k));
-                    }}
-                  />
-                </FieldControl>
-                <FieldLabel>{kindLabel(k)}</FieldLabel>
+            {card(
+              'csv',
+              <icons.table aria-hidden />,
+              tr('cycles.a_csv', 'CSV'),
+              tr('cycles.a_csv_description', 'One row a review, for anything that reads a table.'),
+            )}
+            {card(
+              'pdf',
+              <icons.document aria-hidden />,
+              tr('cycles.one_pdf', 'One PDF'),
+              tr(
+                'cycles.every_submitted_review_a_page_each',
+                'Every submitted review, a page each, in one file.',
+              ),
+            )}
+            {card(
+              'zip',
+              <icons.archive aria-hidden />,
+              tr('cycles.a_zip_of_pdfs', 'A zip of PDFs'),
+              tr(
+                'cycles.each_review_its_own_pdf_named',
+                'Each review its own PDF, named for whose it is, with an index of them all.',
+              ),
+            )}
+            {documents
+              ? card(
+                  'documents',
+                  <icons.folder aria-hidden />,
+                  tr('cycles.to_each_person_in_documents', 'To each person, in Documents'),
+                  tr(
+                    'cycles.to_each_person_in_documents_description',
+                    'One PDF a person, as they may read it, filed to them under Performance and development.',
+                  ),
+                )
+              : null}
+          </RadioGroup>
+          <Reveal open={!toDocuments}>
+            <div className="flex flex-col gap-4">
+              <Field>
+                <FieldLabel>{tr('cycles.which_reviews', 'Which reviews')}</FieldLabel>
+                <ChipRow role="group" aria-label={tr('cycles.which_reviews', 'Which reviews')}>
+                  {kinds
+                    .filter((k) => k !== 'goals')
+                    .map((k) => (
+                      <Chip
+                        key={k}
+                        selected={include.includes(k)}
+                        onClick={() => {
+                          setInclude(
+                            include.includes(k) ? include.filter((x) => x !== k) : [...include, k],
+                          );
+                        }}
+                      >
+                        {kindLabel(k)}
+                      </Chip>
+                    ))}
+                </ChipRow>
               </Field>
-            ))}
+              <Field>
+                <FieldLabel>{tr('cycles.whose_view', 'Whose view')}</FieldLabel>
+                <SegmentedControl
+                  aria-label={tr('cycles.whose_view', 'Whose view')}
+                  value={full}
+                  onValueChange={setFull}
+                >
+                  <SegmentedControlItem value="subject">
+                    {tr('cycles.as_each_person_sees_it', 'As each person sees it')}
+                  </SegmentedControlItem>
+                  <SegmentedControlItem value="full">
+                    {tr('cycles.full_for_hr', 'Full, for HR')}
+                  </SegmentedControlItem>
+                </SegmentedControl>
+                <FieldDescription>
+                  {full === 'full'
+                    ? tr(
+                        'cycles.every_answer_and_name_logged_as',
+                        'Every answer and name. Logged as a sensitive read.',
+                      )
+                    : tr(
+                        'cycles.private_questions_and_confidential_names_removed',
+                        'Private questions and confidential names removed.',
+                      )}
+                </FieldDescription>
+              </Field>
+            </div>
+          </Reveal>
+        </>
+      ) : (
+        <div className="flex flex-col gap-3" role="status">
+          <Progress
+            label={tr('cycles.filing_to_documents', 'Filing to Documents')}
+            value={filing.filed + filing.skipped}
+            max={Math.max(1, filing.of)}
+            valueLabel={tr('cycles.filed_of', '{{done}} of {{of}}', {
+              done: String(filing.filed + filing.skipped),
+              of: String(filing.of),
+            })}
+          />
+          {filing.done ? (
+            <p className="text-sm">
+              {filing.skipped === 0
+                ? tr(
+                    'cycles.filed_count',
+                    {
+                      one: 'Filed for {{count}} person.',
+                      other: 'Filed for {{count}} people.',
+                    },
+                    { count: filing.filed },
+                  )
+                : tr(
+                    'cycles.filed_count_skipped',
+                    'Filed for {{filed}}. {{skipped}} had nothing submitted, or could not be filed.',
+                    { filed: String(filing.filed), skipped: String(filing.skipped) },
+                  )}
+            </p>
+          ) : null}
         </div>
-      ) : null}
-      {step === 2 ? (
-        <RadioGroup aria-label={tr('cycles.as', 'As')} value={format} onValueChange={setFormat}>
-          <RadioCard
-            value="pdf"
-            description={tr(
-              'cycles.every_submitted_review_a_page_each',
-              'Every submitted review, a page each, in one file.',
-            )}
-          >
-            {tr('cycles.one_pdf', 'One PDF')}
-          </RadioCard>
-          <RadioCard
-            value="zip"
-            description={tr(
-              'cycles.each_review_its_own_pdf_named',
-              'Each review its own PDF, named for whose it is, with an index of them all.',
-            )}
-          >
-            {tr('cycles.a_zip_of_pdfs', 'A zip of PDFs')}
-          </RadioCard>
-        </RadioGroup>
-      ) : null}
-    </StepDialog>
+      )}
+    </Modal>
   );
 }
 

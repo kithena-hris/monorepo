@@ -23,7 +23,9 @@ import {
   SegmentedControl,
   SegmentedControlItem,
   Textarea,
+  cn,
   icons,
+  useArrival,
   WidgetGrid,
   widgetSpan,
 } from '@reach/ui';
@@ -31,6 +33,7 @@ import { useState, type JSX } from 'react';
 
 import { FormView, Paragraphs, paragraphs } from './form-view';
 import { Loaded } from './load';
+import { Suggestions } from './suggestions';
 import {
   Choose,
   Modal,
@@ -121,7 +124,44 @@ export interface FeedbackData {
     readonly toneCheck: boolean;
     readonly on: boolean;
   };
+  /** Who feedback could be for, likeliest first, each with why (§12.7). */
+  readonly suggested?: readonly {
+    readonly personId: string;
+    readonly name: string;
+    readonly title: string;
+    readonly why: readonly Why[];
+  }[];
 }
+
+type Why = 'asked' | 'wrote_to_you' | 'report' | 'manager' | 'team' | 'you_wrote';
+
+const whyWords = (why: Why): string =>
+  why === 'asked'
+    ? tr('feedback.why_asked', 'Feedback asked for')
+    : why === 'wrote_to_you'
+      ? tr('feedback.why_wrote_to_you', 'Gave you feedback')
+      : why === 'report'
+        ? tr('feedback.why_report', 'Reports to you')
+        : why === 'manager'
+          ? tr('feedback.why_manager', 'Your manager')
+          : why === 'team'
+            ? tr('feedback.why_team', 'Your team')
+            : tr('feedback.why_you_wrote', 'You gave them feedback before');
+
+/** Why Kithena, rather than the org chart, puts somebody forward. */
+const OFFERED: readonly Why[] = ['asked', 'wrote_to_you', 'you_wrote'];
+
+/** The people a picker lists before a letter is typed: whoever a reason names, then the team. */
+const likely = (data: FeedbackData, only?: Why): Found[] =>
+  (data.suggested ?? [])
+    .filter((s) => only === undefined || s.why.includes(only))
+    .map((s) => ({
+      personId: s.personId,
+      name: s.name,
+      title: s.title,
+      why: whyWords(only ?? s.why[0] ?? 'team'),
+      suggested: only === undefined && OFFERED.includes(s.why[0] ?? 'team'),
+    }));
 
 const plain = (html: string): string => paragraphs(html).join(' ');
 
@@ -392,6 +432,42 @@ export function Feedback(props: ScreenProps<FeedbackData>): JSX.Element {
               }))}
             />
           ) : null}
+          {data.settings.on && giving === null && !asking ? (
+            <Suggestions
+              onNavigate={props.onNavigate}
+              items={[
+                ...data.open.map((r) => ({
+                  id: `asked:${r.id}`,
+                  title: tr(
+                    'feedback.offer_asked',
+                    '{{from}} asked for your feedback about {{about}}',
+                    { from: r.from, about: r.about },
+                  ),
+                  detail:
+                    r.due === null
+                      ? (r.topic ?? undefined)
+                      : tr('feedback.offer_due', 'By {{due}}', { due: day(r.due) }),
+                  action: tr('feedback.answer', 'Answer'),
+                  onAction: () => {
+                    setGiving({ to: r.aboutId, requestId: r.id, templateId: r.templateId });
+                  },
+                })),
+                ...(data.suggested ?? [])
+                  .filter((x) => x.why[0] === 'wrote_to_you')
+                  .map((x) => ({
+                    id: `back:${x.personId}`,
+                    title: tr('feedback.offer_back', '{{name}} gave you feedback', {
+                      name: x.name,
+                    }),
+                    detail: tr('feedback.offer_back_detail', 'You have not written to them since.'),
+                    action: tr('feedback.give_feedback', 'Give feedback'),
+                    onAction: () => {
+                      setGiving({ to: x.personId, requestId: null, templateId: null });
+                    },
+                  })),
+              ]}
+            />
+          ) : null}
           {giving === null ? null : (
             <Give
               data={data}
@@ -426,6 +502,7 @@ function Posts({
   readonly rows: readonly { id: string; who: string; sub: string; body: string }[];
   readonly empty: string;
 }): JSX.Element {
+  const arrive = useArrival();
   return (
     <Card>
       <CardContent className="flex flex-col divide-y divide-[var(--reach-line)]">
@@ -436,12 +513,19 @@ function Posts({
             description={empty}
           />
         ) : (
-          rows.map((r) => (
-            <div key={r.id} className="flex flex-col gap-2 py-3">
-              <Person name={r.who} sub={r.sub} />
-              <Paragraphs html={r.body} />
-            </div>
-          ))
+          rows.map((r, i) => {
+            const arriving = arrive(i);
+            return (
+              <div
+                key={r.id}
+                className={cn('flex flex-col gap-2 py-3', arriving.className)}
+                style={arriving.style}
+              >
+                <Person name={r.who} sub={r.sub} />
+                <Paragraphs html={r.body} />
+              </div>
+            );
+          })
         )}
       </CardContent>
     </Card>
@@ -462,7 +546,10 @@ function Give({
 }): JSX.Element {
   const [step, setStep] = useState(start.to === null ? 0 : 1);
   const [to, setTo] = useState<readonly string[]>(start.to === null ? [] : [start.to]);
-  const [toName, setToName] = useState('them');
+  const [toName, setToName] = useState(
+    data.suggested?.find((x) => x.personId === start.to)?.name.split(' ')[0] ??
+      tr('feedback.them', 'them'),
+  );
   const [how, setHow] = useState<'write' | 'template' | 'praise'>(
     start.templateId === null ? 'write' : 'template',
   );
@@ -537,9 +624,12 @@ function Give({
           act={act}
           label={tr('feedback.who_is_it_for', 'Who is it for?')}
           value={to}
+          first={likely(data)}
           onChange={(ids, people: readonly Found[]) => {
             setTo(ids);
-            setToName(people[0]?.name.split(' ')[0] ?? 'them');
+            setToName(people[0]?.name.split(' ')[0] ?? tr('feedback.them', 'them'));
+            // Choosing is the whole step: on to the writing.
+            if (ids.length === 1) setStep(1);
           }}
         />
       ) : null}
@@ -766,6 +856,7 @@ function Ask({
           act={act}
           label={tr('feedback.which_report', 'Which report?')}
           value={report}
+          first={likely(data, 'report')}
           onChange={setReport}
         />
       ) : null}
@@ -773,6 +864,7 @@ function Ask({
         act={act}
         label={tr('feedback.who_to_ask_up_to_10', 'Who to ask (up to 10)')}
         value={to}
+        first={likely(data).map((x) => ({ ...x, suggested: false }))}
         onChange={(ids) => {
           setTo(ids.slice(0, 10));
         }}

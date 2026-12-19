@@ -828,21 +828,33 @@ const AutomationDraft = z.object({
   trigger: z.union([
     z.object({
       kind: z.literal('calendar'),
-      every: z.enum(['quarter', 'half', 'year']),
+      every: z.enum(['month', 'quarter', 'half', 'year']),
       startMonth: z.int().min(1).max(12),
       leadDays: z.int().min(0).max(90),
     }),
     z.object({
       kind: z.literal('event'),
-      event: z.enum(['hired', 'probation_end', 'anniversary']),
+      event: z.enum(['hired', 'probation_end', 'anniversary', 'attached']),
       offsetDays: z.int().min(0).max(730),
       repeatDays: z.int().min(0).max(730),
-      times: z.int().min(1).max(6),
+      // 0 is for as long as the person is here.
+      times: z.int().min(0).max(6),
       group: z.enum(['week', 'person']),
       leadDays: z.int().min(0).max(90),
     }),
   ]),
   activities: z.array(z.enum(['self', 'manager', 'peer', 'upward', 'skip'])).min(1),
+  // Who it is for (§16.5), when the request says: otherwise everybody.
+  filter: z.array(Condition).max(10).nullish(),
+  membership: z.enum(['follow', 'ask', 'fixed']).nullish(),
+  // When it stops (§16.6), when the request says: otherwise never.
+  ends: z
+    .union([
+      z.object({ kind: z.literal('never') }),
+      z.object({ kind: z.literal('after'), runs: z.int().min(1).max(100) }),
+      z.object({ kind: z.literal('on'), date: z.iso.date() }),
+    ])
+    .nullish(),
   summary: z.array(z.string().max(200)).max(10),
 });
 
@@ -853,16 +865,45 @@ export async function automationInWords(ctx: Ctx, text: string): Promise<Result<
     ctx,
     'automationsInWords',
     {
-      version: '1',
+      version: '2',
       instruction:
-        'Turn the request into an automation that creates review cycles. Return JSON {"name","trigger":{...},"activities":[...],"summary":[lines]}.',
+        'Turn the request into a rule that creates review cycles. ' +
+        'trigger is {"kind":"calendar","every":month|quarter|half|year,"startMonth":1-12,"leadDays"} for a cycle on the calendar, ' +
+        'or {"kind":"event","event":hired|probation_end|anniversary|attached,"offsetDays","repeatDays","times","group":week|person,"leadDays"} for one that follows each person ' +
+        '("attached" counts from the day somebody is put on the rule by name; times 0 repeats for as long as they are here). ' +
+        'filter says who it is for, when the request does: conditions {"field","op","value"} with department (one of `departments`, op is or not), status (active, on_leave, notice or pre_hire), title (op contains). ' +
+        'membership says what happens when somebody new starts matching: follow (they join the next cycle), ask (HR is asked first) or fixed (never: only who matches today). ' +
+        'ends is {"kind":"never"}, {"kind":"after","runs":n} or {"kind":"on","date":"YYYY-MM-DD"}. ' +
+        'Return JSON {"name","trigger","activities","filter","membership","ends","summary":[one line per choice]}.',
       answer: AutomationDraft,
     },
-    { request: text },
+    {
+      request: text,
+      today: ctx.today,
+      departments: [...new Set((await ctx.tx.orgUnits.find()).map((u) => u.name))],
+    },
     { on: 'An automation' },
   );
   if (!got.ok) return got;
-  return ok({ draft: got.value.answer, logId: got.value.logId });
+  const { filter, membership, ends, ...rest } = got.value.answer;
+  return ok({
+    draft: {
+      ...rest,
+      // Only what the request said: the editor keeps its own choice for the rest.
+      ...(filter == null && membership == null
+        ? {}
+        : {
+            audience: {
+              filter: filter ?? [],
+              attached: [],
+              excluded: [],
+              membership: membership ?? 'follow',
+            },
+          }),
+      ...(ends == null ? {} : { ends }),
+    },
+    logId: got.value.logId,
+  });
 }
 
 /* -------------------------------------------------------------- charts -- */
@@ -934,6 +975,15 @@ export async function saveChart(
     plan: input.plan,
     at: ctx.at,
   });
+  return ok({ id });
+}
+
+/** Take a saved chart off the dashboard: its owner's alone to do. */
+export async function removeChart(ctx: Ctx, id: string): Promise<Result<{ id: string }>> {
+  const chart = await ctx.tx.charts.get(id);
+  if (chart === null || chart.owner !== (ctx.viewer.personId ?? ctx.viewer.accountId))
+    return err(notFound('Chart'));
+  await ctx.tx.charts.remove(id);
   return ok({ id });
 }
 

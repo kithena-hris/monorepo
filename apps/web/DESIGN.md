@@ -114,6 +114,17 @@ The tenant app draws only from Reach (`packages/ui`): its tokens, components and
 - **The request panel** puts the types beside the dates at a desk; under a finger it is a step at a time.
 - **Settings are one column**: the form in a padded card (`FormSections`), anything beside it stacked under it, one field per row.
 
+## Performance
+
+- **A cycle says what it waits for.** One line under its name, on the list and on its page ("Next: manager reviews due 12 Dec", "Every deadline has passed: ready to close"), from one rule in the domain (`nextStep`). The header has the one action that moves it on; the rest is under More. Copy and Repeat are in the list's row menu.
+- **Overview is widgets, two to a row.** The figures, what is due, Your team (who has a review to write, who has not heard from you lately) and goals; a list shows its first five.
+- **What Kithena suggests, and Kithena at work, are at the window's foot** (`Suggestions` and `Working` in `suggestions.tsx`): one offer at a time on every list and dashboard, and the waves with one line on what is being read while a review is drafted, a summary written, a chart chosen, a form checked or scores compared. Never both at once, never a card in the page. Work started inside a dialog shows on the dialog's button, because the foot sits under it.
+- **Feedback opens on people.** Who it is likely for, each with why, before a letter is typed; typing narrows them, then searches everybody.
+- **A rule reads as a sentence** on its page: when it runs, who it is for, what happens to people who start matching later, when it stops. The people it covers, the ones waiting for a yes and the ones attached by name are lists under it.
+- **One export dialog**: the format as cards (spreadsheet, CSV, PDF, zip, Documents), then which reviews and whose view only when the format needs them.
+- **Analytics reads top to bottom**: tiles against the cycle before, charts two to a row, raters with how far each is from the company, then the charts you kept and Ask for a chart.
+- **Motion says what changed.** Rows and cards arrive in order once (`arrive` on `DataTable`, `useArrival`); a count that changes while the page is open travels to its new value (`AnimatedNumber`) and is never counted up from nothing on first draw; a section a choice opens is a `Reveal`. No screen has keyframes of its own.
+
 ## People › Review
 
 - **All sums up, the chip lists.** Under All, missing details are one card (`MissingSummary`): how many HR fills in, how many wait on employees, how complete the records are, and Open missing details. The list lives under its own chip, never stacked under the decisions.

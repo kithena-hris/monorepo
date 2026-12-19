@@ -999,6 +999,24 @@ Feedback can be marked **praise**, which, when the writer and the company allow,
 can be posted to a chat channel the company picks (through `platform/slack`).
 Praise is always not confidential and shared.
 
+### 12.7 Who it is likely for
+
+The give dialog opens on people, not on an empty search box. Before a letter is
+typed it lists who the feedback is likely for, each with the reason in a few
+words, in this order:
+
+1. somebody who **asked** the writer for feedback and has not had it;
+2. somebody who **gave the writer feedback** lately;
+3. the writer's **reports**, then their **manager**, then the rest of their
+   **team** (the manager's other reports);
+4. people the writer **wrote to before**.
+
+Typing narrows that list at once and then searches the whole company. Picking
+somebody moves straight to the writing. The list is Performance's own: it is
+ranked from requests, feedback and the reporting line the module already holds,
+and no model reads anything to make it. The phone lists the same people first
+(PFM5b).
+
 ---
 
 ## 13. Writing a review (PF10, PFM3)
@@ -1372,6 +1390,50 @@ An automation shows its next occurrences, the people who would be in each, and a
 warning when two automations would put the same person in overlapping cycles
 with the same activity.
 
+### 16.5 A rule for anybody
+
+A rule can be put on **any employee**, whoever the filter matches. HR attaches
+people by name on the rule's page, or from a person's row; an attached person is
+in the rule's next cycle, and somebody **excluded** by name never is.
+
+A rule can also count from the day a person was attached to it (the `attached`
+trigger, beside hired, probation end and work anniversary): "a review 30 days
+after they are put on this, then every 90 days". **Times 0** means for as long as
+they are here. That is the rule for a performance plan, a new manager's first
+year, or anybody HR wants reviewed on a rhythm of their own. Detaching a person
+stops what has not been created yet and leaves the cycles that exist alone.
+
+### 16.6 People who start matching later
+
+Every rule says what happens when somebody new starts matching its filter:
+
+- **Include them** (`follow`, the default): they are in the next cycle.
+- **Ask me first** (`ask`): they wait on the rule's page, and on the overview,
+  until HR lets them in or says no. Somebody declined is never asked about
+  again.
+- **Keep to who matches today** (`fixed`): the people matched when the choice
+  was made are the rule's people; nobody joins by matching.
+
+`ask` and `fixed` run on a **roster** taken when the choice is made. Going back to
+`follow` drops the roster. Whichever is chosen, the rule still leaves out who it
+says it leaves out (people on leave, people a running cycle already reviews,
+people on probation) and whoever was excluded by name.
+
+### 16.7 When it stops, and repeating a cycle
+
+A rule ends **never**, **after N cycles**, or **on a date**; an ended rule is
+shown as ended and creates nothing more. A monthly cadence joins the quarter,
+the half and the year.
+
+**Repeat this cycle** (the cycle's row menu) makes a rule out of a cycle that
+has run: its activities, forms, deadlines relative to the start, reminders and
+release settings become the rule's blueprint, and its participants become the
+rule's people, with the same three choices about who joins later. The cycle
+itself is not changed.
+
+A rule asked for in words (§16.2) can say all of this: who it is for, what
+happens to new matches and when it stops.
+
 ---
 
 ## 17. Calibration
@@ -1399,6 +1461,24 @@ Not in the request, and expected by every buyer of a mid-size or larger tool.
 - **Finalise** closes the session: the scores become final, the reviews return
   from `in_review` to `locked`, and `performance.rating.finalized` is published
   per person (§25). Release follows (§10.8).
+
+### 17.6 The score, as other modules read it
+
+A person's performance score for a cycle is one record, `PerformanceRating` in
+`packages/contracts`, the same shape in the event and over REST:
+
+- `scoreHundredths` on the scale `scaleMin` to `scaleMax`, with the scale's
+  `label` for that value, so a reader needs neither the form nor the template;
+- `periodFrom`, `periodTo`, `cycleId`, `cycleName`, `reviewId`, `personId`;
+- `calibrated` (calibration changed the manager's score, and this is
+  calibration's) and `final` with `finalAt`.
+
+A score is **final** when its calibration session is finalised, or when the
+cycle closes with no calibration. `performance.rating.finalized` is raised at
+that moment (§25). `GET /v1/ratings` answers the same records for a person or a
+cycle: final ones by default, every one with `all` for a caller who may see
+scores before they are final. A module that wants the score subscribes or asks;
+it never reads a review.
 
 ---
 
@@ -1467,6 +1547,22 @@ Performance score trends per person (for those allowed), per team and company;
 movement between scores cycle to cycle (`MovementChart`); goal attainment over
 periods; learning hours. Exportable as CSV for those allowed, and through REST.
 
+### 18.7 What stands out, and kept charts
+
+The dashboard says what stands out in the assistant's container at the window's
+foot, one point at a time, each with the press that shows it: how many reviews
+are overdue and which kind is furthest behind, the department furthest behind,
+managers whose average is half a point or more from the company's, an average
+that moved three tenths or more since the last cycle, and prefilled answers
+nobody edited. Every figure is the dashboard's own, composed into a sentence on
+the page; no model writes them.
+
+A chart asked for in words (§18.5) can be **kept on the page**. A kept chart
+stores the plan, not the picture: it is drawn again from today's data on every
+visit, and whoever kept it can remove it.
+
+The tiles compare with the cycle before ("since H1 2026") when there is one.
+
 ---
 
 ## 19. The cycle overview (PF5)
@@ -1511,6 +1607,19 @@ if they choose) and a skip-level (their organisation):
 Everyone else sees **My reviews**: the reviews they owe and are owed, with
 deadlines, and their nominations to make or approve.
 
+### 19.4 What a cycle waits for
+
+Every cycle says, in one line under its name, what it waits for: its setup
+to be finished, its launch date, the next deadline ("Next: manager reviews due
+12 Dec"), peer nominations, a launch that stopped part-way, or that every
+deadline has passed and it is ready to close. The line is one rule in the
+domain (`nextStep`), used by the list, the cycle's header and the suggestion at
+the window's foot, so the three can never disagree.
+
+The header carries the **one** action that moves the cycle on (Edit setup,
+Retry launch, Remind, Close the cycle, Export) and everything else is in More.
+In the list, Copy into a new cycle and Repeat this cycle are in the row's menu.
+
 ---
 
 ## 20. Export, PDF and Documents
@@ -1527,6 +1636,16 @@ deadlines, and their nominations to make or approve.
   PDF and Documents' file operation with `subjectRef` (`performance:review:<id>`),
   as Recruiting does for contracts. HR can file a whole cycle at release with
   one action. Without Documents, the PDF download is the export.
+- **One export dialog** on the cycle, for the whole cycle or for the people
+  ticked in the table: a spreadsheet (**XLSX**) or **CSV** with a row per review
+  and a column per question, one **PDF**, a **zip** of a PDF per person, or
+  **File to Documents**. It asks which reviews (self, manager, peer, upward) and
+  whose view (everything, for HR, or what each person may see).
+- **Filing in bulk** files one packet per person, each as that person would see
+  it, and says how many are done as it goes; a person it cannot file is counted
+  and skipped, never a reason to stop.
+- The spreadsheet is written by Performance itself (`sheet.ts`), with no
+  spreadsheet library: text, numbers and dates, one sheet.
 
 ---
 

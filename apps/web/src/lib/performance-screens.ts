@@ -144,6 +144,8 @@ export async function loadScreen(
           ...(away === undefined ? {} : { away }),
           ...(places === undefined ? {} : { places }),
           ...(analytics === undefined ? {} : { analytics }),
+          // Filing a person's reviews to them needs Documents beside Performance (PRD §20).
+          documents: person?.entitlements.includes('module.documents') === true,
         },
       };
     }
@@ -217,9 +219,18 @@ export async function loadScreen(
     case 'Session':
       return read('PerformanceSession', { id, sessionId: query.params['sessionId'] ?? '' });
     case 'Automations':
-      return read('PerformanceAutomations');
-    case 'Automation':
-      return read('PerformanceAutomation', { id });
+    case 'Automation': {
+      const [done, person] = await Promise.all([
+        component === 'Automation'
+          ? read('PerformanceAutomation', { id })
+          : read('PerformanceAutomations'),
+        currentPerson(),
+      ]);
+      // A rule's audience filters on work locations and legal entities, which People names.
+      if (done.status !== 'ready' || person?.entitlements.includes('module.people') !== true)
+        return done;
+      return { ...done, data: { ...(done.data as object), places: await placesNamed() } };
+    }
     case 'Calibrations':
       return read('PerformanceCalibrations');
     case 'Calibration':

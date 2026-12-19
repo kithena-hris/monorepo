@@ -32,10 +32,12 @@ import {
   Stepper,
   Switch,
   Tooltip,
+  useArrival,
 } from '@reach/ui';
 import { durations, easings } from '@reach/ui/motion';
 import {
   useCallback,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -663,11 +665,21 @@ export interface Found {
   readonly personId: string;
   readonly name: string;
   readonly title: string;
+  /** Why they are offered before anything is typed: "Asked for", "Your team". */
+  readonly why?: string | undefined;
+  /** Kithena offers them: marked, in the assistant's tone. */
+  readonly suggested?: boolean | undefined;
 }
 
+/** How long after the last key the directory is asked: typing feels answered, a word is one question. */
+const SEARCH_AFTER_MS = 160;
+
 /**
- * Search the directory and pick one person, or several with `many`. The
- * directory is Performance's own (§4.3), so it works with People absent.
+ * Pick one person, or several with `many`: the people most likely meant are
+ * listed first (`first`: a team, whoever a suggestion names), and typing
+ * narrows them at once and then searches everybody. Nobody is typed in, and
+ * nothing waits for Enter. The directory is Performance's own (§4.3), so it
+ * works with People absent.
  */
 export function PersonPicker({
   act,
@@ -675,57 +687,116 @@ export function PersonPicker({
   value,
   onChange,
   many,
+  first = NOBODY,
 }: {
   readonly act: Act;
   readonly label?: string;
   readonly value: readonly string[];
   readonly onChange: (ids: readonly string[], people: readonly Found[]) => void;
   readonly many?: boolean;
+  readonly first?: readonly Found[];
 }): JSX.Element {
   const [q, setQ] = useState('');
   const [found, setFound] = useState<readonly Found[]>([]);
-  const [known, setKnown] = useState<readonly Found[]>([]);
+  const [known, setKnown] = useState<readonly Found[]>(first);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // The newest question: an answer to an older one is dropped, however late it lands.
+  const asked = useRef(0);
+  const arrive = useArrival();
+  useEffect(
+    () => () => {
+      clearTimeout(timer.current);
+    },
+    [],
+  );
+  const search = (text: string): void => {
+    asked.current += 1;
+    const mine = asked.current;
+    void act.call('PerformanceDirectory', { q: text }).then((d) => {
+      if (!d.ok || mine !== asked.current) return;
+      const rows = (d.data as { rows: readonly Found[] }).rows;
+      setFound(rows);
+      setKnown((k) => [...k.filter((x) => !rows.some((r) => r.personId === x.personId)), ...rows]);
+    });
+  };
+  const type = (v: string): void => {
+    setQ(v);
+    clearTimeout(timer.current);
+    const text = v.trim();
+    if (text === '') {
+      asked.current += 1;
+      setFound([]);
+      return;
+    }
+    timer.current = setTimeout(() => {
+      search(text);
+    }, SEARCH_AFTER_MS);
+  };
   const pick = (ids: readonly string[]): void => {
     onChange(
       ids,
-      known.filter((p) => ids.includes(p.personId)),
+      [...first, ...known].filter(
+        (x, i, all) =>
+          ids.includes(x.personId) && all.findIndex((y) => y.personId === x.personId) === i,
+      ),
     );
   };
+  const text = q.trim().toLowerCase();
+  // Before a letter: who it is likely for. After one: those of them it names, at once,
+  // then everybody the directory finds. Whoever is chosen stays in sight either way.
+  const near = text === '' ? first : first.filter((x) => x.name.toLowerCase().includes(text));
+  const rows = [
+    ...near,
+    ...(text === '' ? [] : found),
+    ...known.filter((x) => value.includes(x.personId)),
+  ].filter((x, i, all) => all.findIndex((y) => y.personId === x.personId) === i);
+  const sub = (x: Found): string =>
+    x.why === undefined || x.why === ''
+      ? x.title
+      : x.title === ''
+        ? x.why
+        : `${x.title} · ${x.why}`;
   return (
     <div className="flex flex-col gap-2">
       <SearchField
         label={label}
-        placeholder={t('shared.type_a_name_and_press_enter', 'Type a name and press Enter')}
+        placeholder={
+          first.length === 0
+            ? t('shared.type_a_name', 'Type a name')
+            : t('shared.or_type_a_name', 'Or type anybody’s name')
+        }
         value={q}
-        onValueChange={setQ}
+        onValueChange={type}
         onSearch={(v) => {
-          void act.call('PerformanceDirectory', { q: v }).then((d) => {
-            if (!d.ok) return;
-            const rows = (d.data as { rows: readonly Found[] }).rows;
-            setFound(rows);
-            setKnown((k) => [
-              ...k.filter((x) => !rows.some((r) => r.personId === x.personId)),
-              ...rows,
-            ]);
-          });
+          clearTimeout(timer.current);
+          if (v.trim() !== '') search(v.trim());
         }}
       />
+      {rows.length === 0 && text !== '' ? (
+        <p className="text-sm text-fg-muted" role="status">
+          {t('shared.nobody_by_that_name', 'Nobody by that name.')}
+        </p>
+      ) : null}
       {many === true ? (
         <div className="flex flex-col gap-1.5">
-          {found.map((p) => (
-            <Field key={p.personId} orientation="horizontal">
+          {rows.map((x, i) => (
+            <Field key={x.personId} orientation="horizontal" {...arrive(i)}>
               <FieldControl>
                 <Checkbox
-                  checked={value.includes(p.personId)}
+                  checked={value.includes(x.personId)}
                   onCheckedChange={(on) => {
                     pick(
-                      on === true ? [...value, p.personId] : value.filter((x) => x !== p.personId),
+                      on === true
+                        ? [...value, x.personId]
+                        : value.filter((id) => id !== x.personId),
                     );
                   }}
                 />
               </FieldControl>
               <FieldLabel>
-                {t('shared.text_2', '{{name}} · {{title}}', { name: p.name, title: p.title })}
+                {sub(x) === ''
+                  ? x.name
+                  : t('shared.text_2', '{{name}} · {{title}}', { name: x.name, title: sub(x) })}
               </FieldLabel>
             </Field>
           ))}
@@ -738,16 +809,32 @@ export function PersonPicker({
             pick([v]);
           }}
         >
-          {found.map((p) => (
-            <RadioCard key={p.personId} value={p.personId} description={p.title}>
-              {p.name}
-            </RadioCard>
+          {rows.map((x, i) => (
+            <div key={x.personId} {...arrive(i)}>
+              <RadioCard
+                value={x.personId}
+                description={sub(x)}
+                icon={<Avatar name={x.name} size="sm" />}
+                {...(x.suggested === true ? { badge: SUGGESTED() } : {})}
+              >
+                {x.name}
+              </RadioCard>
+            </div>
           ))}
         </RadioGroup>
       )}
     </div>
   );
 }
+
+const SUGGESTED = (): JSX.Element => (
+  <Badge tone="assistant" size="sm">
+    {t('shared.suggested', 'Suggested')}
+  </Badge>
+);
+
+/** One list for every picker that offers nobody first, so its rows hold still. */
+const NOBODY: readonly Found[] = [];
 
 /** A labelled select of plain options: `[value, label]` pairs. */
 export function Choose({

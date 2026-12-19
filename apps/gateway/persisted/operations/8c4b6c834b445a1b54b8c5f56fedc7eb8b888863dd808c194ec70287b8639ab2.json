@@ -1,0 +1,1 @@
+{"version":1,"body":"mutation RepeatPerformanceCycle($id: String!, $key: String!, $input: JSON!) {\n    repeatPerformanceCycle(id: $id, idempotencyKey: $key, input: $input)\n  }"}

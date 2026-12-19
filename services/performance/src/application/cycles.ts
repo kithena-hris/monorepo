@@ -13,6 +13,7 @@ import {
   label,
   matches,
   move,
+  nextStep,
   REVIEW_KINDS,
   startAction,
   subjectsOf,
@@ -44,6 +45,7 @@ import {
 } from './context.js';
 import type { LiveChange } from './ports.js';
 import { people, subtitle, team, type Person } from './members.js';
+import { announceClosed } from './ratings.js';
 import { settingsOf } from './settings.js';
 import { ensureSeeded, publishedTemplates } from './templates.js';
 
@@ -152,6 +154,8 @@ export async function cyclesScreen(
       kinds: KINDS.filter((k) => c.activities[k].on),
       dates: datesOf(c),
       progress: counts.reviews === 0 ? 0 : Math.round((counts.submitted / counts.reviews) * 100),
+      next: nextStep(c, ctx.today),
+      overdue: counts.overdue,
       version: c.version,
     });
   }
@@ -223,6 +227,31 @@ const distinct = (xs: readonly (string | null)[]): string[] =>
   [...new Set(xs.filter((x): x is string => x !== null))].toSorted();
 
 /**
+ * What a filter builder offers, as the members hold it: names where
+ * Performance knows them, ids the shell names from People (locations,
+ * entities). A cycle's People step and a rule's audience ask the same.
+ */
+export function fieldsOf(members: readonly Person[]): {
+  departments: string[];
+  statuses: string[];
+  locations: string[];
+  legalEntities: string[];
+  managers: { value: string; label: string }[];
+} {
+  const byId = new Map(members.map((m) => [m.personId, m]));
+  return {
+    departments: distinct(members.map((m) => m.department)),
+    statuses: ['active', 'on_leave', 'notice', 'pre_hire', 'onboarding'],
+    locations: distinct(members.map((m) => m.locationId)),
+    legalEntities: distinct(members.map((m) => m.legalEntityId)),
+    managers: distinct(members.map((m) => m.managerId)).map((id) => ({
+      value: id,
+      label: byId.get(id)?.name ?? 'Someone who left',
+    })),
+  };
+}
+
+/**
  * The setup dialog's data (PF4): the draft, its options, who is in, and the
  * checks. Who is in comes a page at a time, searched by name or title: the
  * screen asks for the next page as the list nears its end.
@@ -261,9 +290,6 @@ export async function setupScreen(
         ? 'Included by hand'
         : null,
   }));
-  const departments = [
-    ...new Set(members.map((m) => m.department).filter((d): d is string => d !== null)),
-  ].toSorted();
   const action = startAction(c, ctx.today);
   return ok({
     cycle: c,
@@ -288,18 +314,7 @@ export async function setupScreen(
         title: subtitle(byId.get(p)),
       })),
     },
-    // What the filter builder offers, as the members hold it: names where
-    // Performance knows them, ids the shell names from People (locations, entities).
-    fields: {
-      departments,
-      statuses: ['active', 'on_leave', 'notice', 'pre_hire', 'onboarding'],
-      locations: distinct(members.map((m) => m.locationId)),
-      legalEntities: distinct(members.map((m) => m.legalEntityId)),
-      managers: distinct(members.map((m) => m.managerId)).map((id) => ({
-        value: id,
-        label: byId.get(id)?.name ?? 'Someone who left',
-      })),
-    },
+    fields: fieldsOf(members),
     due: dueDates(c),
     checks: await checksOf(ctx, c),
     action: action.ok ? action.value : 'past',
@@ -634,6 +649,8 @@ export async function closeCycle(
   if (!closed.ok) return closed;
   await ctx.tx.cycles.save({ ...closed.value, closedAt: ctx.at });
   await stateEvent(ctx, c, 'closed');
+  // Closing is what makes a score final where no calibration did (§17.6).
+  await announceClosed(ctx, c);
   await audit(ctx, {
     kind: 'cycle',
     action: 'Closed a cycle',
@@ -1350,6 +1367,7 @@ export async function overviewScreen(
       launch: c.launch,
       release: c.visibility.release,
       kinds: KINDS.filter((k) => c.activities[k].on),
+      next: nextStep(c, ctx.today),
     },
     tiles: REVIEW_KINDS.filter((k) => c.activities[k].on).map((k) => ({
       kind: k,

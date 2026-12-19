@@ -10787,6 +10787,10 @@
     "text": "Why",
     "context": "Kithena’s phone app: People, Time Off, the Inbox, Documents, Recruiting, Onboarding and Performance, on a phone. performance/screens.tsx, Writing: the accessibilityLabel of <Textarea>."
   },
+  "performance.screens.why_asked": {
+    "text": "Asked for your feedback",
+    "context": "Kithena’s phone app: People, Time Off, the Inbox, Documents, Recruiting, Onboarding and Performance, on a phone. performance/screens.tsx: a \"asked\" value."
+  },
   "performance.screens.why_for_the_writer": {
     "text": "Why, for the writer",
     "context": "Kithena’s phone app: People, Time Off, the Inbox, Documents, Recruiting, Onboarding and Performance, on a phone. performance/screens.tsx, PerformanceUnlocks: the placeholder of <Textarea>."
@@ -10794,6 +10798,26 @@
   "performance.screens.why_for_whoever_asked": {
     "text": "Why, for whoever asked",
     "context": "Kithena’s phone app: People, Time Off, the Inbox, Documents, Recruiting, Onboarding and Performance, on a phone. performance/screens.tsx, Writing: the placeholder of <Textarea>."
+  },
+  "performance.screens.why_manager": {
+    "text": "Your manager",
+    "context": "Kithena’s phone app: People, Time Off, the Inbox, Documents, Recruiting, Onboarding and Performance, on a phone. performance/screens.tsx: a \"manager\" value."
+  },
+  "performance.screens.why_report": {
+    "text": "Reports to you",
+    "context": "Kithena’s phone app: People, Time Off, the Inbox, Documents, Recruiting, Onboarding and Performance, on a phone. performance/screens.tsx: a \"report\" value."
+  },
+  "performance.screens.why_team": {
+    "text": "On your team",
+    "context": "Kithena’s phone app: People, Time Off, the Inbox, Documents, Recruiting, Onboarding and Performance, on a phone. performance/screens.tsx: a \"team\" value."
+  },
+  "performance.screens.why_wrote_to_you": {
+    "text": "Gave you feedback",
+    "context": "Kithena’s phone app: People, Time Off, the Inbox, Documents, Recruiting, Onboarding and Performance, on a phone. performance/screens.tsx: a \"wrote_to_you\" value."
+  },
+  "performance.screens.why_you_wrote": {
+    "text": "You wrote to them before",
+    "context": "Kithena’s phone app: People, Time Off, the Inbox, Documents, Recruiting, Onboarding and Performance, on a phone. performance/screens.tsx: a \"you_wrote\" value."
   },
   "performance.screens.withdraw_the_unlock_request": {
     "text": "Withdraw the unlock request",

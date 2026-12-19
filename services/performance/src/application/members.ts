@@ -18,6 +18,8 @@ export interface Person {
   readonly locationId: string | null;
   readonly probationEnd: string | null;
   readonly email: string | null;
+  /** A running cycle already reviews them; set only where a rule asks (automations). */
+  readonly inCycle?: boolean;
 }
 
 export async function people(ctx: Ctx): Promise<Person[]> {

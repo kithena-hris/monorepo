@@ -24,6 +24,12 @@ Object.assign(globalThis, {
     unobserve(): void {}
     disconnect(): void {}
   },
+  // A stepped dialog watches whether its foot is in view.
+  IntersectionObserver: class {
+    observe(): void {}
+    unobserve(): void {}
+    disconnect(): void {}
+  },
 });
 // A server-render test (`// @vitest-environment node`) has no DOM to stub.
 if (typeof window !== 'undefined') {

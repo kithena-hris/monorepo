@@ -10,6 +10,7 @@ import { confidence, progress } from '../domain/goals.js';
 import { stateOf } from '../domain/learning.js';
 import { isSubmitted } from '../domain/review.js';
 import { adminOnly, audit, me, names, type Ctx } from './context.js';
+import { waitingRules } from './automations.js';
 import { countsOf } from './cycles.js';
 import { stateFor } from './reviews.js';
 import { people, search, subtitle } from './members.js';
@@ -160,9 +161,56 @@ export async function homeScreen(ctx: Ctx): Promise<Result<unknown>> {
             cycle: live.get(r.cycleId ?? '')?.name ?? '',
             released: r.released?.at ?? null,
           }));
+  // PF1 v3, "Your team": each report, the review I owe about them in a running cycle,
+  // and how long since I last gave them feedback. Mine to see: I wrote both.
+  const everyone = await people(ctx);
+  const reports =
+    personId === null
+      ? []
+      : everyone.filter((p) => p.managerId === personId && p.status !== 'terminated');
+  const given =
+    reports.length === 0
+      ? []
+      : (await ctx.tx.feedback.find()).filter((f) => f.from === personId && !f.undone);
+  const team = [];
+  for (const p of reports) {
+    const review = (await ctx.tx.reviews.find({ subjectId: p.personId })).find(
+      (r) =>
+        r.kind === 'manager' &&
+        r.authorId === personId &&
+        r.cycleId !== null &&
+        live.has(r.cycleId) &&
+        !r.hidden &&
+        r.status !== 'cancelled',
+    );
+    const last = given
+      .filter((f) => f.to === p.personId)
+      .map((f) => f.at)
+      .toSorted()
+      .at(-1);
+    team.push({
+      personId: p.personId,
+      name: p.name,
+      title: subtitle(p),
+      reviewId: review?.id ?? null,
+      review: review === undefined ? null : stateFor(review, ctx.today),
+      due: review?.due ?? null,
+      // Whole days since the last feedback I gave them; null when I never have.
+      sinceDays:
+        last === undefined
+          ? null
+          : Math.max(
+              0,
+              Math.floor((Date.parse(ctx.today) - Date.parse(last.slice(0, 10))) / 86_400_000),
+            ),
+    });
+  }
   return ok({
     hr: ctx.viewer.hr,
     name: ctx.viewer.name,
+    team,
+    // Rules whose new matches wait for a yes (§16.5): HR's to answer.
+    rules: ctx.viewer.hr ? await waitingRules(ctx, everyone) : [],
     owed,
     stats,
     tasks,

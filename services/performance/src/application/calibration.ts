@@ -12,9 +12,10 @@ import {
   standing,
   type Review,
 } from '../domain/review.js';
-import { audit, event, forbidden, hrOnly, names, notFound, publish, type Ctx } from './context.js';
+import { audit, forbidden, hrOnly, names, notFound, type Ctx } from './context.js';
 import { formOf } from './forms.js';
 import { people } from './members.js';
+import { announce } from './ratings.js';
 import { settingsOf } from './settings.js';
 
 /**
@@ -239,7 +240,6 @@ export async function finaliseSession(
     return err(failure('FINALISED', 'This session is already finalised'));
   const c = await ctx.tx.cycles.get(s.cycleId);
   if (c === null) return err(notFound('cycle'));
-  const scale = (await settingsOf(ctx)).general.scale;
   let finalised = 0;
   for (const p of s.subjects) {
     const r = await scored(ctx, s.cycleId, p);
@@ -261,27 +261,9 @@ export async function finaliseSession(
             },
           };
     await ctx.tx.reviews.save(next);
-    const final = scoreOf(next);
-    if (final === null) continue;
-    await publish(
-      ctx,
-      event(
-        ctx,
-        'performance.rating.finalized',
-        { type: 'rating', id: `${c.id}:${p}` },
-        {
-          cycleId: c.id,
-          sessionId: s.id,
-          personId: p,
-          scoreHundredths: final,
-          scaleMin: scale[0]?.value ?? 1,
-          scaleMax: scale.at(-1)?.value ?? 5,
-          periodTo: c.period.to,
-          supersedes: null,
-        },
-        c.period.to,
-      ),
-    );
+    if (scoreOf(next) === null) continue;
+    // Unchanged since the cycle closed: said already, and still counted here.
+    await announce(ctx, c, next, s.id);
     finalised += 1;
   }
   await ctx.tx.calibrations.save({ ...s, state: 'finalised' });

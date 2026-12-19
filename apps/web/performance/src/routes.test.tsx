@@ -1,7 +1,11 @@
-import { render, screen } from '@testing-library/react';
+import { TooltipProvider } from '@reach/ui';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import manifest from '../public/routes.json';
+import { CycleAnalytics, type AnalyticsData } from './analytics';
+import type { AutomationData } from './automations';
+import { nextWords } from './cycles';
 import type { FeedbackData } from './feedback';
 import type { GoalsData } from './goals';
 import type { HomeData } from './home';
@@ -80,6 +84,87 @@ describe('PF1, home', () => {
     expect(screen.getByText('Manager review · Marco Ruiz')).toBeTruthy();
     expect(screen.getByRole('link', { name: /^H2 2026/ }).getAttribute('href')).toBe(
       '/performance/cycles/c1',
+    );
+    expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it('shows a manager their team, who is owed a review and who has not heard from them', async () => {
+    const { container } = render(
+      <screens.Home
+        load={ready({
+          ...home,
+          team: [
+            {
+              personId: 'p4',
+              name: 'Priya Nair',
+              title: 'Designer',
+              reviewId: 'r9',
+              review: 'draft',
+              due: '2026-11-02',
+              sinceDays: 41,
+            },
+            {
+              personId: 'p5',
+              name: 'Omar Haddad',
+              title: 'Engineer',
+              reviewId: null,
+              review: null,
+              due: null,
+              sinceDays: 3,
+            },
+          ],
+          rules: [{ id: 'a1', name: 'Sales quarterly', waiting: 2 }],
+        })}
+      />,
+    );
+    expect(screen.getByText('Feedback from you 41 days ago')).toBeTruthy();
+    expect(screen.getByText('1 of 2 heard from you lately')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /^Write their review by/ }).getAttribute('href')).toBe(
+      '/performance/reviews/r9',
+    );
+    expect(
+      screen.getAllByRole('link', { name: 'Give feedback' }).map((a) => a.getAttribute('href')),
+    ).toContain('/performance/feedback?give=1&to=p4');
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
+describe('PF4, cycles', () => {
+  it('says under each cycle the one thing it waits for', async () => {
+    const row = {
+      owner: 'Lena',
+      who: '42 people',
+      kinds: ['self', 'manager'],
+      dates: '1 Nov – 20 Dec',
+      progress: 40,
+    };
+    const { container } = render(
+      <screens.Cycles
+        load={ready({
+          hr: true,
+          rows: [
+            {
+              ...row,
+              id: 'c1',
+              name: 'H2 2026',
+              state: 'in_progress',
+              next: { kind: 'due', what: 'self', date: '2026-11-30' },
+            },
+            { ...row, id: 'c2', name: 'Sales Q4', state: 'draft', next: { kind: 'setup' } },
+          ],
+        })}
+      />,
+      { wrapper: TooltipProvider },
+    );
+    // The table draws only the rows in view, and a test window has none: the words themselves.
+    expect(nextWords({ next: { kind: 'due', what: 'self', date: '2026-11-30' } })).toBe(
+      'Next: self review due Mon 30 Nov',
+    );
+    expect(nextWords({ next: { kind: 'close' } })).toBe(
+      'Every deadline has passed: ready to close',
+    );
+    expect(screen.getByRole('link', { name: 'Cycles that repeat' }).getAttribute('href')).toBe(
+      '/performance/automations',
     );
     expect(await axeViolations(container)).toEqual([]);
   });
@@ -179,6 +264,162 @@ describe('PF14, feedback', () => {
     const { container } = render(<screens.Feedback load={ready(feedback)} />);
     expect(screen.getByText('Someone at the company')).toBeTruthy();
     expect(screen.getByText('Clear write-up.')).toBeTruthy();
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
+describe('PF14b, giving feedback', () => {
+  it('lists who it is likely for before a letter is typed, each with why', () => {
+    render(
+      <screens.Feedback
+        load={ready({
+          ...feedback,
+          suggested: [
+            { personId: 'p7', name: 'Priya Nair', title: 'Designer', why: ['wrote_to_you'] },
+            { personId: 'p8', name: 'Omar Haddad', title: 'Engineer', why: ['report', 'team'] },
+          ],
+        })}
+        search={{ give: '1' }}
+      />,
+    );
+    expect(screen.getByText('Priya Nair')).toBeTruthy();
+    expect(screen.getByText('Designer · Gave you feedback')).toBeTruthy();
+    expect(screen.getByText('Suggested')).toBeTruthy();
+    expect(screen.getByText('Engineer · Reports to you')).toBeTruthy();
+    // Typing narrows the people already listed at once, before the directory answers.
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'oma' } });
+    expect(screen.queryByText('Priya Nair')).toBeNull();
+    expect(screen.getByText('Omar Haddad')).toBeTruthy();
+  });
+});
+
+const rule: AutomationData = {
+  automation: {
+    id: 'a1',
+    name: 'Sales quarterly',
+    trigger: { kind: 'calendar', every: 'quarter', startMonth: 1, leadDays: 14 },
+    activities: ['self', 'manager'],
+    templates: {},
+    dueDays: {},
+    skip: [],
+    paused: false,
+    by: 'Lena',
+    at: '2026-11-01T09:00:00.000Z',
+    ends: { kind: 'after', runs: 4 },
+    audience: {
+      filter: [{ field: 'department', value: 'Sales' }],
+      attached: [{ personId: 'p9' }],
+      excluded: [],
+      membership: 'ask',
+    },
+  },
+  people: [
+    { personId: 'p9', name: 'Ines Costa', subtitle: 'Finance', attached: true },
+    { personId: 'p1', name: 'Adam Novak', subtitle: 'Sales' },
+  ],
+  waiting: [{ personId: 'p5', name: 'Noor Malik', subtitle: 'Sales' }],
+  rows: [],
+};
+
+describe('PF16, a rule', () => {
+  it('says when, who and when it stops in words, and asks about a new match', async () => {
+    const { container } = render(<screens.Automation load={ready(rule)} />);
+    expect(
+      screen.getByText(
+        'Every quarter: self review, manager review. New matches wait for your yes. Stops after 4 cycles.',
+      ),
+    ).toBeTruthy();
+    expect(screen.getByText('Started matching')).toBeTruthy();
+    expect(screen.getByText('Noor Malik')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Leave out' })).toBeTruthy();
+    expect(screen.getByText('By name')).toBeTruthy();
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
+const measured: Pick<AnalyticsData, 'cycles' | 'cycleId' | 'cohort'> = {
+  cycles: [
+    { id: 'c1', name: 'H2 2026' },
+    { id: 'c0', name: 'H1 2026' },
+  ],
+  cycleId: 'c1',
+  cohort: 5,
+};
+
+describe('PF7, a cycle’s analytics', () => {
+  it('sets each figure against the cycle before, and says what stands out at the foot', async () => {
+    const { container } = render(
+      <CycleAnalytics
+        id="c1"
+        load={ready(null)}
+        views={{
+          cycle: {
+            ...measured,
+            tab: 'cycle',
+            tiles: {
+              completion: 62,
+              byKind: { self: 80, peer: 41, manager: 55, upward: 70 },
+              onTime: 90,
+              average: 3.6,
+              acknowledged: 2,
+              released: 4,
+              overdue: 7,
+            },
+            byDepartment: [
+              { label: 'Engineering', value: 42, n: 12 },
+              { label: 'Sales', value: 91, n: 9 },
+              { label: 'Legal', value: null, n: 2 },
+            ],
+            distribution: [
+              { label: 'Below', value: 2, count: 1 },
+              { label: 'Meets', value: 3, count: 6 },
+              { label: 'Exceeds', value: 4, count: 5 },
+            ],
+            perDay: [
+              { day: '2026-11-02', count: 4 },
+              { day: '2026-11-03', count: 9 },
+            ],
+          },
+          raters: {
+            ...measured,
+            tab: 'raters',
+            company: 3.6,
+            raters: [{ name: 'Marco Ruiz', average: 4.3, count: 6, spread: [0, 1, 5] }],
+            hiddenRaters: 2,
+          },
+          trends: {
+            ...measured,
+            tab: 'trends',
+            trend: [
+              { cycle: 'H1 2026', average: 3.2, onTime: 84 },
+              { cycle: 'H2 2026', average: 3.6, onTime: 90 },
+            ],
+          },
+          ask: {
+            ...measured,
+            tab: 'ask',
+            saved: [
+              {
+                id: 's1',
+                title: 'On time, by department',
+                plan: { metric: 'onTime', by: 'department', chart: 'bars', title: 'x' },
+                data: [{ label: 'Sales', value: 88, n: 9 }],
+              },
+            ],
+          },
+        }}
+      />,
+      // The screen's frame gives every tooltip its provider.
+      { wrapper: TooltipProvider },
+    );
+    expect(screen.getByText('+0.40')).toBeTruthy();
+    expect(screen.getAllByText('since H1 2026').length).toBe(2);
+    // The rater half a point above the company is marked, and a kept chart is drawn.
+    expect(screen.getByText('+0.70')).toBeTruthy();
+    expect(screen.getAllByText('On time, by department').length).toBeGreaterThan(0);
+    // The most pressing of what stands out, where Kithena speaks.
+    expect(await screen.findByText('7 reviews are overdue')).toBeTruthy();
+    expect(screen.getByText('Peer review is furthest behind, at 41% submitted.')).toBeTruthy();
     expect(await axeViolations(container)).toEqual([]);
   });
 });

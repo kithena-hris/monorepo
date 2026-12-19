@@ -1711,6 +1711,7 @@ export function AiLog(props: ScreenProps<AiLogData>): JSX.Element {
                 />
               ) : (
                 <DataTable<AiRow>
+                  arrive
                   label={tr('settings.ai_log', 'AI log')}
                   rows={data.rows}
                   rowId={aiId}
@@ -2150,6 +2151,7 @@ function RetentionPage({
             />
           ) : (
             <DataTable<Due>
+              arrive
               label={tr('settings.due_to_go', 'Due to go')}
               rows={data.due}
               rowId={personOf}
@@ -2192,6 +2194,7 @@ function RetentionPage({
             </p>
           ) : (
             <DataTable<Hold>
+              arrive
               label={tr('settings.legal_holds', 'Legal holds')}
               rows={data.holds}
               rowId={personOf}
@@ -2229,6 +2232,7 @@ function RetentionPage({
           </CardHeader>
           <CardContent>
             <DataTable<Upcoming>
+              arrive
               label={tr('settings.coming_up', 'Coming up')}
               rows={data.upcoming}
               rowId={personOf}
@@ -2526,6 +2530,7 @@ export function Webhooks(props: ScreenProps<WebhooksData>): JSX.Element {
                 />
               ) : (
                 <DataTable<Hook>
+                  arrive
                   label={tr('settings.webhooks', 'Webhooks')}
                   rows={data.rows}
                   rowId={hookId}

@@ -1,7 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import type { CalendarDate } from '@kithena/contracts';
 
-import { calendarStarts, groups, isoWeek, weekOf } from './automation.js';
+import {
+  admit,
+  audienceOf,
+  blueprintOf,
+  calendarStarts,
+  decline,
+  eventDates,
+  freeze,
+  fromBlueprint,
+  groups,
+  isoWeek,
+  stillRuns,
+  weekOf,
+  type Audience,
+  leftOut,
+} from './automation.js';
 import {
   blocked,
   checks,
@@ -9,6 +24,7 @@ import {
   dueDates,
   matches,
   move,
+  nextStep,
   remindersFor,
   remindsOn,
   startAction,
@@ -21,6 +37,7 @@ import {
   checkGive,
   DEFAULT_FEEDBACK,
   readerOf,
+  suggestRecipients,
   undo,
   type Feedback,
 } from './feedback.js';
@@ -45,6 +62,7 @@ import {
   hold,
   nominate,
   onManagerChange,
+  ratingOf,
   reattach,
   releaseHold,
   requestUnlock,
@@ -139,6 +157,33 @@ describe('a cycle', () => {
     expect(due.self).toBe('2026-11-30');
     expect(due.nominations).toBe('2026-11-19');
     expect(due.peer).toBe('2026-12-08');
+  });
+
+  it('says what happens next in one step, whatever state it is in', () => {
+    expect(nextStep(cycle(), day('2026-11-01'))).toEqual({ kind: 'setup' });
+    expect(nextStep(cycle({ state: 'scheduled' }), day('2026-11-01'))).toEqual({
+      kind: 'launches',
+      date: '2026-11-16',
+    });
+    expect(nextStep(cycle({ state: 'launch_failed' }), day('2026-11-16'))).toEqual({
+      kind: 'failed',
+    });
+    // Running: the nearest deadline still ahead, nominations among them.
+    expect(nextStep(cycle({ state: 'in_progress' }), day('2026-11-17'))).toEqual({
+      kind: 'due',
+      what: 'nominations',
+      date: '2026-11-19',
+    });
+    expect(nextStep(cycle({ state: 'in_progress' }), day('2026-11-20'))).toEqual({
+      kind: 'due',
+      what: 'self',
+      date: '2026-11-30',
+    });
+    // Every deadline behind it: what is left is to close.
+    expect(nextStep(cycle({ state: 'in_progress' }), day('2027-03-01'))).toEqual({ kind: 'close' });
+    expect(
+      nextStep(cycle({ state: 'closed', closedAt: '2026-12-20T10:00:00.000Z' }), day('2027-01-01')),
+    ).toEqual({ kind: 'closed', date: '2026-12-20' });
   });
 
   it('blocks a launch with nobody, and only flags people with no manager', () => {
@@ -471,7 +516,106 @@ describe('calibration', () => {
   });
 });
 
+describe('the score other modules read', () => {
+  const scored = (patch: Partial<Review> = {}): Review =>
+    review({
+      kind: 'manager',
+      status: 'locked',
+      submitted: [{ at: AT, answers: {}, scoreHundredths: 380 }] as never,
+      ...patch,
+    });
+
+  it('is the manager review’s score, and final once the cycle closes', () => {
+    expect(ratingOf([review({ kind: 'self' }), scored()], false)).toMatchObject({
+      scoreHundredths: 380,
+      final: false,
+      calibrated: false,
+    });
+    expect(ratingOf([scored()], true)?.final).toBe(true);
+  });
+
+  it('is calibration’s score when calibration changed it, final when the session let go', () => {
+    const calibrated = { hundredths: 420, was: 380, reason: 'r', by: 'hr', at: AT, sessionId: 's' };
+    expect(ratingOf([scored({ calibrated })], false)).toMatchObject({
+      scoreHundredths: 420,
+      final: true,
+      calibrated: true,
+    });
+    expect(ratingOf([scored({ calibrated, status: 'in_review' })], false)?.final).toBe(false);
+  });
+
+  it('remembers the event that said so, for the next one to supersede', () => {
+    const rated = { eventId: 'e1', hundredths: 380, at: AT };
+    expect(ratingOf([scored({ rated })], false)).toMatchObject({ final: true, eventId: 'e1' });
+  });
+
+  it('is nobody’s without a submitted, scored manager review still in the cycle', () => {
+    expect(ratingOf([review({ kind: 'manager' })], true)).toBeNull();
+    expect(ratingOf([scored({ detached: { at: AT, keep: null } })], true)).toBeNull();
+    expect(
+      ratingOf(
+        [scored({ submitted: [{ at: AT, answers: {}, scoreHundredths: null }] as never })],
+        true,
+      ),
+    ).toBeNull();
+  });
+});
+
 describe('feedback', () => {
+  describe('who feedback could be for', () => {
+    const members = [
+      { personId: 'me', managerId: 'boss', status: 'active' },
+      { personId: 'boss', managerId: null, status: 'active' },
+      { personId: 'peer', managerId: 'boss', status: 'active' },
+      { personId: 'gone', managerId: 'boss', status: 'terminated' },
+      { personId: 'report', managerId: 'me', status: 'active' },
+      { personId: 'far', managerId: 'other', status: 'active' },
+      { personId: 'shy', managerId: 'other', status: 'active' },
+      { personId: 'asked', managerId: 'other', status: 'active' },
+    ];
+    const gave = (from: string, to: string, showName: boolean, at = AT) => ({
+      from,
+      to,
+      showName,
+      kind: 'feedback' as const,
+      undone: false,
+      at,
+    });
+    const got = suggestRecipients({
+      me: 'me',
+      members,
+      feedback: [gave('far', 'me', true), gave('shy', 'me', false)],
+      requests: [{ about: 'asked', to: ['me'], answered: [] }],
+    });
+
+    it('leads with who was asked for, then who wrote to you, then your own team', () => {
+      expect(got.map((s) => s.personId)).toEqual(['asked', 'far', 'report', 'boss', 'peer']);
+      expect(got[0]?.why).toEqual(['asked']);
+      expect(got[1]?.why).toEqual(['wrote_to_you']);
+      expect(got[2]?.why).toEqual(['report']);
+    });
+
+    it('never gives away somebody who wrote without their name, nor offers a leaver or yourself', () => {
+      const ids = got.map((s) => s.personId);
+      expect(ids).not.toContain('shy');
+      expect(ids).not.toContain('gone');
+      expect(ids).not.toContain('me');
+    });
+
+    it('stops suggesting a writer once you have written back', () => {
+      const back = suggestRecipients({
+        me: 'me',
+        members,
+        feedback: [
+          gave('far', 'me', true, '2026-11-01T09:00:00.000Z'),
+          gave('me', 'far', true, '2026-11-02T09:00:00.000Z'),
+        ],
+        requests: [],
+      });
+      expect(back.find((s) => s.personId === 'far')?.why).toEqual(['you_wrote']);
+    });
+  });
+
   it('offers the audiences the company allows, and praise is always named', () => {
     expect(audiences(DEFAULT_FEEDBACK, false)).toEqual(['recipient_manager', 'manager_only']);
     const praise = checkGive(DEFAULT_FEEDBACK, {
@@ -698,6 +842,139 @@ describe('automations', () => {
     expect(weekOf(day('2026-10-14'))).toBe('2026-10-12');
     expect(isoWeek(day('2026-10-14'))).toBe(42);
   });
+
+  it('starts every month from a day of its own', () => {
+    expect(
+      calendarStarts(
+        { kind: 'calendar', every: 'month', startMonth: 1, leadDays: 7, anchor: day('2026-11-15') },
+        day('2026-12-19'),
+        3,
+      ),
+    ).toEqual(['2027-01-15', '2027-02-15', '2027-03-15']);
+  });
+
+  it('repeats for as long as the person is here when no number of times is set', () => {
+    const t = {
+      kind: 'event',
+      event: 'attached',
+      offsetDays: 0,
+      repeatDays: 90,
+      times: 0,
+      group: 'person',
+      leadDays: 0,
+    } as const;
+    expect(eventDates(t, day('2026-01-01'), day('2026-08-01'))).toEqual([
+      '2026-01-01',
+      '2026-04-01',
+      '2026-06-30',
+    ]);
+    // A number of times still ends it.
+    expect(eventDates({ ...t, times: 2 }, day('2026-01-01'), day('2030-01-01'))).toHaveLength(2);
+  });
+
+  describe('who a rule covers', () => {
+    const member = (personId: string, department: string, status = 'active') => ({
+      personId,
+      status,
+      department,
+      managerPersonId: null,
+      title: null,
+      hiredOn: null,
+      legalEntityId: null,
+      locationId: null,
+    });
+    const choice = (personId: string) => ({ personId, reason: null, by: 'hr', at: AT });
+    const sales: Audience = {
+      filter: [{ field: 'department', value: 'Sales' }],
+      attached: [],
+      excluded: [],
+      membership: 'follow',
+      roster: [],
+      declined: [],
+    };
+    const before = [member('ana', 'Sales'), member('ben', 'Sales'), member('cho', 'Design')];
+    const after = [...before, member('dev', 'Sales')];
+
+    it('follows the filter: whoever matches at each run is in', () => {
+      expect(audienceOf(sales, before)).toEqual({ in: ['ana', 'ben'], waiting: [] });
+      expect(audienceOf(sales, after).in).toEqual(['ana', 'ben', 'dev']);
+    });
+
+    it('keeps to the people matched when it was fixed', () => {
+      const fixed = freeze({ ...sales, membership: 'fixed' }, before);
+      expect(fixed.roster).toEqual(['ana', 'ben']);
+      expect(audienceOf(fixed, after)).toEqual({ in: ['ana', 'ben'], waiting: [] });
+    });
+
+    it('asks before a new match joins, once', () => {
+      const ask = freeze({ ...sales, membership: 'ask' }, before);
+      expect(audienceOf(ask, after)).toEqual({ in: ['ana', 'ben'], waiting: ['dev'] });
+      expect(audienceOf(admit(ask, ['dev']), after)).toEqual({
+        in: ['ana', 'ben', 'dev'],
+        waiting: [],
+      });
+      expect(audienceOf(decline(ask, ['dev']), after)).toEqual({ in: ['ana', 'ben'], waiting: [] });
+    });
+
+    it('attaches anybody by hand, leaves out the excluded, and drops leavers', () => {
+      const a = freeze(
+        { ...sales, membership: 'fixed', attached: [choice('cho')], excluded: [choice('ben')] },
+        before,
+      );
+      expect(audienceOf(a, before).in).toEqual(['ana', 'cho']);
+      const left = before.map((m) => (m.personId === 'ana' ? { ...m, status: 'terminated' } : m));
+      expect(audienceOf(a, left).in).toEqual(['cho']);
+    });
+
+    it('with no filter covers only the people attached to it', () => {
+      expect(audienceOf({ ...sales, filter: [], attached: [choice('cho')] }, before).in).toEqual([
+        'cho',
+      ]);
+    });
+  });
+
+  it('repeats a whole cycle: every date becomes days from the start', () => {
+    const made = draftCycle({
+      id: 'c1',
+      name: 'H2 review',
+      owner: 'hr',
+      ownerName: 'HR',
+      start: day('2026-07-01'),
+      zone: 'Europe/Madrid',
+      at: AT,
+      templates: {},
+    });
+    const first = {
+      ...made,
+      description: 'Twice a year',
+      activities: {
+        ...made.activities,
+        self: { ...made.activities.self, due: { kind: 'exact' as const, date: day('2026-07-11') } },
+      },
+      visibility: {
+        ...made.visibility,
+        release: { mode: 'hr_date' as const, date: day('2026-08-15') },
+      },
+    };
+    const b = blueprintOf(first);
+    expect(b.activities.self.due).toEqual({ kind: 'relative', days: 10, from: 'start' });
+    expect(b.visibility.release.days).toBe(45);
+    const next = fromBlueprint(
+      { ...made, id: 'c2', start: { ...made.start, date: day('2027-01-01') } },
+      b,
+    );
+    expect(next.description).toBe('Twice a year');
+    expect(next.visibility.release.date).toBe('2027-02-15');
+    expect(next.period).toEqual({ from: '2026-07-01', to: '2026-12-31' });
+  });
+
+  it('stops after a number of runs or on a date', () => {
+    expect(stillRuns(undefined, 9, day('2030-01-01'))).toBe(true);
+    expect(stillRuns({ kind: 'after', runs: 2 }, 1, day('2027-01-01'))).toBe(true);
+    expect(stillRuns({ kind: 'after', runs: 2 }, 2, day('2027-01-01'))).toBe(false);
+    expect(stillRuns({ kind: 'on', date: day('2027-06-30') }, 5, day('2027-06-30'))).toBe(true);
+    expect(stillRuns({ kind: 'on', date: day('2027-06-30') }, 5, day('2027-07-01'))).toBe(false);
+  });
 });
 
 describe('sentiment', () => {
@@ -863,5 +1140,25 @@ describe('a manager change (§8.8)', () => {
       null,
     );
     expect(done.ok ? null : done.error.code).toBe('NOT_THE_MANAGER');
+  });
+});
+
+describe('who a rule leaves out (§16.1)', () => {
+  const today = '2026-12-01' as CalendarDate;
+  const on = { status: 'active', probationEnd: null, inCycle: false };
+  it('leaves out only what the rule names', () => {
+    const away = { ...on, status: 'on_leave' };
+    const busy = { ...on, inCycle: true };
+    const new_ = { ...on, probationEnd: '2027-01-15' as CalendarDate };
+    expect(leftOut([], away, today) || leftOut([], busy, today) || leftOut([], new_, today)).toBe(
+      false,
+    );
+    expect(leftOut(['on_leave'], away, today)).toBe(true);
+    expect(leftOut(['in_review'], busy, today)).toBe(true);
+    expect(leftOut(['probation'], new_, today)).toBe(true);
+    expect(leftOut(['on_leave', 'in_review', 'probation'], on, today)).toBe(false);
+  });
+  it('probation that has ended is no longer probation', () => {
+    expect(leftOut(['probation'], { ...on, probationEnd: today }, today)).toBe(false);
   });
 });

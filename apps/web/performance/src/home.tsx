@@ -1,4 +1,6 @@
 import {
+  AnimatedNumber,
+  Avatar,
   Badge,
   Button,
   EmptyState,
@@ -14,7 +16,9 @@ import {
   SelectTrigger,
   SelectValue,
   Stat,
+  staggerStyle,
   icons,
+  useArrival,
   Widget,
   WidgetGrid,
   WIDGET_LIMIT,
@@ -24,6 +28,7 @@ import type { JSX } from 'react';
 import { useKeptFilters } from './kept';
 import { Loaded } from './load';
 import { CycleBadge, Live, Refusal, ReviewBadge, To, day, kindLabel, useAct } from './shared';
+import { Suggestions, type Suggestion } from './suggestions';
 import type { ScreenProps } from './types';
 import { t as tr } from './i18n';
 
@@ -68,6 +73,22 @@ export interface HomeData {
     readonly title: string;
     readonly progress: number;
     readonly confidence: string;
+  }[];
+  /** A manager's reports: the review owed about each, and how long since feedback. */
+  readonly team?: readonly {
+    readonly personId: string;
+    readonly name: string;
+    readonly title: string;
+    readonly reviewId: string | null;
+    readonly review: string | null;
+    readonly due: string | null;
+    readonly sinceDays: number | null;
+  }[];
+  /** HR: rules with people who started matching and wait for a yes. */
+  readonly rules?: readonly {
+    readonly id: string;
+    readonly name: string;
+    readonly waiting: number;
   }[];
   readonly owed: readonly {
     readonly id: string;
@@ -589,6 +610,265 @@ function Goals({ data, props }: { readonly data: HomeData; readonly props: Props
   );
 }
 
+/** How long without feedback is long: a month. */
+const QUIET_DAYS = 30;
+
+/** A review's states while it is still its writer's to finish. */
+const UNWRITTEN = new Set(['not_started', 'draft', 'overdue', 'unlocked']);
+
+/**
+ * PF1 v3: a manager's team. Each report with the review owed about them and
+ * how long since they last heard from their manager, and one press to give
+ * feedback, which opens the dialog on that person.
+ */
+function Team({ data, props }: { readonly data: HomeData; readonly props: Props }): JSX.Element {
+  type Member = NonNullable<HomeData['team']>[number];
+  const team = data.team ?? [];
+  const FILTERS = {
+    all: tr('home.filter_all', 'All'),
+    review: tr('home.filter_review_to_write', 'Review to write'),
+    quiet: tr('home.filter_no_feedback_lately', 'No feedback lately'),
+  };
+  const SORTS = {
+    quiet: tr('home.sort_longest_without_feedback', 'Longest without feedback'),
+    name: tr('home.sort_name', 'Name, A–Z'),
+  };
+  const filter = pick(
+    Object.keys(FILTERS) as (keyof typeof FILTERS)[],
+    props.search?.['team'],
+    'all',
+  );
+  const sort = pick(
+    Object.keys(SORTS) as (keyof typeof SORTS)[],
+    props.search?.['teamSort'],
+    'quiet',
+  );
+  const owes = (m: Member): boolean => m.review !== null && UNWRITTEN.has(m.review);
+  const quiet = (m: Member): boolean => m.sinceDays === null || m.sinceDays >= QUIET_DAYS;
+  const shown = team
+    .filter((m) => (filter === 'review' ? owes(m) : filter === 'quiet' ? quiet(m) : true))
+    .toSorted(
+      sort === 'name'
+        ? (a, b) => a.name.localeCompare(b.name)
+        : (a, b) =>
+            (b.sinceDays ?? Number.MAX_SAFE_INTEGER) - (a.sinceDays ?? Number.MAX_SAFE_INTEGER) ||
+            a.name.localeCompare(b.name),
+    );
+  const heard = shown.filter((m) => !quiet(m)).length;
+  const arrive = useArrival();
+  return (
+    <Widget
+      title={tr('home.your_team', 'Your team')}
+      description={tr('home.the_people_who_report_to_you', 'The people who report to you')}
+      icon={<icons.team aria-hidden />}
+      tone="chart-2"
+      {...(shown.length === 0 ? {} : { meta: shown.length })}
+      action={<SeeAll count={shown.length} href="/performance/feedback?give=1" props={props} />}
+      toolbar={
+        <Cut
+          props={props}
+          label={tr('home.team_lower', 'team')}
+          filterKey="team"
+          filters={FILTERS}
+          filter={filter}
+          sortKey="teamSort"
+          sorts={SORTS}
+          sort={sort}
+        />
+      }
+      insight={
+        shown.length === 0 ? undefined : (
+          <Progress
+            label={tr('home.team_by_feedback', 'Team by feedback from you')}
+            max={shown.length}
+            showValue
+            valueLabel={tr('home.heard_from_you', '{{heard}} of {{count}} heard from you lately', {
+              heard: String(heard),
+              count: String(shown.length),
+            })}
+            segments={[
+              {
+                value: heard,
+                label: tr('home.in_the_last_month', '{{count}} in the last month', {
+                  count: String(heard),
+                }),
+                tone: 'chart-2',
+              },
+              {
+                value: shown.length - heard,
+                label: tr('home.not_lately', '{{count}} not lately', {
+                  count: String(shown.length - heard),
+                }),
+                tone: 'warning',
+              },
+            ]}
+          />
+        )
+      }
+      span={2}
+      flush={shown.length > 0}
+    >
+      {shown.length === 0 ? (
+        <EmptyState
+          icon={<icons.team aria-hidden />}
+          title={tr('home.none_of_these', 'None of these')}
+        />
+      ) : (
+        <List aria-label={tr('home.your_team', 'Your team')}>
+          {shown.slice(0, WIDGET_LIMIT).map((m, i) => (
+            <ListItem
+              key={m.personId}
+              leading={<Avatar name={m.name} size="sm" />}
+              description={
+                m.sinceDays === null
+                  ? tr('home.no_feedback_from_you_yet', 'No feedback from you yet')
+                  : m.sinceDays === 0
+                    ? tr('home.feedback_today', 'Feedback from you today')
+                    : tr(
+                        'home.feedback_days_ago',
+                        {
+                          one: 'Feedback from you {{count}} day ago',
+                          other: 'Feedback from you {{count}} days ago',
+                        },
+                        { count: m.sinceDays },
+                      )
+              }
+              {...(m.reviewId !== null && owes(m)
+                ? {
+                    supporting: (
+                      <To href={`/performance/reviews/${m.reviewId}`} onNavigate={props.onNavigate}>
+                        {m.due === null
+                          ? tr('home.write_their_review', 'Write their review')
+                          : tr('home.write_their_review_by', 'Write their review by {{due}}', {
+                              due: day(m.due),
+                            })}
+                      </To>
+                    ),
+                  }
+                : {})}
+              trailing={
+                <Button asChild size="sm" variant="secondary">
+                  <To
+                    href={`/performance/feedback?give=1&to=${m.personId}`}
+                    onNavigate={props.onNavigate}
+                    className=""
+                  >
+                    {tr('home.give_feedback', 'Give feedback')}
+                  </To>
+                </Button>
+              }
+              {...arrive(i)}
+            >
+              {m.name}
+            </ListItem>
+          ))}
+        </List>
+      )}
+    </Widget>
+  );
+}
+
+/**
+ * What Kithena would do next, from what the page already holds: what is late
+ * first, then what only this person can unblock. One at a time, at the foot.
+ */
+function offers(data: HomeData, today: string): Suggestion[] {
+  const late = data.tasks.filter((t) => t.tone === 'danger' || (t.due !== null && t.due < today));
+  const quiet = (data.team ?? [])
+    .filter((m) => m.sinceDays !== null && m.sinceDays >= QUIET_DAYS)
+    .toSorted((a, b) => (b.sinceDays ?? 0) - (a.sinceDays ?? 0))[0];
+  const never = (data.team ?? []).filter((m) => m.sinceDays === null);
+  return [
+    ...data.running
+      .filter((c) => c.state === 'launch_failed')
+      .map((c) => ({
+        id: `launch:${c.id}`,
+        title: tr('home.offer_launch_stopped', 'The launch of {{name}} stopped part-way', {
+          name: c.name,
+        }),
+        detail: tr(
+          'home.offer_launch_stopped_detail',
+          'Retrying continues where it stopped. Nobody has been told yet.',
+        ),
+        action: tr('home.open', 'Open'),
+        href: `/performance/cycles/${c.id}`,
+      })),
+    ...late.slice(0, 1).map((t) => ({
+      id: `late:${t.id}`,
+      title:
+        late.length === 1
+          ? tr('home.offer_late_one', '{{title}} is overdue', { title: t.title })
+          : tr('home.offer_late_many', '{{count}} things are overdue, starting with {{title}}', {
+              count: String(late.length),
+              title: t.title,
+            }),
+      detail: t.summary ?? undefined,
+      action: tr('home.open', 'Open'),
+      href: t.link,
+    })),
+    ...(data.rules ?? []).map((r) => ({
+      id: `rule:${r.id}:${String(r.waiting)}`,
+      title: tr(
+        'home.offer_rule_waiting',
+        {
+          one: '{{count}} person now matches {{name}}',
+          other: '{{count}} people now match {{name}}',
+        },
+        { count: r.waiting, name: r.name },
+      ),
+      detail: tr(
+        'home.offer_rule_waiting_detail',
+        'They join its next cycle only when you add them.',
+      ),
+      action: tr('home.review', 'Review'),
+      href: `/performance/automations/${r.id}`,
+    })),
+    ...(quiet === undefined
+      ? []
+      : [
+          {
+            id: `quiet:${quiet.personId}`,
+            title: tr(
+              'home.offer_quiet',
+              '{{name}} has not had feedback from you in {{count}} days',
+              { name: quiet.name, count: String(quiet.sinceDays ?? 0) },
+            ),
+            action: tr('home.give_feedback', 'Give feedback'),
+            href: `/performance/feedback?give=1&to=${quiet.personId}`,
+          },
+        ]),
+    ...(never.length === 0
+      ? []
+      : [
+          {
+            id: `never:${never.map((m) => m.personId).join(',')}`,
+            title: tr(
+              'home.offer_never',
+              {
+                one: '{{count}} person on your team has no feedback from you yet',
+                other: '{{count}} people on your team have no feedback from you yet',
+              },
+              { count: never.length },
+            ),
+            action: tr('home.give_feedback', 'Give feedback'),
+            href: '/performance/feedback?give=1',
+          },
+        ]),
+    ...data.goals
+      .filter((g) => g.confidence === 'off_track')
+      .slice(0, 1)
+      .map((g) => ({
+        id: `goal:${g.id}`,
+        title: tr('home.offer_goal_off_track', '“{{title}}” is off track at {{progress}}%', {
+          title: g.title,
+          progress: String(g.progress),
+        }),
+        action: tr('home.check_in', 'Check in'),
+        href: `/performance/goals/${g.id}`,
+      })),
+  ];
+}
+
 function Cycles({ data, props }: { readonly data: HomeData; readonly props: Props }): JSX.Element {
   const FILTERS = {
     all: tr('home.filter_all', 'All'),
@@ -736,6 +1016,8 @@ const WIDGET_CUTS = [
   'goalSort',
   'cycles',
   'cycleSort',
+  'team',
+  'teamSort',
 ] as const;
 
 export function Home(screen: ScreenProps<HomeData>): JSX.Element {
@@ -813,8 +1095,13 @@ export function Home(screen: ScreenProps<HomeData>): JSX.Element {
               {data.stats.map((s, i) => (
                 <Stat
                   key={s.label}
+                  className="motion-safe:animate-arrive"
+                  style={staggerStyle(i, 'animation')}
                   label={s.label}
-                  value={s.value}
+                  // A count on a page that updates as reviews come in travels to its new value.
+                  value={
+                    /^\d+$/u.test(s.value) ? <AnimatedNumber value={Number(s.value)} /> : s.value
+                  }
                   icon={STAT_ICON(s.href)}
                   iconPosition="start"
                   tone={(['chart-1', 'chart-2', 'chart-3', 'chart-4'] as const)[i % 4] ?? 'chart-1'}
@@ -827,10 +1114,15 @@ export function Home(screen: ScreenProps<HomeData>): JSX.Element {
           )}
           <WidgetGrid>
             <Tasks data={data} props={props} />
+            {(data.team ?? []).length === 0 ? null : <Team data={data} props={props} />}
             <AboutYou data={data} props={props} />
             <Goals data={data} props={props} />
             {data.hr ? <Cycles data={data} props={props} /> : null}
           </WidgetGrid>
+          <Suggestions
+            onNavigate={props.onNavigate}
+            items={offers(data, new Date().toISOString().slice(0, 10))}
+          />
         </div>
       )}
     </Loaded>
