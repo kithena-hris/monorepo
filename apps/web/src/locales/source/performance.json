@@ -1,91 +1,167 @@
 {
   "analytics.a_trend_needs_two_cycles": {
     "text": "A trend needs two cycles.",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: text inside <p>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: text inside <Nothing>."
   },
   "analytics.acknowledged": {
     "text": "{{acknowledged}} acknowledged",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the description of <Stat>. Filled in: {{acknowledged}}."
-  },
-  "analytics.across_cycles": {
-    "text": "Across cycles",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: text inside <div>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the description of <Stat>. Filled in: {{acknowledged}}."
   },
   "analytics.against_the_company": {
     "text": "Against the company",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: text inside <TableHead>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: text inside <TableHead>."
   },
   "analytics.all_cycles": {
     "text": "All cycles",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the action of <Go>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the action of <Go>."
   },
   "analytics.analytics_arent_open_to_you": {
     "text": "Analytics aren’t open to you",
     "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the title of <EmptyState>."
   },
-  "analytics.ask": {
-    "text": "Ask",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: text inside <Button>."
+  "analytics.ask_about_this_cycle": {
+    "text": "Ask about this cycle",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the placeholder of <AssistantComposer>."
   },
   "analytics.ask_for_a_chart": {
     "text": "Ask for a chart",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: text inside <div>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the title of <ChartCard>."
   },
   "analytics.average": {
     "text": "Average",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: text inside <TableHead>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: text inside <TableHead>."
   },
   "analytics.average_score": {
     "text": "Average score",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the label of <Stat>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the label of <Stat>."
   },
-  "analytics.average_score_and_on_time_share": {
-    "text": "Average score and on-time share across cycles",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the label of <TrendChart>."
+  "analytics.average_score_across_cycles": {
+    "text": "Average score, across cycles",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the title of <ChartCard>."
+  },
+  "analytics.average_score_across_cycles_2": {
+    "text": "Average score by cycle",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the label of <TrendChart>."
   },
   "analytics.average_score_by_department": {
     "text": "Average score, by department",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the title of <ChartCard>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the title of <ChartCard>."
+  },
+  "analytics.average_score_of_manager_reviews_started": {
+    "text": "Average score of manager reviews Kithena started, beside those it did not",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the description of <ChartCard>."
   },
   "analytics.calibrate": {
     "text": "Calibrate",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the action of <Go>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx: a \"action\" value."
   },
   "analytics.chase": {
     "text": "Chase",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the action of <Go>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx: a \"action\" value."
   },
-  "analytics.completion_and_scores": {
-    "text": "Completion and scores",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: text inside <div>."
+  "analytics.choosing_a_chart": {
+    "text": "Choosing a chart",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the working of <Suggestions>."
   },
   "analytics.completion_by_department": {
     "text": "Completion by department",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the label of <HorizontalBarChart>."
-  },
-  "analytics.fairness": {
-    "text": "Fairness",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: text inside <div>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the label of <HorizontalBarChart>."
   },
   "analytics.groups_smaller_than_are_hidden": {
     "text": "Groups smaller than {{cohort}} are hidden.",
     "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: text inside <p>. Filled in: {{cohort}}."
   },
+  "analytics.how_each_manager_scores": {
+    "text": "How each manager scores",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the description of <ChartCard>."
+  },
+  "analytics.how_each_manager_scores_against": {
+    "text": "How each manager scores, against a company average of {{company}}",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the description of <ChartCard>. Filled in: {{company}}."
+  },
+  "analytics.in_your_own_words_kithena_picks": {
+    "text": "In your own words. Kithena picks the chart and counts the numbers itself.",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the description of <ChartCard>."
+  },
+  "analytics.insight_department": {
+    "text": "{{department}} is furthest behind on self reviews, at {{value}}%",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx: a \"title\" value. Filled in: {{department}}, {{value}}."
+  },
+  "analytics.insight_department_detail": {
+    "text": "The company is at {{value}}%.",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx: a \"detail\" value. Filled in: {{value}}."
+  },
+  "analytics.insight_moved_down": {
+    "text": "The average score is {{by}} lower than in {{cycle}}",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx: a \"title\" value. Filled in: {{by}}, {{cycle}}."
+  },
+  "analytics.insight_moved_up": {
+    "text": "The average score is {{by}} higher than in {{cycle}}",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx: a \"title\" value. Filled in: {{by}}, {{cycle}}."
+  },
+  "analytics.insight_overdue_detail": {
+    "text": "{{kind}} is furthest behind, at {{value}}% submitted.",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx: a \"detail\" value. Filled in: {{kind}}, {{value}}."
+  },
+  "analytics.insight_overdue_one": {
+    "text": "{{count}} review is overdue",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx: a \"title\" value. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "analytics.insight_overdue_other": {
+    "text": "{{count}} reviews are overdue",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx: a \"title\" value. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "analytics.insight_prefill_detail": {
+    "text": "{{used}} with a prefill, {{without}} without.",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx: a \"detail\" value. Filled in: {{used}}, {{without}}."
+  },
+  "analytics.insight_prefill_higher": {
+    "text": "Reviews started from a prefill score {{by}} higher than those written without",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx: a \"title\" value. Filled in: {{by}}."
+  },
+  "analytics.insight_prefill_lower": {
+    "text": "Reviews started from a prefill score {{by}} lower than those written without",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx: a \"title\" value. Filled in: {{by}}."
+  },
+  "analytics.insight_rater_above": {
+    "text": "{{name}} scores {{by}} above the company",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx: a \"title\" value. Filled in: {{name}}, {{by}}."
+  },
+  "analytics.insight_rater_below": {
+    "text": "{{name}} scores {{by}} below the company",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx: a \"title\" value. Filled in: {{name}}, {{by}}."
+  },
+  "analytics.insight_rater_detail_one": {
+    "text": "Over {{count}} manager review.",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx: a \"detail\" value. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "analytics.insight_rater_detail_other": {
+    "text": "Over {{count}} manager reviews.",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx: a \"detail\" value. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "analytics.keep_on_this_page": {
+    "text": "Keep on this page",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the action of <Button>."
+  },
   "analytics.manager_reviews": {
     "text": "Manager reviews",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the description of <Stat>."
-  },
-  "analytics.manager_reviews_2": {
-    "text": "{{n}} manager reviews",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the description of <Stat>. Filled in: {{n}}."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the description of <Stat>."
   },
   "analytics.no_department_is_large_enough_to": {
     "text": "No department is large enough to show.",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: text inside <p>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: text inside <Nothing>."
+  },
+  "analytics.no_group_is_large_enough_to": {
+    "text": "No group is large enough to show.",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: text inside <Nothing>."
+  },
+  "analytics.no_rater_has_enough_reviews_to": {
+    "text": "No rater has enough reviews to show.",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: text inside <Nothing>."
   },
   "analytics.not_enough_days_yet": {
     "text": "Not enough days yet.",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: text inside <p>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: text inside <Nothing>."
   },
   "analytics.nothing_to_measure_yet": {
     "text": "Nothing to measure yet",
@@ -97,87 +173,135 @@
   },
   "analytics.of_every_review_in_the_cycle": {
     "text": "Of every review in the cycle",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the description of <Stat>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the description of <Stat>."
   },
   "analytics.of_those_submitted": {
     "text": "Of those submitted",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the description of <Stat>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the description of <Stat>."
   },
   "analytics.on_time": {
     "text": "On time",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the label of <Stat>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the label of <Stat>."
+  },
+  "analytics.on_time_across_cycles": {
+    "text": "On time, across cycles",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the title of <ChartCard>."
+  },
+  "analytics.on_time_share_by_cycle": {
+    "text": "On-time share by cycle",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the label of <TrendChart>."
   },
   "analytics.open_the_cycle": {
     "text": "Open the cycle",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the action of <Go>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the action of <Go>."
+  },
+  "analytics.overdue": {
+    "text": "Overdue",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the label of <Stat>."
+  },
+  "analytics.people_at_each_score": {
+    "text": "People at each score",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the description of <ChartCard>."
   },
   "analytics.people_by_score": {
     "text": "People by score",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the label of <BarChart>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the label of <BarChart>."
+  },
+  "analytics.prefill_used": {
+    "text": "Prefill used ({{n}})",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the data of <HorizontalBarChart>. Filled in: {{n}}."
   },
   "analytics.rater": {
     "text": "Rater",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: text inside <TableHead>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: text inside <TableHead>."
   },
   "analytics.raters": {
     "text": "Raters",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: text inside <div>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the title of <ChartCard>."
   },
   "analytics.raters_with_fewer_than_reviews_are": {
     "text": "{{hiddenRaters}} raters with fewer than {{cohort}} reviews are not shown.",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: text inside <p>. Filled in: {{hiddenRaters}}, {{cohort}}."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: text inside <p>. Filled in: {{hiddenRaters}}, {{cohort}}."
   },
   "analytics.released": {
     "text": "Released",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the label of <Stat>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the label of <Stat>."
+  },
+  "analytics.remove": {
+    "text": "Remove",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the action of <Button>."
   },
   "analytics.reviews": {
     "text": "Reviews",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: text inside <TableHead>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: text inside <TableHead>."
+  },
+  "analytics.reviews_past_their_date": {
+    "text": "Reviews past their date",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the description of <Stat>."
   },
   "analytics.reviews_submitted_per_day": {
     "text": "Reviews submitted per day",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the label of <TrendChart>."
-  },
-  "analytics.save": {
-    "text": "Save",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: text inside <Button>."
-  },
-  "analytics.saved_charts": {
-    "text": "Saved charts",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: text inside <CardTitle>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the label of <TrendChart>."
   },
   "analytics.score_by_department": {
     "text": "Score by department",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the label of <HorizontalBarChart>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the label of <HorizontalBarChart>."
+  },
+  "analytics.score_with_and_without": {
+    "text": "Score with and without a prefill",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the label of <HorizontalBarChart>."
   },
   "analytics.scores": {
     "text": "Scores",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the title of <ChartCard>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the title of <ChartCard>."
   },
   "analytics.self_reviews_submitted_by_department": {
     "text": "Self reviews submitted, by department",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the title of <ChartCard>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the title of <ChartCard>."
+  },
+  "analytics.since_cycle": {
+    "text": "since {{cycle}}",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: a \"deltaLabel\" value. Filled in: {{cycle}}."
+  },
+  "analytics.spread": {
+    "text": "Spread",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: text inside <TableHead>."
+  },
+  "analytics.spread_of": {
+    "text": "Scores {{name}} gave",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the label of <Progress>. Filled in: {{name}}."
+  },
+  "analytics.starter_on_time_by_department": {
+    "text": "Who submits on time, by department?",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, STARTERS: text built in code."
+  },
+  "analytics.starter_score_by_manager": {
+    "text": "Average score by manager",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, STARTERS: text built in code."
+  },
+  "analytics.starter_submitted_by_kind": {
+    "text": "How many reviews are in, by kind?",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, STARTERS: text built in code."
   },
   "analytics.submitted": {
     "text": "Submitted",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the label of <Stat>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the label of <Stat>."
   },
   "analytics.submitted_by_kind": {
     "text": "Submitted, by kind",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the title of <ChartCard>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the title of <ChartCard>."
   },
   "analytics.submitted_by_kind_2": {
     "text": "Submitted by kind",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the label of <HorizontalBarChart>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the label of <HorizontalBarChart>."
   },
   "analytics.submitted_each_day": {
     "text": "Submitted each day",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the title of <ChartCard>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the title of <ChartCard>."
   },
   "analytics.the_numbers_are_kithenas_ai_chose": {
     "text": "The numbers are Kithena’s; AI chose the chart and wrote the sentences.",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: text inside <p>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the description of <ChartCard>."
   },
   "analytics.they_are_for_hr_and_calibrators": {
     "text": "They are for HR and calibrators.",
@@ -185,31 +309,55 @@
   },
   "analytics.which_departments_are_furthest_behind_on": {
     "text": "Which departments are furthest behind on self reviews?",
-    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, Body: the placeholder of <Textarea>."
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, STARTERS: text built in code."
+  },
+  "analytics.with_and_without_a_prefill": {
+    "text": "With and without a prefill",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the title of <ChartCard>."
+  },
+  "analytics.written_without": {
+    "text": "Written without ({{n}})",
+    "context": "Performance: reviews, goals, feedback, learning. analytics.tsx, CycleAnalytics: the data of <HorizontalBarChart>. Filled in: {{n}}."
   },
   "automations.a_self_and_manager_review_90": {
     "text": "A self and manager review 90 days after someone starts",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the placeholder of <Textarea>."
   },
-  "automations.activities": {
-    "text": "Activities",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the steps of <StepDialog>."
+  "automations.add": {
+    "text": "Add",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: text inside <Button>."
+  },
+  "automations.add_all": {
+    "text": "Add all",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the action of <Button>."
+  },
+  "automations.add_people": {
+    "text": "Add people",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the action of <Button>."
+  },
+  "automations.add_people_by_name": {
+    "text": "Add people by name",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the label of <PersonPicker>."
+  },
+  "automations.add_people_description": {
+    "text": "They are covered from now on, whatever the filter says.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the description of <Modal>."
   },
   "automations.after": {
     "text": "After",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the label of <Choose>."
-  },
-  "automations.after_an_event": {
-    "text": "After an event",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: text inside <RadioCard>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EventFields: the label of <Choose>."
   },
   "automations.already_in_a_cycle": {
     "text": "Already in a cycle",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx, SKIP: text built in code."
   },
-  "automations.and_more": {
-    "text": "and {{value}} more",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: text inside <TableCell>. Filled in: {{value}}."
+  "automations.ask_description": {
+    "text": "New matches wait, and Kithena asks you. They join once you add them.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, MembershipChoice: the description of <RadioCard>."
+  },
+  "automations.ask_title": {
+    "text": "Ask me first",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, MembershipChoice: text inside <RadioCard>."
   },
   "automations.automation": {
     "text": "Automation",
@@ -219,25 +367,37 @@
     "text": "Automations",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: the title of <PageHeader>."
   },
-  "automations.count_cycles_one": {
-    "text": "{{count}} cycle",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: text inside <TableCell>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  "automations.by_name": {
+    "text": "By name",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: text inside <Badge>."
   },
-  "automations.count_cycles_other": {
-    "text": "{{count}} cycles",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: text inside <TableCell>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  "automations.cancel": {
+    "text": "Cancel",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, RepeatDialog: the footer of <Button>."
+  },
+  "automations.count_cycles_made_one": {
+    "text": "{{count}} cycle made",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: text inside <span>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "automations.count_cycles_made_other": {
+    "text": "{{count}} cycles made",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: text inside <span>. Filled in: {{count}}. Plural: the words for any other {{count}}."
   },
   "automations.count_people_one": {
     "text": "{{count}} person",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: text inside <Alert>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code. Filled in: {{count}}. Plural: the words for a {{count}} of one."
   },
   "automations.count_people_other": {
     "text": "{{count}} people",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: text inside <Alert>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "automations.count_waiting": {
+    "text": "{{count}} waiting",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: text inside <Badge>. Filled in: {{count}}."
   },
   "automations.create_it_ahead_by": {
     "text": "Create it ahead by",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the label of <NumberField>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, CalendarFields: the label of <NumberField>."
   },
   "automations.created_on": {
     "text": "Created on {{createOn}}",
@@ -247,17 +407,21 @@
     "text": "Cycle",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: text inside <TableHead>."
   },
-  "automations.cycles_that_make_themselves_every_half": {
-    "text": "Cycles that make themselves: every half, or a set time after someone starts. Each is created as a scheduled cycle you can still change.",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: the description of <PageHeader>."
+  "automations.cycles": {
+    "text": "Cycles",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the title of <Widget>."
+  },
+  "automations.cycles_in_all": {
+    "text": "Cycles in all",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EndsFields: the label of <NumberField>."
   },
   "automations.days": {
     "text": "days",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the suffix of <NumberField>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, CalendarFields: the suffix of <NumberField>."
   },
   "automations.days_after_2": {
     "text": "Days after",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the label of <NumberField>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EventFields: the label of <NumberField>."
   },
   "automations.days_after_probation_ends_one": {
     "text": "{{count}} day after probation ends",
@@ -283,9 +447,17 @@
     "text": "{{count}} days after their anniversary",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code. Filled in: {{count}}. Plural: the words for any other {{count}}."
   },
+  "automations.days_after_they_are_added_one": {
+    "text": "{{count}} day after somebody is added",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "automations.days_after_they_are_added_other": {
+    "text": "{{count}} days after somebody is added",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
   "automations.delete": {
     "text": "Delete",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the actions of <Button>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the actions of <DropdownMenuItem>."
   },
   "automations.due_after_the_start": {
     "text": "Due after the start",
@@ -305,31 +477,87 @@
   },
   "automations.every": {
     "text": "Every",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the label of <Choose>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, CalendarFields: the label of <Choose>."
   },
-  "automations.every_quarter_half_or_year": {
-    "text": "Every quarter, half or year",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the description of <RadioCard>."
+  "automations.every_cycle_after_starts_on_the_same_day": {
+    "text": "Every cycle after it starts on the same day of the month.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, CalendarFields: text inside <FieldDescription>."
   },
-  "automations.every_starting_in_month": {
-    "text": "Every {{every}}, starting in month {{startMonth}}",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code. Filled in: {{every}}, {{startMonth}}."
+  "automations.every_from": {
+    "text": "{{every}}, from {{date}}",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code. Filled in: {{every}}, {{date}}."
   },
-  "automations.everyone_at_the_company_on_the": {
-    "text": "Everyone at the company on the day it is created.",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: text inside <p>."
+  "automations.every_half_year": {
+    "text": "Every half year",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EVERY: text built in code."
   },
-  "automations.everyone_the_event_happens_to": {
-    "text": "Everyone the event happens to.",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: text inside <p>."
+  "automations.every_month": {
+    "text": "Every month",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EVERY: text built in code."
+  },
+  "automations.every_quarter": {
+    "text": "Every quarter",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EVERY: text built in code."
+  },
+  "automations.every_year": {
+    "text": "Every year",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EVERY: text built in code."
+  },
+  "automations.everyone_these_match": {
+    "text": "Everyone these match is covered, with whoever you add by name. Nothing changes until you press Apply.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the description of <FilterChips>."
+  },
+  "automations.everyone_who_matches": {
+    "text": "Everyone who matches",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: text inside <FieldLabel>."
+  },
+  "automations.figure_on": {
+    "text": "on",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: the figures of <PageHeader>."
+  },
+  "automations.figure_paused": {
+    "text": "paused",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: the figures of <PageHeader>."
+  },
+  "automations.figure_waiting": {
+    "text": "waiting for a yes",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: the figures of <PageHeader>."
   },
   "automations.fill_in_from_words": {
     "text": "Fill in from words",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: text inside <Button>."
   },
-  "automations.first_in_month": {
-    "text": "First in month",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the label of <NumberField>."
+  "automations.filter_is_checked_each_time": {
+    "text": "Checked again each time a cycle is made.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: text inside <FieldDescription>."
+  },
+  "automations.first_start": {
+    "text": "First start",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, CalendarFields: the label of <DatePicker>."
+  },
+  "automations.fixed_description": {
+    "text": "Only the people who match today, and anybody you add by name. Nobody new joins.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, MembershipChoice: the description of <RadioCard>."
+  },
+  "automations.fixed_title": {
+    "text": "Keep to the people it has now",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, MembershipChoice: text inside <RadioCard>."
+  },
+  "automations.follow_description": {
+    "text": "Whoever matches on the day a cycle is made is in it. A leaver, or somebody who stops matching, drops out.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, MembershipChoice: the description of <RadioCard>."
+  },
+  "automations.follow_title": {
+    "text": "Include them automatically",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, MembershipChoice: text inside <RadioCard>."
+  },
+  "automations.for_each_person": {
+    "text": "For each person",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: text inside <RadioCard>."
+  },
+  "automations.for_each_person_description": {
+    "text": "A set time after somebody starts, passes probation, has an anniversary, or is added to this rule. Each person runs on their own dates.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the description of <RadioCard>."
   },
   "automations.form": {
     "text": "Form",
@@ -341,23 +569,59 @@
   },
   "automations.group": {
     "text": "Group",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the label of <Choose>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EventFields: the label of <Choose>."
   },
   "automations.half_year": {
     "text": "Half year",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the options of <Choose>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, CalendarFields: the options of <Choose>."
+  },
+  "automations.last_day": {
+    "text": "Last day a cycle may start",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EndsFields: the label of <DatePicker>."
   },
   "automations.leave_out": {
     "text": "Leave out",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the aria-label of <ChipRow>."
   },
+  "automations.leave_out_one": {
+    "text": "Leave out",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: text inside <Button>."
+  },
   "automations.leave_out_people_who_are": {
     "text": "Leave out people who are",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: text inside <FieldLabel>."
   },
-  "automations.made": {
-    "text": "Made",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: text inside <TableHead>."
+  "automations.leaves_out": {
+    "text": "Leaves out people {{skip}}.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code. Filled in: {{skip}}."
+  },
+  "automations.left_out": {
+    "text": "Left out: {{names}}",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: text inside <p>. Filled in: {{names}}."
+  },
+  "automations.made_and_coming": {
+    "text": "Made so far, and coming in the next six months.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the description of <Widget>."
+  },
+  "automations.membership_ask": {
+    "text": "New matches wait for your yes",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code."
+  },
+  "automations.membership_fixed": {
+    "text": "Nobody new joins",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code."
+  },
+  "automations.membership_follow": {
+    "text": "New matches join on their own",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code."
+  },
+  "automations.month": {
+    "text": "Month",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, CalendarFields: the options of <Choose>."
+  },
+  "automations.more_actions": {
+    "text": "More actions",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the aria-label of <Button>."
   },
   "automations.name": {
     "text": "Name",
@@ -375,9 +639,33 @@
     "text": "No automations",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: the title of <EmptyState>."
   },
+  "automations.no_filter_nobody_matches": {
+    "text": "With no filter, only the people you add by name are covered.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: text inside <FieldDescription>."
+  },
+  "automations.nobody_matches_today": {
+    "text": "Nobody matches today. Add people by name, or change the filter.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the description of <EmptyState>."
+  },
+  "automations.nobody_yet": {
+    "text": "Nobody yet",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the title of <EmptyState>."
+  },
   "automations.nothing_due_in_the_next_six": {
     "text": "Nothing due in the next six months.",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: text inside <p>."
+  },
+  "automations.offer_waiting_detail": {
+    "text": "They join its next cycle only when you add them.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: the items of <Suggestions>."
+  },
+  "automations.offer_waiting_one": {
+    "text": "{{count}} person now matches {{name}}",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: the items of <Suggestions>. Filled in: {{count}}, {{name}}. Plural: the words for a {{count}} of one."
+  },
+  "automations.offer_waiting_other": {
+    "text": "{{count}} people now match {{name}}",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: the items of <Suggestions>. Filled in: {{count}}, {{name}}. Plural: the words for any other {{count}}."
   },
   "automations.on": {
     "text": "On",
@@ -386,6 +674,10 @@
   "automations.on_a_calendar": {
     "text": "On a calendar",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: text inside <RadioCard>."
+  },
+  "automations.on_a_calendar_description": {
+    "text": "Every month, quarter, half or year, for everybody it covers at once.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the description of <RadioCard>."
   },
   "automations.on_long_leave": {
     "text": "On long leave",
@@ -397,7 +689,7 @@
   },
   "automations.one_cycle_per_person": {
     "text": "One cycle per person",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the options of <Choose>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EventFields: the options of <Choose>."
   },
   "automations.one_cycle_per_week": {
     "text": "one cycle per week",
@@ -405,19 +697,19 @@
   },
   "automations.one_cycle_per_week_2": {
     "text": "One cycle per week",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the options of <Choose>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EventFields: the options of <Choose>."
+  },
+  "automations.only_people_added_by_name": {
+    "text": "This rule runs for the people you add by name, each from the day they are added.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: text inside <p>."
   },
   "automations.or_say_it_in_words": {
     "text": "Or say it in words",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: text inside <FieldLabel>."
   },
-  "automations.participants": {
-    "text": "Participants",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the steps of <StepDialog>."
-  },
   "automations.pause": {
     "text": "Pause",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the actions of <Button>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the actions of <DropdownMenuItem>."
   },
   "automations.paused": {
     "text": "Paused",
@@ -427,17 +719,9 @@
     "text": "People",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: text inside <TableHead>."
   },
-  "automations.preview": {
-    "text": "Preview",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the steps of <StepDialog>."
-  },
-  "automations.probation_anniversaries": {
-    "text": "Probation, anniversaries",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the description of <RadioCard>."
-  },
   "automations.probation_ends": {
     "text": "Probation ends",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the options of <Choose>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EventFields: the options of <Choose>."
   },
   "automations.probation_reviews": {
     "text": "Probation reviews",
@@ -449,23 +733,63 @@
   },
   "automations.quarter": {
     "text": "Quarter",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the options of <Choose>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, CalendarFields: the options of <Choose>."
   },
-  "automations.release": {
-    "text": "Release",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the steps of <StepDialog>."
+  "automations.repeat": {
+    "text": "Repeat",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, RepeatDialog: the footer of <Button>."
   },
-  "automations.rule": {
-    "text": "Rule",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: text inside <TableHead>."
+  "automations.repeat_description": {
+    "text": "Kithena makes this cycle again on a calendar: the same reviews, forms, deadlines and settings, with the dates moved on. Each one is a scheduled cycle you can still change.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, RepeatDialog: the description of <Modal>."
+  },
+  "automations.repeat_this_cycle": {
+    "text": "Repeat this cycle",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, RepeatDialog: the title of <Modal>."
+  },
+  "automations.repeating_name": {
+    "text": "{{name}}, repeating",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, RepeatDialog: text built in code. Filled in: {{name}}."
+  },
+  "automations.repeats": {
+    "text": "Repeats",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EventFields: the label of <Choose>."
+  },
+  "automations.repeats_a_whole_cycle": {
+    "text": "Repeats a whole cycle",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: text inside <span>."
+  },
+  "automations.repeats_always": {
+    "text": "For as long as they are here",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EventFields: the options of <Choose>."
+  },
+  "automations.repeats_once": {
+    "text": "Once",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EventFields: the options of <Choose>."
+  },
+  "automations.repeats_times": {
+    "text": "A set number of times",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EventFields: the options of <Choose>."
+  },
+  "automations.review": {
+    "text": "Review",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: the items of <Suggestions>."
+  },
+  "automations.rules_that_make_cycles": {
+    "text": "Rules that make cycles on their own: on a calendar, or a set time after something happens to a person. Each cycle is created ahead of its start, and you can still change it.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: the description of <PageHeader>."
   },
   "automations.save": {
     "text": "Save",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the finishLabel of <StepDialog>."
   },
-  "automations.schedule": {
-    "text": "Schedule",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the steps of <StepDialog>."
+  "automations.see_all": {
+    "text": "See all {{count}}",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the footer of <Button>. Filled in: {{count}}."
+  },
+  "automations.show_fewer": {
+    "text": "Show fewer",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the footer of <Button>."
   },
   "automations.some_people_would_be_in_two": {
     "text": "Some people would be in two cycles at once",
@@ -473,11 +797,19 @@
   },
   "automations.someone_starts": {
     "text": "Someone starts",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the options of <Choose>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EventFields: the options of <Choose>."
   },
   "automations.start_paused": {
     "text": "Start paused",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the label of <SwitchRow>."
+  },
+  "automations.started_matching": {
+    "text": "Started matching",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the title of <Widget>."
+  },
+  "automations.started_matching_description": {
+    "text": "They match the filter now and were not covered before. Add them, or leave them out for good.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the description of <Widget>."
   },
   "automations.starts": {
     "text": "Starts",
@@ -487,13 +819,45 @@
     "text": "State",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: text inside <TableHead>."
   },
+  "automations.stops": {
+    "text": "Stops",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EndsFields: the label of <Choose>."
+  },
+  "automations.stops_after_a_number": {
+    "text": "After a number of cycles",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EndsFields: the options of <Choose>."
+  },
+  "automations.stops_after_one": {
+    "text": "Stops after {{count}} cycle",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "automations.stops_after_other": {
+    "text": "Stops after {{count}} cycles",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "automations.stops_never": {
+    "text": "Never",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EndsFields: the options of <Choose>."
+  },
+  "automations.stops_on": {
+    "text": "Stops on {{date}}",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code. Filled in: {{date}}."
+  },
+  "automations.stops_on_a_date": {
+    "text": "On a date",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EndsFields: the options of <Choose>."
+  },
+  "automations.take_out": {
+    "text": "Take out",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: text inside <Button>."
+  },
+  "automations.take_out_name": {
+    "text": "Take {{name}} out",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the aria-label of <Button>. Filled in: {{name}}."
+  },
   "automations.text": {
     "text": "{{when}}: {{join}}.",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code. Filled in: {{when}}, {{join}}."
-  },
-  "automations.text_leaves_out": {
-    "text": "{{when}}: {{join}}; leaves out people {{skip}}.",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code. Filled in: {{when}}, {{join}}, {{skip}}."
   },
   "automations.the_automation": {
     "text": "the automation",
@@ -503,13 +867,25 @@
     "text": "The company default",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the options of <Choose>."
   },
+  "automations.the_whole_cycle": {
+    "text": "the whole cycle again",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx: a \"join\" value."
+  },
   "automations.their_anniversary": {
     "text": "Their anniversary",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the options of <Choose>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EventFields: the options of <Choose>."
   },
   "automations.then_every": {
     "text": "Then every",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the label of <NumberField>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EventFields: the label of <NumberField>."
+  },
+  "automations.then_every_days_for_good_one": {
+    "text": "then every {{count}} day while they are here",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "automations.then_every_days_for_good_other": {
+    "text": "then every {{count}} days while they are here",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code. Filled in: {{count}}. Plural: the words for any other {{count}}."
   },
   "automations.then_every_days_times_in_all_one": {
     "text": "then every {{count}} day, {{times}} times in all",
@@ -519,21 +895,49 @@
     "text": "then every {{count}} days, {{times}} times in all",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx: text built in code. Filled in: {{count}}, {{times}}. Plural: the words for any other {{count}}."
   },
+  "automations.they_are_added": {
+    "text": "They are added to this rule",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EventFields: the options of <Choose>."
+  },
+  "automations.this_rule_repeats_a_whole_cycle": {
+    "text": "This rule repeats a whole cycle: its reviews, forms, deadlines, reminders and release, with the dates moved on. To change what it makes, repeat a different cycle.",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: text inside <p>."
+  },
   "automations.times_in_all": {
     "text": "Times in all",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the label of <NumberField>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, EventFields: the label of <NumberField>."
   },
   "automations.turn_on": {
     "text": "Turn on",
     "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the finishLabel of <StepDialog>."
   },
+  "automations.what": {
+    "text": "What",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the steps of <StepDialog>."
+  },
   "automations.when": {
     "text": "When",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the aria-label of <RadioGroup>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: text inside <TableHead>."
+  },
+  "automations.when_somebody_new_matches": {
+    "text": "When somebody new matches",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, MembershipChoice: the aria-label of <RadioGroup>."
+  },
+  "automations.who": {
+    "text": "Who",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automations: text inside <TableHead>."
+  },
+  "automations.who_it_covers": {
+    "text": "Who it covers",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the title of <FilterChips>."
+  },
+  "automations.who_to_add": {
+    "text": "Who to add",
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, Automation: the label of <PersonPicker>."
   },
   "automations.year": {
     "text": "Year",
-    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, AutomationDialog: the options of <Choose>."
+    "context": "Performance: reviews, goals, feedback, learning. automations.tsx, CalendarFields: the options of <Choose>."
   },
   "calibration.a_session_takes_the_scores_of": {
     "text": "A session takes the scores of a cycle, or one department of it, and holds them until it is finalised.",
@@ -719,6 +1123,30 @@
     "text": "Now",
     "context": "Performance: reviews, goals, feedback, learning. calibration.tsx: a \"header\" value."
   },
+  "calibration.offer_in_progress_one": {
+    "text": "{{count}} person to agree on.",
+    "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, Calibrations: the items of <Suggestions>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "calibration.offer_in_progress_other": {
+    "text": "{{count}} people to agree on.",
+    "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, Calibrations: the items of <Suggestions>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "calibration.offer_meets": {
+    "text": "{{name}} meets {{on}}",
+    "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, Calibrations: the items of <Suggestions>. Filled in: {{name}}, {{on}}."
+  },
+  "calibration.offer_not_started_one": {
+    "text": "Nobody has looked at its {{count}} person yet.",
+    "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, Calibrations: the items of <Suggestions>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "calibration.offer_not_started_other": {
+    "text": "Nobody has looked at its {{count}} people yet.",
+    "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, Calibrations: the items of <Suggestions>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "calibration.open": {
+    "text": "Open",
+    "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, Calibrations: the items of <Suggestions>."
+  },
   "calibration.open_the_session": {
     "text": "Open the session",
     "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, NewSession: the finishLabel of <StepDialog>."
@@ -851,8 +1279,16 @@
     "text": "7 days before",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, REMINDERS: text built in code."
   },
-  "cycles.a_cycle_is_a_set_of": {
-    "text": "A cycle is a set of review activities for a group of people, with deadlines. Filters are in the address.",
+  "cycles.a_csv": {
+    "text": "CSV",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <RadioGroup>."
+  },
+  "cycles.a_csv_description": {
+    "text": "One row a review, for anything that reads a table.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <RadioGroup>."
+  },
+  "cycles.a_cycle_is_reviews_for_a_group": {
+    "text": "A cycle is a round of reviews for a group of people, each kind with its own deadline.",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the description of <PageHeader>."
   },
   "cycles.a_reviewer_can_decline_and_is": {
@@ -863,9 +1299,17 @@
     "text": "A section is added with each goal and its score.",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Reviews: the description of <RadioCard>."
   },
+  "cycles.a_workbook": {
+    "text": "Excel workbook",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <RadioGroup>."
+  },
+  "cycles.a_workbook_description": {
+    "text": "A summary of every person and their score, then a sheet for each kind of review with a column a question.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <RadioGroup>."
+  },
   "cycles.a_zip_of_pdfs": {
     "text": "A zip of PDFs",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <RadioCard>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <RadioGroup>."
   },
   "cycles.abandoned": {
     "text": "Abandoned",
@@ -881,7 +1325,7 @@
   },
   "cycles.active": {
     "text": "Active",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, STATUS_LABEL: text built in code."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx, STATUS_LABEL: text built in code."
   },
   "cycles.activities": {
     "text": "Activities",
@@ -905,7 +1349,7 @@
   },
   "cycles.add_filter": {
     "text": "Add filter",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, FilterChips: text inside <Chip>."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx, FilterChips: text inside <Chip>."
   },
   "cycles.add_someone": {
     "text": "Add someone",
@@ -933,7 +1377,7 @@
   },
   "cycles.any_of": {
     "text": "Any of:",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, FilterChips: text inside <span>."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx, FilterChips: text inside <span>."
   },
   "cycles.anything_overdue": {
     "text": "Anything overdue",
@@ -941,7 +1385,7 @@
   },
   "cycles.apply": {
     "text": "Apply",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, FilterChips: text inside <Button>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Participants: the action of <Button>."
   },
   "cycles.archive": {
     "text": "Archive",
@@ -953,15 +1397,15 @@
   },
   "cycles.as": {
     "text": "As",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the steps of <StepDialog>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the aria-label of <RadioGroup>."
   },
   "cycles.as_each_is_submitted": {
     "text": "As each is submitted",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Basics: text inside <RadioCard>."
   },
-  "cycles.as_each_subject_would_see_it": {
-    "text": "As each subject would see it",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <RadioCard>."
+  "cycles.as_each_person_sees_it": {
+    "text": "As each person sees it",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <SegmentedControlItem>."
   },
   "cycles.ask": {
     "text": "Ask",
@@ -1045,7 +1489,7 @@
   },
   "cycles.cancel": {
     "text": "Cancel",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the footer of <Button>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Participants: the footer of <Button>."
   },
   "cycles.change_the_due_date": {
     "text": "Change the due date",
@@ -1093,11 +1537,11 @@
   },
   "cycles.clear": {
     "text": "Clear",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, FilterChips: text inside <Button>."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx, FilterChips: text inside <Button>."
   },
   "cycles.clear_all": {
     "text": "Clear all",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, FilterChips: text inside <Button>."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx, FilterChips: text inside <Button>."
   },
   "cycles.close": {
     "text": "Close {{name}}?",
@@ -1109,7 +1553,7 @@
   },
   "cycles.close_the_cycle": {
     "text": "Close the cycle",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Overview: the actions of <DropdownMenuItem>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Overview: the actions of <Button>."
   },
   "cycles.closed": {
     "text": "Closed",
@@ -1129,7 +1573,7 @@
   },
   "cycles.conditions": {
     "text": "Conditions",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, FilterChips: the label of <FilterBuilder>."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx, FilterChips: the label of <FilterBuilder>."
   },
   "cycles.confidential_answers_show_only_once_this": {
     "text": "Confidential answers show only once this many are in.",
@@ -1141,27 +1585,15 @@
   },
   "cycles.contains": {
     "text": "contains",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"label\" value."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx: a \"label\" value."
   },
-  "cycles.continue_to_setup": {
-    "text": "Continue to setup",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the footer of <Button>."
-  },
-  "cycles.copy_a_cycle": {
-    "text": "Copy a cycle",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the actions of <Button>."
+  "cycles.copy_into_a_new_cycle": {
+    "text": "Copy into a new cycle",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: text inside <DataTable>."
   },
   "cycles.copy_of": {
     "text": "Copy of {{value}}",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the onClick of <Button>. Filled in: {{value}}."
-  },
-  "cycles.copy_of_a_cycle": {
-    "text": "Copy of a cycle",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the onClick of <Button>."
-  },
-  "cycles.copy_settings_from": {
-    "text": "Copy settings from",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: text inside <FieldLabel>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: text inside <DataTable>. Filled in: {{value}}."
   },
   "cycles.count_answers_one": {
     "text": "{{count}} answer",
@@ -1231,6 +1663,10 @@
     "text": "Cycles",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the title of <PageHeader>."
   },
+  "cycles.cycles_that_repeat": {
+    "text": "Cycles that repeat",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the actions of <To>."
+  },
   "cycles.cycles_you_take_part_in_show": {
     "text": "Cycles you take part in show here.",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the description of <EmptyState>."
@@ -1265,7 +1701,7 @@
   },
   "cycles.department": {
     "text": "Department",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"label\" value."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, GROUPS: text built in code."
   },
   "cycles.describe_who_should_be_in_in": {
     "text": "Describe who should be in, in words",
@@ -1278,6 +1714,10 @@
   "cycles.discard": {
     "text": "Discard",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Participants: the action of <Button>."
+  },
+  "cycles.done": {
+    "text": "Done",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the footer of <Button>."
   },
   "cycles.draft": {
     "text": "Draft",
@@ -1321,7 +1761,7 @@
   },
   "cycles.each_review_its_own_pdf_named": {
     "text": "Each review its own PDF, named for whose it is, with an index of them all.",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the description of <RadioCard>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <RadioGroup>."
   },
   "cycles.edit_setup": {
     "text": "Edit setup",
@@ -1341,7 +1781,7 @@
   },
   "cycles.every_answer_and_name_logged_as": {
     "text": "Every answer and name. Logged as a sensitive read.",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the description of <RadioCard>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <FieldDescription>."
   },
   "cycles.every_check_passed": {
     "text": "Every check passed.",
@@ -1353,7 +1793,7 @@
   },
   "cycles.every_submitted_review_a_page_each": {
     "text": "Every submitted review, a page each, in one file.",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the description of <RadioCard>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <RadioGroup>."
   },
   "cycles.every_teammate": {
     "text": "Every teammate",
@@ -1383,9 +1823,25 @@
     "text": "Export",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Overview: the actions of <Button>."
   },
+  "cycles.export_everyone": {
+    "text": "Every submitted review in this cycle.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the description of <Modal>."
+  },
   "cycles.export_reviews": {
     "text": "Export reviews",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the title of <StepDialog>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the title of <Modal>."
+  },
+  "cycles.export_reviews_menu": {
+    "text": "Export reviews…",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Overview: the actions of <DropdownMenuItem>."
+  },
+  "cycles.export_selected_one": {
+    "text": "The submitted reviews about the {{count}} person you ticked.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the description of <Modal>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "cycles.export_selected_other": {
+    "text": "The submitted reviews about the {{count}} people you ticked.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the description of <Modal>. Filled in: {{count}}. Plural: the words for any other {{count}}."
   },
   "cycles.extend_a_deadline": {
     "text": "Extend a deadline",
@@ -1419,13 +1875,45 @@
     "text": "cycles",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the figures of <PageHeader>."
   },
+  "cycles.file_to_documents": {
+    "text": "File to Documents",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the footer of <Button>."
+  },
+  "cycles.filed_count_one": {
+    "text": "Filed for {{count}} person.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <p>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "cycles.filed_count_other": {
+    "text": "Filed for {{count}} people.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <p>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "cycles.filed_count_skipped": {
+    "text": "Filed for {{filed}}. {{skipped}} had nothing submitted, or could not be filed.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <p>. Filled in: {{filed}}, {{skipped}}."
+  },
+  "cycles.filed_of": {
+    "text": "{{done}} of {{of}}",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the valueLabel of <Progress>. Filled in: {{done}}, {{of}}."
+  },
+  "cycles.filing_to_documents": {
+    "text": "Filing to Documents",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the label of <Progress>."
+  },
   "cycles.filter_people": {
     "text": "Filter people",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, PeopleToolbar: the title of <FilterChips>."
   },
   "cycles.filters_in_force": {
     "text": "Filters in force",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, FilterChips: the aria-label of <ChipRow>."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx, FilterChips: the aria-label of <ChipRow>."
+  },
+  "cycles.finding_who_you_mean": {
+    "text": "Finding who you mean",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Overview: the working of <Suggestions>."
+  },
+  "cycles.finish_setup": {
+    "text": "Finish setup",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"action\" value."
   },
   "cycles.fix_what_is_marked_nothing_else_stops": {
     "text": "Fix what is marked; nothing else stops it.",
@@ -1453,7 +1941,7 @@
   },
   "cycles.full_for_hr": {
     "text": "Full, for HR",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <RadioCard>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <SegmentedControlItem>."
   },
   "cycles.goals": {
     "text": "Goals",
@@ -1497,31 +1985,27 @@
   },
   "cycles.is_after": {
     "text": "is after",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"label\" value."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx: a \"label\" value."
   },
   "cycles.is_any_of": {
     "text": "is any of",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, IS: text built in code."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx, IS: text built in code."
   },
   "cycles.is_before": {
     "text": "is before",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"label\" value."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx: a \"label\" value."
   },
   "cycles.is_between": {
     "text": "is between",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"label\" value."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx: a \"label\" value."
   },
   "cycles.is_none_of": {
     "text": "is none of",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, IS: text built in code."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx, IS: text built in code."
   },
   "cycles.its_form_and_due_date_are": {
     "text": "Its form and due date are kept: turn it back on in Reviews.",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, CyclePlan: a \"description\" value."
-  },
-  "cycles.its_settings_are_copied_setup_opens": {
-    "text": "Its settings are copied; setup opens next, where you name it and set its start.",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the description of <Modal>."
   },
   "cycles.ive_read_this_is_not_agreement": {
     "text": "“I’ve read this” is not agreement.",
@@ -1529,7 +2013,7 @@
   },
   "cycles.job_title": {
     "text": "Job title",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"label\" value."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx: a \"label\" value."
   },
   "cycles.keep_in_step": {
     "text": "Keep in step",
@@ -1593,7 +2077,7 @@
   },
   "cycles.legal_entity": {
     "text": "Legal entity",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"label\" value."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, GROUPS: text built in code."
   },
   "cycles.let_the_subject_comment": {
     "text": "Let the subject comment",
@@ -1601,7 +2085,7 @@
   },
   "cycles.manager": {
     "text": "Manager",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"label\" value."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Participants: a \"header\" value."
   },
   "cycles.manager_review": {
     "text": "Manager review",
@@ -1638,6 +2122,38 @@
   "cycles.next": {
     "text": "Next",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, NewCycle: the finishLabel of <StepDialog>."
+  },
+  "cycles.next_close": {
+    "text": "Every deadline has passed: ready to close",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: text built in code."
+  },
+  "cycles.next_closed": {
+    "text": "Closed {{on}}",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: text built in code. Filled in: {{on}}."
+  },
+  "cycles.next_due": {
+    "text": "Next: {{what}} due {{on}}",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: text built in code. Filled in: {{what}}, {{on}}."
+  },
+  "cycles.next_failed": {
+    "text": "The launch stopped part-way: retry it",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: text built in code."
+  },
+  "cycles.next_launches": {
+    "text": "Launches {{on}}",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: text built in code. Filled in: {{on}}."
+  },
+  "cycles.next_launching": {
+    "text": "Launching now",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: text built in code."
+  },
+  "cycles.next_nominations": {
+    "text": "Next: peer nominations by {{on}}",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: text built in code. Filled in: {{on}}."
+  },
+  "cycles.next_setup": {
+    "text": "Not launched yet: finish its setup",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: text built in code."
   },
   "cycles.no": {
     "text": "No",
@@ -1763,6 +2279,50 @@
     "text": "Off for this cycle",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, CycleSettings: the description of <IconListItem>."
   },
+  "cycles.offer_close": {
+    "text": "Every deadline of {{name}} has passed",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"title\" value. Filled in: {{name}}."
+  },
+  "cycles.offer_close_detail": {
+    "text": "Every review is in. It can be closed.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"detail\" value."
+  },
+  "cycles.offer_close_detail_overdue_one": {
+    "text": "{{count}} review is still not in. Extend it, or close the cycle.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"detail\" value. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "cycles.offer_close_detail_overdue_other": {
+    "text": "{{count}} reviews are still not in. Extend them, or close the cycle.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"detail\" value. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "cycles.offer_every_deadline_passed": {
+    "text": "Every deadline of this cycle has passed",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Overview: the items of <Suggestions>."
+  },
+  "cycles.offer_failed": {
+    "text": "The launch of {{name}} stopped part-way",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"title\" value. Filled in: {{name}}."
+  },
+  "cycles.offer_failed_detail": {
+    "text": "Retrying continues where it stopped.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"detail\" value."
+  },
+  "cycles.offer_overdue_detail": {
+    "text": "{{department}} has the most, with {{count}}.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Overview: the items of <Suggestions>. Filled in: {{department}}, {{count}}."
+  },
+  "cycles.offer_overdue_one": {
+    "text": "{{count}} review is overdue",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Overview: the items of <Suggestions>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "cycles.offer_overdue_other": {
+    "text": "{{count}} reviews are overdue",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Overview: the items of <Suggestions>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "cycles.offer_setup": {
+    "text": "{{name}} is a draft nobody has been told about",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"title\" value. Filled in: {{name}}."
+  },
   "cycles.on": {
     "text": "On {{date}}",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, CycleSettings: the description of <IconListItem>. Filled in: {{date}}."
@@ -1785,7 +2345,7 @@
   },
   "cycles.on_leave": {
     "text": "On leave",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, STATUS_LABEL: text built in code."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx, STATUS_LABEL: text built in code."
   },
   "cycles.on_leave_until_january": {
     "text": "On leave until January",
@@ -1793,7 +2353,7 @@
   },
   "cycles.on_notice": {
     "text": "On notice",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, STATUS_LABEL: text built in code."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx, STATUS_LABEL: text built in code."
   },
   "cycles.on_the_day": {
     "text": "On the day",
@@ -1801,7 +2361,11 @@
   },
   "cycles.one_pdf": {
     "text": "One PDF",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <RadioCard>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <RadioGroup>."
+  },
+  "cycles.open": {
+    "text": "Open",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"action\" value."
   },
   "cycles.open_calibration": {
     "text": "Open calibration",
@@ -1887,13 +2451,9 @@
     "text": "Person",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Participants: a \"header\" value."
   },
-  "cycles.pick_a_cycle": {
-    "text": "Pick a cycle",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the placeholder of <SelectValue>."
-  },
   "cycles.private_questions_and_confidential_names_removed": {
     "text": "Private questions and confidential names removed.",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the description of <RadioCard>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <FieldDescription>."
   },
   "cycles.progress": {
     "text": "Progress",
@@ -1957,7 +2517,7 @@
   },
   "cycles.remove": {
     "text": "Remove {{field}} {{text}}",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, FilterChips: the removeLabel of <Chip>. Filled in: {{field}}, {{text}}."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx, FilterChips: the removeLabel of <Chip>. Filled in: {{field}}, {{text}}."
   },
   "cycles.remove_2": {
     "text": "Remove",
@@ -1979,13 +2539,17 @@
     "text": "Remove them from the cycle?",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, RemoveDialog: the title of <Modal>."
   },
+  "cycles.repeat_this_cycle": {
+    "text": "Repeat this cycle…",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: text inside <DataTable>."
+  },
   "cycles.response_minimum": {
     "text": "Response minimum",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Basics: the label of <NumberField>."
   },
   "cycles.retry_launch": {
     "text": "Retry launch",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Overview: the action of <Button>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Overview: the actions of <Button>."
   },
   "cycles.reviewer_identity": {
     "text": "Reviewer identity",
@@ -2095,6 +2659,10 @@
     "text": "Shared, without names",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Launch: the items of <KeyValues>."
   },
+  "cycles.show_who": {
+    "text": "Show who",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Overview: the items of <Suggestions>."
+  },
   "cycles.shown_beside_the_review": {
     "text": "Shown beside the review",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Reviews: text inside <RadioCard>."
@@ -2113,7 +2681,7 @@
   },
   "cycles.start_date": {
     "text": "Start date",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"label\" value."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx: a \"label\" value."
   },
   "cycles.start_one_with_new_cycle": {
     "text": "Start one with New cycle.",
@@ -2125,7 +2693,7 @@
   },
   "cycles.starting_soon": {
     "text": "Starting soon",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, STATUS_LABEL: text built in code."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx, STATUS_LABEL: text built in code."
   },
   "cycles.starts": {
     "text": "Starts",
@@ -2141,7 +2709,7 @@
   },
   "cycles.status": {
     "text": "Status",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"label\" value."
+    "context": "Performance: reviews, goals, feedback, learning. filters.tsx: a \"label\" value."
   },
   "cycles.stop_it": {
     "text": "Stop it",
@@ -2307,6 +2875,14 @@
     "text": "{{peers}} to {{peers2}}",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Reviews: the valueDisplay of <Slider>. Filled in: {{peers}}, {{peers2}}."
   },
+  "cycles.to_each_person_in_documents": {
+    "text": "To each person, in Documents",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <RadioGroup>."
+  },
+  "cycles.to_each_person_in_documents_description": {
+    "text": "One PDF a person, as they may read it, filed to them under Performance and development.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <RadioGroup>."
+  },
   "cycles.to_read_warnings_dont_stop_it": {
     "text": "{{warns}} to read. Warnings don’t stop it.",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Launch: text inside <p>. Filled in: {{warns}}."
@@ -2363,10 +2939,6 @@
     "text": "View · by {{value}}",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, PeopleToolbar: the actions of <Button>. Filled in: {{value}}."
   },
-  "cycles.what": {
-    "text": "What",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the steps of <StepDialog>."
-  },
   "cycles.what_launches": {
     "text": "What launches",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Launch: text inside <CardTitle>."
@@ -2419,6 +2991,10 @@
     "text": "Where every review stands",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Insights: the title of <ChartCard>."
   },
+  "cycles.which_reviews": {
+    "text": "Which reviews",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <FieldLabel>."
+  },
   "cycles.who": {
     "text": "Who",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the columns of <DataTable>."
@@ -2445,7 +3021,7 @@
   },
   "cycles.whose_view": {
     "text": "Whose view",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the steps of <StepDialog>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <FieldLabel>."
   },
   "cycles.withdrawn": {
     "text": "Withdrawn",
@@ -2453,7 +3029,7 @@
   },
   "cycles.work_location": {
     "text": "Work location",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"label\" value."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, GROUPS: text built in code."
   },
   "cycles.works_out_to": {
     "text": "Works out to {{resolveDue}}",
@@ -2647,6 +3223,22 @@
     "text": "{{answered}} of {{of}}",
     "context": "Performance: reviews, goals, feedback, learning. feedback.tsx, Feedback: the trailing of <Badge>. Filled in: {{answered}}, {{of}}."
   },
+  "feedback.offer_asked": {
+    "text": "{{from}} asked for your feedback about {{about}}",
+    "context": "Performance: reviews, goals, feedback, learning. feedback.tsx, Feedback: the items of <Suggestions>. Filled in: {{from}}, {{about}}."
+  },
+  "feedback.offer_back": {
+    "text": "{{name}} gave you feedback",
+    "context": "Performance: reviews, goals, feedback, learning. feedback.tsx, Feedback: the items of <Suggestions>. Filled in: {{name}}."
+  },
+  "feedback.offer_back_detail": {
+    "text": "You have not written to them since.",
+    "context": "Performance: reviews, goals, feedback, learning. feedback.tsx, Feedback: the items of <Suggestions>."
+  },
+  "feedback.offer_due": {
+    "text": "By {{due}}",
+    "context": "Performance: reviews, goals, feedback, learning. feedback.tsx, Feedback: the items of <Suggestions>. Filled in: {{due}}."
+  },
   "feedback.only": {
     "text": "Only {{name}}",
     "context": "Performance: reviews, goals, feedback, learning. feedback.tsx: text built in code. Filled in: {{name}}."
@@ -2767,6 +3359,10 @@
     "text": "The ledger migration",
     "context": "Performance: reviews, goals, feedback, learning. feedback.tsx, Ask: the placeholder of <Input>."
   },
+  "feedback.them": {
+    "text": "them",
+    "context": "Performance: reviews, goals, feedback, learning. feedback.tsx, Give: text built in code."
+  },
   "feedback.they_see_this_note": {
     "text": "They see this note",
     "context": "Performance: reviews, goals, feedback, learning. feedback.tsx, NoteDialog: the hint of <SwitchRow>."
@@ -2806,6 +3402,30 @@
   "feedback.who_to_ask_up_to_10": {
     "text": "Who to ask (up to 10)",
     "context": "Performance: reviews, goals, feedback, learning. feedback.tsx, Ask: the label of <PersonPicker>."
+  },
+  "feedback.why_asked": {
+    "text": "Feedback asked for",
+    "context": "Performance: reviews, goals, feedback, learning. feedback.tsx: text built in code."
+  },
+  "feedback.why_manager": {
+    "text": "Your manager",
+    "context": "Performance: reviews, goals, feedback, learning. feedback.tsx: text built in code."
+  },
+  "feedback.why_report": {
+    "text": "Reports to you",
+    "context": "Performance: reviews, goals, feedback, learning. feedback.tsx: text built in code."
+  },
+  "feedback.why_team": {
+    "text": "Your team",
+    "context": "Performance: reviews, goals, feedback, learning. feedback.tsx: text built in code."
+  },
+  "feedback.why_wrote_to_you": {
+    "text": "Gave you feedback",
+    "context": "Performance: reviews, goals, feedback, learning. feedback.tsx: text built in code."
+  },
+  "feedback.why_you_wrote": {
+    "text": "You gave them feedback before",
+    "context": "Performance: reviews, goals, feedback, learning. feedback.tsx: text built in code."
   },
   "feedback.write": {
     "text": "Write",
@@ -3089,7 +3709,7 @@
   },
   "goals.check_in": {
     "text": "Check in",
-    "context": "Performance: reviews, goals, feedback, learning. goals.tsx, Goal: the actions of <Button>."
+    "context": "Performance: reviews, goals, feedback, learning. goals.tsx, Goals: the items of <Suggestions>."
   },
   "goals.check_in_on": {
     "text": "Check in on {{title}}",
@@ -3251,6 +3871,18 @@
     "text": "Off track",
     "context": "Performance: reviews, goals, feedback, learning. goals.tsx, CheckIn: text inside <RadioCard>."
   },
+  "goals.offer_check_in": {
+    "text": "“{{title}}” is due a check-in",
+    "context": "Performance: reviews, goals, feedback, learning. goals.tsx, Goals: the items of <Suggestions>. Filled in: {{title}}."
+  },
+  "goals.offer_check_in_detail": {
+    "text": "At {{progress}}%. The check-in was due {{on}}.",
+    "context": "Performance: reviews, goals, feedback, learning. goals.tsx, Goals: the items of <Suggestions>. Filled in: {{progress}}, {{on}}."
+  },
+  "goals.offer_check_ins": {
+    "text": "{{count}} goals are due a check-in, starting with “{{title}}”",
+    "context": "Performance: reviews, goals, feedback, learning. goals.tsx, Goals: the items of <Suggestions>. Filled in: {{count}}, {{title}}."
+  },
   "goals.on_track": {
     "text": "On track",
     "context": "Performance: reviews, goals, feedback, learning. goals.tsx, ConfidenceBadge: text built in code."
@@ -3387,6 +4019,10 @@
     "text": "{{average}}% on average",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, Goals: the valueLabel of <Progress>. Filled in: {{average}}."
   },
+  "home.check_in": {
+    "text": "Check in",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx: a \"action\" value."
+  },
   "home.cycles_lower": {
     "text": "cycles",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, Cycles: the label of <Cut>."
@@ -3403,6 +4039,18 @@
     "text": "due {{due}}",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, Tasks: text inside <ListItem>. Filled in: {{due}}."
   },
+  "home.feedback_days_ago_one": {
+    "text": "Feedback from you {{count}} day ago",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx, Team: the description of <ListItem>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "home.feedback_days_ago_other": {
+    "text": "Feedback from you {{count}} days ago",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx, Team: the description of <ListItem>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "home.feedback_today": {
+    "text": "Feedback from you today",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx, Team: the description of <ListItem>."
+  },
   "home.filter_all": {
     "text": "All",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, FILTERS: a \"all\" value."
@@ -3415,6 +4063,10 @@
     "text": "Being written",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, FILTERS: a \"writing\" value."
   },
+  "home.filter_no_feedback_lately": {
+    "text": "No feedback lately",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx, FILTERS: a \"quiet\" value."
+  },
   "home.filter_overdue": {
     "text": "Overdue",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, FILTERS: a \"overdue\" value."
@@ -3422,6 +4074,10 @@
   "home.filter_released": {
     "text": "Released",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, FILTERS: a \"released\" value."
+  },
+  "home.filter_review_to_write": {
+    "text": "Review to write",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx, FILTERS: a \"review\" value."
   },
   "home.filter_running": {
     "text": "Running",
@@ -3445,7 +4101,7 @@
   },
   "home.give_feedback": {
     "text": "Give feedback",
-    "context": "Performance: reviews, goals, feedback, learning. home.tsx, Home: the actions of <a>."
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx, Team: the trailing of <To>."
   },
   "home.goals_by_confidence": {
     "text": "Goals by confidence",
@@ -3455,9 +4111,17 @@
     "text": "goals",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, Goals: the label of <Cut>."
   },
+  "home.heard_from_you": {
+    "text": "{{heard}} of {{count}} heard from you lately",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx, Team: the valueLabel of <Progress>. Filled in: {{heard}}, {{count}}."
+  },
   "home.in_running_cycles": {
     "text": "In the cycles running now",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, AboutYou: the description of <Widget>."
+  },
+  "home.in_the_last_month": {
+    "text": "{{count}} in the last month",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx, Team: the segments of <Progress>. Filled in: {{count}}."
   },
   "home.later_count": {
     "text": "{{count}} later",
@@ -3471,6 +4135,10 @@
     "text": "No cycle is running",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, Cycles: the title of <EmptyState>."
   },
+  "home.no_feedback_from_you_yet": {
+    "text": "No feedback from you yet",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx, Team: the description of <ListItem>."
+  },
   "home.no_goals_for_this_period_yet": {
     "text": "No goals for this period yet.",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, Goals: the title of <EmptyState>."
@@ -3482,6 +4150,10 @@
   "home.none_of_these": {
     "text": "None of these",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, Tasks: the title of <EmptyState>."
+  },
+  "home.not_lately": {
+    "text": "{{count}} not lately",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx, Team: the segments of <Progress>. Filled in: {{count}}."
   },
   "home.nothing_about_you": {
     "text": "Nothing about you yet",
@@ -3499,6 +4171,50 @@
     "text": "{{count}} off track",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, Goals: the segments of <Progress>. Filled in: {{count}}."
   },
+  "home.offer_goal_off_track": {
+    "text": "“{{title}}” is off track at {{progress}}%",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx: a \"title\" value. Filled in: {{title}}, {{progress}}."
+  },
+  "home.offer_late_many": {
+    "text": "{{count}} things are overdue, starting with {{title}}",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx: a \"title\" value. Filled in: {{count}}, {{title}}."
+  },
+  "home.offer_late_one": {
+    "text": "{{title}} is overdue",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx: a \"title\" value. Filled in: {{title}}."
+  },
+  "home.offer_launch_stopped": {
+    "text": "The launch of {{name}} stopped part-way",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx: a \"title\" value. Filled in: {{name}}."
+  },
+  "home.offer_launch_stopped_detail": {
+    "text": "Retrying continues where it stopped. Nobody has been told yet.",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx: a \"detail\" value."
+  },
+  "home.offer_never_one": {
+    "text": "{{count}} person on your team has no feedback from you yet",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx: a \"title\" value. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "home.offer_never_other": {
+    "text": "{{count}} people on your team have no feedback from you yet",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx: a \"title\" value. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "home.offer_quiet": {
+    "text": "{{name}} has not had feedback from you in {{count}} days",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx: a \"title\" value. Filled in: {{name}}, {{count}}."
+  },
+  "home.offer_rule_waiting_detail": {
+    "text": "They join its next cycle only when you add them.",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx: a \"detail\" value."
+  },
+  "home.offer_rule_waiting_one": {
+    "text": "{{count}} person now matches {{name}}",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx: a \"title\" value. Filled in: {{count}}, {{name}}. Plural: the words for a {{count}} of one."
+  },
+  "home.offer_rule_waiting_other": {
+    "text": "{{count}} people now match {{name}}",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx: a \"title\" value. Filled in: {{count}}, {{name}}. Plural: the words for any other {{count}}."
+  },
   "home.on_track": {
     "text": "On track",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, CONFIDENCE: a \"on_track\" value."
@@ -3506,6 +4222,10 @@
   "home.on_track_count": {
     "text": "{{count}} on track",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, Goals: the segments of <Progress>. Filled in: {{count}}."
+  },
+  "home.open": {
+    "text": "Open",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx: a \"action\" value."
   },
   "home.open_goals": {
     "text": "Open goals",
@@ -3550,6 +4270,10 @@
   "home.retry_launch": {
     "text": "Retry launch",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, Cycles: the supporting of <ListItem>."
+  },
+  "home.review": {
+    "text": "Review",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx: a \"action\" value."
   },
   "home.reviews_about_you": {
     "text": "Reviews about you",
@@ -3611,6 +4335,10 @@
     "text": "Least progress",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, SORTS: a \"least\" value."
   },
+  "home.sort_longest_without_feedback": {
+    "text": "Longest without feedback",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx, SORTS: a \"quiet\" value."
+  },
   "home.sort_most_progress": {
     "text": "Most progress",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, SORTS: a \"most\" value."
@@ -3647,6 +4375,18 @@
     "text": "tasks",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, Tasks: the label of <Cut>."
   },
+  "home.team_by_feedback": {
+    "text": "Team by feedback from you",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx, Team: the label of <Progress>."
+  },
+  "home.team_lower": {
+    "text": "team",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx, Team: the label of <Cut>."
+  },
+  "home.the_people_who_report_to_you": {
+    "text": "The people who report to you",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx, Team: the description of <Widget>."
+  },
   "home.this_week_count": {
     "text": "{{count}} this week",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, Tasks: the segments of <Progress>. Filled in: {{count}}."
@@ -3659,6 +4399,14 @@
     "text": "{{count}} waiting",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, Tasks: the valueLabel of <Progress>. Filled in: {{count}}."
   },
+  "home.write_their_review": {
+    "text": "Write their review",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx, Team: text inside <To>."
+  },
+  "home.write_their_review_by": {
+    "text": "Write their review by {{due}}",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx, Team: text inside <To>. Filled in: {{due}}."
+  },
   "home.writing_count": {
     "text": "{{count}} being written",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, AboutYou: the segments of <Progress>. Filled in: {{count}}."
@@ -3666,6 +4414,10 @@
   "home.your_goals": {
     "text": "Your goals",
     "context": "Performance: reviews, goals, feedback, learning. home.tsx, Goals: the title of <Widget>."
+  },
+  "home.your_team": {
+    "text": "Your team",
+    "context": "Performance: reviews, goals, feedback, learning. home.tsx, Team: the title of <Widget>."
   },
   "learning.acknowledgement_the_learner_confirms": {
     "text": "Acknowledgement the learner confirms",
@@ -3923,6 +4675,14 @@
     "text": "{{correct}} of {{of}}: not passed yet",
     "context": "Performance: reviews, goals, feedback, learning. learning.tsx, Item: the title of <Alert>. Filled in: {{correct}}, {{of}}."
   },
+  "learning.offer_due": {
+    "text": "{{title}} is due {{due}}",
+    "context": "Performance: reviews, goals, feedback, learning. learning.tsx, Learning: the items of <Suggestions>. Filled in: {{title}}, {{due}}."
+  },
+  "learning.offer_overdue": {
+    "text": "{{title}} was due {{due}}",
+    "context": "Performance: reviews, goals, feedback, learning. learning.tsx, Learning: the items of <Suggestions>. Filled in: {{title}}, {{due}}."
+  },
   "learning.one_row_per_completion_email_item": {
     "text": "One row per completion: email, item title, completed on. Rows that match nobody are listed, never guessed.",
     "context": "Performance: reviews, goals, feedback, learning. learning.tsx, ImportCompletions: the description of <Modal>."
@@ -3937,7 +4697,7 @@
   },
   "learning.open": {
     "text": "Open",
-    "context": "Performance: reviews, goals, feedback, learning. learning.tsx, Item: the actions of <a>."
+    "context": "Performance: reviews, goals, feedback, learning. learning.tsx, Learning: the items of <Suggestions>."
   },
   "learning.or_paste_the_rows_below": {
     "text": "Or paste the rows below.",
@@ -4827,6 +5587,26 @@
     "text": "{{done}} of {{total}} required answered",
     "context": "Performance: reviews, goals, feedback, learning. reviews.tsx, AnswerProgress: text inside <span>. Filled in: {{done}}, {{total}}."
   },
+  "reviews.offer_continue": {
+    "text": "Continue",
+    "context": "Performance: reviews, goals, feedback, learning. reviews.tsx, MyReviews: the items of <Suggestions>."
+  },
+  "reviews.offer_due": {
+    "text": "Your {{title}} about {{about}} is due {{due}}",
+    "context": "Performance: reviews, goals, feedback, learning. reviews.tsx, MyReviews: the items of <Suggestions>. Filled in: {{title}}, {{about}}, {{due}}."
+  },
+  "reviews.offer_overdue": {
+    "text": "Your {{title}} about {{about}} is overdue",
+    "context": "Performance: reviews, goals, feedback, learning. reviews.tsx, MyReviews: the items of <Suggestions>. Filled in: {{title}}, {{about}}."
+  },
+  "reviews.offer_started": {
+    "text": "You have started it.",
+    "context": "Performance: reviews, goals, feedback, learning. reviews.tsx, MyReviews: the items of <Suggestions>."
+  },
+  "reviews.offer_write": {
+    "text": "Write it",
+    "context": "Performance: reviews, goals, feedback, learning. reviews.tsx, MyReviews: the items of <Suggestions>."
+  },
   "reviews.on_track": {
     "text": "On track",
     "context": "Performance: reviews, goals, feedback, learning. reviews.tsx, Context: text inside <Badge>."
@@ -5222,6 +6002,18 @@
   "reviews.without_an_answer": {
     "text": "{{length}} without an answer",
     "context": "Performance: reviews, goals, feedback, learning. reviews.tsx, SubmitDialog: the title of <Alert>. Filled in: {{length}}."
+  },
+  "reviews.working_prefill": {
+    "text": "Drafting answers from what is on record about {{name}}",
+    "context": "Performance: reviews, goals, feedback, learning. reviews.tsx, Writing: text built in code. Filled in: {{name}}."
+  },
+  "reviews.working_rephrase": {
+    "text": "Saying it again in the tone you chose",
+    "context": "Performance: reviews, goals, feedback, learning. reviews.tsx, Writing: text inside <FormView>."
+  },
+  "reviews.working_summary": {
+    "text": "Reading what was written about {{name}}",
+    "context": "Performance: reviews, goals, feedback, learning. reviews.tsx, Writing: the label of <Working>. Filled in: {{name}}."
   },
   "reviews.worth_making_before_you_submit": {
     "text": "{{length}} worth making before you submit:",
@@ -6595,6 +7387,10 @@
     "text": "Next",
     "context": "Performance: reviews, goals, feedback, learning. shared.tsx, StepDialog: text inside <Button>."
   },
+  "shared.nobody_by_that_name": {
+    "text": "Nobody by that name.",
+    "context": "Performance: reviews, goals, feedback, learning. shared.tsx, PersonPicker: text inside <p>."
+  },
   "shared.not_available_here": {
     "text": "Not available here",
     "context": "Performance: reviews, goals, feedback, learning. shared.tsx, useAct: a \"message\" value."
@@ -6602,6 +7398,10 @@
   "shared.not_started": {
     "text": "Not started",
     "context": "Performance: reviews, goals, feedback, learning. shared.tsx, REVIEW: a \"not_started\" value."
+  },
+  "shared.or_type_a_name": {
+    "text": "Or type anybody’s name",
+    "context": "Performance: reviews, goals, feedback, learning. shared.tsx, PersonPicker: the placeholder of <SearchField>."
   },
   "shared.overdue": {
     "text": "Overdue",
@@ -6647,6 +7447,10 @@
     "text": "Submitted",
     "context": "Performance: reviews, goals, feedback, learning. shared.tsx, REVIEW: a \"submitted\" value."
   },
+  "shared.suggested": {
+    "text": "Suggested",
+    "context": "Performance: reviews, goals, feedback, learning. shared.tsx, SUGGESTED: text inside <Badge>."
+  },
   "shared.text_2": {
     "text": "{{name}} · {{title}}",
     "context": "Performance: reviews, goals, feedback, learning. shared.tsx, PersonPicker: text inside <FieldLabel>. Filled in: {{name}}, {{title}}."
@@ -6655,8 +7459,8 @@
     "text": "That did not go through",
     "context": "Performance: reviews, goals, feedback, learning. shared.tsx, Refusal: the title of <Alert>."
   },
-  "shared.type_a_name_and_press_enter": {
-    "text": "Type a name and press Enter",
+  "shared.type_a_name": {
+    "text": "Type a name",
     "context": "Performance: reviews, goals, feedback, learning. shared.tsx, PersonPicker: the placeholder of <SearchField>."
   },
   "shared.unlock_requested": {
@@ -6678,6 +7482,10 @@
   "split.split": {
     "text": "Split({{name}})",
     "context": "Performance: reviews, goals, feedback, learning. split.tsx: text built in code. Filled in: {{name}}."
+  },
+  "suggestions.ai": {
+    "text": "AI",
+    "context": "Performance: reviews, goals, feedback, learning. suggestions.tsx, Suggestions: text inside <Badge>."
   },
   "templates.a_draft_for_you_to_edit": {
     "text": "A draft for you to edit",
