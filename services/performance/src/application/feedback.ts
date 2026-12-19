@@ -124,6 +124,8 @@ export async function feedbackScreen(ctx: Ctx, tab: string): Promise<Result<unkn
     members: everyone,
     feedback: all,
     requests,
+    // Room for a whole team after the people a reason names.
+    limit: 40,
   }).map((s) => ({
     personId: s.personId,
     name: name(s.personId),
