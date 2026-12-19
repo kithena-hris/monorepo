@@ -1,9 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CalendarDays, TrendingDown, Users, Wallet } from 'lucide-react';
 
+import { useState, type JSX } from 'react';
+
+import { Button } from '../button/button';
 import { Sparkline } from '../chart/chart';
 import { Money } from '../money/money';
 import { Progress } from '../progress/progress';
+import { AnimatedNumber } from './animated-number';
 import { Stat } from './stat';
 
 const meta = {
@@ -404,4 +408,36 @@ export const OpensWhatItCounts: Story = {
       <Stat label="Time to hire" value="38" unit="days" href="#time-to-hire" />
     </div>
   ),
+};
+
+function LiveCount(): JSX.Element {
+  const [submitted, setSubmitted] = useState(62);
+  return (
+    <div className="flex max-w-xs flex-col items-start gap-3">
+      <Stat
+        label="Submitted"
+        value={<AnimatedNumber value={submitted} format={(n) => `${String(Math.round(n))}%`} />}
+        description="Of every review in the cycle"
+      />
+      <Button
+        size="sm"
+        variant="secondary"
+        onClick={() => {
+          setSubmitted((n) => (n >= 95 ? 40 : n + 11));
+        }}
+      >
+        Another review comes in
+      </Button>
+    </div>
+  );
+}
+
+/**
+ * A figure on a page that updates while it is open travels to its new value
+ * (`AnimatedNumber`), from wherever it has got to. It is drawn as it is the
+ * first time: nothing counts up from zero.
+ */
+export const LiveFigure: Story = {
+  args: { label: 'Submitted', value: '62%' },
+  render: () => <LiveCount />,
 };

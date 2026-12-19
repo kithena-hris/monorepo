@@ -211,6 +211,7 @@ export function Calibrations(props: ScreenProps<CalibrationsData>): JSX.Element 
             />
           ) : (
             <DataTable<SessionRow>
+              arrive
               label={t('calibration.calibration_sessions', 'Calibration sessions')}
               rows={data.rows}
               rowId={sessionId}
@@ -660,6 +661,7 @@ export function Calibration(props: ScreenProps<CalibrationData>): JSX.Element {
             <Card>
               <CardContent className="overflow-x-auto">
                 <DataTable<Row>
+                  arrive
                   label={t('calibration.people', 'People')}
                   rows={data.rows}
                   rowId={rowPerson}

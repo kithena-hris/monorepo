@@ -379,6 +379,7 @@ export function Learning(props: ScreenProps<LearningData>): JSX.Element {
                   />
                 ) : (
                   <DataTable<AssignedRow>
+                    arrive
                     label={tr('learning.assigned', 'Assigned')}
                     rows={data.assigned}
                     rowId={assignedId}
@@ -392,6 +393,7 @@ export function Learning(props: ScreenProps<LearningData>): JSX.Element {
           ) : null}
           {data.tab === 'catalogue' ? (
             <DataTable<CatalogueRow>
+              arrive
               label={tr('learning.catalogue', 'Catalogue')}
               rows={data.catalogue}
               rowId={itemId}
@@ -1292,6 +1294,7 @@ export function Session(props: ScreenProps<SessionData>): JSX.Element {
           <Card>
             <CardContent className="overflow-x-auto">
               <DataTable<AttendeeRow>
+                arrive
                 label={tr('learning.attendance', 'Attendance')}
                 rows={data.rows}
                 rowId={attendeeId}

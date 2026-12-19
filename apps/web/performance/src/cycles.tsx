@@ -1,5 +1,6 @@
 import {
   Alert,
+  AnimatedNumber,
   Badge,
   Button,
   Card,
@@ -300,6 +301,7 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
             </CardToolbar>
             {/* Every cycle, drawn only where it is in view. */}
             <DataTable
+              arrive
               label={tr('cycles.cycles', 'Cycles')}
               rows={data.rows}
               endLabel={tr('cycles.thats_every_cycle', 'That’s every cycle · {{length}}', {
@@ -1309,6 +1311,7 @@ function Participants({
       </p>
       {/* A page at a time, only the rows in view drawn; the next page comes at 70%. */}
       <DataTable
+        arrive
         label={tr('cycles.who_is_in', 'Who is in')}
         rows={pages.items}
         rowId={(r) => r.personId}
@@ -3107,7 +3110,7 @@ function Insights({
                   ];
             }),
           }))}
-          center={`${String(done)}%`}
+          center={<AnimatedNumber value={done} format={(n) => `${String(Math.round(n))}%`} />}
           centerLabel={tr('cycles.submitted_center', 'submitted')}
           showLegend
         />
@@ -3545,6 +3548,7 @@ function OverviewTable({
   ];
   return (
     <DataTable
+      arrive
       label={tr('cycles.people_in_this_cycle', 'People in this cycle')}
       rows={pages.items}
       rowId={(r) => r.personId}

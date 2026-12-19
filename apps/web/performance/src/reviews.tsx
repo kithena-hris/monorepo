@@ -294,6 +294,7 @@ export function MyReviews(props: ScreenProps<MyReviewsData>): JSX.Element {
                 />
               ) : (
                 <DataTable<ReviewRow>
+                  arrive
                   label={t('reviews.reviews', 'Reviews')}
                   rows={data.rows}
                   rowId={reviewId}
@@ -2712,6 +2713,7 @@ export function Unlocks(props: ScreenProps<UnlocksData>): JSX.Element {
                 />
               ) : (
                 <DataTable<UnlockRow>
+                  arrive
                   label={t('reviews.unlock_requests_2', 'Unlock requests')}
                   rows={data.rows}
                   rowId={unlockId}

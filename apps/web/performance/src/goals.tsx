@@ -213,10 +213,14 @@ export function Goals(props: ScreenProps<GoalsData>): JSX.Element {
                         '{{count}} goals are due a check-in, starting with “{{title}}”',
                         { count: String(data.due.length), title: g.title },
                       ),
-                detail: t('goals.offer_check_in_detail', 'At {{progress}}%. The check-in was due {{on}}.', {
-                  progress: String(g.progress),
-                  on: day(g.dueOn),
-                }),
+                detail: t(
+                  'goals.offer_check_in_detail',
+                  'At {{progress}}%. The check-in was due {{on}}.',
+                  {
+                    progress: String(g.progress),
+                    on: day(g.dueOn),
+                  },
+                ),
                 action: t('goals.check_in', 'Check in'),
                 href: `/performance/goals/${g.id}`,
               }))}
@@ -326,6 +330,7 @@ export function Goals(props: ScreenProps<GoalsData>): JSX.Element {
               />
             ) : (
               <DataTable<GoalRow>
+                arrive
                 label={t('goals.goals', 'Goals')}
                 rows={rows}
                 rowId={goalId}

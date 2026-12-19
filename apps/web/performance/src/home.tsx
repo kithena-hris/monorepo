@@ -1,4 +1,5 @@
 import {
+  AnimatedNumber,
   Avatar,
   Badge,
   Button,
@@ -1097,7 +1098,10 @@ export function Home(screen: ScreenProps<HomeData>): JSX.Element {
                   className="motion-safe:animate-arrive"
                   style={staggerStyle(i, 'animation')}
                   label={s.label}
-                  value={s.value}
+                  // A count on a page that updates as reviews come in travels to its new value.
+                  value={
+                    /^\d+$/u.test(s.value) ? <AnimatedNumber value={Number(s.value)} /> : s.value
+                  }
                   icon={STAT_ICON(s.href)}
                   iconPosition="start"
                   tone={(['chart-1', 'chart-2', 'chart-3', 'chart-4'] as const)[i % 4] ?? 'chart-1'}
