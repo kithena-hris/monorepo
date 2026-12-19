@@ -987,6 +987,10 @@
     "text": "{{changed}} changed in this session",
     "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, Calibration: text inside <p>. Filled in: {{changed}}."
   },
+  "calibration.comparing_scores": {
+    "text": "Comparing scores with their evidence",
+    "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, Calibration: the label of <Working>."
+  },
   "calibration.confirm": {
     "text": "Confirm",
     "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, NewSession: the steps of <StepDialog>."
@@ -3701,7 +3705,7 @@
   },
   "goals.cancel_goal": {
     "text": "Cancel goal",
-    "context": "Performance: reviews, goals, feedback, learning. goals.tsx, Goal: the actions of <Button>."
+    "context": "Performance: reviews, goals, feedback, learning. goals.tsx, Goal: the actions of <DropdownMenuItem>."
   },
   "goals.cancelled": {
     "text": "Cancelled",
@@ -3729,7 +3733,7 @@
   },
   "goals.complete": {
     "text": "Complete",
-    "context": "Performance: reviews, goals, feedback, learning. goals.tsx, Goal: the actions of <Button>."
+    "context": "Performance: reviews, goals, feedback, learning. goals.tsx, Goal: the actions of <DropdownMenuItem>."
   },
   "goals.completed": {
     "text": "Completed",
@@ -3826,6 +3830,10 @@
   "goals.missed": {
     "text": "Missed",
     "context": "Performance: reviews, goals, feedback, learning. goals.tsx, STATUS: text built in code."
+  },
+  "goals.more_actions": {
+    "text": "More actions",
+    "context": "Performance: reviews, goals, feedback, learning. goals.tsx, Goal: the aria-label of <Button>."
   },
   "goals.new_goal": {
     "text": "New goal",
@@ -7569,7 +7577,7 @@
   },
   "templates.check_with_ai": {
     "text": "Check with AI",
-    "context": "Performance: reviews, goals, feedback, learning. templates.tsx, Building: the actions of <Button>."
+    "context": "Performance: reviews, goals, feedback, learning. templates.tsx, Building: the actions of <DropdownMenuItem>."
   },
   "templates.choice": {
     "text": "Choice",
@@ -7691,6 +7699,10 @@
     "text": "First",
     "context": "Performance: reviews, goals, feedback, learning. templates.tsx: a \"label\" value."
   },
+  "templates.for_questions_that_lead": {
+    "text": "For questions that lead, ask two things at once or have a scale with no anchors",
+    "context": "Performance: reviews, goals, feedback, learning. templates.tsx, Building: the detail of <Working>."
+  },
   "templates.form_templates": {
     "text": "form templates",
     "context": "Performance: reviews, goals, feedback, learning. templates.tsx, Templates: the what of <Loaded>."
@@ -7721,7 +7733,7 @@
   },
   "templates.history": {
     "text": "History",
-    "context": "Performance: reviews, goals, feedback, learning. templates.tsx, Building: the actions of <a>."
+    "context": "Performance: reviews, goals, feedback, learning. templates.tsx, Building: the actions of <DropdownMenuItem>."
   },
   "templates.history_2": {
     "text": "{{name}} · history",
@@ -7758,6 +7770,10 @@
   "templates.managers_hr_and_calibrators_still_see": {
     "text": "Managers, HR and calibrators still see the answer.",
     "context": "Performance: reviews, goals, feedback, learning. templates.tsx, Building: text inside <p>."
+  },
+  "templates.more_actions": {
+    "text": "More actions",
+    "context": "Performance: reviews, goals, feedback, learning. templates.tsx, Building: the aria-label of <Button>."
   },
   "templates.moves_to_the_new_version": {
     "text": "Moves to the new version: {{join}}",
@@ -7853,7 +7869,7 @@
   },
   "templates.preview_the_form": {
     "text": "Preview the form",
-    "context": "Performance: reviews, goals, feedback, learning. templates.tsx, Building: the content of <Tooltip>."
+    "context": "Performance: reviews, goals, feedback, learning. templates.tsx, Building: the actions of <DropdownMenuItem>."
   },
   "templates.private": {
     "text": "Private",
@@ -7886,6 +7902,10 @@
   "templates.questions_in_this_section": {
     "text": "Questions in this section",
     "context": "Performance: reviews, goals, feedback, learning. templates.tsx, Building: the label of <SortableList>."
+  },
+  "templates.reading_the_form": {
+    "text": "Reading the form",
+    "context": "Performance: reviews, goals, feedback, learning. templates.tsx, Building: the label of <Working>."
   },
   "templates.remove": {
     "text": "Remove {{label}}",
