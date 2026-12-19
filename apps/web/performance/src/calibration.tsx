@@ -26,7 +26,7 @@ import {
 import { useState, type JSX } from 'react';
 
 import { Loaded } from './load';
-import { Suggestions } from './suggestions';
+import { Suggestions, Working } from './suggestions';
 import {
   Choose,
   Modal,
@@ -467,6 +467,7 @@ export function Calibration(props: ScreenProps<CalibrationData>): JSX.Element {
   const act = useAct(props);
   const [changing, setChanging] = useState<Row | null>(null);
   const [finalising, setFinalising] = useState(false);
+  const [asking, setAsking] = useState(false);
   const [proposals, setProposals] = useState<
     readonly { personId: string; now: number; reason: string }[] | null
   >(null);
@@ -494,9 +495,11 @@ export function Calibration(props: ScreenProps<CalibrationData>): JSX.Element {
                       variant="secondary"
                       loading={act.pending}
                       onClick={() => {
+                        setAsking(true);
                         void act
                           .call('PerformanceCalibrationSuggestions', { id: data.session.id })
                           .then((d) => {
+                            setAsking(false);
                             if (d.ok)
                               setProposals(
                                 (d.data as { proposals: NonNullable<typeof proposals> }).proposals,
@@ -520,6 +523,12 @@ export function Calibration(props: ScreenProps<CalibrationData>): JSX.Element {
               }
             />
             <Refusal error={act.error} />
+            {asking ? (
+              <Working
+                label={t('calibration.comparing_scores', 'Comparing scores with their evidence')}
+                detail={data.session.name}
+              />
+            ) : null}
             {proposals === null ? null : (
               <Alert
                 tone="info"

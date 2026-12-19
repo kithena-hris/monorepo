@@ -21,6 +21,10 @@ import {
   RadioGroup,
   Stat,
   DataTable,
+  DropdownMenuTrigger,
+  DropdownMenuItem,
+  DropdownMenuContent,
+  DropdownMenu,
   type DataColumn,
   Textarea,
   Timeline,
@@ -777,32 +781,37 @@ export function Goal(props: ScreenProps<GoalData>): JSX.Element {
                     </Button>
                   ) : null}
                   {data.may.edit && g.status === 'active' ? (
-                    <>
-                      <Button
-                        variant="secondary"
-                        loading={act.pending}
-                        onClick={() => {
-                          act.run('SetPerformanceGoalStatus', {
-                            id: g.id,
-                            input: { status: 'completed' },
-                          });
-                        }}
-                      >
-                        {t('goals.complete', 'Complete')}
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        loading={act.pending}
-                        onClick={() => {
-                          act.run('SetPerformanceGoalStatus', {
-                            id: g.id,
-                            input: { status: 'cancelled' },
-                          });
-                        }}
-                      >
-                        {t('goals.cancel_goal', 'Cancel goal')}
-                      </Button>
-                    </>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          variant="secondary"
+                          aria-label={t('goals.more_actions', 'More actions')}
+                          startIcon={<icons.more aria-hidden />}
+                        />
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem
+                          onSelect={() => {
+                            act.run('SetPerformanceGoalStatus', {
+                              id: g.id,
+                              input: { status: 'completed' },
+                            });
+                          }}
+                        >
+                          {t('goals.complete', 'Complete')}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          onSelect={() => {
+                            act.run('SetPerformanceGoalStatus', {
+                              id: g.id,
+                              input: { status: 'cancelled' },
+                            });
+                          }}
+                        >
+                          {t('goals.cancel_goal', 'Cancel goal')}
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   ) : null}
                 </>
               }
