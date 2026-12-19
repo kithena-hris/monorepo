@@ -346,9 +346,9 @@ One pull request from `performance-redesign`. The screens follow
       value; Performance's tables arrive row by row. PRD §28.
 - [x] **PRF-208** A rule in words says who it is for, what happens to new
       matches and when it stops. PRD §16.7.
-- [ ] **PRF-209** Translations of the new words in every language (the
-      translations workflow on the pull request; what it leaves is done by
-      hand).
+- [x] **PRF-209** Translations of the new words in every language, done by
+      hand and imported (`i18n-translate.mjs --import`): the workflow's model
+      is rate-limited well below a batch of this size.
 - [ ] **PRF-210** The phone: rules, the export dialog and kept charts are
       desk only (`desktop-only.json`); the team widget is not on the phone's My
       reviews yet.
