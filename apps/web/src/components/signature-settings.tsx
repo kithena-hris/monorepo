@@ -87,7 +87,7 @@ export function SignatureSettings({ mine }: { readonly mine: MySignature | null 
               )}
         </Alert>
       ) : (
-        <Card className="max-w-xl">
+        <Card>
           <CardHeader>
             <CardTitle level={2}>{mine.label}</CardTitle>
             <CardDescription>

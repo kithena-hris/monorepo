@@ -7,6 +7,7 @@ import {
   changeScore,
   hold,
   isSubmitted,
+  managerIds,
   releaseHold,
   scoreOf,
   standing,
@@ -57,11 +58,30 @@ export async function sessionsScreen(ctx: Ctx): Promise<Result<unknown>> {
       meetsOn: s.meetsOn,
       state: s.state,
     }));
+  // What a new session is picked from, never typed: the departments of a
+  // cycle's own people, and the managers, who alone may calibrate.
+  const all = ctx.viewer.hr ? await people(ctx) : [];
+  const led = managerIds(all);
+  const by = new Intl.Collator(undefined, { sensitivity: 'base' }).compare;
   return ok({
     rows,
     cycles: [...cycles.values()]
       .filter((c) => ['in_progress', 'closed'].includes(c.state))
-      .map((c) => ({ id: c.id, name: c.name })),
+      .map((c) => ({
+        id: c.id,
+        name: c.name,
+        departments: [
+          ...new Set(
+            all
+              .filter((p) => (c.snapshot?.subjects ?? []).includes(p.personId))
+              .flatMap((p) => (p.department === null ? [] : [p.department])),
+          ),
+        ].toSorted(by),
+      })),
+    managers: all
+      .filter((p) => led.has(p.personId))
+      .map((p) => ({ personId: p.personId, name: p.name }))
+      .toSorted((a, b) => by(a.name, b.name)),
     hr: ctx.viewer.hr,
   });
 }
@@ -156,6 +176,9 @@ export async function createSession(
   const c = await ctx.tx.cycles.get(input.cycleId);
   if (c === null) return err(notFound('cycle'));
   const all = await people(ctx);
+  const led = managerIds(all);
+  if (!input.calibrators.every((p) => led.has(p)))
+    return err(failure('BAD_REQUEST', 'Only a manager can calibrate'));
   const pool = c.snapshot?.subjects ?? [];
   const subjects =
     input.subjects.length > 0
@@ -188,7 +211,12 @@ export async function createSession(
     potentialQuestionId: null,
     at: ctx.at,
   });
-  await audit(ctx, { kind: 'calibration', action: 'Opened a calibration session', target: input.name, targetId: id });
+  await audit(ctx, {
+    kind: 'calibration',
+    action: 'Opened a calibration session',
+    target: input.name,
+    targetId: id,
+  });
   ctx.touched.add(c.id);
   return ok({ id, held });
 }
@@ -218,7 +246,8 @@ export async function changeCalibratedScore(
   });
   if (!next.ok) return next;
   await ctx.tx.calibrations.save(next.value);
-  await audit(ctx, { kind: 'calibration',
+  await audit(ctx, {
+    kind: 'calibration',
     action: 'Changed a score in calibration',
     target: `${s.name} · ${(await names(ctx))(input.personId)}`,
     targetId: id,
@@ -267,7 +296,12 @@ export async function finaliseSession(
     finalised += 1;
   }
   await ctx.tx.calibrations.save({ ...s, state: 'finalised' });
-  await audit(ctx, { kind: 'calibration', action: 'Finalised a calibration session', target: s.name, targetId: id });
+  await audit(ctx, {
+    kind: 'calibration',
+    action: 'Finalised a calibration session',
+    target: s.name,
+    targetId: id,
+  });
   ctx.touched.add(c.id);
   return ok({ finalised });
 }
@@ -290,6 +324,11 @@ export async function removeFromSession(
     subjects: s.subjects.filter((x) => x !== personId),
     changes: s.changes.filter((x) => x.personId !== personId),
   });
-  await audit(ctx, { kind: 'calibration', action: 'Took someone out of calibration', target: s.name, targetId: id });
+  await audit(ctx, {
+    kind: 'calibration',
+    action: 'Took someone out of calibration',
+    target: s.name,
+    targetId: id,
+  });
   return ok({ ok: true });
 }

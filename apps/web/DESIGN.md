@@ -21,6 +21,12 @@ The tenant app draws only from Reach (`packages/ui`): its tokens, components and
 - **Sticky bars are solid.** A page's header and toolbar hide what scrolls under them rather than blurring it; glass is for what floats over the page (the phone's tab bar), not for bars the page passes beneath.
 - **The directory's quick look opens on a click**, never by itself: until then the table has the page's width.
 
+## One width
+
+- **A page fills its column.** What a screen puts on the page reaches the edge its header and its tables reach: a widget grid, a list, a card, a settings page. Nothing stops short and leaves the rest of the window empty. The width is Reach's to give (`PageLayout`'s column, `--reach-page-gutter`); a screen sets no `max-w-*` on a region of the page and never narrows a `WidgetGrid`.
+- **Three things are narrower, and each says why in its classes.** A column someone reads or writes top to bottom (a review being answered, a form being built) is centred (`mx-auto`), so the room left is on both sides. A control keeps its own measure, set in Reach (`Field` at 28rem, a line of text at `max-w-prose`), and lifts it under a finger (`touch:max-w-none`). What opens over the page (a dialog, a popover) has the width of what it holds.
+- **`page-width.test.ts` holds this** for every app and remote under `apps/web`: a cap of `2xl` or more on a line that is none of the three fails the unit tests.
+
 ## Widgets and cards
 
 - **Two columns at most, on every page.** A dashboard is a `WidgetGrid`: its widgets sit in two columns, each half the row, and one under 39rem; never three side by side, because a third loses the context of the first. A `Widget` with `span` 1 or 2 takes half the row, 3 or 4 the whole of it; anything else laid out beside widgets (a `ChartCard`, an assistant card) takes `widgetSpan(n)`. Cards laid out on a page outside a grid follow the same rule: two to a row at most. Small controls inside one card (a row of form fields, a set of choice cards) are not columns of the page.
@@ -30,7 +36,7 @@ The tenant app draws only from Reach (`packages/ui`): its tokens, components and
 - **A list widget shows its top five, never the whole list.** `WIDGET_LIMIT` (5) rows, as the widget's `toolbar` cuts them: a `SegmentedControl` of a few filters and a sort `Select`, both in the query string, so a filter changes which five show, never how many. Its `insight` sits above the rows on the card's sunken fill and says what the filtered rows add up to (a segmented `Progress`: overdue, this week, later; screening, interviewing, at offer). Its header offers "See all N" to the full list only when there are more than five; exactly five, or fewer, and the header has no link. Rows carry their detail: who and what it is about, when, and its state.
 - **A widget that holds back rows says so.** Its count (`meta`) is every row there is, never how many it drew, and its `footer` reads "Showing 5 of 23" with the way to the rest: the full page, or the whole list over the page. Home's To do and Who's out do this; their filters are `Select`s and To do's grouping and order sit in one View menu, kept in the browser rather than the query string, because Home has one address and a filter there must not read the page again.
 - **A widget is a card with a header**: an icon in a tinted tile, the title (wrapped, never cut), a count or state as `meta`, and one way on. A list or a table inside it is its body, flush to its edges (`flush`); a card never holds a second card. `Card`, a surfaced `PageSection` and `Widget` mark themselves `data-surface`, and `List` and `Table` drop their own card inside one.
-- **A table's card is as wide as its columns**, not as wide as the page.
+- **A table spans the page.** Only one whose columns are laid out on fixed widths (`columnSizing="fixed"`) is as wide as they are.
 - **Every titled group on a page is a card.** One column only where several would not read better; a profile's sections sit two to a row on a wide page.
 
 ## Navigation
@@ -107,7 +113,7 @@ The tenant app draws only from Reach (`packages/ui`): its tokens, components and
 - **Whose time off answers at once.** The Team, Company, Me control shows the choice the moment it is pressed, on every view; on the timeline the address is told and no page is asked for.
 - **A month's chip says what it is on hover, at once**, and so does a day of the year: the year's days share one tooltip.
 - **What a view does not need at first is fetched when it is asked for**: the timeline's board with the Timeline tab, a day's panel when a day is opened, the ways to solve a clash on the press. The month loads without them.
-- **Rows to read are one width** (`READ` in `frame.tsx`, the widget grid's): Approvals' lists, Overtime and corrections and Parental leave cases line up with the dashboards. A calendar, a timeline and a list beside its detail keep the page's width.
+- **Every page is the page's width**: Approvals' lists, Overtime and corrections, Parental leave cases and settings line up with the dashboards, the calendar and the timeline.
 - **What sits over or under a list starts and ends where its rows do** (Pending): a group's heading, its button and the note under the lists share the rows' inset, groups stand further apart than a heading from its list, and a row without a checkbox keeps the checkbox's place so faces and names run in one column.
 - **A person leads a row about a person**: Upcoming and History open with the face, as Pending does.
 - **Describe it instead** is at the request panel's foot at a desk, beside Cancel and Send; under a finger the first step offers it.
@@ -120,6 +126,8 @@ The tenant app draws only from Reach (`packages/ui`): its tokens, components and
 - **Overview is widgets, two to a row.** The figures, what is due, Your team (who has a review to write, who has not heard from you lately) and goals; a list shows its first five.
 - **What Kithena suggests, and Kithena at work, are at the window's foot** (`Suggestions` and `Working` in `suggestions.tsx`): one offer at a time on every list and dashboard, and the waves with one line on what is being read while a review is drafted, a summary written, a chart chosen, a form checked or scores compared. Never both at once, never a card in the page. Work started inside a dialog shows on the dialog's button, because the foot sits under it.
 - **Feedback opens on people.** Who it is likely for, each with why, before a letter is typed; typing narrows them, then searches everybody.
+- **One list of cycles, a rule's among them.** A cycle a rule made carries the rule's name as an accent badge under its own, only while the list also holds cycles somebody started; narrowed to a rule's cycles alone, nothing is marked. How it began (all, made by a rule, started by hand) and Group by (state, rule) sit at the end of the list's toolbar and live in the address (`?made=`, `?group=`). The rules themselves are a place in the sidebar; the list's header has New cycle and nothing else.
+- **A calibration session is picked, never typed**: the department from the cycle's own people, the calibrators from the managers, who alone may calibrate (the domain's `managerIds`; Performance refuses anybody else).
 - **A rule reads as a sentence** on its page: when it runs, who it is for, what happens to people who start matching later, when it stops. The people it covers, the ones waiting for a yes and the ones attached by name are lists under it.
 - **One export dialog**: the format as cards (spreadsheet, CSV, PDF, zip, Documents), then which reviews and whose view only when the format needs them.
 - **Analytics reads top to bottom**: tiles against the cycle before, charts two to a row, raters with how far each is from the company, then the charts you kept and Ask for a chart.

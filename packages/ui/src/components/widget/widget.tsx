@@ -10,10 +10,10 @@ import { toneVar, type ChartTone } from '../chart/tones';
  * each half the row, one under 39rem. Never three: a reader keeps two things
  * side by side in mind, and a third loses the context of the first. A
  * `Widget` with `span` 1 or 2 takes half the row, 3 or 4 the whole of it.
- * The grid is 71rem at most, so half a row is never wider than 35rem (560px):
- * past that a list's label and its figure drift apart and a row reads as two
- * unrelated ends. A wider page leaves the rest of the row empty, as `sm` does.
- * The two widgets of a row share its height, so a short one beside a tall one
+ * The grid takes the whole row it is given, as a table and a header do: a
+ * page has one width, its column's, and nothing in it stops short of the
+ * edge the rest of the page reaches. The two widgets of a row share its
+ * height, so a short one beside a tall one
  * leaves no gap under itself for the next row to float in.
  *
  * `sm`, for tiles that hold one figure: columns of 13rem, as many as fit,
@@ -24,8 +24,8 @@ export interface WidgetGridProps extends ComponentPropsWithoutRef<'div'> {
   readonly size?: 'sm' | 'md';
   /**
    * `sm` tiles share the row equally rather than keeping one width with a
-   * void after the last: a row of figures over a `md` grid, capped at that
-   * grid's width so the two line up edge to edge.
+   * void after the last: a row of figures over a `md` grid, edge to edge
+   * with it.
    */
   readonly fill?: boolean;
 }
@@ -47,7 +47,6 @@ export function WidgetGrid({
         // Two widgets in a row are one height: the shorter keeps its room
         // rather than leaving a hole in the page under it.
         fill || size === 'md' ? 'items-stretch' : 'items-start justify-start',
-        (size === 'md' || fill) && 'max-w-[71rem]',
         className,
       )}
       style={{

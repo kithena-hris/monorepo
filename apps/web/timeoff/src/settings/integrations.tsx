@@ -111,7 +111,7 @@ const DESCRIPTION = (): string =>
   );
 const page = '@container/integrations flex flex-col gap-6';
 // One column: settings read top to bottom, one setting per row.
-const columns = 'flex max-w-4xl flex-col gap-6';
+const columns = 'flex flex-col gap-6';
 
 const icon = (name: IconName): ReactNode => createElement(icons[name], { 'aria-hidden': true });
 

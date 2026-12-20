@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import manifest from '../public/routes.json';
 import { CycleAnalytics, type AnalyticsData } from './analytics';
 import type { AutomationData } from './automations';
-import { nextWords } from './cycles';
+import { listed, nextWords } from './cycles';
 import type { FeedbackData } from './feedback';
 import type { GoalsData } from './goals';
 import type { HomeData } from './home';
@@ -130,6 +130,16 @@ describe('PF1, home', () => {
 });
 
 describe('PF4, cycles', () => {
+  it('marks a rule’s cycles only where they sit among the others', () => {
+    const hand = { id: 'c1', automation: null };
+    const rule = { id: 'c2', automation: { id: 'a1', name: 'Sales quarterly' } };
+    expect(listed([hand, rule], '')).toEqual({ rows: [hand, rule], marked: true });
+    expect(listed([hand, rule], 'rule')).toEqual({ rows: [rule], marked: false });
+    expect(listed([hand, rule], 'hand')).toEqual({ rows: [hand], marked: false });
+    // Every cycle listed, and every one a rule's: nothing to tell them from.
+    expect(listed([rule], '').marked).toBe(false);
+  });
+
   it('says under each cycle the one thing it waits for', async () => {
     const row = {
       owner: 'Lena',
@@ -162,9 +172,6 @@ describe('PF4, cycles', () => {
     );
     expect(nextWords({ next: { kind: 'close' } })).toBe(
       'Every deadline has passed: ready to close',
-    );
-    expect(screen.getByRole('link', { name: 'Cycles that repeat' }).getAttribute('href')).toBe(
-      '/performance/automations',
     );
     expect(await axeViolations(container)).toEqual([]);
   });

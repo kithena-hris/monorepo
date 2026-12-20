@@ -9,10 +9,11 @@ are open to it.
 
 ## Principles
 
-1. **Widgets, not stretched boxes.** A dashboard is a `WidgetGrid`: columns of
-   one fixed width (19rem, or 13rem for one-figure tiles), as many as the page
-   holds, and the rest of the row left empty. A widget spans 1–4 columns by
-   what it holds. Nothing grows just because the window is wide.
+1. **Widgets, two to a row, across the page.** A dashboard is a `WidgetGrid`:
+   two columns, each half the row, and the grid as wide as the page (since
+   December 2026; it stopped at 71rem before, which left the rest of a wide
+   window empty). One-figure tiles share a row equally. A widget spans half
+   the row or the whole of it by what it holds.
 2. **Cards group.** Every titled group on a page is a card (`Widget`, `Card`,
    or a surfaced `PageSection`). A list or table inside a card is the card's
    body, never a second card.
@@ -29,15 +30,15 @@ are open to it.
 
 ## Design system (packages/ui)
 
-| Component              | Change                                                                            |
-| ---------------------- | --------------------------------------------------------------------------------- |
-| `Widget`, `WidgetGrid` | New. Titled card with icon tile, count, one action, flush body; fixed-width grid. |
-| `List`                 | Flush inside any surface: no card inside a card.                                  |
-| `Card`                 | Marks itself a surface, so lists in it are flush.                                 |
-| `PageSection`          | A surfaced section marks itself a surface.                                        |
-| `DataTable`            | The card is as wide as its columns, not the page; column dividers only on hover.  |
-| `Stat`                 | Used only as a fixed-size tile (`WidgetGrid size="sm"`).                          |
-| `TertiaryNav`          | Formal labels come from the manifests; at most three tabs a section.              |
+| Component              | Change                                                                                   |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| `Widget`, `WidgetGrid` | New. Titled card with icon tile, count, one action, flush body; a grid the page's width. |
+| `List`                 | Flush inside any surface: no card inside a card.                                         |
+| `Card`                 | Marks itself a surface, so lists in it are flush.                                        |
+| `PageSection`          | A surfaced section marks itself a surface.                                               |
+| `DataTable`            | The card is as wide as its columns, not the page; column dividers only on hover.         |
+| `Stat`                 | Used only as a fixed-size tile (`WidgetGrid size="sm"`).                                 |
+| `TertiaryNav`          | Formal labels come from the manifests; at most three tabs a section.                     |
 
 ## Navigation, by module
 

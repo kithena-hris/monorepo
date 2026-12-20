@@ -85,7 +85,7 @@ export interface DescribePolicyProps {
 
 const CONTAINER = '@container/policy';
 // One column: settings read top to bottom, one setting per row.
-const COLUMNS = 'flex max-w-4xl flex-col gap-6';
+const COLUMNS = 'flex flex-col gap-6';
 const TITLE = (): string => tr('settings.describe-policy.new_policy', 'New policy');
 const DESCRIPTION = (): string =>
   tr(

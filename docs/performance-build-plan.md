@@ -352,6 +352,16 @@ One pull request from `performance-redesign`. The screens follow
 - [ ] **PRF-210** The phone: rules, the export dialog and kept charts are
       desk only (`desktop-only.json`); the team widget is not on the phone's My
       reviews yet.
+- [x] **PRF-211** Every page is the page's width: Reach's `WidgetGrid` no
+      longer stops at 71rem, and `page-width.test.ts` holds the rule for every
+      app and remote (`apps/web/DESIGN.md`, "One width").
+- [x] **PRF-212** A calibration session is picked: the department from the
+      cycle's own people, the calibrators from the managers. Performance
+      refuses a calibrator who leads nobody (`managerIds`).
+- [x] **PRF-213** One list of cycles: a rule's cycles are marked among the
+      others, the list narrows by how a cycle began and groups by state or by
+      rule, and the Cycles that repeat button is gone (the rules are a place
+      in the sidebar).
 
 ## Progress notes
 
@@ -449,3 +459,13 @@ otherwise, the item says what was built instead.
 25. **"Already in a cycle" leaves a person out of a rule's next cycle while
     any running cycle reviews them** (PRF-199), the rule's own last cycle
     included: a quarterly rule whose last cycle is still open skips them.
+26. **Only a manager calibrates** (PRF-212): somebody with at least one
+    report still employed. HR sees every session without being listed. A
+    session opened before this keeps the calibrators it has.
+27. **A rule's cycles are marked only among the others** (PRF-213): the
+    badge is the rule's name, and it is not drawn when the list holds only a
+    rule's cycles, whether by the filter or because there are no others.
+28. **A column somebody reads or writes stays centred and narrow** (PRF-211):
+    the review being answered and the form builder keep their measure, with
+    the room on both sides, while every list, dashboard and settings page
+    takes the page's width.

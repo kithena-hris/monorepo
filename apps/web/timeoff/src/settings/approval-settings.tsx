@@ -90,7 +90,7 @@ const DESCRIPTION = (): string =>
   );
 const page = '@container/approvals flex flex-col gap-6';
 // One column: settings read top to bottom, one setting per row.
-const columns = 'flex max-w-4xl flex-col gap-6';
+const columns = 'flex flex-col gap-6';
 
 export function ApprovalSettings({ load, onSave }: ApprovalSettingsProps): JSX.Element {
   if (load.status === 'loading') return <ApprovalSettingsSkeleton />;

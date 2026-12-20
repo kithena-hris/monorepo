@@ -60,6 +60,7 @@ import {
   decideUnlock,
   detach,
   hold,
+  managerIds,
   nominate,
   onManagerChange,
   ratingOf,
@@ -489,6 +490,23 @@ describe('nominations', () => {
 });
 
 describe('calibration', () => {
+  it('takes only somebody with a report still here as a calibrator', () => {
+    const person = (personId: string, managerId: string | null, status = 'active') => ({
+      personId,
+      managerId,
+      status,
+    });
+    const led = managerIds([
+      person('nora', null),
+      person('marco', 'nora'),
+      person('adam', 'marco'),
+      // Left, so whoever led only them leads nobody; and they lead nobody either.
+      person('omar', 'priya', 'terminated'),
+      person('priya', 'omar'),
+    ]);
+    expect([...led].toSorted()).toEqual(['marco', 'nora']);
+  });
+
   it('needs a reason for every change', () => {
     const s: CalibrationSession = {
       id: 's',

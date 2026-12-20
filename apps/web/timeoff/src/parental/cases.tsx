@@ -15,7 +15,6 @@ import type { JSX } from 'react';
 import { Loaded, type Loadable } from '../load';
 import { nextWorkingDay, shortDate, spanLabel } from '../words';
 import { t } from '../i18n';
-import { READ } from '../frame';
 
 /**
  * HR's parental cases (TOF-099c): every plan a parent has sent, those
@@ -81,7 +80,7 @@ function Ready({ data }: { readonly data: ParentalCasesData }): JSX.Element {
         }
       />
       {data.cases.length === 0 ? (
-        <Card className={READ}>
+        <Card className="w-full">
           <EmptyState
             icon={<icons.parental aria-hidden />}
             title={t(
@@ -97,7 +96,7 @@ function Ready({ data }: { readonly data: ParentalCasesData }): JSX.Element {
       ) : (
         <List
           navigable
-          className={READ}
+          className="w-full"
           aria-label={t('parental.cases.parental_leave_plans', 'Parental leave plans')}
         >
           {data.cases.map((c) => (

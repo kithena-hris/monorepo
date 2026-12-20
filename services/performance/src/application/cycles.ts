@@ -130,6 +130,8 @@ export async function cyclesScreen(
   const all = await ctx.tx.cycles.find();
   const q = (filter.q ?? '').toLowerCase();
   const members = await people(ctx);
+  // The rule a cycle came from, by name: the list says which ones a rule made.
+  const rules = new Map((await ctx.tx.automations.find()).map((a) => [a.id, a.name]));
   const rows = [];
   for (const c of all.toSorted((a, b) => b.createdAt.localeCompare(a.createdAt))) {
     if (filter.state === 'archived' ? c.state !== 'archived' : c.state === 'archived') continue;
@@ -149,6 +151,10 @@ export async function cyclesScreen(
       id: c.id,
       name: c.name,
       owner: c.automationId === null ? c.ownerName : 'Automation',
+      automation:
+        c.automationId === null
+          ? null
+          : { id: c.automationId, name: rules.get(c.automationId) ?? '' },
       state: c.state,
       who: whoOf(c, subjects),
       kinds: KINDS.filter((k) => c.activities[k].on),

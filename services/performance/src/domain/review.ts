@@ -476,6 +476,22 @@ export interface CalibrationSession {
   readonly at: string;
 }
 
+/**
+ * Who may calibrate: only somebody with a report still here. A session
+ * compares the scores managers gave, so nobody without a team sits in it.
+ */
+export function managerIds(
+  people: readonly {
+    readonly personId: string;
+    readonly managerId: string | null;
+    readonly status: string;
+  }[],
+): ReadonlySet<string> {
+  const here = people.filter((p) => p.status !== 'terminated');
+  const led = new Set(here.map((p) => p.managerId));
+  return new Set(here.filter((p) => led.has(p.personId)).map((p) => p.personId));
+}
+
 export function changeScore(
   s: CalibrationSession,
   change: CalibrationChange,

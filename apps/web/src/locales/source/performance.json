@@ -987,6 +987,10 @@
     "text": "{{changed}} changed in this session",
     "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, Calibration: text inside <p>. Filled in: {{changed}}."
   },
+  "calibration.choose_managers": {
+    "text": "Choose managers",
+    "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, NewSession: the placeholder of <Combobox>."
+  },
   "calibration.comparing_scores": {
     "text": "Comparing scores with their evidence",
     "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, Calibration: the label of <Working>."
@@ -1041,7 +1045,7 @@
   },
   "calibration.everyone_in_the_cycle": {
     "text": "Everyone in the cycle",
-    "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, NewSession: the placeholder of <Input>."
+    "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, NewSession: the placeholder of <Combobox>."
   },
   "calibration.finalise": {
     "text": "Finalise",
@@ -1054,6 +1058,14 @@
   "calibration.finalised": {
     "text": "Finalised",
     "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, STATE: text built in code."
+  },
+  "calibration.find_a_department": {
+    "text": "Find a department",
+    "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, NewSession: the searchPlaceholder of <Combobox>."
+  },
+  "calibration.find_a_manager": {
+    "text": "Find a manager",
+    "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, NewSession: the searchPlaceholder of <Combobox>."
   },
   "calibration.for_you_to_accept_or_leave": {
     "text": "{{length}}, for you to accept or leave",
@@ -1107,6 +1119,14 @@
     "text": "New session",
     "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, Calibrations: the actions of <Button>."
   },
+  "calibration.no_department": {
+    "text": "No department by that name",
+    "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, NewSession: the emptyMessage of <Combobox>."
+  },
+  "calibration.no_manager": {
+    "text": "No manager by that name",
+    "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, NewSession: the emptyMessage of <Combobox>."
+  },
   "calibration.no_sessions": {
     "text": "No sessions",
     "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, Calibrations: the title of <EmptyState>."
@@ -1146,6 +1166,10 @@
   "calibration.offer_not_started_other": {
     "text": "Nobody has looked at its {{count}} people yet.",
     "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, Calibrations: the items of <Suggestions>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "calibration.only_managers": {
+    "text": "Only managers can calibrate. HR is in every session.",
+    "context": "Performance: reviews, goals, feedback, learning. calibration.tsx, NewSession: text inside <FieldDescription>."
   },
   "calibration.open": {
     "text": "Open",
@@ -1475,6 +1499,14 @@
     "text": "By each person’s preference, when connected",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ReminderOptions: the hint of <SwitchRow>."
   },
+  "cycles.by_rule": {
+    "text": "By rule",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, LIST_GROUPS: text built in code."
+  },
+  "cycles.by_state": {
+    "text": "By state",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, LIST_GROUPS: text built in code."
+  },
   "cycles.by_the_cycles_channels_the_inbox": {
     "text": "By the cycle’s channels: the Inbox, and email or chat where they are on.",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, CyclePlan: a \"description\" value."
@@ -1666,10 +1698,6 @@
   "cycles.cycles": {
     "text": "Cycles",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the title of <PageHeader>."
-  },
-  "cycles.cycles_that_repeat": {
-    "text": "Cycles that repeat",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the actions of <To>."
   },
   "cycles.cycles_you_take_part_in_show": {
     "text": "Cycles you take part in show here.",
@@ -1953,7 +1981,7 @@
   },
   "cycles.group_by": {
     "text": "Group by",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, PeopleToolbar: the actions of <p>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the aria-label of <SelectTrigger>."
   },
   "cycles.hidden_from_the_subject": {
     "text": "Hidden from the subject",
@@ -1966,6 +1994,10 @@
   "cycles.how_goals_are_used": {
     "text": "How goals are used",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Reviews: the aria-label of <RadioGroup>."
+  },
+  "cycles.how_it_began": {
+    "text": "How it began",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the aria-label of <SelectTrigger>."
   },
   "cycles.how_reminders_reach_people": {
     "text": "How reminders reach people",
@@ -2087,6 +2119,14 @@
     "text": "Let the subject comment",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Basics: the label of <SwitchRow>."
   },
+  "cycles.made_all": {
+    "text": "All cycles",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, MADE: text built in code."
+  },
+  "cycles.made_by_a_rule": {
+    "text": "Made by a rule",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, MADE: text built in code."
+  },
   "cycles.manager": {
     "text": "Manager",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Participants: a \"header\" value."
@@ -2181,7 +2221,7 @@
   },
   "cycles.no_grouping": {
     "text": "No grouping",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, GROUPS: text built in code."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, LIST_GROUPS: text built in code."
   },
   "cycles.no_legal_entity": {
     "text": "No legal entity",
@@ -2690,6 +2730,10 @@
   "cycles.start_one_with_new_cycle": {
     "text": "Start one with New cycle.",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the description of <EmptyState>."
+  },
+  "cycles.started_by_hand": {
+    "text": "Started by hand",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, MADE: text built in code."
   },
   "cycles.started_reviews_about_them_become_detached": {
     "text": "Started reviews about them become detached: kept for their authors, out of the cycle. Unstarted ones are cancelled.",

@@ -425,7 +425,7 @@ function Ready({
 
       {/* What waits on them, above the list. */}
       {front && data.needsYou.length > 0 ? (
-        <WidgetGrid className="max-w-none">
+        <WidgetGrid>
           <NeedsYou data={data} props={props} onUpload={upload} />
         </WidgetGrid>
       ) : null}

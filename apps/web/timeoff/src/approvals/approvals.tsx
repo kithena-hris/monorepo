@@ -31,7 +31,7 @@ import {
   type Written,
 } from './words';
 import { t } from '../i18n';
-import { Header, READ } from '../frame';
+import { Header } from '../frame';
 
 /**
  * Requests, for an approver (T16–T18, MT15, MT16): what waits for them,
@@ -207,7 +207,7 @@ function Waiting({
   const chosen = data.clear.filter((item) => !unchecked.has(item.requestId));
   if (data.clear.length === 0 && data.lookCloser.length === 0) {
     return (
-      <Card className={READ}>
+      <Card className="w-full">
         <EmptyState
           icon={<icons.success aria-hidden />}
           title={t('approvals.approvals.nothing_is_waiting_for_you', 'Nothing is waiting for you')}
@@ -310,7 +310,7 @@ function Waiting({
     );
   };
   return (
-    <div className={`flex flex-col gap-7 ${READ}`}>
+    <div className="flex w-full flex-col gap-7">
       {failed === null ? null : (
         <Alert tone="danger" title={t('approvals.approvals.nothing_changed', 'Nothing changed')}>
           {failed}
@@ -566,7 +566,7 @@ function Decided({
   );
   if (data.items.length === 0) {
     return (
-      <Card padded className={`text-center ${READ}`}>
+      <Card padded className="w-full text-center">
         <p className="text-md font-semibold">
           {data.tab === 'coming_up'
             ? t(
@@ -580,7 +580,7 @@ function Decided({
   }
   return (
     <VirtualList
-      className={READ}
+      className="w-full"
       label={
         data.tab === 'coming_up'
           ? t('approvals.approvals.coming_up', 'Coming up')
