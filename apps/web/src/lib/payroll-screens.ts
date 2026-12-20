@@ -39,13 +39,22 @@ function table(search: Readonly<Record<string, string>>): Record<string, string 
 }
 
 /**
- * `after` is where a list's rows start: absent for the page a screen is drawn
+ * The page a screen is drawn from. Two arguments and no more: the shell's
+ * shared area hands every loader the route's path as a third, and a path
+ * taken for a place in a list is refused by Payroll.
+ */
+export async function loadScreen(component: string, query: ScreenQuery): Promise<ScreenLoad> {
+  return loadPage(component, query, null);
+}
+
+/**
+ * `after` is where a list's rows start: null for the page a screen is drawn
  * from, then the `next` each answer names, for the rows a reader scrolls to.
  */
-export async function loadScreen(
+export async function loadPage(
   component: string,
   query: ScreenQuery,
-  after: string | null = null,
+  after: string | null,
 ): Promise<ScreenLoad> {
   switch (component) {
     case 'Overview':

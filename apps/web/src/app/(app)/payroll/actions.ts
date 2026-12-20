@@ -2,7 +2,7 @@
 
 import { payroll } from '../../../lib/people';
 import type { OperationName } from '../../../lib/payroll-operations';
-import { loadScreen } from '../../../lib/payroll-screens';
+import { loadPage } from '../../../lib/payroll-screens';
 import type { Done } from '../recruiting/actions';
 import { serverWords } from '../../../lib/server-words';
 
@@ -69,6 +69,6 @@ export async function payrollPage(
   after: string,
 ): Promise<unknown> {
   if (component !== 'Run' && component !== 'Employees') return null;
-  const load = await loadScreen(component, { params, search }, after);
+  const load = await loadPage(component, { params, search }, after);
   return load.status === 'ready' ? load.data : null;
 }
