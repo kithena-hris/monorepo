@@ -1,4 +1,4 @@
-import Decimal from 'decimal.js';
+import { Decimal } from 'decimal.js';
 
 import {
   addDays,
@@ -333,7 +333,8 @@ export function derived(subject: Subject, month: Month, time: TimeInput, rules: 
   return lines;
 }
 
-const sum = (lines: readonly Line[]): number => lines.reduce((total, l) => total + l.amountMinor, 0);
+const sum = (lines: readonly Line[]): number =>
+  lines.reduce((total, l) => total + l.amountMinor, 0);
 
 /** What a frozen month derived from its facts: its adjustments and corrections left out. */
 const derivedOf = (statement: Statement): number =>
@@ -358,7 +359,9 @@ function retro(input: ComputeInput, currency: string): Line[] {
     );
     const owed = now - (then === undefined ? 0 : derivedOf(then)) - settled;
     if (owed !== 0)
-      lines.push(line({ itemKey: 'retro_pay', amountMinor: owed, source: 'retro', forMonth: month }));
+      lines.push(
+        line({ itemKey: 'retro_pay', amountMinor: owed, source: 'retro', forMonth: month }),
+      );
   }
   return lines;
 }

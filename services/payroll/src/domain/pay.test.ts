@@ -149,9 +149,9 @@ describe('base pay', () => {
   it('reads a corrected amount, never the row it replaced', () => {
     const wrong = salary(900_000, '2026-01-01', { id: 'wrong', supersededBy: 'right' });
     const right = salary(310_000, '2026-01-01', { id: 'right' });
-    expect(run(subject({ compensation: [salary(300_000), wrong, right] }), '2026-12')?.totalMinor).toBe(
-      310_000,
-    );
+    expect(
+      run(subject({ compensation: [salary(300_000), wrong, right] }), '2026-12')?.totalMinor,
+    ).toBe(310_000);
   });
 
   it('has a row and no pay for somebody with no salary yet', () => {
@@ -214,7 +214,14 @@ describe('recurring items and adjustments', () => {
   it('pays a recurring item in every month its dates touch', () => {
     const s = subject({
       recurring: [
-        { id: 'r1', itemKey: 'travel', amountMinor: 5_000, from: '2026-12-15', to: '2027-01-31', note: null },
+        {
+          id: 'r1',
+          itemKey: 'travel',
+          amountMinor: 5_000,
+          from: '2026-12-15',
+          to: '2027-01-31',
+          note: null,
+        },
       ],
     });
     expect(amounts(run(s, '2026-11'), 'travel')).toEqual([]);
@@ -228,9 +235,30 @@ describe('recurring items and adjustments', () => {
       month: '2026-12',
       time: NO_TIME,
       adjustments: [
-        { id: 'a1', itemKey: 'bonus', amountMinor: 50_000, quantity: null, rateMinor: null, note: 'Q4' },
-        { id: 'a2', itemKey: 'bonus', amountMinor: -10_000, quantity: null, rateMinor: null, note: null },
-        { id: 'a3', itemKey: 'loan', amountMinor: 20_000, quantity: null, rateMinor: null, note: null },
+        {
+          id: 'a1',
+          itemKey: 'bonus',
+          amountMinor: 50_000,
+          quantity: null,
+          rateMinor: null,
+          note: 'Q4',
+        },
+        {
+          id: 'a2',
+          itemKey: 'bonus',
+          amountMinor: -10_000,
+          quantity: null,
+          rateMinor: null,
+          note: null,
+        },
+        {
+          id: 'a3',
+          itemKey: 'loan',
+          amountMinor: 20_000,
+          quantity: null,
+          rateMinor: null,
+          note: null,
+        },
       ],
       rules: RULES,
       frozen: [],
