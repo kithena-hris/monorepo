@@ -236,9 +236,30 @@ export async function oneCycle(h: Harness): Promise<void> {
   expect(
     searched.rows.every((r) => `${r.name} ${r.title}`.toLowerCase().includes(title.toLowerCase())),
   ).toBe(true);
+  // Set to repeat in its setup (§16.7): a wish on the draft, a rule once it starts.
+  await data('ada', 'PATCH', `/cycles/${cycleId}`, {
+    repeat: {
+      name: 'H2 review, repeating',
+      every: 'half',
+      leadDays: 14,
+      membership: 'follow',
+      ends: { kind: 'never' },
+    },
+  });
+  type Rule = { rule: { id: string; name: string; made: boolean } | null };
+  expect((await data<Rule>('ada', 'GET', `/cycles/${cycleId}/setup`)).rule).toBeNull();
   expect((await data<{ state: string }>('ada', 'POST', `/cycles/${cycleId}/start`)).state).toBe(
     'launching',
   );
+  const repeating = (await data<Rule>('ada', 'GET', `/cycles/${cycleId}/setup`)).rule;
+  expect(repeating).toMatchObject({ name: 'H2 review, repeating', made: false });
+  // The list counts every view whichever is open: a launch under way is in progress.
+  type Listed = { rows: unknown[]; counts: Record<string, number> };
+  const everyCycle = await data<Listed>('ada', 'GET', '/cycles');
+  expect(everyCycle.counts['all']).toBe(everyCycle.rows.length);
+  const underWay = await data<Listed>('ada', 'GET', '/cycles?state=in_progress');
+  expect(underWay.rows).toHaveLength(underWay.counts['in_progress'] ?? -1);
+  expect(underWay.counts).toEqual(everyCycle.counts);
   let state = '';
   for (let i = 0; i < 200 && state !== 'in_progress'; i += 1) {
     state = (await data<{ cycle: { state: string } }>('ada', 'GET', `/cycles/${cycleId}`)).cycle

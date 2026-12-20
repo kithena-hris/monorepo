@@ -662,6 +662,7 @@
   "components.typed-fields.typed-fields.phone_number": "Telefonnummer",
   "components.typed-fields.typed-fields.search": "Suchen",
   "components.typed-fields.typed-fields.working_it_out": "Wird ermittelt",
+  "components.view-menu.view": "Ansicht",
   "components.virtual-list.virtual-list.loading_more": "Weitere werden geladen",
   "components.virtual-list.virtual-list.more_loaded": "{{added}} weitere geladen",
   "components.virtual-list.virtual-list.nothing_to_show": "Nichts anzuzeigen."

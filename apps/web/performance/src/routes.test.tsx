@@ -133,11 +133,19 @@ describe('PF4, cycles', () => {
   it('marks a rule’s cycles only where they sit among the others', () => {
     const hand = { id: 'c1', automation: null };
     const rule = { id: 'c2', automation: { id: 'a1', name: 'Sales quarterly' } };
-    expect(listed([hand, rule], '')).toEqual({ rows: [hand, rule], marked: true });
-    expect(listed([hand, rule], 'rule')).toEqual({ rows: [rule], marked: false });
-    expect(listed([hand, rule], 'hand')).toEqual({ rows: [hand], marked: false });
+    const other = { id: 'c3', automation: { id: 'a2', name: 'Probation' } };
+    const made = (value: string, op = 'is') => ({ field: 'made', value, op });
+    expect(listed([hand, rule])).toEqual({ rows: [hand, rule], marked: true });
+    expect(listed([hand, rule], [made('rule')])).toEqual({ rows: [rule], marked: false });
+    expect(listed([hand, rule], [made('hand')])).toEqual({ rows: [hand], marked: false });
+    expect(listed([hand, rule], [made('rule', 'not')]).rows).toEqual([hand]);
     // Every cycle listed, and every one a rule's: nothing to tell them from.
-    expect(listed([rule], '').marked).toBe(false);
+    expect(listed([rule]).marked).toBe(false);
+    // One rule's cycles; any of two fields takes what either lets in.
+    const ofRule = { field: 'rule', value: 'a2', op: 'is' };
+    expect(listed([hand, rule, other], [ofRule]).rows).toEqual([other]);
+    expect(listed([hand, rule, other], [made('hand'), ofRule], 'any').rows).toEqual([hand, other]);
+    expect(listed([hand, rule, other], [made('hand'), ofRule], 'all').rows).toEqual([]);
   });
 
   it('says under each cycle the one thing it waits for', async () => {

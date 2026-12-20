@@ -11,11 +11,10 @@ import {
   ChartCard,
   DonutChart,
   StackedBarChart,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
   Toolbar,
   Chip,
+  ChipGroup,
+  ChipGroupItem,
   ChipRow,
   Combobox,
   DataTable,
@@ -63,12 +62,14 @@ import {
   usePages,
   icons,
   type FilterField,
+  ViewMenu,
+  ViewMenuSection,
   WidgetGrid,
   widgetSpan,
 } from '@reach/ui';
 import { useEffect, useRef, useState, type JSX } from 'react';
 
-import { RepeatDialog } from './automations';
+import { EndsFields, MembershipChoice, RepeatDialog } from './automations';
 import { Suggestions, type Suggestion } from './suggestions';
 import { FilterChips, filterFields, IS, type Cond } from './filters';
 
@@ -84,6 +85,7 @@ import {
 import { CycleAnalytics, type CycleAnalyticsData } from './analytics';
 import { Loaded } from './load';
 import {
+  Choose,
   CycleBadge,
   cycleStateLabel,
   Live,
@@ -107,7 +109,7 @@ import type { Kind, ScreenProps } from './types';
 import { t as tr } from './i18n';
 
 /**
- * Cycles (PRD §8, §19; design PF4–PF6, PF9): the list, setup in five steps in
+ * Cycles (PRD §8, §19; design PF4–PF6, PF9): the list, setup in six steps in
  * a centred dialog, and the overview, live, with its table, bulk actions and
  * every change after launch.
  */
@@ -136,6 +138,10 @@ export interface CyclesData {
     };
     readonly overdue?: number;
   }[];
+  /** How many cycles each view holds, whichever is open. */
+  readonly counts?: Readonly<Record<string, number>>;
+  /** The rules behind the viewer's cycles, whichever view is open. */
+  readonly rules?: readonly { readonly id: string; readonly name: string }[];
   readonly hr: boolean;
 }
 
@@ -227,34 +233,82 @@ const STATES = () =>
     ['archived', tr('cycles.archived', 'Archived')],
   ] as const;
 
-/** How a cycle began: everything, only what a rule made, or only what somebody started. */
-const MADE = () =>
-  [
-    ['', tr('cycles.made_all', 'All cycles')],
-    ['rule', tr('cycles.made_by_a_rule', 'Made by a rule')],
-    ['hand', tr('cycles.started_by_hand', 'Started by hand')],
-  ] as const;
-
-const LIST_GROUPS = () =>
-  [
-    ['', tr('cycles.no_grouping', 'No grouping')],
-    ['state', tr('cycles.by_state', 'By state')],
-    ['rule', tr('cycles.by_rule', 'By rule')],
-  ] as const;
-
 type FromRule = Pick<CycleRow, 'automation'>;
 const byRule = (c: FromRule): boolean => c.automation !== null && c.automation !== undefined;
 
+/** What the list is filtered on beyond its state: how a cycle began, and the rule that made it. */
+function listFields(data: CyclesData): FilterField[] {
+  // Every view's rules, so a chip keeps its rule's name when the view it is in has none of its cycles.
+  const rules = new Map(
+    (data.rules ?? data.rows.flatMap((c) => (c.automation == null ? [] : [c.automation]))).map(
+      (r) => [r.id, r.name],
+    ),
+  );
+  return [
+    {
+      id: 'made',
+      label: tr('cycles.how_it_began', 'How it began'),
+      operators: IS,
+      options: [
+        { value: 'rule', label: tr('cycles.made_by_a_rule', 'Made by a rule') },
+        { value: 'hand', label: tr('cycles.started_by_hand', 'Started by hand') },
+      ],
+    },
+    ...(rules.size === 0
+      ? []
+      : [
+          {
+            id: 'rule',
+            label: tr('cycles.rule', 'Rule'),
+            operators: IS,
+            options: [...rules]
+              .map(([value, name]) => ({
+                value,
+                label:
+                  name === '' ? tr('cycles.a_rule_since_deleted', 'A rule since deleted') : name,
+              }))
+              .toSorted((a, b) => a.label.localeCompare(b.label)),
+          },
+        ]),
+  ];
+}
+
+/** The filter the address holds, as the chips and the builder read it. */
+function storedFilter(raw: string | undefined): Cond[] {
+  try {
+    const parsed: unknown = JSON.parse(raw ?? '[]');
+    return Array.isArray(parsed) ? (parsed as Cond[]) : [];
+  } catch {
+    return [];
+  }
+}
+
 /**
- * The cycles a choice of how they began leaves, and whether a rule's cycles
- * are marked among them. They stand out only beside the others: a list of
- * nothing but them has nothing to tell them from.
+ * The cycles a filter leaves, and whether a rule's cycles are marked among
+ * them. A field's values are any of them, or none of them; the fields are all
+ * to hold, or any one. A rule's cycles stand out only beside the others: a
+ * list of nothing but them has nothing to tell them from.
  */
 export function listed<T extends FromRule>(
   all: readonly T[],
-  made: string,
+  filter: readonly Cond[] = [],
+  match: 'all' | 'any' = 'all',
 ): { readonly rows: readonly T[]; readonly marked: boolean } {
-  const rows = made === '' ? all : all.filter((c) => byRule(c) === (made === 'rule'));
+  const tests = new Map<string, { field: string; not: boolean; values: string[] }>();
+  for (const x of filter) {
+    const not = x.op === 'not';
+    const key = `${x.field}:${String(not)}`;
+    const test = tests.get(key) ?? { field: x.field, not, values: [] };
+    test.values.push(x.value);
+    tests.set(key, test);
+  }
+  const holds = (c: T, field: string): string =>
+    field === 'made' ? (byRule(c) ? 'rule' : 'hand') : (c.automation?.id ?? '');
+  const passes = (c: T): boolean => {
+    const each = [...tests.values()].map((x) => x.values.includes(holds(c, x.field)) !== x.not);
+    return each.length === 0 || (match === 'any' ? each.some(Boolean) : each.every(Boolean));
+  };
+  const rows = all.filter(passes);
   return { rows, marked: rows.some(byRule) && !rows.every(byRule) };
 }
 
@@ -263,7 +317,8 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
   const [starting, setStarting] = useState(false);
   const [repeating, setRepeating] = useState<CycleRow | null>(null);
   const state = props.search?.['state'] ?? '';
-  const made = props.search?.['made'] ?? '';
+  const filter = storedFilter(props.search?.['filter']);
+  const match: 'all' | 'any' = props.search?.['match'] === 'any' ? 'any' : 'all';
   const group = props.search?.['group'] ?? '';
   // Straight into setup: its Basics step names the cycle and sets its start.
   const create = (name: string, copyFrom: string | null): void => {
@@ -274,7 +329,7 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
   return (
     <Loaded load={props.load} what="cycles">
       {(data) => {
-        const { rows, marked } = listed(data.rows, made);
+        const { rows, marked } = listed(data.rows, filter, match);
         return (
           <div className="flex flex-col gap-4">
             <PageHeader
@@ -302,68 +357,91 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
               }
             />
             <Refusal error={act.error} />
+            {/* The list by state, each with its count whichever is open, as People's views are. */}
+            <ChipGroup
+              type="single"
+              scroll
+              aria-label={tr('cycles.views', 'Views')}
+              value={state === '' ? 'all' : state}
+              onValueChange={(v) => {
+                props.onFilter?.({ state: v === '' || v === 'all' ? null : v });
+              }}
+              className="min-w-0 gap-1.5"
+            >
+              {STATES().map(([v, l]) => {
+                const count = data.counts?.[v === '' ? 'all' : v];
+                return (
+                  <ChipGroupItem
+                    key={v}
+                    value={v === '' ? 'all' : v}
+                    variant="view"
+                    {...(count === undefined ? {} : { count })}
+                  >
+                    {l}
+                  </ChipGroupItem>
+                );
+              })}
+            </ChipGroup>
             {/* One surface: what narrows the list is the head of the list. */}
             <Card>
-              <CardToolbar className="flex-row flex-wrap items-center">
-                <Search
-                  label={tr('cycles.search_cycles', 'Search cycles')}
-                  placeholder={tr('cycles.search_cycles', 'Search cycles')}
-                  initial={props.search?.['q'] ?? ''}
-                  onSearch={(q) => {
-                    props.onFilter?.({ q: q === '' ? null : q });
-                  }}
-                />
-                <ChipRow aria-label={tr('cycles.state', 'State')}>
-                  {STATES().map(([v, l]) => (
-                    <Chip
-                      key={v}
-                      selected={state === v}
-                      onClick={() => {
-                        props.onFilter?.({ state: v === '' ? null : v });
+              <CardToolbar>
+                {/* Every list's row: search, the filters in force, then how it is laid out. */}
+                <Toolbar
+                  search={
+                    <Search
+                      label={tr('cycles.search_cycles', 'Search cycles')}
+                      placeholder={tr('cycles.search_cycles', 'Search cycles')}
+                      initial={props.search?.['q'] ?? ''}
+                      onSearch={(q) => {
+                        props.onFilter?.({ q: q === '' ? null : q });
                       }}
-                    >
-                      {l}
-                    </Chip>
-                  ))}
-                </ChipRow>
-                <span className="ml-auto flex flex-wrap items-center gap-2">
-                  {/* How it began, and what the list is gathered under: both in the address. */}
-                  <Select
-                    value={made === '' ? 'all' : made}
-                    onValueChange={(v) => {
-                      props.onFilter?.({ made: v === 'all' ? null : v });
-                    }}
-                  >
-                    <SelectTrigger aria-label={tr('cycles.how_it_began', 'How it began')} size="sm">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {MADE().map(([v, l]) => (
-                        <SelectItem key={v === '' ? 'all' : v} value={v === '' ? 'all' : v}>
-                          {l}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <Select
-                    value={group === '' ? 'none' : group}
-                    onValueChange={(v) => {
-                      props.onFilter?.({ group: v === 'none' ? null : v });
-                    }}
-                  >
-                    <SelectTrigger aria-label={tr('cycles.group_by', 'Group by')} size="sm">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {LIST_GROUPS().map(([v, l]) => (
-                        <SelectItem key={v === '' ? 'none' : v} value={v === '' ? 'none' : v}>
-                          {l}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <Live />
-                </span>
+                    />
+                  }
+                  filters={
+                    <FilterChips
+                      fields={listFields(data)}
+                      value={filter}
+                      match={match}
+                      title={tr('cycles.filter_cycles', 'Filter cycles')}
+                      description={tr(
+                        'cycles.how_a_cycle_began_and_its_rule',
+                        'How a cycle began, and the rule that made it. Nothing applies until you press Apply.',
+                      )}
+                      onApply={(next, m) => {
+                        props.onFilter?.({
+                          filter: next.length === 0 ? null : JSON.stringify(next),
+                          match: m === 'any' ? 'any' : null,
+                        });
+                      }}
+                    />
+                  }
+                  actions={
+                    <>
+                      <ViewMenu>
+                        <ViewMenuSection label={tr('cycles.group_by', 'Group by')}>
+                          <Select
+                            value={group === '' ? 'none' : group}
+                            onValueChange={(v) => {
+                              props.onFilter?.({ group: v === 'none' ? null : v });
+                            }}
+                          >
+                            <SelectTrigger aria-label={tr('cycles.group_by', 'Group by')} size="sm">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="none">
+                                {tr('cycles.no_grouping', 'No grouping')}
+                              </SelectItem>
+                              <SelectItem value="state">{tr('cycles.state', 'State')}</SelectItem>
+                              <SelectItem value="rule">{tr('cycles.rule', 'Rule')}</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </ViewMenuSection>
+                      </ViewMenu>
+                      <Live />
+                    </>
+                  }
+                />
               </CardToolbar>
               {/* Every cycle, drawn only where it is in view. */}
               <DataTable
@@ -673,6 +751,8 @@ interface CycleSetup {
   readonly name: string;
   readonly description: string;
   readonly state: string;
+  /** Set to repeat; absent or null, once. */
+  readonly repeat?: Repeat | null;
   readonly start: { readonly date: string; readonly time: string; readonly zone: string };
   readonly goals: 'none' | 'context' | 'scored';
   readonly participants: {
@@ -774,16 +854,42 @@ export interface SetupData {
     readonly detail: string;
   }[];
   readonly action: 'launch' | 'schedule' | 'past';
+  /** The rule that made the cycle (`made`), or the one made from it once it was set to repeat. */
+  readonly rule?: { readonly id: string; readonly name: string; readonly made: boolean } | null;
+  /** When the next one would start, for each way of repeating. */
+  readonly repeats?: Readonly<Record<string, string>>;
 }
 
-/** Five steps: when and what the subject sees, who, which reviews and their reminders, the timeline, and a last look. */
+/** Six steps: when and what the subject sees, who, which reviews and their reminders, the timeline, whether it repeats, and a last look. */
 const STEPS = () => [
   tr('cycles.basics', 'Basics'),
   tr('cycles.people', 'People'),
   tr('cycles.reviews_and_reminders', 'Reviews and reminders'),
   tr('cycles.timeline', 'Timeline'),
+  tr('cycles.repeat', 'Repeat'),
   tr('cycles.launch', 'Launch'),
 ];
+
+/** How a cycle is made again: asked in its setup, a rule once the cycle starts. */
+interface Repeat {
+  readonly name: string;
+  readonly every: 'month' | 'quarter' | 'half' | 'year';
+  readonly leadDays: number;
+  readonly membership: 'follow' | 'ask' | 'fixed';
+  readonly ends:
+    | { readonly kind: 'never' }
+    | { readonly kind: 'after'; readonly runs: number }
+    | { readonly kind: 'on'; readonly date: string };
+}
+
+/** How often, each as a whole phrase: a language orders the words its own way. */
+const EVERY = () =>
+  [
+    ['month', tr('cycles.every_month', 'Every month')],
+    ['quarter', tr('cycles.every_quarter', 'Every quarter')],
+    ['half', tr('cycles.every_half_year', 'Every half year')],
+    ['year', tr('cycles.every_year', 'Every year')],
+  ] as const;
 const ZONES = [
   'Europe/Madrid',
   'Europe/London',
@@ -885,8 +991,148 @@ function SetupDialog({
         ) : null}
         {step === 2 ? <Reviews c={c} data={data} save={save} activity={activity} /> : null}
         {step === 3 ? <CyclePlan c={c} edit={{ mode: 'setup', c, save }} /> : null}
-        {step === 4 ? <Launch c={c} data={data} /> : null}
+        {step === 4 ? (
+          <Repeats c={c} data={data} save={save} onNavigate={props.onNavigate} />
+        ) : null}
+        {step === 5 ? <Launch c={c} data={data} /> : null}
       </StepDialog>
+    </div>
+  );
+}
+
+/**
+ * Whether the cycle is made again (§16.7), asked where the cycle is set up:
+ * how often, how far ahead, who joins later and when it stops. It is a wish
+ * on the draft; Kithena makes the rule when the cycle is scheduled or
+ * launched, and from then on the rule is where it changes.
+ */
+function Repeats({
+  c,
+  data,
+  save,
+  onNavigate,
+}: {
+  readonly c: CycleSetup;
+  readonly data: SetupData;
+  readonly save: (patch: Partial<CycleSetup>) => void;
+  readonly onNavigate: ScreenProps<SetupData>['onNavigate'];
+}): JSX.Element {
+  const r = c.repeat ?? null;
+  const [name, setName] = useState(r?.name ?? '');
+  const rule = data.rule ?? null;
+  if (rule !== null)
+    return (
+      <Alert
+        tone="info"
+        title={
+          rule.made
+            ? tr('cycles.made_by_the_rule', 'Made by the rule {{name}}', { name: rule.name })
+            : tr('cycles.repeats_by_the_rule', 'Repeats by the rule {{name}}', { name: rule.name })
+        }
+      >
+        <p>
+          {tr(
+            'cycles.how_often_is_the_rules',
+            'How often it repeats, who it covers and when it stops are the rule’s to change.',
+          )}
+        </p>
+        <To href={`/performance/automations/${rule.id}`} onNavigate={onNavigate}>
+          {tr('cycles.open_the_rule', 'Open the rule')}
+        </To>
+      </Alert>
+    );
+  const set = (patch: Partial<Repeat>): void => {
+    if (r !== null) save({ repeat: { ...r, ...patch } });
+  };
+  const next = r === null ? undefined : data.repeats?.[r.every];
+  return (
+    <div className="flex flex-col gap-4">
+      <SwitchRow
+        label={tr('cycles.repeat_this_cycle_2', 'Repeat this cycle')}
+        hint={tr(
+          'cycles.kithena_makes_it_again',
+          'Kithena makes it again on a calendar: the same reviews, forms, deadlines and settings, with the dates moved on. Each one is a scheduled cycle you can still change.',
+        )}
+        checked={r !== null}
+        onChange={(on) => {
+          const first = tr('cycles.repeating_name', '{{name}}, repeating', { name: c.name });
+          setName(first);
+          save({
+            repeat: on
+              ? {
+                  name: first,
+                  every: 'half',
+                  leadDays: 14,
+                  membership: 'ask',
+                  ends: { kind: 'never' },
+                }
+              : null,
+          });
+        }}
+      />
+      <Reveal open={r !== null}>
+        {r === null ? null : (
+          <div className="flex flex-col gap-4">
+            <Choose
+              label={tr('cycles.how_often', 'How often')}
+              value={r.every}
+              options={EVERY()}
+              onChange={(v) => {
+                set({ every: v as Repeat['every'] });
+              }}
+              {...(next === undefined
+                ? {}
+                : {
+                    hint: tr(
+                      'cycles.the_next_one_starts',
+                      'The next one starts {{day}}, and every one after it on the same day of the month.',
+                      { day: day(next) },
+                    ),
+                  })}
+            />
+            <NumberField
+              label={tr('cycles.create_it_ahead_by', 'Create it ahead by')}
+              suffix={tr('cycles.days', 'days')}
+              value={r.leadDays}
+              min={0}
+              max={90}
+              onChange={(v) => {
+                set({ leadDays: v ?? 0 });
+              }}
+            />
+            <MembershipChoice
+              value={r.membership}
+              onChange={(membership) => {
+                set({ membership });
+              }}
+            />
+            <EndsFields
+              value={r.ends}
+              onChange={(ends) => {
+                set({ ends });
+              }}
+            />
+            <Field required>
+              <FieldLabel>{tr('cycles.name_of_the_rule', 'Name of the rule')}</FieldLabel>
+              <Input
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                }}
+                onBlur={() => {
+                  if (name.trim() !== '' && name !== r.name) set({ name });
+                }}
+              />
+              <FieldDescription>
+                {tr(
+                  'cycles.the_rule_is_made_when_it_starts',
+                  'The rule is made when this cycle is scheduled or launched. Its cycles carry this name in the list.',
+                )}
+              </FieldDescription>
+            </Field>
+          </div>
+        )}
+      </Reveal>
     </div>
   );
 }
@@ -2510,6 +2756,21 @@ function Launch({ c, data }: { readonly c: CycleSetup; readonly data: SetupData 
                 { count: on.length },
               )}
             />
+            {c.repeat == null ? null : (
+              <Stat
+                label={tr('cycles.repeats', 'Repeats')}
+                icon={<icons.refresh aria-hidden />}
+                iconPosition="start"
+                value={EVERY().find(([v]) => v === c.repeat?.every)?.[1] ?? ''}
+                description={
+                  data.repeats?.[c.repeat.every] === undefined
+                    ? undefined
+                    : tr('cycles.next_on', 'Next {{day}}', {
+                        day: day(data.repeats[c.repeat.every] ?? ''),
+                      })
+                }
+              />
+            )}
           </WidgetGrid>
           {on.length === 0 ? (
             <p className="text-sm text-fg-muted">
@@ -3254,14 +3515,7 @@ function PeopleToolbar({
 }): JSX.Element {
   const { onWorking } = props;
   const match: 'all' | 'any' = props.search?.['match'] === 'any' ? 'any' : 'all';
-  const stored = ((): Cond[] => {
-    try {
-      const parsed: unknown = JSON.parse(props.search?.['filter'] ?? '[]');
-      return Array.isArray(parsed) ? (parsed as Cond[]) : [];
-    } catch {
-      return [];
-    }
-  })();
+  const stored = storedFilter(props.search?.['filter']);
   const fields: FilterField[] = [
     ...(data.fields === undefined
       ? []
@@ -3408,24 +3662,16 @@ function PeopleToolbar({
                 { count: data.total },
               )}
             </span>
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button size="sm" variant="ghost" startIcon={<icons.adjust aria-hidden />}>
-                  {group === ''
-                    ? tr('cycles.view', 'View')
-                    : tr('cycles.view_by', 'View · by {{value}}', {
-                        value: (GROUPS().find(([v]) => v === group)?.[1] ?? '').toLowerCase(),
-                      })}
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent
-                align="end"
-                aria-label={tr('cycles.view', 'View')}
-                className="flex w-72 flex-col gap-2.5"
-              >
-                <p className="text-xs font-semibold text-fg-subtle">
-                  {tr('cycles.group_by', 'Group by')}
-                </p>
+            <ViewMenu
+              label={
+                group === ''
+                  ? undefined
+                  : tr('cycles.view_by', 'View · by {{value}}', {
+                      value: (GROUPS().find(([v]) => v === group)?.[1] ?? '').toLowerCase(),
+                    })
+              }
+            >
+              <ViewMenuSection label={tr('cycles.group_by', 'Group by')}>
                 <Select
                   value={group === '' ? 'none' : group}
                   onValueChange={(v) => {
@@ -3443,8 +3689,8 @@ function PeopleToolbar({
                     ))}
                   </SelectContent>
                 </Select>
-              </PopoverContent>
-            </Popover>
+              </ViewMenuSection>
+            </ViewMenu>
           </span>
         }
       />

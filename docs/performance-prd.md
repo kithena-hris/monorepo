@@ -1431,6 +1431,15 @@ release settings become the rule's blueprint, and its participants become the
 rule's people, with the same three choices about who joins later. The cycle
 itself is not changed.
 
+The same is asked while a cycle is set up, in the setup's **Repeat** step: a
+switch, how often, how far ahead each cycle is made, who joins later, when it
+stops, and the rule's name. It is a wish on the draft, saved with it. The
+rule is made when the cycle is scheduled or launched, from the setup as it
+stands that day, and its first cycle starts one step after this one on the
+same day of the month, so the cycle it came from is never made twice. From
+then on the rule is where repeating changes; the step shows the rule and the
+way to it, as it does for a cycle a rule made.
+
 A rule asked for in words (§16.2) can say all of this: who it is for, what
 happens to new matches and when it stops.
 

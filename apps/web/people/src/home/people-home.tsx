@@ -31,9 +31,6 @@ import {
   locale,
   PageHeader,
   PersonCard,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
   Progress,
   Select,
   SelectContent,
@@ -49,6 +46,8 @@ import {
   type UploadedImage,
   VirtualList,
   type VirtualRowProps,
+  ViewMenu,
+  ViewMenuSection,
   Widget,
 } from '@reach/ui';
 import {
@@ -1191,7 +1190,6 @@ function Tasks({
   const set = (change: Partial<TaskView>): void => {
     setView(viewOf({ ...view, ...change }));
   };
-  const label = 'text-xs font-semibold text-fg-subtle';
   const all = toDo.href;
   return (
     <Widget
@@ -1239,72 +1237,57 @@ function Tasks({
                   }}
                 />
                 {/* Grouping and order are how it is laid out, not which tasks: one menu, at the end. */}
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="ms-auto"
-                      startIcon={<icons.adjust aria-hidden />}
-                    >
-                      {tr('home.people-home.view', 'View')}
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent align="end" className="w-72 max-w-[calc(100vw-2rem)]">
-                    <Stack gap={3}>
-                      <div className="flex flex-col gap-1.5">
-                        <span className={label}>{tr('home.people-home.group_by', 'Group by')}</span>
+                <span className="ms-auto">
+                  <ViewMenu>
+                    <ViewMenuSection label={tr('home.people-home.group_by', 'Group by')}>
+                      <Pick
+                        label={tr('home.people-home.group_by', 'Group by')}
+                        value={view.group}
+                        options={groupOptions}
+                        className="w-full"
+                        onChange={(group) => {
+                          set({ group: group as Grouping });
+                        }}
+                      />
+                    </ViewMenuSection>
+                    {view.group === 'none' ? null : (
+                      <ViewMenuSection
+                        label={tr('home.people-home.then_by', 'Then, inside each group, by')}
+                      >
                         <Pick
-                          label={tr('home.people-home.group_by', 'Group by')}
-                          value={view.group}
-                          options={groupOptions}
+                          label={tr('home.people-home.then_by', 'Then, inside each group, by')}
+                          value={view.inside}
+                          options={groupOptions.filter((o) => o.key !== view.group)}
                           className="w-full"
-                          onChange={(group) => {
-                            set({ group: group as Grouping });
+                          onChange={(inside) => {
+                            set({ inside: inside as Grouping });
                           }}
                         />
-                      </div>
-                      {view.group === 'none' ? null : (
-                        <div className="flex flex-col gap-1.5">
-                          <span className={label}>
-                            {tr('home.people-home.then_by', 'Then, inside each group, by')}
-                          </span>
-                          <Pick
-                            label={tr('home.people-home.then_by', 'Then, inside each group, by')}
-                            value={view.inside}
-                            options={groupOptions.filter((o) => o.key !== view.group)}
-                            className="w-full"
-                            onChange={(inside) => {
-                              set({ inside: inside as Grouping });
-                            }}
-                          />
-                        </div>
-                      )}
-                      <div className="flex flex-col gap-1.5">
-                        <span className={label}>{tr('home.people-home.sort_by', 'Sort by')}</span>
-                        <Pick
-                          label={tr('home.people-home.sort_by', 'Sort by')}
-                          value={view.sort}
-                          options={[
-                            { key: 'due', label: tr('home.people-home.due_first', 'Due first') },
-                            {
-                              key: 'newest',
-                              label: tr('home.people-home.newest_first', 'Newest first'),
-                            },
-                            {
-                              key: 'oldest',
-                              label: tr('home.people-home.oldest_first', 'Oldest first'),
-                            },
-                          ]}
-                          className="w-full"
-                          onChange={(sort) => {
-                            set({ sort: sort as TaskView['sort'] });
-                          }}
-                        />
-                      </div>
-                    </Stack>
-                  </PopoverContent>
-                </Popover>
+                      </ViewMenuSection>
+                    )}
+                    <ViewMenuSection label={tr('home.people-home.sort_by', 'Sort by')}>
+                      <Pick
+                        label={tr('home.people-home.sort_by', 'Sort by')}
+                        value={view.sort}
+                        options={[
+                          { key: 'due', label: tr('home.people-home.due_first', 'Due first') },
+                          {
+                            key: 'newest',
+                            label: tr('home.people-home.newest_first', 'Newest first'),
+                          },
+                          {
+                            key: 'oldest',
+                            label: tr('home.people-home.oldest_first', 'Oldest first'),
+                          },
+                        ]}
+                        className="w-full"
+                        onChange={(sort) => {
+                          set({ sort: sort as TaskView['sort'] });
+                        }}
+                      />
+                    </ViewMenuSection>
+                  </ViewMenu>
+                </span>
               </>
             ),
           })}

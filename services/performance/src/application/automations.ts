@@ -13,6 +13,7 @@ import {
   groups,
   isoWeek,
   leftOut,
+  repeatTrigger,
   stillRuns,
   type Audience,
   type Automation,
@@ -28,7 +29,7 @@ import {
   type PersonChoice,
 } from '../domain/cycle.js';
 import { audit, event, hrOnly, names, notFound, publish, type Ctx } from './context.js';
-import { fieldsOf, filterable } from './cycles.js';
+import { fieldsOf, filterable, scheduleOrLaunch } from './cycles.js';
 import { people, subtitle, type Person } from './members.js';
 import { settingsOf } from './settings.js';
 import { ensureSeeded } from './templates.js';
@@ -586,6 +587,33 @@ export async function repeatCycle(
     fields: [c.name],
   });
   return ok({ id: a.id });
+}
+
+/**
+ * The setup's one button (§8.1), and what a cycle set to repeat adds to it
+ * (§16.7): once it is scheduled or launched, the rule that makes it again,
+ * from the setup as it stands on that day. Made once: unscheduling and
+ * scheduling again finds the rule already there.
+ */
+export async function startCycle(
+  ctx: Ctx,
+  id: string,
+): Promise<Awaited<ReturnType<typeof scheduleOrLaunch>>> {
+  const started = await scheduleOrLaunch(ctx, id);
+  if (!started.ok) return started;
+  const c = await ctx.tx.cycles.get(id);
+  const repeat = c?.repeat;
+  if (c === null || repeat == null || repeat.automationId !== undefined) return started;
+  const rule = await repeatCycle(ctx, id, {
+    name: repeat.name,
+    trigger: repeatTrigger(c.start.date, repeat),
+    membership: repeat.membership,
+    ends: repeat.ends,
+    paused: false,
+  });
+  if (!rule.ok) return rule;
+  await ctx.tx.cycles.save({ ...c, repeat: { ...repeat, automationId: rule.value.id } });
+  return started;
 }
 
 /** Attach people to a rule by hand (§16.5): they are in whatever its filter says. */

@@ -210,6 +210,21 @@ finger; and what opens over the page. `apps/web/src/lib/page-width.test.ts`
 fails the unit tests on anything else, in every app and remote under
 `apps/web`. `apps/web/DESIGN.md`, "One width", has the reasoning.
 
+**A list's toolbar is the same on every screen.** Search, then the filters in
+force as chips with a dashed "Add filter" after them, then one View menu at
+the row's end: Reach's `Toolbar`, `ChipRow` and `ViewMenu`. A filter changes
+which rows there are, so it stays in the row and more are built in the
+conditions dialog (`FilterBuilder`); the order, the grouping and the columns
+change only how the rows are laid out, so they are `ViewMenuSection`s. Neither
+is a `Select` standing in the toolbar, and a list by state is a row of view
+chips above it. Before giving a list a control, open People's directory and
+build the same; if the pattern cannot hold what the screen needs, change the
+pattern in Reach and every list moves together.
+`apps/web/src/lib/list-controls.test.ts` fails the unit tests on an order or
+a grouping outside `ViewMenu` and on conditions with no chips, and names the
+screens not yet in this shape; never add a screen to that list.
+`apps/web/DESIGN.md`, "One toolbar", has the reasoning.
+
 **Everything that pops over the page moves the same way.** A menu, a
 popover, a select's list, a hover flyout, a combobox: each uses Reach's
 `popover-motion` utility (the sidebar flyout's motion, out of the side it opens

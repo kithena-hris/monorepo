@@ -174,11 +174,14 @@ describe('the library (B1, B2)', () => {
         onFilter={onFilter}
       />,
     );
-    // Order and grouping are the address's, said on their pickers.
+    // Order and grouping are the address's, said on their pickers in the View menu.
+    const view = screen.getByRole('button', { name: 'View' });
+    fireEvent.click(view);
     expect(screen.getByRole('combobox', { name: 'Sort by' }).textContent).toContain('Newest first');
     expect(screen.getByRole('combobox', { name: 'Group by' }).textContent).toContain(
       'By document type',
     );
+    fireEvent.click(view);
     // Grouped: each type's documents under its name, the untyped under their own.
     expect(screen.getByText('Policy', { selector: '[role="rowgroup"] *, th *, th' })).toBeTruthy();
     // The conditions in force are counted on the button; the dialog opens on them.

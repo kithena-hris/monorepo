@@ -686,7 +686,7 @@ function EventFields({
 }
 
 /** What happens to somebody who starts matching after the rule is on. */
-function MembershipChoice({
+export function MembershipChoice({
   value,
   onChange,
 }: {
@@ -734,7 +734,7 @@ function MembershipChoice({
 }
 
 /** When a rule stops making cycles. */
-function EndsFields({
+export function EndsFields({
   value,
   onChange,
 }: {

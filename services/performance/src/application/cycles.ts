@@ -2,6 +2,7 @@ import * as z from 'zod';
 import type { ActivityKind, CalendarDate, CycleState } from '@kithena/contracts';
 import { err, failure, ok, type Result } from '@kithena/domain-kit';
 
+import { repeatTrigger } from '../domain/automation.js';
 import {
   addDays,
   blocked,
@@ -126,24 +127,39 @@ const whoOf = (c: Cycle, count: number): string => {
 export async function cyclesScreen(
   ctx: Ctx,
   filter: { q?: string | undefined; state?: string | undefined },
-): Promise<{ readonly rows: readonly unknown[]; readonly hr: boolean }> {
+): Promise<{
+  readonly rows: readonly unknown[];
+  /** How many the viewer has in each view, whichever is open: the list's views say so. */
+  readonly counts: Readonly<Record<string, number>>;
+  /** The rules behind the viewer's cycles, whichever view is open: the list filters on them. */
+  readonly rules: readonly { readonly id: string; readonly name: string }[];
+  readonly hr: boolean;
+}> {
   const all = await ctx.tx.cycles.find();
+  const views: Record<string, number> = {
+    all: 0,
+    draft: 0,
+    scheduled: 0,
+    in_progress: 0,
+    closed: 0,
+    archived: 0,
+  };
   const q = (filter.q ?? '').toLowerCase();
   const members = await people(ctx);
   // The rule a cycle came from, by name: the list says which ones a rule made.
   const rules = new Map((await ctx.tx.automations.find()).map((a) => [a.id, a.name]));
   const rows = [];
+  const made = new Set<string>();
   for (const c of all.toSorted((a, b) => b.createdAt.localeCompare(a.createdAt))) {
-    if (filter.state === 'archived' ? c.state !== 'archived' : c.state === 'archived') continue;
-    if (
-      filter.state !== undefined &&
-      filter.state !== '' &&
-      filter.state !== 'archived' &&
-      !stateGroup(c.state, filter.state)
-    )
-      continue;
     if (q !== '' && !c.name.toLowerCase().includes(q)) continue;
     if (!ctx.viewer.hr && !(await involved(ctx, c))) continue;
+    if (c.automationId !== null) made.add(c.automationId);
+    const view = viewOf(c.state);
+    views[view] = (views[view] ?? 0) + 1;
+    // Everything but the archive is "all": an archived cycle shows only when asked for.
+    if (view !== 'archived') views['all'] = (views['all'] ?? 0) + 1;
+    if (filter.state === 'archived' ? view !== 'archived' : view === 'archived') continue;
+    if (filter.state !== undefined && filter.state !== '' && view !== filter.state) continue;
     const reviews = await ctx.tx.reviews.find({ cycleId: c.id });
     const counts = countsOf(reviews, ctx.today);
     const subjects = c.snapshot?.subjects.length ?? subjectsOf(c, members.map(filterable)).length;
@@ -165,15 +181,21 @@ export async function cyclesScreen(
       version: c.version,
     });
   }
-  return { rows, hr: ctx.viewer.hr };
+  return {
+    rows,
+    counts: views,
+    rules: [...made].map((id) => ({ id, name: rules.get(id) ?? '' })),
+    hr: ctx.viewer.hr,
+  };
 }
 
-const stateGroup = (state: CycleState, wanted: string): boolean =>
-  wanted === 'in_progress'
-    ? ['launching', 'in_progress', 'closing', 'launch_failed'].includes(state)
-    : wanted === 'scheduled'
-      ? ['scheduling', 'scheduled'].includes(state)
-      : state === wanted;
+/** The view of the list a cycle is under: a launch under way or failed is in progress. */
+const viewOf = (state: CycleState): string =>
+  ['launching', 'in_progress', 'closing', 'launch_failed'].includes(state)
+    ? 'in_progress'
+    : state === 'scheduling'
+      ? 'scheduled'
+      : state;
 
 /** Whether the viewer has anything to do with a cycle: a review of theirs, or one about their reports. */
 export async function involved(ctx: Ctx, c: Cycle): Promise<boolean> {
@@ -297,8 +319,19 @@ export async function setupScreen(
         : null,
   }));
   const action = startAction(c, ctx.today);
+  // The rule that made it, or the one made from it once it was set to repeat.
+  const ruleId = c.automationId ?? c.repeat?.automationId ?? null;
+  const rule = ruleId === null ? null : await ctx.tx.automations.get(ruleId);
   return ok({
     cycle: c,
+    rule: rule === null ? null : { id: rule.id, name: rule.name, made: c.automationId !== null },
+    /** When the next one would start, for each way of repeating: a step after this start. */
+    repeats: Object.fromEntries(
+      (['month', 'quarter', 'half', 'year'] as const).map((every) => [
+        every,
+        repeatTrigger(c.start.date, { every, leadDays: 0 }).anchor,
+      ]),
+    ),
     templates: await publishedTemplates(ctx),
     participants: {
       count: ids.size,
@@ -422,11 +455,14 @@ export async function saveCycle(
     'nominations',
     'visibility',
     'reminders',
+    'repeat',
   ] as const;
   const next: Cycle = { ...c, version: c.version + 1 };
   const changed: string[] = [];
   for (const k of allowed)
     if (patch[k] !== undefined) {
+      // Once its rule is made, how it repeats is the rule's to change.
+      if (k === 'repeat' && c.repeat?.automationId !== undefined) continue;
       (next as unknown as Record<string, unknown>)[k] = patch[k];
       changed.push(k);
     }

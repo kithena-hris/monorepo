@@ -8,8 +8,10 @@ import {
   type Condition,
   type Cycle,
   type Deadline,
+  type Ends,
   type Filterable,
   type PersonChoice,
+  type Repeat,
 } from './cycle.js';
 
 /**
@@ -66,11 +68,7 @@ export interface Audience {
   readonly declined: readonly string[];
 }
 
-/** When a rule stops making cycles (§16.6). Absent: never. */
-export type Ends =
-  | { readonly kind: 'never' }
-  | { readonly kind: 'after'; readonly runs: number }
-  | { readonly kind: 'on'; readonly date: CalendarDate };
+export type { Ends };
 
 export interface Automation {
   readonly id: string;
@@ -107,6 +105,25 @@ function addMonths(date: CalendarDate, months: number): CalendarDate {
 }
 
 const STEP = { month: 1, quarter: 3, half: 6, year: 12 } as const;
+
+/**
+ * The calendar a cycle set to repeat asks for (§16.7): the next one a step
+ * after its own start, on the same day of the month, so the rule never makes
+ * again the cycle it came from.
+ */
+export function repeatTrigger(
+  start: CalendarDate,
+  repeat: Pick<Repeat, 'every' | 'leadDays'>,
+): Extract<Trigger, { kind: 'calendar' }> {
+  const anchor = addMonths(start, STEP[repeat.every]);
+  return {
+    kind: 'calendar',
+    every: repeat.every,
+    startMonth: month(anchor),
+    leadDays: repeat.leadDays,
+    anchor,
+  };
+}
 
 /** The next calendar starts on or after `from` (§16.1), `count` of them. */
 export function calendarStarts(

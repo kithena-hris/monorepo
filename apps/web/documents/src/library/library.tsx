@@ -48,6 +48,8 @@ import {
   WidgetGrid,
   dateFormat,
   formatNumber,
+  ViewMenu,
+  ViewMenuSection,
 } from '@reach/ui';
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from 'react';
 
@@ -488,50 +490,58 @@ function Ready({
                   </Badge>
                 )}
               </Button>
-              <Select
-                value={data.sort ?? SORTS[0]}
-                onValueChange={(sort) =>
-                  props.onFilter?.({ sort: sort === SORTS[0] ? null : sort })
-                }
-              >
-                <SelectTrigger
-                  aria-label={tr('library.library.sort_by', 'Sort by')}
-                  className="w-40 max-w-full"
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {SORTS.map((key) => (
-                    <SelectItem key={key} value={key}>
-                      {SORT_LABELS[key]}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <Select
-                value={data.group ?? UNGROUPED}
-                onValueChange={(group) =>
-                  props.onFilter?.({ group: group === UNGROUPED ? null : group })
-                }
-              >
-                <SelectTrigger
-                  aria-label={tr('library.library.group_by', 'Group by')}
-                  // Wide enough for its longest choice in English, "By document type".
-                  className="w-56 max-w-full"
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={UNGROUPED}>
-                    {tr('library.library.no_grouping', 'No grouping')}
-                  </SelectItem>
-                  {GROUPS.map((key) => (
-                    <SelectItem key={key} value={key}>
-                      {GROUP_LABELS[key]}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              {/* How the library is laid out, not which documents: one menu, at the row's end. */}
+              <span className="ms-auto">
+                <ViewMenu>
+                  <ViewMenuSection label={tr('library.library.sort_by', 'Sort by')}>
+                    <Select
+                      value={data.sort ?? SORTS[0]}
+                      onValueChange={(sort) =>
+                        props.onFilter?.({ sort: sort === SORTS[0] ? null : sort })
+                      }
+                    >
+                      <SelectTrigger
+                        aria-label={tr('library.library.sort_by', 'Sort by')}
+                        size="sm"
+                      >
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {SORTS.map((key) => (
+                          <SelectItem key={key} value={key}>
+                            {SORT_LABELS[key]}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </ViewMenuSection>
+                  <ViewMenuSection label={tr('library.library.group_by', 'Group by')}>
+                    <Select
+                      value={data.group ?? UNGROUPED}
+                      onValueChange={(group) =>
+                        props.onFilter?.({ group: group === UNGROUPED ? null : group })
+                      }
+                    >
+                      <SelectTrigger
+                        aria-label={tr('library.library.group_by', 'Group by')}
+                        size="sm"
+                      >
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value={UNGROUPED}>
+                          {tr('library.library.no_grouping', 'No grouping')}
+                        </SelectItem>
+                        {GROUPS.map((key) => (
+                          <SelectItem key={key} value={key}>
+                            {GROUP_LABELS[key]}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </ViewMenuSection>
+                </ViewMenu>
+              </span>
             </CardToolbar>
             {data.rows.length === 0 ? (
               <EmptyState

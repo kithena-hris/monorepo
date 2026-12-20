@@ -689,6 +689,7 @@
   "components.typed-fields.typed-fields.phone_number": "Numer telefonu",
   "components.typed-fields.typed-fields.search": "Szukaj",
   "components.typed-fields.typed-fields.working_it_out": "Trwa ustalanie",
+  "components.view-menu.view": "Widok",
   "components.virtual-list.virtual-list.loading_more": "Ładowanie kolejnych",
   "components.virtual-list.virtual-list.more_loaded": "Wczytano kolejne: {{added}}",
   "components.virtual-list.virtual-list.nothing_to_show": "Nic do wyświetlenia."
