@@ -9,6 +9,7 @@ import { NO_TIME, compute, type Statement, type Subject } from './pay.js';
 import { acts, canonical, move, payDay, type Actor, type Period } from './period.js';
 import {
   groupRows,
+  pageOf,
   inView,
   matches,
   optionsOf,
@@ -105,6 +106,7 @@ const row = (
     opts.previous === undefined ? null : statement(subject(personId, opts.previous), '2026-11'),
     ITEMS,
     10,
+    'calendar_days',
   );
 };
 
@@ -421,5 +423,34 @@ describe('export tables', () => {
     expect(rows.flat()).toEqual(
       expect.arrayContaining(['Preliminary: not approved', 'Only the rows shown']),
     );
+  });
+});
+
+describe('a page of rows', () => {
+  const groups = [
+    { key: 'a', rows: [1, 2, 3] },
+    { key: 'b', rows: [4, 5] },
+    { key: 'c', rows: [6] },
+  ];
+
+  it('windows the rows across groups, and every group keeps its count', () => {
+    expect(pageOf(groups, 0, 4)).toEqual({
+      groups: [
+        { key: 'a', rows: [1, 2, 3], count: 3 },
+        { key: 'b', rows: [4], count: 2 },
+        { key: 'c', rows: [], count: 1 },
+      ],
+      next: '4',
+    });
+    expect(pageOf(groups, 4, 4)).toEqual({
+      groups: [
+        { key: 'a', rows: [], count: 3 },
+        { key: 'b', rows: [5], count: 2 },
+        { key: 'c', rows: [6], count: 1 },
+      ],
+      next: null,
+    });
+    expect(pageOf(groups, 0, 6).next).toBeNull();
+    expect(pageOf(groups, 99, 4)).toMatchObject({ next: null });
   });
 });

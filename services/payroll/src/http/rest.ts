@@ -153,6 +153,11 @@ const table = {
   sort: z.enum(SORTS).default('name'),
   dir: z.enum(['asc', 'desc']).default('asc'),
 };
+/** Where a list's rows start: the `next` the read before answered with. Absent, the start. */
+const after = z
+  .string()
+  .regex(/^\d{1,7}$/u)
+  .default('0');
 
 function condsOf(raw: string): Result<readonly Cond[]> {
   try {
@@ -237,10 +242,15 @@ export const ROUTES: readonly Route[] = [
     method: 'GET',
     path: `${V1}/runs/{month}`,
     summary: 'P3: a month, one row an employee',
-    params: z.object({ month: PayrollMonth, view: z.enum(VIEWS).default('all'), ...table }),
+    params: z.object({
+      month: PayrollMonth,
+      view: z.enum(VIEWS).default('all'),
+      ...table,
+      after,
+    }),
     run: async (ctx, { params }) => {
       const query = laidOut(params);
-      return query.ok ? runScreen(ctx, params.month, query.value) : query;
+      return query.ok ? runScreen(ctx, params.month, query.value, Number(params.after)) : query;
     },
   }),
   route({
@@ -349,10 +359,10 @@ export const ROUTES: readonly Route[] = [
     method: 'GET',
     path: `${V1}/employees`,
     summary: 'P5: everybody payroll knows',
-    params: z.object({ view: z.enum(EMPLOYEE_VIEWS).default('active'), ...table }),
+    params: z.object({ view: z.enum(EMPLOYEE_VIEWS).default('active'), ...table, after }),
     run: async (ctx, { params }) => {
       const query = laidOut(params);
-      return query.ok ? employeesScreen(ctx, query.value) : query;
+      return query.ok ? employeesScreen(ctx, query.value, Number(params.after)) : query;
     },
   }),
   route({

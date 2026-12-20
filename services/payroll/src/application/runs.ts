@@ -5,13 +5,14 @@ import { err, failure, ok, type Result } from '@kithena/domain-kit';
 import { previous, shift, type Month } from '../domain/calendar.js';
 import { BLOCKING, type Check } from '../domain/checks.js';
 import { itemOf, validAmount, type PayItem } from '../domain/items.js';
-import { inForce, onDay, type Line } from '../domain/pay.js';
+import { inForce, lossOfPay, onDay, type Line } from '../domain/pay.js';
 import { acts, canonical, move, type Act } from '../domain/period.js';
 import {
   groupRows,
   inView,
   matches,
   optionsOf,
+  pageOf,
   sortRows,
   totalsOf,
   VIEWS,
@@ -98,12 +99,17 @@ export async function runScreen(
   ctx: Ctx,
   month: Month,
   query: TableQuery,
+  /** Where this read's rows start: 0, or the `next` the read before answered with. */
+  after = 0,
 ): Promise<Result<unknown>> {
   const may = staff(ctx);
   if (!may.ok) return may;
+  // ponytail: every page computes the month again; keep a month's rows between reads if a company of thousands scrolls slowly.
   const view = await monthView(ctx, month);
   const shown = narrowed(view.rows, query);
-  const groups: Grouped[] = groupRows(shown, query.group);
+  const { groups, next } = pageOf<Grouped>(groupRows(shown, query.group), after);
+  // A later page is rows alone: the first read already said everything else.
+  if (after > 0) return ok({ groups, next });
   return ok({
     month,
     previousMonth: previous(month),
@@ -116,6 +122,7 @@ export async function runScreen(
       VIEWS.map((v) => [v, view.rows.filter((r) => inView(r, v)).length]),
     ) as Record<View, number>,
     groups,
+    next,
     totals: totalsOf(shown),
     allTotals: totalsOf(view.rows),
     options: optionsOf(view.rows),
@@ -145,6 +152,7 @@ export async function runEmployeeScreen(
   if (row === undefined || frozen === undefined) return err(notFound('employee in this month'));
   const employee = view.world.employees.find((e) => e.personId === personId) ?? null;
   const time = view.world.time.get(`${month}:${personId}`) ?? null;
+  const sent = view.world.sent.get(`${month}:${personId}`) ?? null;
   const before = view.previous.get(personId) ?? null;
   const { items } = view.world;
   const history = (await ctx.tx.frozen.forPerson(personId))
@@ -192,7 +200,14 @@ export async function runEmployeeScreen(
             workedHours: time.workedHours,
             overtimeAmountMinor: time.overtimeAmountMinor,
             source: time.source,
+            // What Time Off counted, when somebody entered other days here.
+            sentUnpaidDays: time.source === 'payroll' ? (sent?.unpaidDays ?? null) : null,
           },
+    /** What the month pays less than a full one, and how it was worked out (PRD §5.9). */
+    loss: lossOfPay(frozen.statement, ctx.settings.proration),
+    /** Every absence Time Off counted in the month, paid or not. */
+    leave: sent?.leave ?? [],
+    overtimeMultiplier: ctx.settings.overtimeMultiplier,
     adjustments: (view.world.adjustments.get(month) ?? [])
       .filter((a) => a.personId === personId)
       .map((a) => ({

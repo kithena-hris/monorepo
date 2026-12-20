@@ -5,7 +5,15 @@ import type { Day } from '../domain/calendar.js';
 import type { Check } from '../domain/checks.js';
 import { itemOf, validAmount } from '../domain/items.js';
 import { inForce, onDay, type PayUnit } from '../domain/pay.js';
-import { groupRows, matches, optionsOf, sortRows, totalsOf, type Row } from '../domain/table.js';
+import {
+  groupRows,
+  matches,
+  optionsOf,
+  pageOf,
+  sortRows,
+  totalsOf,
+  type Row,
+} from '../domain/table.js';
 import { activity, invalid, itemsOf, notFound, preparer, staff, type Ctx } from './context.js';
 import type { CompensationRecord, Employee } from './ports.js';
 import type { TableQuery } from './runs.js';
@@ -51,6 +59,7 @@ function standingRow(
     grossMinor: monthly ?? 0,
     deductionsMinor: 0,
     totalMinor: monthly ?? 0,
+    lossMinor: 0,
     change: null,
     checks,
   };
@@ -81,6 +90,8 @@ async function directory(ctx: Ctx) {
 export async function employeesScreen(
   ctx: Ctx,
   query: Omit<TableQuery, 'view'> & { readonly view: EmployeeView },
+  /** Where this read's rows start: 0, or the `next` the read before answered with. */
+  after = 0,
 ): Promise<Result<unknown>> {
   const may = staff(ctx);
   if (!may.ok) return may;
@@ -107,6 +118,10 @@ export async function employeesScreen(
       unit: paid?.unit ?? null,
     };
   };
+  const page = pageOf(groupRows(shown, query.group), after);
+  const groups = page.groups.map((g) => ({ ...g, rows: g.rows.map(withFacts) }));
+  // A later page is rows alone: the first read already said everything else.
+  if (after > 0) return ok({ groups, next: page.next });
   return ok({
     views: Object.fromEntries(
       EMPLOYEE_VIEWS.map((v) => [
@@ -114,7 +129,8 @@ export async function employeesScreen(
         employees.filter((e) => inEmployeeView(e, v, ctx.today)).length,
       ]),
     ),
-    groups: groupRows(shown, query.group).map((g) => ({ ...g, rows: g.rows.map(withFacts) })),
+    groups,
+    next: page.next,
     totals: totalsOf(shown),
     options: optionsOf(all),
     count: { shown: shown.length, all: all.length },

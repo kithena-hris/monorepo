@@ -4,6 +4,7 @@ import { daysIn, lastDay, previous, workingDays } from './calendar.js';
 import {
   compute,
   derived,
+  lossOfPay,
   type Adjustment,
   type Compensation,
   type Rules,
@@ -349,5 +350,58 @@ describe('what a month derives from the facts alone', () => {
   it('is base pay, hours, unpaid leave and overtime', () => {
     const lines = derived(subject(), '2026-12', { ...NO_TIME, unpaidDays: '1' }, RULES);
     expect(lines.map((l) => l.itemKey)).toEqual(['base_salary', 'unpaid_leave']);
+  });
+});
+
+describe('loss of pay', () => {
+  const loss = (s: Statement | null, rule: Rules['proration'] = 'calendar_days') =>
+    s === null ? null : lossOfPay(s, rule);
+
+  it('is nothing in a full month, and says what a full month is', () => {
+    expect(loss(run(subject(), '2026-12'))).toEqual({
+      rule: 'calendar_days',
+      basisDays: 31,
+      fullMinor: 300_000,
+      notEmployed: null,
+      unpaid: null,
+      totalMinor: 0,
+    });
+  });
+
+  it('counts unpaid leave: the days, what one costs and what they cost together', () => {
+    const s = run(subject(), '2026-12', { time: { unpaidDays: '2.5' } });
+    // 3,000.00 / 31 = 96.77 a day
+    expect(loss(s)).toMatchObject({
+      unpaid: { days: '2.5', dayRateMinor: 9_677, amountMinor: 24_194 },
+      notEmployed: null,
+      totalMinor: 24_194,
+    });
+  });
+
+  it('counts the days before somebody started and after they left', () => {
+    // 15 to 31 December: 17 of 31 days paid, 14 not.
+    const joined = run(subject({ start: '2026-12-15' }), '2026-12');
+    expect(joined?.grossMinor).toBe(164_516);
+    expect(loss(joined)).toMatchObject({
+      notEmployed: { days: 14, amountMinor: 135_484 },
+      totalMinor: 135_484,
+    });
+    // December 2026 has 23 working days; 1 to 11 December is 9 of them.
+    const left = run(subject({ end: '2026-12-11' }), '2026-12', {
+      rules: { proration: 'working_days' },
+    });
+    expect(loss(left, 'working_days')).toMatchObject({
+      basisDays: 23,
+      notEmployed: { days: 14 },
+    });
+    const both = run(subject({ start: '2026-12-15' }), '2026-12', { time: { unpaidDays: '1' } });
+    expect(loss(both)?.totalMinor).toBe(135_484 + 9_677);
+  });
+
+  it('is not a salary changing inside the month, and has no meaning for hourly pay', () => {
+    const raised = subject({ compensation: [salary(300_000), salary(360_000, '2026-12-16')] });
+    expect(loss(run(raised, '2026-12'))).toMatchObject({ notEmployed: null, totalMinor: 0 });
+    const hourly = subject({ compensation: [salary(2_500, '2020-01-01', { unit: 'hour' })] });
+    expect(loss(run(hourly, '2026-12', { time: { workedHours: '10' } }))).toBeNull();
   });
 });

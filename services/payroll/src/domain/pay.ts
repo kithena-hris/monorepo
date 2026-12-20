@@ -76,6 +76,17 @@ export interface TimeInput {
   readonly overtimeAmountMinor: number | null;
 }
 
+/** An absence as Time Off's month close tells of it; `name` is null for a type it keeps to itself. */
+export interface Absence {
+  readonly leaveTypeKey: string;
+  readonly name: string | null;
+  readonly paid: 'paid' | 'unpaid' | 'statutory';
+  readonly from: Day;
+  readonly to: Day;
+  /** Working days, a decimal. */
+  readonly days: string;
+}
+
 export const NO_TIME: TimeInput = {
   unpaidDays: '0',
   overtimeHours: '0',
@@ -444,5 +455,81 @@ export function compute(input: ComputeInput): Statement | null {
     grossMinor,
     deductionsMinor,
     totalMinor: grossMinor - deductionsMinor,
+  };
+}
+
+/**
+ * What a month pays less than a full one for days not worked (PRD §5.9): the
+ * days outside somebody's employment and their unpaid leave. Read from the
+ * statement's own lines, so it says the same of a month frozen at approval as
+ * of one computed today. Null for hourly pay, which has no full month.
+ */
+export interface LossOfPay {
+  readonly rule: ProrationRule;
+  /** What the rule divides a month by: its calendar days, its working days, or 30. */
+  readonly basisDays: number;
+  /** A full month: the salary in force at its end, as a monthly amount. */
+  readonly fullMinor: number;
+  /** The days of the month before the first day or after the last, by the rule, and the pay they did not earn. */
+  readonly notEmployed: { readonly days: number; readonly amountMinor: number } | null;
+  /** Unpaid leave: the days, what one costs, and what they cost together. */
+  readonly unpaid: {
+    readonly days: string;
+    readonly dayRateMinor: number | null;
+    readonly amountMinor: number;
+  } | null;
+  readonly totalMinor: number;
+}
+
+/** The days the rule counts in a stretch of the month. */
+function counted(rule: ProrationRule, from: Day, to: Day): number {
+  if (rule === 'working_days') return workingDays(from, to);
+  return rule === 'thirtieths' ? Math.min(30, days(from, to)) : days(from, to);
+}
+
+// ponytail: read with the rule in force today; keep the rule on the frozen row if a company changes it and reads old months.
+export function lossOfPay(statement: Statement, rule: ProrationRule): LossOfPay | null {
+  if (statement.monthlyMinor === null) return null;
+  const { month } = statement;
+  const basisDays = rule === 'thirtieths' ? 30 : counted(rule, firstDay(month), lastDay(month));
+  const salary = statement.lines.filter((l) => l.itemKey === 'base_salary');
+  const leave = statement.lines.filter((l) => l.itemKey === 'unpaid_leave');
+  const unpaidMinor = -sum(leave);
+  const outside = Math.max(
+    0,
+    basisDays - counted(rule, statement.employedFrom, statement.employedTo),
+  );
+  // The missing days at the salary beside them: before the first day at the
+  // first amount, after the last at the last. One amount all month is simply
+  // the full month less what was paid.
+  const rates = salary.map((l) => l.rateMinor ?? 0);
+  const notEmployedMinor =
+    outside === 0 || salary.length === 0
+      ? 0
+      : rates.every((r) => r === rates[0])
+        ? Math.max(0, (rates[0] ?? 0) - sum(salary))
+        : minor(
+            D(rates[0] ?? 0)
+              .mul(share(rule, month, firstDay(month), addDays(statement.employedFrom, -1)))
+              .add(
+                D(rates.at(-1) ?? 0).mul(
+                  share(rule, month, addDays(statement.employedTo, 1), lastDay(month)),
+                ),
+              ),
+          );
+  return {
+    rule,
+    basisDays,
+    fullMinor: statement.monthlyMinor,
+    notEmployed: outside === 0 ? null : { days: outside, amountMinor: notEmployedMinor },
+    unpaid:
+      leave.length === 0
+        ? null
+        : {
+            days: leave.reduce((total, l) => total.add(decimal(l.quantity)), D(0)).toString(),
+            dayRateMinor: leave[0]?.rateMinor ?? null,
+            amountMinor: unpaidMinor,
+          },
+    totalMinor: notEmployedMinor + unpaidMinor,
   };
 }
