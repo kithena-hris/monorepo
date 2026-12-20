@@ -365,11 +365,25 @@ describe('Time Off with People absent', () => {
     const closed = await rest('ada', 'POST', '/v1/timeoff/pay-periods/2026-10/close');
     expect(closed).toMatchObject({
       status: 200,
-      body: { from: '2026-10-01', to: '2026-10-31', members: 1 },
+      // Hana clocked; the others only took leave, and Payroll hears of them too.
+      body: { from: '2026-10-01', to: '2026-10-31', members: 5 },
     });
     const event = app.state(TENANT).events.find((e) => e.eventName === 'timeoff.period.closed');
-    expect(event?.payload).toMatchObject({
-      members: [{ personId: people.hana, workedHours: '9.500', overtimeHours: '0.000' }],
+    const told = (event?.payload as { members: { personId: string; leave: unknown[] }[] }).members;
+    expect(told).toContainEqual(
+      expect.objectContaining({
+        personId: people.hana,
+        workedHours: '9.500',
+        overtimeHours: '0.000',
+      }),
+    );
+    expect(told.flatMap((m) => m.leave)).toContainEqual({
+      leaveTypeKey: 'vacation',
+      name: 'Vacation',
+      paid: 'paid',
+      from: '2026-10-21',
+      to: '2026-10-21',
+      days: '1.000',
     });
     const twice = await rest('ada', 'POST', '/v1/timeoff/pay-periods/2026-10/close');
     expect(twice).toMatchObject({ status: 409, body: { error: { code: 'ALREADY_CLOSED' } } });

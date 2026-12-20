@@ -6,6 +6,8 @@ import {
   type Actor,
   type CalendarDate,
   type Instant,
+  type LeaveTypeDefinition,
+  type LeaveTypeKey,
   type Money,
   type PersonId,
   type TeamKey,
@@ -125,6 +127,43 @@ export function totals(
   return { members: [...members.values()], teams: [...teams.values()] };
 }
 
+/** One absence as Payroll is told of it: its type, whether it is paid, and its working days. */
+export interface LeaveTaken {
+  readonly leaveTypeKey: LeaveTypeKey;
+  /** `null` for a type teammates see only as "Off". */
+  readonly name: string | null;
+  readonly paid: 'paid' | 'unpaid' | 'statutory';
+  readonly from: CalendarDate;
+  readonly to: CalendarDate;
+  readonly days: DayAmount;
+}
+
+/**
+ * An absence as Payroll is told of it. A type teammates see only as "Off"
+ * (sick, parental) goes without its name, which stays with the manager and
+ * HR; so does one whose type nobody can find any more.
+ */
+export function leaveTaken(
+  absence: {
+    readonly leaveType: { readonly key: LeaveTypeKey; readonly paid: LeaveTaken['paid'] };
+    readonly span: {
+      readonly from: CalendarDate;
+      readonly to: CalendarDate;
+      readonly workingDays: DayAmount;
+    };
+  },
+  type: Pick<LeaveTypeDefinition, 'name' | 'visibility'> | undefined,
+): LeaveTaken {
+  return {
+    leaveTypeKey: absence.leaveType.key,
+    name: type === undefined || type.visibility === 'off_only' ? null : type.name.default,
+    paid: absence.leaveType.paid,
+    from: absence.span.from,
+    to: absence.span.to,
+    days: absence.span.workingDays,
+  };
+}
+
 /**
  * "Send September to Payroll": lock the period and publish
  * `timeoff.period.closed` with hours and days, **never punch times or
@@ -134,8 +173,11 @@ export function close(args: {
   periods: readonly PayPeriod[];
   periodId: string;
   lines: readonly TimeLine[];
-  /** From the ledger (TOF-014). A member missing here had neither. */
-  balances: ReadonlyMap<PersonId, { unpaidDays: DayAmount; negativeBalanceDays: DayAmount }>;
+  /** From the ledger (TOF-014). A member missing here had neither, and took no leave. */
+  balances: ReadonlyMap<
+    PersonId,
+    { unpaidDays: DayAmount; negativeBalanceDays: DayAmount; leave?: readonly LeaveTaken[] }
+  >;
   /** Hourly rates, where known; a member missing here is sent hours only. */
   rates?: ReadonlyMap<PersonId, Money>;
   /** Paid overtime's multiplier (T33), as a decimal string. */
@@ -157,14 +199,29 @@ export function close(args: {
 
   const now = args.clock.instant();
   const zero = DayAmount.parse('0.000');
-  const members = totals(period, args.lines).members.map((m) => ({
-    personId: m.personId,
+  // One line a person, whichever teams they clocked in: Payroll pays a person.
+  const minutes = new Map<PersonId, Minutes>();
+  for (const m of totals(period, args.lines).members) {
+    const held = minutes.get(m.personId);
+    minutes.set(m.personId, {
+      workedMinutes: (held?.workedMinutes ?? 0) + m.workedMinutes,
+      compMinutes: (held?.compMinutes ?? 0) + m.compMinutes,
+      paidMinutes: (held?.paidMinutes ?? 0) + m.paidMinutes,
+    });
+  }
+  // Somebody away all month clocked nothing, and Payroll still has to hear of their leave.
+  for (const personId of args.balances.keys())
+    if (!minutes.has(personId))
+      minutes.set(personId, { workedMinutes: 0, compMinutes: 0, paidMinutes: 0 });
+  const members = [...minutes].map(([personId, m]) => ({
+    personId,
     workedHours: hours(m.workedMinutes),
     overtimeHours: hours(m.paidMinutes),
     compHours: hours(m.compMinutes),
-    unpaidDays: args.balances.get(m.personId)?.unpaidDays ?? zero,
-    negativeBalanceDays: args.balances.get(m.personId)?.negativeBalanceDays ?? zero,
-    overtimeAmount: priced(m.paidMinutes, args.rates?.get(m.personId), args.multiplier ?? '1'),
+    unpaidDays: args.balances.get(personId)?.unpaidDays ?? zero,
+    negativeBalanceDays: args.balances.get(personId)?.negativeBalanceDays ?? zero,
+    overtimeAmount: priced(m.paidMinutes, args.rates?.get(personId), args.multiplier ?? '1'),
+    leave: args.balances.get(personId)?.leave ?? [],
   }));
 
   return ok({

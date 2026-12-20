@@ -1,10 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { fixedClock, unwrap } from '@kithena/domain-kit';
-import { CalendarDate, DayAmount, PeriodClosed, PersonId, TeamKey } from '@kithena/contracts';
+import {
+  CalendarDate,
+  DayAmount,
+  LeaveTypeKey,
+  PeriodClosed,
+  PersonId,
+  TeamKey,
+} from '@kithena/contracts';
 
 import {
   close,
   hours,
+  leaveTaken,
   monthSummary,
   post,
   totals,
@@ -203,6 +211,62 @@ describe('closing September', () => {
     );
     expect(event.payload).toMatchObject({
       members: [{ unpaidDays: '1.000', negativeBalanceDays: '0.500' }],
+    });
+  });
+
+  it('names an absence for Payroll, unless teammates see its type only as "Off"', () => {
+    const absence = {
+      leaveType: { key: LeaveTypeKey.parse('sick'), paid: 'paid' as const },
+      span: { from: d('2026-09-07'), to: d('2026-09-08'), workingDays: DayAmount.parse('2.000') },
+    };
+    const sick = { name: { default: 'Sick', translations: {} } };
+    expect(leaveTaken(absence, { ...sick, visibility: 'type' })).toEqual({
+      leaveTypeKey: 'sick',
+      name: 'Sick',
+      paid: 'paid',
+      from: '2026-09-07',
+      to: '2026-09-08',
+      days: '2.000',
+    });
+    expect(leaveTaken(absence, { ...sick, visibility: 'off_only' }).name).toBeNull();
+    expect(leaveTaken(absence, undefined).name).toBeNull();
+  });
+
+  it('sends somebody away all month, who clocked nothing, with their leave', () => {
+    const leave = [
+      {
+        leaveTypeKey: LeaveTypeKey.parse('unpaid'),
+        name: 'Unpaid leave',
+        paid: 'unpaid' as const,
+        from: september.from,
+        to: september.to,
+        days: DayAmount.parse('22.000'),
+      },
+    ];
+    const { event } = unwrap(
+      close({
+        periods: [september, october],
+        periodId: september.id,
+        lines: [],
+        balances: new Map([
+          [
+            omar,
+            {
+              unpaidDays: DayAmount.parse('22.000'),
+              negativeBalanceDays: DayAmount.parse('0.000'),
+              leave,
+            },
+          ],
+        ]),
+        eventId: nextId(),
+        actor,
+        correlationId,
+        tenantId,
+        clock: fixedClock('2026-10-05T10:00:00+02:00'),
+      }),
+    );
+    expect(event.payload).toMatchObject({
+      members: [{ personId: omar, workedHours: '0.000', unpaidDays: '22.000', leave }],
     });
   });
 });

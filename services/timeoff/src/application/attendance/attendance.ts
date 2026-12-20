@@ -34,9 +34,11 @@ import {
 import {
   close,
   hours,
+  leaveTaken,
   monthSummary,
   post as postLine,
   totals,
+  type LeaveTaken,
   type MemberMonth,
 } from '../../domain/attendance/pay-period.js';
 import type { LeaveType } from '../../domain/policy/leave-type.js';
@@ -786,8 +788,17 @@ async function leaveFactsOf(
   members: readonly Member[],
   period: { readonly from: CalendarDate; readonly to: CalendarDate },
   tracked: readonly LeaveType[],
-): Promise<(m: Member) => { unpaidDays: DayAmount; negativeBalanceDays: DayAmount }> {
+): Promise<
+  (m: Member) => {
+    unpaidDays: DayAmount;
+    negativeBalanceDays: DayAmount;
+    /** Every absence that began in the period, paid or not, oldest first. */
+    leave: LeaveTaken[];
+  }
+> {
   const ids = members.map((m) => m.personId);
+  // Every type, the deleted ones too: an absence taken under one still happened.
+  const typeOf = new Map((await tx.leaveTypes.list()).map((t) => [t.definition.key, t.definition]));
   const [policies, requests] = await Promise.all([
     Promise.all(tracked.map((t) => tx.policies.forLeaveType(t.definition.key))),
     // Only what overlaps the period: unpaid days count a request starting in it.
@@ -830,17 +841,19 @@ async function leaveFactsOf(
       const left = dayCount(lefts[i]?.get(m.personId) ?? '0.000');
       if (left.lt(0)) negative = negative.plus(left.neg());
     });
+    const began = (requestsOf.get(m.personId) ?? [])
+      .filter((r) => r.request.span.from >= period.from && r.request.span.from <= period.to)
+      .toSorted((a, b) => a.request.span.from.localeCompare(b.request.span.from));
     const unpaid = sum(
-      (requestsOf.get(m.personId) ?? [])
-        .filter(
-          (r) =>
-            r.request.leaveType.paid === 'unpaid' &&
-            r.request.span.from >= period.from &&
-            r.request.span.from <= period.to,
-        )
+      began
+        .filter((r) => r.request.leaveType.paid === 'unpaid')
         .map((r) => dayCount(r.request.span.workingDays)),
     );
-    return { unpaidDays: amount(unpaid), negativeBalanceDays: amount(negative) };
+    return {
+      unpaidDays: amount(unpaid),
+      negativeBalanceDays: amount(negative),
+      leave: began.map((r) => leaveTaken(r.request, typeOf.get(r.request.leaveType.key))),
+    };
   };
 }
 
@@ -895,7 +908,7 @@ export const closePayPeriod =
       const tracked = await trackedDays(tx);
       const balances = new Map<
         PersonId,
-        { unpaidDays: DayAmount; negativeBalanceDays: DayAmount }
+        { unpaidDays: DayAmount; negativeBalanceDays: DayAmount; leave: LeaveTaken[] }
       >();
       const factsOf = await leaveFactsOf(tx, members, period, tracked);
       const kept = await workedDaysOf(tx, deps, members, { ...period, statuses: ['complete'] });
@@ -936,7 +949,11 @@ export const closePayPeriod =
         }
 
         const facts = factsOf(m);
-        if (facts.unpaidDays !== '0.000' || facts.negativeBalanceDays !== '0.000') {
+        if (
+          facts.unpaidDays !== '0.000' ||
+          facts.negativeBalanceDays !== '0.000' ||
+          facts.leave.length > 0
+        ) {
           balances.set(m.personId, facts);
         }
       }
@@ -1009,6 +1026,7 @@ async function monthOf(
     const minutesOf = (outcome: OvertimeDecision['outcome']) =>
       decisions.filter((o) => o.outcome === outcome).reduce((n, o) => n + o.minutes, 0);
     const openDates = days.filter((d) => d.status === 'open').map((d) => d.date);
+    const facts = factsOf(m);
     out.push({
       personId: m.personId,
       displayName: m.displayName,
@@ -1021,7 +1039,8 @@ async function monthOf(
       overtimeDates: waiting.map((d) => d.date),
       paidMinutes: minutesOf('paid'),
       compMinutes: minutesOf('comp'),
-      ...factsOf(m),
+      unpaidDays: facts.unpaidDays,
+      negativeBalanceDays: facts.negativeBalanceDays,
     });
   }
   return out;

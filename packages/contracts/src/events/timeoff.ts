@@ -369,6 +369,25 @@ export const PeriodClosed = defineEvent(
            * on messages written before it existed.
            */
           overtimeAmount: Money.nullable().default(null),
+          /**
+           * Each absence that began in the period, with its type and whether
+           * it is paid, so Payroll can say what a month accounts for. `name`
+           * is `null` for a type teammates see only as "Off": its name stays
+           * with the manager and HR. Absent on messages written before it
+           * existed.
+           */
+          leave: z
+            .array(
+              z.object({
+                leaveTypeKey: LeaveTypeKey,
+                name: z.string().min(1).max(200).nullable(),
+                paid: z.enum(['paid', 'unpaid', 'statutory']),
+                from: CalendarDate,
+                to: CalendarDate,
+                days: DayAmount,
+              }),
+            )
+            .default([]),
         }),
       )
       // Amounts of pay: financial, classified whole as the walk does not descend arrays.
