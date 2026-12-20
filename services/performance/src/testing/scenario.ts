@@ -521,6 +521,20 @@ export async function oneCycle(h: Harness): Promise<void> {
     ).progress,
   ).toBe(0);
 
+  // Only a manager calibrates: Adam leads nobody, so a session naming him is refused.
+  expect(
+    (
+      await call('ada', 'POST', '/calibration', {
+        name: 'Engineering, H2 2026',
+        cycleId,
+        calibrators: [ids.adam.person],
+        subjects: [ids.adam.person],
+        department: null,
+        meetsOn: null,
+      })
+    ).status,
+  ).toBe(400);
+
   // Calibration holds the scored review, takes a change with its reason, and finalises.
   const { id: sessionId, held } = await data<{ id: string; held: number }>(
     'ada',

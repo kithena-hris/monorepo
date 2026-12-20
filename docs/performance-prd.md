@@ -1442,7 +1442,10 @@ Not in the request, and expected by every buyer of a mid-size or larger tool.
 
 - After a cycle closes (or during it, once manager reviews are in), HR opens a
   **calibration session** for a group (an org unit, a level, a manager's
-  organisation) with participants (managers, skip-levels, HR).
+  organisation) with participants (managers, skip-levels, HR). A calibrator is
+  a manager: somebody with at least one report still employed, chosen from a
+  list of them and never typed. HR is in every session without being listed.
+  The group's department is chosen from the departments of the cycle's people.
 - The session shows the group's performance scores as a distribution and on an
   **N-box grid** (§18.3), and each person's card with their score, goal score,
   sentiment and summary.

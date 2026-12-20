@@ -7,12 +7,14 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
+  Combobox,
   type DataColumn,
   DataTable,
   DatePicker,
   EmptyState,
   Field,
   FieldControl,
+  FieldDescription,
   FieldLabel,
   formatList,
   icons,
@@ -27,18 +29,7 @@ import { useState, type JSX } from 'react';
 
 import { Loaded } from './load';
 import { Suggestions, Working } from './suggestions';
-import {
-  Choose,
-  Modal,
-  PersonPicker,
-  Refusal,
-  StepDialog,
-  To,
-  day,
-  score,
-  useAct,
-  type Act,
-} from './shared';
+import { Choose, Modal, Refusal, StepDialog, To, day, score, useAct, type Act } from './shared';
 import type { ScaleOption, ScreenProps } from './types';
 import { t } from './i18n';
 
@@ -60,7 +51,14 @@ export interface CalibrationsData {
     readonly meetsOn: string | null;
     readonly state: string;
   }[];
-  readonly cycles: readonly { readonly id: string; readonly name: string }[];
+  readonly cycles: readonly {
+    readonly id: string;
+    readonly name: string;
+    /** The departments of the cycle's own people: what a session can be narrowed to. */
+    readonly departments?: readonly string[];
+  }[];
+  /** Everybody who leads somebody: only a manager calibrates. */
+  readonly managers?: readonly { readonly personId: string; readonly name: string }[];
   readonly hr: boolean;
 }
 
@@ -224,6 +222,7 @@ export function Calibrations(props: ScreenProps<CalibrationsData>): JSX.Element 
             <NewSession
               act={act}
               cycles={data.cycles}
+              managers={data.managers ?? []}
               cycleId={props.search?.['cycle'] ?? data.cycles[0]?.id ?? ''}
               onClose={() => {
                 setCreating(false);
@@ -242,12 +241,14 @@ export function Calibrations(props: ScreenProps<CalibrationsData>): JSX.Element 
 function NewSession({
   act,
   cycles,
+  managers,
   cycleId,
   onClose,
   onNavigate,
 }: {
   readonly act: Act;
   readonly cycles: CalibrationsData['cycles'];
+  readonly managers: NonNullable<CalibrationsData['managers']>;
   readonly cycleId: string;
   readonly onClose: () => void;
   readonly onNavigate?: ((to: string) => void) | undefined;
@@ -258,7 +259,8 @@ function NewSession({
   const [department, setDepartment] = useState('');
   const [calibrators, setCalibrators] = useState<readonly string[]>([]);
   const [meetsOn, setMeetsOn] = useState('');
-  const cycleName = cycles.find((c) => c.id === cycle)?.name ?? '';
+  const chosen = cycles.find((c) => c.id === cycle);
+  const cycleName = chosen?.name ?? '';
   return (
     <StepDialog
       open
@@ -303,17 +305,28 @@ function NewSession({
             label={t('calibration.cycle', 'Cycle')}
             value={cycle}
             options={cycles.map((c) => [c.id, c.name] as const)}
-            onChange={setCycle}
+            onChange={(id) => {
+              setCycle(id);
+              // A department belongs to the cycle it was picked in.
+              setDepartment('');
+            }}
           />
           <Field>
             <FieldLabel>{t('calibration.department', 'Department')}</FieldLabel>
-            <Input
-              value={department}
-              onChange={(e) => {
-                setDepartment(e.target.value);
-              }}
-              placeholder={t('calibration.everyone_in_the_cycle', 'Everyone in the cycle')}
-            />
+            <FieldControl>
+              <Combobox
+                label={t('calibration.department', 'Department')}
+                options={(chosen?.departments ?? []).map((d) => ({ value: d, label: d }))}
+                value={department === '' ? null : department}
+                onChange={(d) => {
+                  setDepartment(typeof d === 'string' ? d : '');
+                }}
+                clearable
+                placeholder={t('calibration.everyone_in_the_cycle', 'Everyone in the cycle')}
+                searchPlaceholder={t('calibration.find_a_department', 'Find a department')}
+                emptyMessage={t('calibration.no_department', 'No department by that name')}
+              />
+            </FieldControl>
           </Field>
           <Field>
             <FieldLabel>{t('calibration.name', 'Name')}</FieldLabel>
@@ -328,13 +341,27 @@ function NewSession({
         </div>
       ) : null}
       {step === 1 ? (
-        <PersonPicker
-          act={act}
-          label={t('calibration.calibrators', 'Calibrators')}
-          value={calibrators}
-          onChange={setCalibrators}
-          many
-        />
+        <Field>
+          <FieldLabel>{t('calibration.calibrators', 'Calibrators')}</FieldLabel>
+          <FieldControl>
+            <Combobox
+              label={t('calibration.calibrators', 'Calibrators')}
+              options={managers.map((m) => ({ value: m.personId, label: m.name }))}
+              value={calibrators}
+              onChange={(ids) => {
+                setCalibrators(ids === null || typeof ids === 'string' ? [] : ids);
+              }}
+              multiple
+              chips
+              placeholder={t('calibration.choose_managers', 'Choose managers')}
+              searchPlaceholder={t('calibration.find_a_manager', 'Find a manager')}
+              emptyMessage={t('calibration.no_manager', 'No manager by that name')}
+            />
+          </FieldControl>
+          <FieldDescription>
+            {t('calibration.only_managers', 'Only managers can calibrate. HR is in every session.')}
+          </FieldDescription>
+        </Field>
       ) : null}
       {step === 2 ? (
         <div className="flex flex-col gap-3">
