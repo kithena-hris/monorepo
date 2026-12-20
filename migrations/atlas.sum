@@ -1,4 +1,4 @@
-h1:HeeVcFSKug+jiOKHYvngfIsfb3Q9ctmD5wer8is6g24=
+h1:MwBf/0iRweUj9fi+0YF3hOSGo/BU9/EQJCEf2rtUljo=
 20260821120000_tenant_registry.sql h1:Oby3na8tGFmaE1yhYlDeebc208OszRYGU1w9Os/5Uno=
 20260821230000_identity.sql h1:/7efY2fP7aBYW80nWrLPZUUdLCCSjalYdNXUZFSq5sA=
 20260822010000_enrolment_token.sql h1:ENJ1x5cPrZX42ZWnVliCrXT3CEZDvWFUc4aT+7xt0mU=
@@ -168,3 +168,7 @@ h1:HeeVcFSKug+jiOKHYvngfIsfb3Q9ctmD5wer8is6g24=
 20261108090000_timeoff_attendance_day.sql h1:mBJ05Zu9I0zLJLF69SLHBWZzo7Wn7KG+RG+tsjqAy38=
 20261108100000_timeoff_attendance_day_live.sql h1:vvFPO0bz6f5g+JNJcVe7iqlXS0w8MjUb2J/ggB0rkwI=
 20261109090000_timeoff_attendance_month.sql h1:71vfo1yBzwdOoZKNtLyqZjofruHtV+jrwF5hqMOhXPU=
+20261220120000_payroll_bootstrap.sql h1:QTXA1gR4CHBqTXArtDcHGFcbpTvI0e6uJClu2lx+jaE=
+20261220120005_payroll_outbox.sql h1:Z++YBtnrD7H/wmtSJ+7hUGLq9EQP5AWJjGBayWrIqDU=
+20261220120010_payroll_core.sql h1:UMq6R/M/w6ofOhxWDCbeCMtuK18d+f1fX4j0dq88QhM=
+20261220120020_audit_payroll.sql h1:KcTCabY1vrfUFs9OPw113NcyGyorSAqFu7y1RZ9UDyo=

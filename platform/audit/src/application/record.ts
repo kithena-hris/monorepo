@@ -2,6 +2,7 @@ import {
   DocumentsActivityRecorded,
   identityEvents,
   OnboardingActivityRecorded,
+  PayrollActivityRecorded,
   peopleEvents,
   PerformanceActivityRecorded,
   RecruitingActivityRecorded,
@@ -37,6 +38,7 @@ const CONTRACTS = new Map<string, DefinedEvent>(
     RecruitingActivityRecorded,
     OnboardingActivityRecorded,
     PerformanceActivityRecorded,
+    PayrollActivityRecorded,
   ].map((e) => [e.name, e]),
 );
 

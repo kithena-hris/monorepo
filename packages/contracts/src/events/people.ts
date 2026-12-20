@@ -506,6 +506,16 @@ export const PersonCompensationChanged = defineEvent(
     previousAmount: Money.nullable(),
     /** Why the number is absent, so a consumer does not read it as a removal. */
     amountWithheld: z.boolean().register(policy, asPublic()),
+    /**
+     * What the amount is quoted per, as the offer states it; `null` when People
+     * does not say, and on messages written before it existed. Payroll does
+     * not guess: an amount with no basis it cannot infer is not paid from.
+     */
+    basis: z
+      .enum(['year', 'month', 'hour'])
+      .nullable()
+      .default(null)
+      .register(policy, asInternal()),
     changeKind: z
       .enum(['hire', 'promotion', 'merit', 'market', 'correction', 'other'])
       .register(policy, asInternal()),

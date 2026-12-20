@@ -310,6 +310,10 @@ describe('retroactive pay', () => {
     expect(amounts(run(late, '2026-12', { closed: ['2026-11'] }), 'retro_pay')).toEqual([150_000]);
   });
 
+  it('owes no back pay to somebody of years who was only now entered', () => {
+    expect(amounts(run(subject(), '2026-12', { closed: ['2026-11'] }), 'retro_pay')).toEqual([]);
+  });
+
   it('looks back twelve months and no further', () => {
     const old = run(before, '2025-11') as Statement;
     const raisedThen = subject({ compensation: [salary(300_000), salary(330_000, '2025-11-01')] });

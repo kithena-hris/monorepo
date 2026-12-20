@@ -155,15 +155,15 @@ const line = (l: Partial<Line> & Pick<Line, 'itemKey' | 'amountMinor' | 'source'
 });
 
 /** The rows in force, oldest first; a later row on the same day wins. */
-export function inForce(compensation: readonly Compensation[]): Compensation[] {
-  const kept = new Map<Day, Compensation>();
+export function inForce<C extends Compensation>(compensation: readonly C[]): C[] {
+  const kept = new Map<Day, C>();
   for (const c of compensation) if (c.supersededBy == null) kept.set(c.effectiveFrom, c);
   return [...kept.values()].sort((a, b) => a.effectiveFrom.localeCompare(b.effectiveFrom));
 }
 
 /** The compensation paying on a day; null before the first. */
-export function onDay(compensation: readonly Compensation[], day: Day): Compensation | null {
-  let found: Compensation | null = null;
+export function onDay<C extends Compensation>(compensation: readonly C[], day: Day): C | null {
+  let found: C | null = null;
   for (const c of inForce(compensation)) if (c.effectiveFrom <= day) found = c;
   return found;
 }
@@ -351,6 +351,14 @@ function retro(input: ComputeInput, currency: string): Line[] {
     if (!input.closed.includes(month)) continue;
     const then = input.frozen.find((f) => f.month === month);
     if (then !== undefined && then.currency !== currency) continue;
+    // A month with no row is owed only to somebody who started lately: an
+    // employee of years, entered into Payroll today, is not owed a year of pay.
+    if (
+      then === undefined &&
+      (input.subject.start === null ||
+        input.subject.start < firstDay(shift(input.month, -LOOKBACK_MONTHS)))
+    )
+      continue;
     const now = sum(derived(input.subject, month, input.timeFor(month), input.rules));
     const settled = sum(
       input.frozen

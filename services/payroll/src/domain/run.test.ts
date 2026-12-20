@@ -1,6 +1,7 @@
 import { wordsIn } from '@kithena/domain-kit';
 import { describe, expect, it } from 'vitest';
 
+import { masked, tidy, validAccount } from './bank.js';
 import { ATTENTION, change, checksOf } from './checks.js';
 import { aboutTable, linesTable, major, paymentsTable, summaryTable } from './export.js';
 import { catalogue, categoryOf, validAmount, type PayItem } from './items.js';
@@ -134,6 +135,17 @@ describe('pay items', () => {
     expect(validAmount('deduction', -100)).toBe(false);
     expect(validAmount('earning', -100)).toBe(true);
     expect(validAmount('earning', 0)).toBe(false);
+  });
+});
+
+describe('a bank account', () => {
+  it('checks an IBAN by its own checksum and takes a local number as given', () => {
+    expect(validAccount(tidy('DE89 3704 0044 0532 0130 00'))).toBe(true);
+    expect(validAccount('DE89370400440532013001')).toBe(false);
+    expect(validAccount('GB82WEST12345698765432')).toBe(true);
+    expect(validAccount('12345678')).toBe(true);
+    expect(validAccount('12')).toBe(false);
+    expect(masked('DE89370400440532013000')).toBe('•••• 3000');
   });
 });
 
