@@ -68,7 +68,7 @@ export function overviewSuggestions(data: OverviewData): Suggestion[] {
   const out: Suggestion[] = [];
   if (period.state === 'open' && data.blocking > 0)
     out.push({
-      id: `blocked:${month}:${data.blocking}`,
+      id: `blocked:${month}:${String(data.blocking)}`,
       title: t(
         'suggestions.blocked',
         {
@@ -83,7 +83,7 @@ export function overviewSuggestions(data: OverviewData): Suggestion[] {
     });
   else if (period.state === 'open' && own !== undefined)
     out.push({
-      id: `ready:${month}:${own.totalMinor}`,
+      id: `ready:${month}:${String(own.totalMinor)}`,
       title: t('suggestions.ready', '{{month}} can be sent for approval', { month: name }),
       detail: t(
         'suggestions.ready_detail',
@@ -128,7 +128,7 @@ export function overviewSuggestions(data: OverviewData): Suggestion[] {
   if (mover?.change !== null && mover?.change !== undefined && period.state !== 'paid') {
     const why = reason(mover);
     out.push({
-      id: `mover:${month}:${mover.personId}:${mover.change.deltaMinor}`,
+      id: `mover:${month}:${mover.personId}:${String(mover.change.deltaMinor)}`,
       title: t('suggestions.mover', '{{name}} moved most on last month: {{amount}}', {
         name: mover.name,
         amount: moneyText(mover.change.deltaMinor, mover.currency),
@@ -149,7 +149,7 @@ export function runSuggestions(data: RunData, view: string): Suggestion[] {
   const count = (v: string): number => data.views[v] ?? 0;
   if (view !== 'attention' && count('attention') > 0)
     out.push({
-      id: `attention:${month}:${count('attention')}`,
+      id: `attention:${month}:${String(count('attention'))}`,
       title: t(
         'suggestions.attention',
         {
@@ -176,7 +176,7 @@ export function runSuggestions(data: RunData, view: string): Suggestion[] {
   const loss = data.allTotals.find((x) => x.lossMinor > 0);
   if (loss !== undefined)
     out.push({
-      id: `loss:${month}:${loss.lossMinor}`,
+      id: `loss:${month}:${String(loss.lossMinor)}`,
       title: t('suggestions.loss', '{{amount}} was taken off this month for days not worked', {
         amount: moneyText(loss.lossMinor, loss.currency),
       }),
@@ -188,7 +188,7 @@ export function runSuggestions(data: RunData, view: string): Suggestion[] {
   const moved = count('joiners') + count('leavers');
   if (moved > 0 && view !== 'joiners' && view !== 'leavers')
     out.push({
-      id: `part:${month}:${moved}`,
+      id: `part:${month}:${String(moved)}`,
       title: t('suggestions.part_months', '{{joined}} joined and {{left}} left this month', {
         joined: count('joiners'),
         left: count('leavers'),
@@ -247,7 +247,7 @@ export function employeeSuggestions(data: RunEmployeeData): Suggestion[] {
   )[0];
   if (top !== undefined && top.deltaMinor !== 0)
     out.push({
-      id: `change:${month}:${row.personId}:${top.category}:${top.deltaMinor}`,
+      id: `change:${month}:${row.personId}:${top.category}:${String(top.deltaMinor)}`,
       title: t(
         'suggestions.changed_why',
         'Paid differently from last month, mostly {{category}}: {{amount}}',

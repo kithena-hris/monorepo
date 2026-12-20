@@ -991,12 +991,25 @@ export const groupName = (label: string | null, field: string): string =>
  * is a new first page. Every group arrives whole in the first answer but for
  * its rows, so a heading counts and totals its group before the rows are here.
  */
+export interface Paged<R> {
+  readonly rows: readonly R[];
+  readonly loading: boolean;
+  /** Absent once every row is here. */
+  readonly loadMore: (() => void) | undefined;
+  /** The heading a row sits under. */
+  readonly groupOf: (row: R) => string;
+  /** How many rows a group holds, loaded or not. */
+  readonly held: (heading: string) => number | undefined;
+  /** A group's totals as Payroll added them, from any of its rows. */
+  readonly totalsOf: (leaves: readonly R[]) => readonly Totals[];
+}
+
 export function usePaged<R extends { readonly personId: string }>(
   first: readonly Grouped<R>[],
   next: string | null | undefined,
   field: string,
   onLoadMore: ScreenProps<unknown>['onLoadMore'],
-) {
+): Paged<R> {
   const start = next ?? null;
   const [more, setMore] = useState<{
     pages: readonly (readonly Grouped<R>[])[];
@@ -1057,11 +1070,8 @@ export function usePaged<R extends { readonly personId: string }>(
     rows,
     loading,
     loadMore,
-    /** The heading a row sits under. */
     groupOf: (row: R): string => byPerson.get(row.personId) ?? '',
-    /** How many rows a group holds, loaded or not. */
     held: (heading: string): number | undefined => byName.get(heading)?.count,
-    /** A group's totals as Payroll added them, from any of its rows. */
     totalsOf: (leaves: readonly R[]): readonly Totals[] =>
       (leaves[0] === undefined ? undefined : byName.get(byPerson.get(leaves[0].personId) ?? ''))
         ?.totals ?? [],

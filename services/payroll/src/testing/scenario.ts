@@ -417,7 +417,10 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
   expect(runs.body).toMatchObject({
     kind: 'items',
     items: [
-      { name: 'December 2026', label: expect.stringMatching(/^Open · pay date 2026-12-31/u) },
+      {
+        name: 'December 2026',
+        label: expect.stringMatching(/^Open · pay date 2026-12-31/u) as unknown,
+      },
     ],
   });
   const changes = await ask('admin', 'payroll.changes');
