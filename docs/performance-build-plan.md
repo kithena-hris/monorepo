@@ -362,6 +362,16 @@ One pull request from `performance-redesign`. The screens follow
       others, the list narrows by how a cycle began and groups by state or by
       rule, and the Cycles that repeat button is gone (the rules are a place
       in the sidebar).
+- [x] **PRF-214** A cycle is set to repeat in its setup (§16.7): a Repeat
+      step saves the wish on the draft (`Cycle.repeat`), and scheduling or
+      launching makes the rule (`startCycle`, `repeatTrigger`), its first
+      cycle a step after this one.
+- [x] **PRF-215** The cycles list in the toolbar every list has (DESIGN.md,
+      "One toolbar"): states as views with their counts (`counts` from
+      `cyclesScreen`), how a cycle began and its rule as filter chips with Add
+      filter, Group by in Reach's `ViewMenu`. People's directory and home, the
+      Review grid, the Documents library and a cycle's people take their order
+      and grouping from the same `ViewMenu`; `list-controls.test.ts` holds it.
 
 ## Progress notes
 
@@ -469,3 +479,14 @@ otherwise, the item says what was built instead.
     the review being answered and the form builder keep their measure, with
     the room on both sides, while every list, dashboard and settings page
     takes the page's width.
+29. **A cycle set to repeat is not its rule's first cycle** (PRF-214): the
+    rule's first cycle starts one step later, and the cycle it came from keeps
+    its owner and is not marked as made by a rule. Turning the switch off
+    before the cycle starts leaves no rule; after it starts, the rule is
+    paused or deleted on its own page.
+30. **The Repeat step is always in the setup**, with its switch off, rather
+    than appearing once a cycle is said to repeat: a step that is not there
+    cannot be found.
+31. **A list's state is a view, the rest are filters** (PRF-215): the counts
+    are of every cycle the viewer may see that matches the search, whatever
+    the filters say, as People's views count everybody.
