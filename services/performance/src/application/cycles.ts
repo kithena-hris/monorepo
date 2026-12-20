@@ -2,6 +2,7 @@ import * as z from 'zod';
 import type { ActivityKind, CalendarDate, CycleState } from '@kithena/contracts';
 import { err, failure, ok, type Result } from '@kithena/domain-kit';
 
+import { repeatTrigger } from '../domain/automation.js';
 import {
   addDays,
   blocked,
@@ -297,8 +298,19 @@ export async function setupScreen(
         : null,
   }));
   const action = startAction(c, ctx.today);
+  // The rule that made it, or the one made from it once it was set to repeat.
+  const ruleId = c.automationId ?? c.repeat?.automationId ?? null;
+  const rule = ruleId === null ? null : await ctx.tx.automations.get(ruleId);
   return ok({
     cycle: c,
+    rule: rule === null ? null : { id: rule.id, name: rule.name, made: c.automationId !== null },
+    /** When the next one would start, for each way of repeating: a step after this start. */
+    repeats: Object.fromEntries(
+      (['month', 'quarter', 'half', 'year'] as const).map((every) => [
+        every,
+        repeatTrigger(c.start.date, { every, leadDays: 0 }).anchor,
+      ]),
+    ),
     templates: await publishedTemplates(ctx),
     participants: {
       count: ids.size,
@@ -422,11 +434,14 @@ export async function saveCycle(
     'nominations',
     'visibility',
     'reminders',
+    'repeat',
   ] as const;
   const next: Cycle = { ...c, version: c.version + 1 };
   const changed: string[] = [];
   for (const k of allowed)
     if (patch[k] !== undefined) {
+      // Once its rule is made, how it repeats is the rule's to change.
+      if (k === 'repeat' && c.repeat?.automationId !== undefined) continue;
       (next as unknown as Record<string, unknown>)[k] = patch[k];
       changed.push(k);
     }

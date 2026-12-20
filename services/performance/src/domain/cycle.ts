@@ -85,6 +85,27 @@ export interface Reminders {
   readonly chat: boolean;
 }
 
+/** When a rule stops making cycles (§16.6). Absent: never. */
+export type Ends =
+  | { readonly kind: 'never' }
+  | { readonly kind: 'after'; readonly runs: number }
+  | { readonly kind: 'on'; readonly date: CalendarDate };
+
+/**
+ * A cycle set to be made again (§16.7), asked in its setup: how often, how
+ * far ahead, what happens to somebody new who matches, and when it stops.
+ * It is a wish while the cycle is a draft; the rule is made when the cycle
+ * is scheduled or launched, and `automationId` is then that rule.
+ */
+export interface Repeat {
+  readonly name: string;
+  readonly every: 'month' | 'quarter' | 'half' | 'year';
+  readonly leadDays: number;
+  readonly membership: 'follow' | 'ask' | 'fixed';
+  readonly ends: Ends;
+  readonly automationId?: string | undefined;
+}
+
 export interface Cycle {
   readonly id: string;
   readonly name: string;
@@ -93,6 +114,8 @@ export interface Cycle {
   readonly owner: string;
   readonly ownerName: string;
   readonly automationId: string | null;
+  /** Set to repeat (§16.7). Absent or null: once. */
+  readonly repeat?: Repeat | null | undefined;
   readonly start: { readonly date: CalendarDate; readonly time: string; readonly zone: string };
   readonly period: { readonly from: CalendarDate; readonly to: CalendarDate };
   readonly goals: 'none' | 'context' | 'scored';

@@ -12,6 +12,7 @@ import {
   fromBlueprint,
   groups,
   isoWeek,
+  repeatTrigger,
   stillRuns,
   weekOf,
   type Audience,
@@ -984,6 +985,23 @@ describe('automations', () => {
     expect(next.description).toBe('Twice a year');
     expect(next.visibility.release.date).toBe('2027-02-15');
     expect(next.period).toEqual({ from: '2026-07-01', to: '2026-12-31' });
+  });
+
+  it('makes a repeating cycle again one step after its own start, never the cycle itself', () => {
+    const t = repeatTrigger(day('2026-07-15'), { every: 'half', leadDays: 21 });
+    expect(t).toEqual({
+      kind: 'calendar',
+      every: 'half',
+      startMonth: 1,
+      leadDays: 21,
+      anchor: '2027-01-15',
+    });
+    // The rule's first cycle is the next one: the cycle it came from is not made twice.
+    expect(calendarStarts(t, day('2026-07-15'), 2)).toEqual(['2027-01-15', '2027-07-15']);
+    // A day its month lacks falls on the month's last.
+    expect(repeatTrigger(day('2026-01-31'), { every: 'month', leadDays: 0 }).anchor).toBe(
+      '2026-02-28',
+    );
   });
 
   it('stops after a number of runs or on a date', () => {

@@ -167,6 +167,12 @@ const ChoiceIn = z.object({
   by: text(200),
   at: z.string().max(40),
 });
+const EndsIn = z.union([
+  z.object({ kind: z.literal('never') }),
+  z.object({ kind: z.literal('after'), runs: z.int().min(1).max(200) }),
+  z.object({ kind: z.literal('on'), date: CalendarDate }),
+]);
+const MembershipIn = z.enum(['follow', 'ask', 'fixed']);
 const CyclePatch = z.object({
   name: text(200).min(1).optional(),
   description: text(4000).optional(),
@@ -222,6 +228,17 @@ const CyclePatch = z.object({
     })
     .optional(),
   reminders: RemindersIn.optional(),
+  // Null: once. The rule it becomes is never the caller's to name here.
+  repeat: z
+    .object({
+      name: text(200).min(1),
+      every: z.enum(['month', 'quarter', 'half', 'year']),
+      leadDays: z.int().min(0).max(90),
+      membership: MembershipIn,
+      ends: EndsIn,
+    })
+    .nullable()
+    .optional(),
 });
 const KeyResultIn = z.object({
   title: text(200).min(1),
@@ -293,12 +310,6 @@ const TriggerIn = z.union([
     leadDays: z.int().min(0).max(90),
   }),
 ]);
-const EndsIn = z.union([
-  z.object({ kind: z.literal('never') }),
-  z.object({ kind: z.literal('after'), runs: z.int().min(1).max(200) }),
-  z.object({ kind: z.literal('on'), date: CalendarDate }),
-]);
-const MembershipIn = z.enum(['follow', 'ask', 'fixed']);
 const AutomationIn = z
   .object({
     name: text(200).min(1),
@@ -656,7 +667,7 @@ export const ROUTES: readonly Route[] = [
     path: `${V1}/cycles/{id}/start`,
     summary: 'Schedule or launch',
     params: z.object({ id: Id }),
-    run: (ctx, { params }) => cycles.scheduleOrLaunch(ctx, params.id),
+    run: (ctx, { params }) => automations.startCycle(ctx, params.id),
   }),
   route({
     name: 'unschedulePerformanceCycle',
