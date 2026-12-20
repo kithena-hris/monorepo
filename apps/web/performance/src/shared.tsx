@@ -186,6 +186,10 @@ const CYCLE = (): Readonly<Record<CycleState, readonly [string, Tone]>> => ({
   archived: [t('shared.archived', 'Archived'), 'neutral'],
 });
 
+/** A cycle's state in words, as its badge says it: what a list is grouped under. */
+export const cycleStateLabel = (state: string): string =>
+  (CYCLE() as Partial<Record<string, readonly [string, Tone]>>)[state]?.[0] ?? words(state);
+
 export function CycleBadge({ state }: { readonly state: string }): JSX.Element {
   const [label, tone] = (CYCLE() as Partial<Record<string, readonly [string, Tone]>>)[state] ?? [
     words(state),

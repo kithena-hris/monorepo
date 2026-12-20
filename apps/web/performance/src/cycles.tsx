@@ -85,6 +85,7 @@ import { CycleAnalytics, type CycleAnalyticsData } from './analytics';
 import { Loaded } from './load';
 import {
   CycleBadge,
+  cycleStateLabel,
   Live,
   Modal,
   Person,
@@ -120,6 +121,8 @@ export interface CyclesData {
     readonly id: string;
     readonly name: string;
     readonly owner: string;
+    /** The rule that made the cycle, when one did. */
+    readonly automation?: { readonly id: string; readonly name: string } | null;
     readonly state: string;
     readonly who: string;
     readonly kinds: readonly string[];
@@ -224,11 +227,44 @@ const STATES = () =>
     ['archived', tr('cycles.archived', 'Archived')],
   ] as const;
 
+/** How a cycle began: everything, only what a rule made, or only what somebody started. */
+const MADE = () =>
+  [
+    ['', tr('cycles.made_all', 'All cycles')],
+    ['rule', tr('cycles.made_by_a_rule', 'Made by a rule')],
+    ['hand', tr('cycles.started_by_hand', 'Started by hand')],
+  ] as const;
+
+const LIST_GROUPS = () =>
+  [
+    ['', tr('cycles.no_grouping', 'No grouping')],
+    ['state', tr('cycles.by_state', 'By state')],
+    ['rule', tr('cycles.by_rule', 'By rule')],
+  ] as const;
+
+type FromRule = Pick<CycleRow, 'automation'>;
+const byRule = (c: FromRule): boolean => c.automation !== null && c.automation !== undefined;
+
+/**
+ * The cycles a choice of how they began leaves, and whether a rule's cycles
+ * are marked among them. They stand out only beside the others: a list of
+ * nothing but them has nothing to tell them from.
+ */
+export function listed<T extends FromRule>(
+  all: readonly T[],
+  made: string,
+): { readonly rows: readonly T[]; readonly marked: boolean } {
+  const rows = made === '' ? all : all.filter((c) => byRule(c) === (made === 'rule'));
+  return { rows, marked: rows.some(byRule) && !rows.every(byRule) };
+}
+
 export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
   const act = useAct(props);
   const [starting, setStarting] = useState(false);
   const [repeating, setRepeating] = useState<CycleRow | null>(null);
   const state = props.search?.['state'] ?? '';
+  const made = props.search?.['made'] ?? '';
+  const group = props.search?.['group'] ?? '';
   // Straight into setup: its Basics step names the cycle and sets its start.
   const create = (name: string, copyFrom: string | null): void => {
     act.run('CreatePerformanceCycle', { input: { name, start: null, copyFrom } }, (d) => {
@@ -237,26 +273,22 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
   };
   return (
     <Loaded load={props.load} what="cycles">
-      {(data) => (
-        <div className="flex flex-col gap-4">
-          <PageHeader
-            title={tr('cycles.cycles', 'Cycles')}
-            figures={tallyFigures({
-              label: tr('cycles.figure_cycles', 'cycles'),
-              value: data.rows.length,
-            })}
-            description={tr(
-              'cycles.a_cycle_is_reviews_for_a_group',
-              'A cycle is a round of reviews for a group of people, each kind with its own deadline.',
-            )}
-            actions={
-              data.hr ? (
-                <>
-                  <Button asChild variant="secondary" startIcon={<icons.refresh aria-hidden />}>
-                    <To href="/performance/automations" onNavigate={props.onNavigate} className="">
-                      {tr('cycles.cycles_that_repeat', 'Cycles that repeat')}
-                    </To>
-                  </Button>
+      {(data) => {
+        const { rows, marked } = listed(data.rows, made);
+        return (
+          <div className="flex flex-col gap-4">
+            <PageHeader
+              title={tr('cycles.cycles', 'Cycles')}
+              figures={tallyFigures({
+                label: tr('cycles.figure_cycles', 'cycles'),
+                value: data.rows.length,
+              })}
+              description={tr(
+                'cycles.a_cycle_is_reviews_for_a_group',
+                'A cycle is a round of reviews for a group of people, each kind with its own deadline.',
+              )}
+              actions={
+                data.hr ? (
                   <Button
                     variant="primary"
                     startIcon={<icons.add aria-hidden />}
@@ -266,201 +298,256 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
                   >
                     {tr('cycles.new_cycle', 'New cycle')}
                   </Button>
-                </>
-              ) : undefined
-            }
-          />
-          <Refusal error={act.error} />
-          {/* One surface: what narrows the list is the head of the list. */}
-          <Card>
-            <CardToolbar className="flex-row flex-wrap items-center">
-              <Search
-                label={tr('cycles.search_cycles', 'Search cycles')}
-                placeholder={tr('cycles.search_cycles', 'Search cycles')}
-                initial={props.search?.['q'] ?? ''}
-                onSearch={(q) => {
-                  props.onFilter?.({ q: q === '' ? null : q });
-                }}
-              />
-              <ChipRow aria-label={tr('cycles.state', 'State')}>
-                {STATES().map(([v, l]) => (
-                  <Chip
-                    key={v}
-                    selected={state === v}
-                    onClick={() => {
-                      props.onFilter?.({ state: v === '' ? null : v });
-                    }}
-                  >
-                    {l}
-                  </Chip>
-                ))}
-              </ChipRow>
-              <span className="ml-auto">
-                <Live />
-              </span>
-            </CardToolbar>
-            {/* Every cycle, drawn only where it is in view. */}
-            <DataTable
-              arrive
-              label={tr('cycles.cycles', 'Cycles')}
-              rows={data.rows}
-              endLabel={tr('cycles.thats_every_cycle', 'That’s every cycle · {{length}}', {
-                length: String(data.rows.length),
-              })}
-              rowId={(c) => c.id}
-              describeRow={(c) => c.name}
-              estimateRowHeight={57}
-              fill
-              {...(data.hr
-                ? {
-                    rowActions: (c: CycleRow) => [
-                      {
-                        id: 'copy',
-                        label: tr('cycles.copy_into_a_new_cycle', 'Copy into a new cycle'),
-                        icon: <icons.copy aria-hidden />,
-                        onSelect: () => {
-                          create(
-                            tr('cycles.copy_of', 'Copy of {{value}}', { value: c.name }),
-                            c.id,
-                          );
-                        },
-                      },
-                      ...(c.state === 'draft'
-                        ? []
-                        : [
-                            {
-                              id: 'repeat',
-                              label: tr('cycles.repeat_this_cycle', 'Repeat this cycle…'),
-                              icon: <icons.refresh aria-hidden />,
-                              onSelect: () => {
-                                setRepeating(c);
-                              },
-                            },
-                          ]),
-                    ],
-                  }
-                : {})}
-              columns={[
-                {
-                  id: 'cycle',
-                  header: tr('cycles.cycle', 'Cycle'),
-                  cell: (c) => (
-                    <span className="flex flex-col">
-                      <To
-                        href={
-                          c.state === 'draft'
-                            ? `/performance/cycles/${c.id}/setup`
-                            : `/performance/cycles/${c.id}`
-                        }
-                        onNavigate={props.onNavigate}
-                      >
-                        {c.name}
-                      </To>
-                      <span
-                        className={
-                          c.next?.kind === 'failed'
-                            ? 'text-xs text-danger-fg'
-                            : 'text-xs text-fg-muted'
-                        }
-                      >
-                        {nextWords(c) ??
-                          (c.owner === 'Automation'
-                            ? tr('cycles.from_an_automation', 'From an automation')
-                            : tr('cycles.owner', 'Owner: {{owner}}', { owner: c.owner }))}
-                      </span>
-                    </span>
-                  ),
-                },
-                {
-                  id: 'state',
-                  header: tr('cycles.state', 'State'),
-                  cell: (c) => <CycleBadge state={c.state} />,
-                },
-                {
-                  id: 'who',
-                  header: tr('cycles.who', 'Who'),
-                  cell: (c) => (
-                    <span className="flex flex-col text-sm text-fg-muted">
-                      {c.who}
-                      <span className="text-xs">
-                        {c.owner === 'Automation'
-                          ? tr('cycles.from_an_automation', 'From an automation')
-                          : tr('cycles.owner', 'Owner: {{owner}}', { owner: c.owner })}
-                      </span>
-                    </span>
-                  ),
-                },
-                {
-                  id: 'kinds',
-                  header: tr('cycles.activities', 'Activities'),
-                  cell: (c) => <span className="text-sm">{c.kinds.map(kindLabel).join(', ')}</span>,
-                },
-                {
-                  id: 'dates',
-                  header: tr('cycles.dates', 'Dates'),
-                  cell: (c) => <span className="text-sm text-fg-muted">{c.dates}</span>,
-                },
-                {
-                  id: 'progress',
-                  header: tr('cycles.progress', 'Progress'),
-                  className: 'min-w-28',
-                  cell: (c) =>
-                    ['in_progress', 'closed', 'archived'].includes(c.state) ? (
-                      <Progress
-                        value={c.progress}
-                        label={tr('cycles.text', '{{name}}: {{progress}}%', {
-                          name: c.name,
-                          progress: String(c.progress),
-                        })}
-                      />
-                    ) : (
-                      '—'
-                    ),
-                },
-              ]}
-              empty={
-                <EmptyState
-                  icon={<icons.review aria-hidden />}
-                  title={tr('cycles.no_cycles_here', 'No cycles here')}
-                  description={
-                    data.hr
-                      ? tr('cycles.start_one_with_new_cycle', 'Start one with New cycle.')
-                      : tr(
-                          'cycles.cycles_you_take_part_in_show',
-                          'Cycles you take part in show here.',
-                        )
-                  }
-                />
+                ) : undefined
               }
             />
-          </Card>
-          {starting ? (
-            <NewCycle
-              act={act}
-              onClose={() => {
-                setStarting(false);
-              }}
-              onNavigate={props.onNavigate}
-            />
-          ) : null}
-          {repeating === null ? null : (
-            <RepeatDialog
-              act={act}
-              cycle={{ id: repeating.id, name: repeating.name }}
-              onClose={() => {
-                setRepeating(null);
-              }}
-              onDone={(automationId) => {
-                setRepeating(null);
-                props.onNavigate?.(`/performance/automations/${automationId}`);
-              }}
-            />
-          )}
-          {data.hr ? (
-            <Suggestions onNavigate={props.onNavigate} items={cycleOffers(data.rows)} />
-          ) : null}
-        </div>
-      )}
+            <Refusal error={act.error} />
+            {/* One surface: what narrows the list is the head of the list. */}
+            <Card>
+              <CardToolbar className="flex-row flex-wrap items-center">
+                <Search
+                  label={tr('cycles.search_cycles', 'Search cycles')}
+                  placeholder={tr('cycles.search_cycles', 'Search cycles')}
+                  initial={props.search?.['q'] ?? ''}
+                  onSearch={(q) => {
+                    props.onFilter?.({ q: q === '' ? null : q });
+                  }}
+                />
+                <ChipRow aria-label={tr('cycles.state', 'State')}>
+                  {STATES().map(([v, l]) => (
+                    <Chip
+                      key={v}
+                      selected={state === v}
+                      onClick={() => {
+                        props.onFilter?.({ state: v === '' ? null : v });
+                      }}
+                    >
+                      {l}
+                    </Chip>
+                  ))}
+                </ChipRow>
+                <span className="ml-auto flex flex-wrap items-center gap-2">
+                  {/* How it began, and what the list is gathered under: both in the address. */}
+                  <Select
+                    value={made === '' ? 'all' : made}
+                    onValueChange={(v) => {
+                      props.onFilter?.({ made: v === 'all' ? null : v });
+                    }}
+                  >
+                    <SelectTrigger aria-label={tr('cycles.how_it_began', 'How it began')} size="sm">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {MADE().map(([v, l]) => (
+                        <SelectItem key={v === '' ? 'all' : v} value={v === '' ? 'all' : v}>
+                          {l}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <Select
+                    value={group === '' ? 'none' : group}
+                    onValueChange={(v) => {
+                      props.onFilter?.({ group: v === 'none' ? null : v });
+                    }}
+                  >
+                    <SelectTrigger aria-label={tr('cycles.group_by', 'Group by')} size="sm">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {LIST_GROUPS().map(([v, l]) => (
+                        <SelectItem key={v === '' ? 'none' : v} value={v === '' ? 'none' : v}>
+                          {l}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <Live />
+                </span>
+              </CardToolbar>
+              {/* Every cycle, drawn only where it is in view. */}
+              <DataTable
+                arrive
+                label={tr('cycles.cycles', 'Cycles')}
+                rows={rows}
+                {...(group === 'state'
+                  ? { groupBy: (c: CycleRow) => cycleStateLabel(c.state) }
+                  : group === 'rule'
+                    ? {
+                        groupBy: (c: CycleRow) =>
+                          byRule(c)
+                            ? (c.automation?.name ?? '')
+                            : tr('cycles.started_by_hand', 'Started by hand'),
+                      }
+                    : {})}
+                endLabel={tr('cycles.thats_every_cycle', 'That’s every cycle · {{length}}', {
+                  length: String(rows.length),
+                })}
+                rowId={(c) => c.id}
+                describeRow={(c) => c.name}
+                estimateRowHeight={57}
+                fill
+                {...(data.hr
+                  ? {
+                      rowActions: (c: CycleRow) => [
+                        {
+                          id: 'copy',
+                          label: tr('cycles.copy_into_a_new_cycle', 'Copy into a new cycle'),
+                          icon: <icons.copy aria-hidden />,
+                          onSelect: () => {
+                            create(
+                              tr('cycles.copy_of', 'Copy of {{value}}', { value: c.name }),
+                              c.id,
+                            );
+                          },
+                        },
+                        ...(c.state === 'draft'
+                          ? []
+                          : [
+                              {
+                                id: 'repeat',
+                                label: tr('cycles.repeat_this_cycle', 'Repeat this cycle…'),
+                                icon: <icons.refresh aria-hidden />,
+                                onSelect: () => {
+                                  setRepeating(c);
+                                },
+                              },
+                            ]),
+                      ],
+                    }
+                  : {})}
+                columns={[
+                  {
+                    id: 'cycle',
+                    header: tr('cycles.cycle', 'Cycle'),
+                    cell: (c) => (
+                      <span className="flex flex-col">
+                        <To
+                          href={
+                            c.state === 'draft'
+                              ? `/performance/cycles/${c.id}/setup`
+                              : `/performance/cycles/${c.id}`
+                          }
+                          onNavigate={props.onNavigate}
+                        >
+                          {c.name}
+                        </To>
+                        {marked && byRule(c) ? (
+                          <Badge size="sm" tone="accent" className="my-0.5 self-start">
+                            <icons.refresh aria-hidden />
+                            {c.automation?.name === ''
+                              ? tr('cycles.made_by_a_rule', 'Made by a rule')
+                              : c.automation?.name}
+                          </Badge>
+                        ) : null}
+                        <span
+                          className={
+                            c.next?.kind === 'failed'
+                              ? 'text-xs text-danger-fg'
+                              : 'text-xs text-fg-muted'
+                          }
+                        >
+                          {nextWords(c) ??
+                            (c.owner === 'Automation'
+                              ? tr('cycles.from_an_automation', 'From an automation')
+                              : tr('cycles.owner', 'Owner: {{owner}}', { owner: c.owner }))}
+                        </span>
+                      </span>
+                    ),
+                  },
+                  {
+                    id: 'state',
+                    header: tr('cycles.state', 'State'),
+                    cell: (c) => <CycleBadge state={c.state} />,
+                  },
+                  {
+                    id: 'who',
+                    header: tr('cycles.who', 'Who'),
+                    cell: (c) => (
+                      <span className="flex flex-col text-sm text-fg-muted">
+                        {c.who}
+                        <span className="text-xs">
+                          {c.owner === 'Automation'
+                            ? tr('cycles.from_an_automation', 'From an automation')
+                            : tr('cycles.owner', 'Owner: {{owner}}', { owner: c.owner })}
+                        </span>
+                      </span>
+                    ),
+                  },
+                  {
+                    id: 'kinds',
+                    header: tr('cycles.activities', 'Activities'),
+                    cell: (c) => (
+                      <span className="text-sm">{c.kinds.map(kindLabel).join(', ')}</span>
+                    ),
+                  },
+                  {
+                    id: 'dates',
+                    header: tr('cycles.dates', 'Dates'),
+                    cell: (c) => <span className="text-sm text-fg-muted">{c.dates}</span>,
+                  },
+                  {
+                    id: 'progress',
+                    header: tr('cycles.progress', 'Progress'),
+                    className: 'min-w-28',
+                    cell: (c) =>
+                      ['in_progress', 'closed', 'archived'].includes(c.state) ? (
+                        <Progress
+                          value={c.progress}
+                          label={tr('cycles.text', '{{name}}: {{progress}}%', {
+                            name: c.name,
+                            progress: String(c.progress),
+                          })}
+                        />
+                      ) : (
+                        '—'
+                      ),
+                  },
+                ]}
+                empty={
+                  <EmptyState
+                    icon={<icons.review aria-hidden />}
+                    title={tr('cycles.no_cycles_here', 'No cycles here')}
+                    description={
+                      data.hr
+                        ? tr('cycles.start_one_with_new_cycle', 'Start one with New cycle.')
+                        : tr(
+                            'cycles.cycles_you_take_part_in_show',
+                            'Cycles you take part in show here.',
+                          )
+                    }
+                  />
+                }
+              />
+            </Card>
+            {starting ? (
+              <NewCycle
+                act={act}
+                onClose={() => {
+                  setStarting(false);
+                }}
+                onNavigate={props.onNavigate}
+              />
+            ) : null}
+            {repeating === null ? null : (
+              <RepeatDialog
+                act={act}
+                cycle={{ id: repeating.id, name: repeating.name }}
+                onClose={() => {
+                  setRepeating(null);
+                }}
+                onDone={(automationId) => {
+                  setRepeating(null);
+                  props.onNavigate?.(`/performance/automations/${automationId}`);
+                }}
+              />
+            )}
+            {data.hr ? (
+              <Suggestions onNavigate={props.onNavigate} items={cycleOffers(data.rows)} />
+            ) : null}
+          </div>
+        );
+      }}
     </Loaded>
   );
 }
