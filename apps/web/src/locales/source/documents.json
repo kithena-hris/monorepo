@@ -1901,7 +1901,7 @@
   },
   "library.library.group_by": {
     "text": "Group by",
-    "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: the aria-label of <SelectTrigger>."
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: the label of <ViewMenuSection>."
   },
   "library.library.group_by_access": {
     "text": "By access",
@@ -2165,7 +2165,7 @@
   },
   "library.library.sort_by": {
     "text": "Sort by",
-    "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: the aria-label of <SelectTrigger>."
+    "context": "Documents: files, e-signatures, letters. library/library.tsx, Ready: the label of <ViewMenuSection>."
   },
   "library.library.split_a_scan": {
     "text": "Split a scan",

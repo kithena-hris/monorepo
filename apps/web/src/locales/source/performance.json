@@ -1323,6 +1323,10 @@
     "text": "A reviewer can decline, and is replaced",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Reviews: the label of <SwitchRow>."
   },
+  "cycles.a_rule_since_deleted": {
+    "text": "A rule since deleted",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"label\" value."
+  },
   "cycles.a_section_is_added_with_each": {
     "text": "A section is added with each goal and its score.",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Reviews: the description of <RadioCard>."
@@ -1498,14 +1502,6 @@
   "cycles.by_each_persons_preference_when_connected": {
     "text": "By each person’s preference, when connected",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ReminderOptions: the hint of <SwitchRow>."
-  },
-  "cycles.by_rule": {
-    "text": "By rule",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, LIST_GROUPS: text built in code."
-  },
-  "cycles.by_state": {
-    "text": "By state",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, LIST_GROUPS: text built in code."
   },
   "cycles.by_the_cycles_channels_the_inbox": {
     "text": "By the cycle’s channels: the Inbox, and email or chat where they are on.",
@@ -1687,6 +1683,10 @@
     "text": "Counted from the start, so it moves with it.",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, CyclePlan: a \"description\" value."
   },
+  "cycles.create_it_ahead_by": {
+    "text": "Create it ahead by",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Repeats: the label of <NumberField>."
+  },
   "cycles.creating_reviews_of": {
     "text": "Creating reviews · {{created}} of {{total}}",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Overview: the label of <Progress>. Filled in: {{created}}, {{total}}."
@@ -1710,6 +1710,10 @@
   "cycles.dates": {
     "text": "Dates",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the columns of <DataTable>."
+  },
+  "cycles.days": {
+    "text": "days",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Repeats: the suffix of <NumberField>."
   },
   "cycles.days_after_nominations_close_one": {
     "text": "{{count}} day after nominations close",
@@ -1823,6 +1827,18 @@
     "text": "Every deadline and reminder is counted from the start, so they all move with it.",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, CyclePlan: a \"description\" value."
   },
+  "cycles.every_half_year": {
+    "text": "Every half year",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, EVERY: text built in code."
+  },
+  "cycles.every_month": {
+    "text": "Every month",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, EVERY: text built in code."
+  },
+  "cycles.every_quarter": {
+    "text": "Every quarter",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, EVERY: text built in code."
+  },
   "cycles.every_submitted_review_a_page_each": {
     "text": "Every submitted review, a page each, in one file.",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: text inside <RadioGroup>."
@@ -1838,6 +1854,10 @@
   "cycles.every_teammate_up_to_2": {
     "text": "Every teammate, up to {{max}}",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, CycleSettings: the description of <IconListItem>. Filled in: {{max}}."
+  },
+  "cycles.every_year": {
+    "text": "Every year",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, EVERY: text built in code."
   },
   "cycles.everyone_at_once_on_the_day": {
     "text": "Everyone at once, on the day you choose.",
@@ -1931,6 +1951,10 @@
     "text": "Filing to Documents",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, ExportDialog: the label of <Progress>."
   },
+  "cycles.filter_cycles": {
+    "text": "Filter cycles",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the title of <FilterChips>."
+  },
   "cycles.filter_people": {
     "text": "Filter people",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, PeopleToolbar: the title of <FilterChips>."
@@ -1981,7 +2005,7 @@
   },
   "cycles.group_by": {
     "text": "Group by",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the aria-label of <SelectTrigger>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the label of <ViewMenuSection>."
   },
   "cycles.hidden_from_the_subject": {
     "text": "Hidden from the subject",
@@ -1991,13 +2015,25 @@
     "text": "How",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Participants: a \"header\" value."
   },
+  "cycles.how_a_cycle_began_and_its_rule": {
+    "text": "How a cycle began, and the rule that made it. Nothing applies until you press Apply.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the description of <FilterChips>."
+  },
   "cycles.how_goals_are_used": {
     "text": "How goals are used",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Reviews: the aria-label of <RadioGroup>."
   },
   "cycles.how_it_began": {
     "text": "How it began",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the aria-label of <SelectTrigger>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"label\" value."
+  },
+  "cycles.how_often": {
+    "text": "How often",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Repeats: the label of <Choose>."
+  },
+  "cycles.how_often_is_the_rules": {
+    "text": "How often it repeats, who it covers and when it stops are the rule’s to change.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Repeats: text inside <p>."
   },
   "cycles.how_reminders_reach_people": {
     "text": "How reminders reach people",
@@ -2075,6 +2111,10 @@
     "text": "{{kindLabel}} due {{due}}, today",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Insights: the description of <ChartCard>. Filled in: {{kindLabel}}, {{due}}."
   },
+  "cycles.kithena_makes_it_again": {
+    "text": "Kithena makes it again on a calendar: the same reviews, forms, deadlines and settings, with the dates moved on. Each one is a scheduled cycle you can still change.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Repeats: the hint of <SwitchRow>."
+  },
   "cycles.last_deadline": {
     "text": "Last deadline",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Launch: the label of <Stat>."
@@ -2119,13 +2159,13 @@
     "text": "Let the subject comment",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Basics: the label of <SwitchRow>."
   },
-  "cycles.made_all": {
-    "text": "All cycles",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, MADE: text built in code."
-  },
   "cycles.made_by_a_rule": {
     "text": "Made by a rule",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, MADE: text built in code."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"label\" value."
+  },
+  "cycles.made_by_the_rule": {
+    "text": "Made by the rule {{name}}",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Repeats: the title of <Alert>. Filled in: {{name}}."
   },
   "cycles.manager": {
     "text": "Manager",
@@ -2150,6 +2190,10 @@
   "cycles.name": {
     "text": "Name",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Basics: text inside <FieldLabel>."
+  },
+  "cycles.name_of_the_rule": {
+    "text": "Name of the rule",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Repeats: text inside <FieldLabel>."
   },
   "cycles.new_cycle": {
     "text": "New cycle",
@@ -2195,6 +2239,10 @@
     "text": "Next: peer nominations by {{on}}",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: text built in code. Filled in: {{on}}."
   },
+  "cycles.next_on": {
+    "text": "Next {{day}}",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Launch: the description of <Stat>. Filled in: {{day}}."
+  },
   "cycles.next_setup": {
     "text": "Not launched yet: finish its setup",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: text built in code."
@@ -2221,7 +2269,7 @@
   },
   "cycles.no_grouping": {
     "text": "No grouping",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, LIST_GROUPS: text built in code."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the actions of <SelectItem>."
   },
   "cycles.no_legal_entity": {
     "text": "No legal entity",
@@ -2415,6 +2463,10 @@
     "text": "Open calibration",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Overview: the actions of <DropdownMenuItem>."
   },
+  "cycles.open_the_rule": {
+    "text": "Open the rule",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Repeats: text inside <To>."
+  },
   "cycles.open_their_reviews": {
     "text": "Open their reviews",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, OverviewTable: the rowActions of <DataTable>."
@@ -2583,9 +2635,29 @@
     "text": "Remove them from the cycle?",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, RemoveDialog: the title of <Modal>."
   },
+  "cycles.repeat": {
+    "text": "Repeat",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, STEPS: text built in code."
+  },
   "cycles.repeat_this_cycle": {
     "text": "Repeat this cycle…",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: text inside <DataTable>."
+  },
+  "cycles.repeat_this_cycle_2": {
+    "text": "Repeat this cycle",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Repeats: the label of <SwitchRow>."
+  },
+  "cycles.repeating_name": {
+    "text": "{{name}}, repeating",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Repeats: the onChange of <SwitchRow>. Filled in: {{name}}."
+  },
+  "cycles.repeats": {
+    "text": "Repeats",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Launch: the label of <Stat>."
+  },
+  "cycles.repeats_by_the_rule": {
+    "text": "Repeats by the rule {{name}}",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Repeats: the title of <Alert>. Filled in: {{name}}."
   },
   "cycles.response_minimum": {
     "text": "Response minimum",
@@ -2626,6 +2698,10 @@
   "cycles.reviews_not_yet_released": {
     "text": "Reviews not yet released",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, CloseDialog: text inside <FieldLabel>."
+  },
+  "cycles.rule": {
+    "text": "Rule",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"label\" value."
   },
   "cycles.s": {
     "text": "{{one}}s",
@@ -2733,7 +2809,7 @@
   },
   "cycles.started_by_hand": {
     "text": "Started by hand",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, MADE: text built in code."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx: a \"label\" value."
   },
   "cycles.started_reviews_about_them_become_detached": {
     "text": "Started reviews about them become detached: kept for their authors, out of the cycle. Unstarted ones are cancelled.",
@@ -2753,7 +2829,7 @@
   },
   "cycles.state": {
     "text": "State",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the aria-label of <ChipRow>."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the actions of <SelectItem>."
   },
   "cycles.status": {
     "text": "Status",
@@ -2847,6 +2923,10 @@
     "text": "The manager releases each one once it is submitted.",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Basics: the description of <RadioCard>."
   },
+  "cycles.the_next_one_starts": {
+    "text": "The next one starts {{day}}, and every one after it on the same day of the month.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Repeats: text inside <Choose>. Filled in: {{day}}."
+  },
   "cycles.the_person": {
     "text": "The person",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Reviews: text inside <SegmentedControlItem>."
@@ -2862,6 +2942,10 @@
   "cycles.the_reason_is_kept_with_the": {
     "text": "The reason is kept with the decision, in the activity log.",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Participants: the description of <Modal>."
+  },
+  "cycles.the_rule_is_made_when_it_starts": {
+    "text": "The rule is made when this cycle is scheduled or launched. Its cycles carry this name in the list.",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Repeats: text inside <FieldDescription>."
   },
   "cycles.the_start_date_has_passed": {
     "text": "The start date has passed",
@@ -2979,13 +3063,13 @@
     "text": "{{name}} · v{{value}} · {{questions}}",
     "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Reviews: text inside <SelectItem>. Filled in: {{name}}, {{value}}, {{questions}}."
   },
-  "cycles.view": {
-    "text": "View",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, PeopleToolbar: the actions of <Button>."
-  },
   "cycles.view_by": {
     "text": "View · by {{value}}",
-    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, PeopleToolbar: the actions of <Button>. Filled in: {{value}}."
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, PeopleToolbar: the label of <ViewMenu>. Filled in: {{value}}."
+  },
+  "cycles.views": {
+    "text": "Views",
+    "context": "Performance: reviews, goals, feedback, learning. cycles.tsx, Cycles: the aria-label of <ChipGroup>."
   },
   "cycles.what_launches": {
     "text": "What launches",

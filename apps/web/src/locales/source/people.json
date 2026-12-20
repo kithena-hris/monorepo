@@ -1493,7 +1493,7 @@
   },
   "completeness.completeness-grid.group_by": {
     "text": "Group by",
-    "context": "People: employee records, org chart, HR settings. completeness/completeness-grid.tsx, Missing: the aria-label of <SelectTrigger>."
+    "context": "People: employee records, org chart, HR settings. completeness/completeness-grid.tsx, Missing: the label of <ViewMenuSection>."
   },
   "completeness.completeness-grid.hr_keeps_nothing_is_saved_until": {
     "text": "{{details}} HR keeps. Nothing is saved until you press Save.",
@@ -1801,7 +1801,7 @@
   },
   "directory.directory.columns": {
     "text": "Columns",
-    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, ViewMenu: text inside <p>."
+    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, DirectoryView: the label of <ViewMenuSection>."
   },
   "directory.directory.combine_conditions_on_any_column_you": {
     "text": "Combine conditions on any column you can see. Nothing applies until you press Apply.",
@@ -1889,7 +1889,7 @@
   },
   "directory.directory.group_by": {
     "text": "Group by",
-    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, ViewMenu: text inside <p>."
+    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, DirectoryView: the label of <ViewMenuSection>."
   },
   "directory.directory.grouped_by": {
     "text": "Grouped by",
@@ -1965,7 +1965,7 @@
   },
   "directory.directory.kept_in_this_browser": {
     "text": "Kept in this browser",
-    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, ViewMenu: text inside <span>."
+    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, DirectoryView: text inside <span>."
   },
   "directory.directory.latest_first": {
     "text": "latest first",
@@ -1997,11 +1997,11 @@
   },
   "directory.directory.name": {
     "text": "Name",
-    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, ViewMenu: the columns of <ColumnChooser>."
+    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, DirectoryView: the columns of <ColumnChooser>."
   },
   "directory.directory.name_or_the_column_chosen": {
     "text": "Name, or the column chosen",
-    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, ViewMenu: text inside <SelectItem>."
+    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, DirectoryView: text inside <SelectItem>."
   },
   "directory.directory.next_page": {
     "text": "Next page",
@@ -2017,11 +2017,11 @@
   },
   "directory.directory.no_grouping": {
     "text": "No grouping",
-    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, ViewMenu: text inside <SelectItem>."
+    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, DirectoryView: text inside <SelectItem>."
   },
   "directory.directory.no_ranking": {
     "text": "No ranking",
-    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, ViewMenu: text inside <SelectItem>."
+    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, DirectoryView: text inside <SelectItem>."
   },
   "directory.directory.nobody_has_been_added_to_people": {
     "text": "Nobody has been added to People yet.",
@@ -2137,7 +2137,7 @@
   },
   "directory.directory.reset_columns": {
     "text": "Reset columns",
-    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, ViewMenu: text inside <Button>."
+    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, DirectoryView: text inside <Button>."
   },
   "directory.directory.save_as_view": {
     "text": "Save as view",
@@ -2169,7 +2169,7 @@
   },
   "directory.directory.sort_by": {
     "text": "Sort by",
-    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, ViewMenu: text inside <p>."
+    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, DirectoryView: the label of <ViewMenuSection>."
   },
   "directory.directory.sorted_by": {
     "text": "sorted by {{value}}",
@@ -2230,10 +2230,6 @@
   "directory.directory.updates_as_you_edit_the_chips": {
     "text": "Updates as you edit the chips",
     "context": "People: employee records, org chart, HR settings. directory/directory.tsx, Body: the filters of <p>."
-  },
-  "directory.directory.view": {
-    "text": "View",
-    "context": "People: employee records, org chart, HR settings. directory/directory.tsx, ViewMenu: text inside <Button>."
   },
   "directory.directory.views": {
     "text": "Views",
@@ -3437,7 +3433,7 @@
   },
   "home.people-home.group_by": {
     "text": "Group by",
-    "context": "People: employee records, org chart, HR settings. home/people-home.tsx, Tasks: text inside <span>."
+    "context": "People: employee records, org chart, HR settings. home/people-home.tsx, Tasks: the label of <ViewMenuSection>."
   },
   "home.people-home.group_by_kind": {
     "text": "Group by kind",
@@ -3861,7 +3857,7 @@
   },
   "home.people-home.sort_by": {
     "text": "Sort by",
-    "context": "People: employee records, org chart, HR settings. home/people-home.tsx, Tasks: text inside <span>."
+    "context": "People: employee records, org chart, HR settings. home/people-home.tsx, Tasks: the label of <ViewMenuSection>."
   },
   "home.people-home.starting_soon": {
     "text": "Starting soon",
@@ -3893,7 +3889,7 @@
   },
   "home.people-home.then_by": {
     "text": "Then, inside each group, by",
-    "context": "People: employee records, org chart, HR settings. home/people-home.tsx, Tasks: text inside <span>."
+    "context": "People: employee records, org chart, HR settings. home/people-home.tsx, Tasks: the label of <ViewMenuSection>."
   },
   "home.people-home.time_at_the_company": {
     "text": "Time at the company",
@@ -3938,10 +3934,6 @@
   "home.people-home.uploading": {
     "text": "Uploading…",
     "context": "People: employee records, org chart, HR settings. home/people-home.tsx, Setup: the hint of <AvatarUploader>."
-  },
-  "home.people-home.view": {
-    "text": "View",
-    "context": "People: employee records, org chart, HR settings. home/people-home.tsx, Tasks: text inside <Button>."
   },
   "home.people-home.waiting_for_a_decision": {
     "text": "Waiting for a decision",

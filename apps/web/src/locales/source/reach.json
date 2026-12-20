@@ -2979,6 +2979,10 @@
     "text": "Working it out",
     "context": "shared interface components (buttons, tables, pickers, dialogs). components/typed-fields/typed-fields.tsx, SearchField: the label of <Spinner>."
   },
+  "components.view-menu.view": {
+    "text": "View",
+    "context": "shared interface components (buttons, tables, pickers, dialogs). components/view-menu/view-menu.tsx, ViewMenu: text built in code."
+  },
   "components.virtual-list.virtual-list.loading_more": {
     "text": "Loading more",
     "context": "shared interface components (buttons, tables, pickers, dialogs). components/virtual-list/virtual-list.tsx, VirtualList: text inside <span>."

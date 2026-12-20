@@ -683,6 +683,7 @@
   "components.typed-fields.typed-fields.phone_number": "Numero di telefono",
   "components.typed-fields.typed-fields.search": "Cerca",
   "components.typed-fields.typed-fields.working_it_out": "Elaborazione in corso",
+  "components.view-menu.view": "Vista",
   "components.virtual-list.virtual-list.loading_more": "Caricamento di altri",
   "components.virtual-list.virtual-list.more_loaded": "altri {{added}} caricati",
   "components.virtual-list.virtual-list.nothing_to_show": "Niente da mostrare."

@@ -663,6 +663,7 @@
   "components.typed-fields.typed-fields.phone_number": "फ़ोन नंबर",
   "components.typed-fields.typed-fields.search": "खोजें",
   "components.typed-fields.typed-fields.working_it_out": "हिसाब लगाया जा रहा है",
+  "components.view-menu.view": "व्यू",
   "components.virtual-list.virtual-list.loading_more": "और लोड हो रहे हैं",
   "components.virtual-list.virtual-list.more_loaded": "{{added}} और लोड हुए",
   "components.virtual-list.virtual-list.nothing_to_show": "दिखाने को कुछ नहीं।"

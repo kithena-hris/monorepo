@@ -662,6 +662,7 @@
   "components.typed-fields.typed-fields.phone_number": "தொலைபேசி எண்",
   "components.typed-fields.typed-fields.search": "தேடவும்",
   "components.typed-fields.typed-fields.working_it_out": "கணக்கிடப்படுகிறது",
+  "components.view-menu.view": "பார்வை",
   "components.virtual-list.virtual-list.loading_more": "மேலும் ஏற்றப்படுகிறது",
   "components.virtual-list.virtual-list.more_loaded": "மேலும் {{added}} ஏற்றப்பட்டன",
   "components.virtual-list.virtual-list.nothing_to_show": "காட்ட எதுவும் இல்லை."

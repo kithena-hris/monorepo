@@ -684,6 +684,7 @@
   "components.typed-fields.typed-fields.phone_number": "Número de teléfono",
   "components.typed-fields.typed-fields.search": "Buscar",
   "components.typed-fields.typed-fields.working_it_out": "Calculando",
+  "components.view-menu.view": "Vista",
   "components.virtual-list.virtual-list.loading_more": "Cargando más",
   "components.virtual-list.virtual-list.more_loaded": "{{added}} más cargados",
   "components.virtual-list.virtual-list.nothing_to_show": "No hay nada que mostrar."

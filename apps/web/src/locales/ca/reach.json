@@ -683,6 +683,7 @@
   "components.typed-fields.typed-fields.phone_number": "Número de telèfon",
   "components.typed-fields.typed-fields.search": "Cercar",
   "components.typed-fields.typed-fields.working_it_out": "Calculant",
+  "components.view-menu.view": "Vista",
   "components.virtual-list.virtual-list.loading_more": "Carregant-ne més",
   "components.virtual-list.virtual-list.more_loaded": "{{added}} més carregats",
   "components.virtual-list.virtual-list.nothing_to_show": "No hi ha res a mostrar."
