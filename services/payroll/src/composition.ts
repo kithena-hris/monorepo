@@ -58,6 +58,11 @@ export function composePayroll(env: NodeJS.ProcessEnv = process.env): Composed {
       uow,
       keepsBank: sealer !== null,
       callerFrom: withMember(callerFromHeaders(internalToken, recorded), uow),
+      // The assistant's secret for its pair (assistant PRD §15.3); empty refuses it.
+      assistantCallerFrom: withMember(
+        callerFromHeaders(env['ASSISTANT_PAYROLL_TOKEN'] ?? '', recorded),
+        uow,
+      ),
     },
     uuidv7,
   );

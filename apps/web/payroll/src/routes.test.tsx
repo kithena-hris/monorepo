@@ -526,6 +526,10 @@ describe('P4, one employee’s month', () => {
     expect(screen.getByText(/Unpaid leave · 2 days/u)).toBeTruthy();
     expect(screen.getAllByText('Unpaid · taken off pay').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Paid · no change to pay').length).toBeGreaterThan(0);
+    // What is unusual about the month is offered at the window's foot.
+    expect(
+      await screen.findByText(/^Paid differently from last month, mostly bonus/u),
+    ).toBeTruthy();
     // A type Time Off keeps to itself is not named.
     expect(screen.getAllByText('Time off').length).toBeGreaterThan(0);
     expect(await axeViolations(container)).toEqual([]);

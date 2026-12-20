@@ -12,6 +12,7 @@ import { ok, type Clock } from '@kithena/domain-kit';
 import { expect } from 'vitest';
 
 import type { Deps, UnitOfWork } from '../application/ports.js';
+import { capabilitiesHandler } from '../http/capabilities.js';
 import { restHandler } from '../http/rest.js';
 import { payrollConsumer } from '../infrastructure/consumers/handle.js';
 import { uuidv7 } from '../infrastructure/ids.js';
@@ -392,6 +393,40 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
   expect(Object.keys(beyond).sort()).toEqual(['groups', 'next']);
   expect(beyond.groups.flatMap((g) => g.rows)).toEqual([]);
   expect((await call('admin', 'GET', '/employees?after=x')).status).toBe(400);
+
+  /* ------------------------------------------------- asked in words -- */
+  // The assistant's door: where the month stands and who needs a look, never an amount.
+  const capabilities = capabilitiesHandler({
+    deps,
+    callerFrom: (request) =>
+      ok({
+        tenantId,
+        accountId: String(request.headers['x-account']),
+        personId: null,
+        correlationId: randomUUID(),
+      }),
+  });
+  const ask = async (who: keyof typeof accounts, name: string) =>
+    capabilities({
+      method: 'POST',
+      url: `/internal/capabilities/${name}`,
+      headers: { 'x-account': accounts[who] },
+      body: JSON.stringify({ limit: 10 }),
+    });
+  const runs = await ask('admin', 'payroll.runs');
+  expect(runs.body).toMatchObject({
+    kind: 'items',
+    items: [
+      { name: 'December 2026', label: expect.stringMatching(/^Open · pay date 2026-12-31/u) },
+    ],
+  });
+  const changes = await ask('admin', 'payroll.changes');
+  expect(JSON.stringify(changes.body)).toContain('Joined this month');
+  for (const said of [runs, changes, await ask('admin', 'payroll.attention')])
+    expect(JSON.stringify(said.body)).not.toMatch(/\d{3,}[.,]\d{2}|EUR|€/u);
+  // Somebody with no part in payroll is told nothing.
+  expect((await ask('nobody', 'payroll.runs')).status).toBe(403);
+  expect((await ask('admin', 'payroll.salaries')).status).toBe(404);
 
   /* ------------------------------------------- two people to approve it -- */
   await good('admin', 'PUT', '/settings', {

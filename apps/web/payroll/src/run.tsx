@@ -59,6 +59,7 @@ import {
   usePaged,
   type Acting,
 } from './shared';
+import { Suggestions, employeeSuggestions, runSuggestions } from './suggestions';
 import type {
   Absence,
   Act,
@@ -1093,6 +1094,7 @@ function RunBody({
           }
         />
       </Card>
+      {dialog === null ? <Suggestions items={runSuggestions(data, view)} /> : null}
       {dialog?.kind === 'move' ? (
         <MoveDialog
           act={dialog.act}
@@ -1858,6 +1860,7 @@ function RunEmployeeBody({
           />
         </Card>
       )}
+      {dialog === null ? <Suggestions items={employeeSuggestions(data)} /> : null}
       {dialog === 'adjust' ? (
         <AdjustmentDialog
           month={month}

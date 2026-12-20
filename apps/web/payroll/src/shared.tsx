@@ -179,6 +179,10 @@ const places = (currency: string): number =>
 /** Minor units as a number of the currency's own unit, for a chart's scale only. */
 export const major = (minor: number, currency: string): number => minor / 10 ** places(currency);
 
+/** Minor units as the reader writes money, for a sentence: "€3,000.00". */
+export const moneyText = (minor: number, currency: string): string =>
+  numberFormat({ style: 'currency', currency }).format(major(minor, currency));
+
 /** Minor units as the text a field holds: "3000.00". */
 export const majorText = (minor: number, currency: string): string =>
   (minor / 10 ** places(currency)).toFixed(places(currency));

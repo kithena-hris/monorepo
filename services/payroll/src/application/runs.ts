@@ -229,7 +229,7 @@ export async function runEmployeeScreen(
 }
 
 /** The month somebody has to work on: the earliest one started and not yet paid, else this one. */
-async function workingMonth(ctx: Ctx): Promise<Month> {
+export async function workingMonth(ctx: Ctx): Promise<Month> {
   const started = (await ctx.tx.periods.list())
     .filter((p) => p.state !== 'paid' && p.month <= ctx.month)
     .map((p) => p.month)

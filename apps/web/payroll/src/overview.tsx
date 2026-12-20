@@ -21,6 +21,7 @@ import { Header } from './frame';
 import { t } from './i18n';
 import { Loaded } from './load';
 import { Amount, Delta, Flags, StateBadge, To, day, major, monthName, monthShort } from './shared';
+import { Suggestions, overviewSuggestions } from './suggestions';
 import type { OverviewData, Row, RunsData, ScreenProps, Summary } from './types';
 
 /**
@@ -465,6 +466,7 @@ function OverviewBody({
           )}
         </Widget>
       </WidgetGrid>
+      <Suggestions items={overviewSuggestions(data)} />
     </div>
   );
 }

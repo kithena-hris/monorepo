@@ -1,4 +1,5 @@
 import { documentsCapabilities } from './documents.js';
+import { payrollCapabilities } from './payroll.js';
 import { performanceCapabilities } from './performance.js';
 import { peopleCapabilities } from './people.js';
 import { timeoffCapabilities } from './timeoff.js';
@@ -8,6 +9,7 @@ export * from './people.js';
 export * from './timeoff.js';
 export * from './documents.js';
 export * from './performance.js';
+export * from './payroll.js';
 export * from './plan.js';
 export * from './catalogue.js';
 
@@ -20,4 +22,5 @@ export const allCapabilities = [
   ...timeoffCapabilities,
   ...documentsCapabilities,
   ...performanceCapabilities,
+  ...payrollCapabilities,
 ] as const;
