@@ -124,6 +124,7 @@ box is ticked when its ticket lands. Branch `payroll`, one pull request.
   and the deploy warns.
 - 2026-12-20, set for production: the remote's Vercel project
   (`kithena-payroll-remote`, at `payroll.kithena.com`), its three variables,
-  `PAYROLL_REMOTE_SSR_SIGNING_KEY` and `ASSISTANT_PAYROLL_TOKEN`. Still the
-  owner's: `PAYROLL_API_TOKEN`, without which the service is skipped, and
-  `PAYROLL_ENCRYPTION_KEY`, whose spare goes in 1Password.
+  `PAYROLL_REMOTE_SSR_SIGNING_KEY`, `PAYROLL_API_TOKEN` and
+  `ASSISTANT_PAYROLL_TOKEN`. Still the owner's: `PAYROLL_ENCRYPTION_KEY`,
+  whose spare goes in 1Password; until it is set Payroll keeps no bank
+  account.
