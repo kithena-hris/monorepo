@@ -1,0 +1,1 @@
+{"version":1,"body":"query PayrollRun($month: String!, $view: String, $q: String, $conds: String, $match: String, $group: String, $sort: String, $dir: String, $after: String) {\n    payrollRun(month: $month, view: $view, q: $q, conds: $conds, match: $match, group: $group, sort: $sort, dir: $dir, after: $after)\n  }"}

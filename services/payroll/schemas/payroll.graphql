@@ -132,7 +132,7 @@ type Query {
   """P6: one employee"""
   payrollEmployee(personId: String!): JSON
   """P5: everybody payroll knows"""
-  payrollEmployees(conds: String, dir: String, group: String, match: String, q: String, sort: String, view: String): JSON
+  payrollEmployees(after: String, conds: String, dir: String, group: String, match: String, q: String, sort: String, view: String): JSON
   """P5: an empty file with the import’s columns"""
   payrollImportTemplate: JSON
   """S2: the pay items"""
@@ -140,7 +140,7 @@ type Query {
   """P1: where payroll stands"""
   payrollOverview: JSON
   """P3: a month, one row an employee"""
-  payrollRun(conds: String, dir: String, group: String, match: String, month: String!, q: String, sort: String, view: String): JSON
+  payrollRun(after: String, conds: String, dir: String, group: String, match: String, month: String!, q: String, sort: String, view: String): JSON
   """P4: one employee’s month"""
   payrollRunEmployee(month: String!, personId: String!): JSON
   """P2: every month"""

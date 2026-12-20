@@ -4,10 +4,11 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useTransition, type JSX } from 'react';
 
 import { onboardingAct } from '../app/(app)/onboarding/actions';
-import { payrollAct } from '../app/(app)/payroll/actions';
+import { payrollAct, payrollPage } from '../app/(app)/payroll/actions';
 import { performanceAct } from '../app/(app)/performance/actions';
 import { recruitingAct, type Done } from '../app/(app)/recruiting/actions';
 import type { ScreenLoad } from '../lib/people-screens';
+import { useCachedRead } from '../lib/query';
 import { AREAS } from '../lib/remotes';
 import type { areaFrame } from '../lib/shell-data';
 import { withQuery } from '../lib/url-state';
@@ -49,6 +50,14 @@ const AFTER_WRITE_MS = 10_000;
 
 type Act = (name: string, variables: Readonly<Record<string, unknown>>) => Promise<Done>;
 
+/** The rows of a list after the page it was drawn with: the same screen and address, from `after`. */
+type Page = (
+  component: string,
+  params: Readonly<Record<string, string>>,
+  search: Readonly<Record<string, string>>,
+  after: string,
+) => Promise<unknown>;
+
 export const RecruitingScreen = (props: ActScreenProps): JSX.Element => (
   <ActScreen {...props} area="recruiting" act={recruitingAct} />
 );
@@ -62,7 +71,7 @@ export const PerformanceScreen = (props: ActScreenProps): JSX.Element => (
 );
 
 export const PayrollScreen = (props: ActScreenProps): JSX.Element => (
-  <ActScreen {...props} area="payroll" act={payrollAct} />
+  <ActScreen {...props} area="payroll" act={payrollAct} page={payrollPage} />
 );
 
 /**
@@ -111,10 +120,12 @@ function ActScreen({
   search = {},
   area,
   act,
+  page,
   embedded,
 }: ActScreenProps & {
   readonly area: 'recruiting' | 'onboarding' | 'performance' | 'payroll';
   readonly act: Act;
+  readonly page?: Page;
 }): JSX.Element {
   const router = useRouter();
   const shellData = useShellData();
@@ -143,6 +154,10 @@ function ActScreen({
                 }),
           }
         : { status: 'loading' as const };
+  // A page of rows is kept for this tab (`lib/query.tsx`): scrolling back, or
+  // coming back to the list, asks nobody, and a write drops everything kept.
+  const cached = useCachedRead();
+  const component = route?.component;
   const wrote = useRef(0);
   const acting: Act = useCallback(
     async (name, variables) => {
@@ -175,6 +190,12 @@ function ActScreen({
           );
         },
         onAct: acting,
+        ...(page === undefined || component === undefined
+          ? {}
+          : {
+              onLoadMore: (after: string) =>
+                cached(`${area}.page`, page)(component, params, search, after),
+            }),
         onRefresh: () => {
           router.refresh();
         },

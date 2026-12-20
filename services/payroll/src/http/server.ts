@@ -1,10 +1,11 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createYoga } from 'graphql-yoga';
-import { systemClock } from '@kithena/domain-kit';
+import { err, failure, systemClock } from '@kithena/domain-kit';
 
 import type { Deps } from '../application/ports.js';
 import { configureGraphQL, yogaOptions } from '../graphql/schema.js';
 import type { CallerFrom } from './caller.js';
+import { CAPABILITIES_PREFIX, capabilitiesHandler } from './capabilities.js';
 import { openApiDocument } from './openapi.js';
 import { restHandler, type RestRequest, type RestResponse } from './rest.js';
 
@@ -26,8 +27,15 @@ async function bodyOf(request: IncomingMessage): Promise<string | null> {
   return Buffer.concat(chunks).toString('utf8');
 }
 
-/** The one listener on Payroll's port: `/healthz`, the OpenAPI document, REST v1, then GraphQL. */
-export function payrollListener(graphql: Listener, rest?: RestDispatch): Listener {
+/**
+ * The one listener on Payroll's port: `/healthz`, the OpenAPI document, the
+ * assistant's capabilities, REST v1, then GraphQL.
+ */
+export function payrollListener(
+  graphql: Listener,
+  rest?: RestDispatch,
+  capabilities?: RestDispatch,
+): Listener {
   const document = JSON.stringify(openApiDocument());
   return (request, response) => {
     if (request.method === 'GET' && request.url === '/healthz') {
@@ -38,7 +46,14 @@ export function payrollListener(graphql: Listener, rest?: RestDispatch): Listene
       response.writeHead(200, { 'content-type': 'application/json' }).end(document);
       return;
     }
-    if (rest === undefined || !(request.url ?? '').startsWith('/v1/')) {
+    // The assistant's capabilities: its own token, never the router's (`capabilities.ts`).
+    const url = request.url ?? '';
+    const dispatch = url.startsWith(CAPABILITIES_PREFIX)
+      ? capabilities
+      : url.startsWith('/v1/')
+        ? rest
+        : undefined;
+    if (dispatch === undefined) {
       graphql(request, response);
       return;
     }
@@ -50,7 +65,7 @@ export function payrollListener(graphql: Listener, rest?: RestDispatch): Listene
           .end('{"error":{"code":"TOO_LARGE","message":"Too large"}}');
         return;
       }
-      const answer = await rest({
+      const answer = await dispatch({
         method: request.method ?? 'GET',
         url: request.url ?? '/',
         headers: request.headers,
@@ -72,6 +87,8 @@ export function payrollListener(graphql: Listener, rest?: RestDispatch): Listene
 
 export interface PayrollServerOptions extends Pick<Deps, 'uow' | 'keepsBank'> {
   readonly callerFrom: CallerFrom;
+  /** The assistant's, over `ASSISTANT_PAYROLL_TOKEN`; without it its capabilities refuse everybody. */
+  readonly assistantCallerFrom?: CallerFrom;
   readonly clock?: Deps['clock'];
   readonly newId?: Deps['newId'];
 }
@@ -88,13 +105,23 @@ export function payrollServer(
     keepsBank: options.keepsBank,
   };
   const rest = restHandler({ deps, callerFrom: options.callerFrom });
+  const capabilities = capabilitiesHandler({
+    deps,
+    callerFrom:
+      options.assistantCallerFrom ??
+      (() => Promise.resolve(err(failure('UNAUTHENTICATED', 'The assistant is not set up here')))),
+  });
   configureGraphQL({ rest });
   const graphql = createYoga(yogaOptions);
   return {
     rest,
     deps,
-    listener: payrollListener((request, response) => {
-      void graphql(request, response);
-    }, rest),
+    listener: payrollListener(
+      (request, response) => {
+        void graphql(request, response);
+      },
+      rest,
+      capabilities,
+    ),
   };
 }

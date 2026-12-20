@@ -1,7 +1,7 @@
 import type { Day } from './calendar.js';
 import { ATTENTION, change, checksOf, type Change, type Check } from './checks.js';
 import { categoryOf, type ItemCategory, type PayItem } from './items.js';
-import type { PayType, Statement } from './pay.js';
+import { lossOfPay, type PayType, type ProrationRule, type Statement } from './pay.js';
 
 /**
  * A month as the table a screen and a file both read (PRD §7, §8): one row an
@@ -35,6 +35,8 @@ export interface Row extends Person {
   readonly grossMinor: number;
   readonly deductionsMinor: number;
   readonly totalMinor: number;
+  /** What the month pays less than a full one for days not worked; 0 for hourly pay. */
+  readonly lossMinor: number;
   readonly change: Change | null;
   readonly checks: readonly Check[];
 }
@@ -45,6 +47,7 @@ export function rowOf(
   previous: Statement | null,
   items: readonly PayItem[],
   thresholdPct: number,
+  rule: ProrationRule,
 ): Row {
   const byCategory: Partial<Record<ItemCategory, number>> = {};
   for (const l of statement.lines) {
@@ -61,6 +64,7 @@ export function rowOf(
     grossMinor: statement.grossMinor,
     deductionsMinor: statement.deductionsMinor,
     totalMinor: statement.totalMinor,
+    lossMinor: lossOfPay(statement, rule)?.totalMinor ?? 0,
     change: change(statement, previous, items),
     checks: checksOf({ statement, previous, person, thresholdPct }),
   };
@@ -137,6 +141,7 @@ export interface Totals {
   readonly grossMinor: number;
   readonly deductionsMinor: number;
   readonly totalMinor: number;
+  readonly lossMinor: number;
   /** Against last month, over the rows that have one. */
   readonly deltaMinor: number;
   readonly byCategory: Readonly<Partial<Record<ItemCategory, number>>>;
@@ -152,6 +157,7 @@ export function totalsOf(rows: readonly Row[]): Totals[] {
       grossMinor: 0,
       deductionsMinor: 0,
       totalMinor: 0,
+      lossMinor: 0,
       deltaMinor: 0,
       byCategory: {},
     };
@@ -164,6 +170,7 @@ export function totalsOf(rows: readonly Row[]): Totals[] {
       grossMinor: t.grossMinor + r.grossMinor,
       deductionsMinor: t.deductionsMinor + r.deductionsMinor,
       totalMinor: t.totalMinor + r.totalMinor,
+      lossMinor: t.lossMinor + r.lossMinor,
       deltaMinor: t.deltaMinor + (r.change?.deltaMinor ?? 0),
       byCategory,
     });
@@ -199,6 +206,32 @@ export function groupRows(rows: readonly Row[], by: Group | null): Grouped[] {
   return [...groups.entries()]
     .map(([key, g]) => ({ key, label: g.label, rows: g.rows, totals: totalsOf(g.rows) }))
     .sort(named);
+}
+
+/** How many rows one read answers with: the rest arrive as the reader scrolls. */
+export const PAGE = 100;
+
+/**
+ * The rows from `after`, group by group in their order: every group with how
+ * many rows it holds and what they come to, and only the window's rows. `next`
+ * is where the window after this one starts, null at the end.
+ */
+export function pageOf<G extends { readonly rows: readonly unknown[] }>(
+  groups: readonly G[],
+  after: number,
+  limit = PAGE,
+): { groups: (G & { readonly count: number })[]; next: string | null } {
+  let skip = Math.max(0, after);
+  let room = limit;
+  const out = groups.map((g) => {
+    const rows = g.rows.slice(skip, skip + room);
+    skip = Math.max(0, skip - g.rows.length);
+    room -= rows.length;
+    return { ...g, rows, count: g.rows.length };
+  });
+  const all = groups.reduce((n, g) => n + g.rows.length, 0);
+  const end = Math.max(0, after) + limit;
+  return { groups: out, next: end < all ? String(end) : null };
 }
 
 export const SORTS = ['name', 'department', 'base', 'gross', 'total', 'delta'] as const;

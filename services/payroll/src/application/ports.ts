@@ -4,7 +4,14 @@ import type { Clock, PendingEvent } from '@kithena/domain-kit';
 import type { Day, Month } from '../domain/calendar.js';
 import type { BankAccount } from '../domain/export.js';
 import type { PayItem } from '../domain/items.js';
-import type { Adjustment, Compensation, Recurring, Statement, TimeInput } from '../domain/pay.js';
+import type {
+  Absence,
+  Adjustment,
+  Compensation,
+  Recurring,
+  Statement,
+  TimeInput,
+} from '../domain/pay.js';
 import type { Period } from '../domain/period.js';
 import type { Person } from '../domain/table.js';
 
@@ -80,6 +87,8 @@ export interface TimeRecord extends TimeInput {
   readonly personId: string;
   /** `timeoff`: Time Off's month close. `payroll`: entered here, which wins. */
   readonly source: 'timeoff' | 'payroll';
+  /** Time Off's: each absence that began in the month. Absent on rows kept before it was sent. */
+  readonly leave?: readonly Absence[];
 }
 
 /** What a month came to in one currency, kept on the period so a list of months reads no rows. */

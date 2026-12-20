@@ -48,7 +48,6 @@ import {
   choicesOf,
   day,
   download,
-  groupName,
   hiddenOf,
   majorText,
   minorOf,
@@ -56,6 +55,7 @@ import {
   payTypeLabel,
   unitLabel,
   useAct,
+  usePaged,
   type Acting,
 } from './shared';
 import type {
@@ -561,10 +561,8 @@ function EmployeesBody({
   const view = search?.['view'] ?? 'active';
   const group = search?.['group'] ?? '';
   const hidden = hiddenOf(search);
-  const rows = data.groups.flatMap((g) => g.rows);
-  const groupOf = new Map(
-    data.groups.flatMap((g) => g.rows.map((r) => [r.personId, groupName(g.label, group)] as const)),
-  );
+  const paged = usePaged(data.groups, data.next, group, props.onLoadMore);
+  const { rows } = paged;
   const names = (field: 'department' | 'location' | 'entity' | 'costCentre'): string[] =>
     data.options[field].map((o) => o.value).filter((v) => v !== '');
   const choices: Choices = {
@@ -779,7 +777,10 @@ function EmployeesBody({
           describeRow={(r) => r.name}
           columns={columns}
           estimateRowHeight={57}
-          {...(group === '' ? {} : { groupBy: (r: EmployeeRow) => groupOf.get(r.personId) ?? '' })}
+          {...(group === '' ? {} : { groupBy: paged.groupOf, groupCount: paged.held })}
+          {...(paged.loadMore === undefined ? {} : { onEndReached: paged.loadMore })}
+          loadingMore={paged.loading}
+          total={data.count.shown}
           onRowClick={(r) => {
             open(r.personId);
           }}
@@ -814,7 +815,7 @@ function EmployeesBody({
               one: 'That’s everyone · {{count}} employee',
               other: 'That’s everyone · {{count}} employees',
             },
-            { count: rows.length },
+            { count: data.count.shown },
           )}
           empty={
             data.count.all === 0 && view === 'active' ? (

@@ -20,8 +20,8 @@ const write = (name: string, field: string, params = '', args = '', input = true
 
 /** How a list is narrowed and laid out: the run's and the employees' alike. */
 const TABLE = [
-  '$view: String, $q: String, $conds: String, $match: String, $group: String, $sort: String, $dir: String',
-  'view: $view, q: $q, conds: $conds, match: $match, group: $group, sort: $sort, dir: $dir',
+  '$view: String, $q: String, $conds: String, $match: String, $group: String, $sort: String, $dir: String, $after: String',
+  'view: $view, q: $q, conds: $conds, match: $match, group: $group, sort: $sort, dir: $dir, after: $after',
 ] as const;
 const MONTH = ['$month: String!, ', 'month: $month, '] as const;
 const PERSON = ['$personId: String!, ', 'personId: $personId, '] as const;

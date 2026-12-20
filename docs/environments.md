@@ -1672,7 +1672,10 @@ email. In order:
    second Payroll runs and keeps no bank account: the Payments sheet leaves
    the account column empty. Losing the key loses every account kept under
    it, so a spare goes in 1Password after the first deploy, as Documents'
-   and Recruiting's did.
+   and Recruiting's did. `ASSISTANT_PAYROLL_TOKEN` (`openssl rand -hex 32`),
+   the assistant–Payroll pair, is optional: with it the assistant answers
+   the people who run payroll where a month stands and who needs a look
+   (never an amount); without it the assistant treats Payroll as absent.
 2. **The remote**: a Vercel project for `apps/web/payroll`, then
    `VERCEL_PROJECT_ID_PAYROLL_REMOTE_PRODUCTION`,
    `PAYROLL_REMOTE_URL_PRODUCTION`, `PAYROLL_REMOTE_SSR_PUBLIC_KEY_PRODUCTION`

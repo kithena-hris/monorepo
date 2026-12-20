@@ -76,6 +76,8 @@ export interface World {
   readonly frozen: ReadonlyMap<string, readonly Frozen[]>;
   readonly frozenByMonth: ReadonlyMap<Month, readonly Frozen[]>;
   readonly time: ReadonlyMap<string, TimeRecord>;
+  /** What Time Off sent for a month and a person, whichever record the pay is computed from. */
+  readonly sent: ReadonlyMap<string, TimeRecord>;
   readonly adjustments: ReadonlyMap<Month, readonly AdjustmentRecord[]>;
 }
 
@@ -120,6 +122,9 @@ export async function worldOf(ctx: Ctx, month: Month): Promise<World> {
     frozen: grouped(frozen, (f) => f.statement.personId),
     frozenByMonth: grouped(frozen, (f) => f.statement.month),
     time: timeBy,
+    sent: new Map(
+      time.filter((t) => t.source === 'timeoff').map((t) => [`${t.month}:${t.personId}`, t]),
+    ),
     adjustments: new Map([
       [month, now],
       [previous(month), before],
@@ -196,6 +201,7 @@ export async function monthView(ctx: Ctx, month: Month): Promise<MonthView> {
       before.get(f.statement.personId) ?? null,
       world.items,
       ctx.settings.thresholdPct,
+      ctx.settings.proration,
     ),
   );
   return { month, period, world, current, previous: before, rows };

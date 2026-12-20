@@ -69,6 +69,24 @@ box is ticked when its ticket lands. Branch `payroll`, one pull request.
 - [x] **PAY-053** Phone: desktop only.
 - [x] **PAY-054** `CLAUDE.md`, `DESIGN.md`, `PRODUCT.md`.
 
+## Explaining a month, paging and the assistant
+
+- [x] **PAY-055** Time Off's `PeriodClosed` carries each person's leave by
+      type, and everybody who took leave; Payroll keeps it with the month's
+      time (PRD §5, §11.26, §11.27).
+- [x] **PAY-056** `lossOfPay`, from a statement's lines; on every row and in
+      every group's totals (PRD §5).
+- [x] **PAY-057** One employee's month: Loss of pay and Leave in this month;
+      a Loss of pay column in the run.
+- [x] **PAY-058** The run and the employees list a page at a time, with
+      Reach's `groupCount` for a heading that counts its whole group, kept
+      for the tab by the shell (`payrollPage`, `useCachedRead`).
+- [x] **PAY-059** The assistant's three capabilities, over
+      `ASSISTANT_PAYROLL_TOKEN` (PRD §11.30).
+- [x] **PAY-060** What to do next at the window's foot, on the overview, a
+      run and one employee's month (PRD §11.31).
+- [x] **PAY-061** The new words in every language.
+
 ## Not built, and why
 
 - **Tax, social security and net pay.** Preliminary payroll is gross: the
@@ -77,9 +95,14 @@ box is ticked when its ticket lands. Branch `payroll`, one pull request.
   need is already in the export: a personnel number on every row, a provider
   code on every pay item, and the Lines table.
 - **Payslips.** The provider issues them.
-- **Phone screens and an assistant capability** (PRD §11.12). The phone's
-  coverage gate (`apps/tenant-mobile/scripts/coverage.mjs`) reads four
-  modules' operations and Payroll is not among them, so nothing lists it.
+- **Phone screens** (PRD §11.12). The phone's coverage gate
+  (`apps/tenant-mobile/scripts/coverage.mjs`) reads four modules' operations
+  and Payroll is not among them, so nothing lists it.
+- **Amounts through the assistant, and a model's words about pay** (PRD
+  §11.30, §11.31).
+- **Loss of pay as a column of the export.** The file's lines already carry
+  the unpaid days and the part month a provider needs.
+- **The proration rule kept on an approved month** (PRD §11.28).
 - **Public holidays in working days** (PRD §11.11).
 - **Translated refusals.** A service's messages are English everywhere but
   People and Documents; Payroll's follow when the rest do.
@@ -95,3 +118,13 @@ box is ticked when its ticket lands. Branch `payroll`, one pull request.
   `PAYROLL_REMOTE_SSR_PUBLIC_KEY_PRODUCTION`
   (`docs/environments.md`, "Payroll's settings"). Until then a merge deploys
   everything else and skips Payroll with a warning.
+- 2026-12-20, second pull request (`payroll-explain`): PAY-055 to PAY-061.
+  One more secret for the owner, optional: `ASSISTANT_PAYROLL_TOKEN`
+  (`openssl rand -hex 32`). Without it the assistant treats Payroll as absent
+  and the deploy warns.
+- 2026-12-20, set for production: the remote's Vercel project
+  (`kithena-payroll-remote`, at `payroll.kithena.com`), its three variables,
+  `PAYROLL_REMOTE_SSR_SIGNING_KEY`, `PAYROLL_API_TOKEN`,
+  `PAYROLL_ENCRYPTION_KEY` and `ASSISTANT_PAYROLL_TOKEN`. Still the owner's:
+  the encryption key's spare in 1Password, read off the VM after the first
+  deploy and before anybody keeps a bank account.

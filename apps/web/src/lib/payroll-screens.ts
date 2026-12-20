@@ -38,21 +38,33 @@ function table(search: Readonly<Record<string, string>>): Record<string, string 
   };
 }
 
-export async function loadScreen(component: string, query: ScreenQuery): Promise<ScreenLoad> {
+/**
+ * `after` is where a list's rows start: absent for the page a screen is drawn
+ * from, then the `next` each answer names, for the rows a reader scrolls to.
+ */
+export async function loadScreen(
+  component: string,
+  query: ScreenQuery,
+  after: string | null = null,
+): Promise<ScreenLoad> {
   switch (component) {
     case 'Overview':
       return read('PayrollOverview');
     case 'Runs':
       return read('PayrollRuns');
     case 'Run':
-      return read('PayrollRun', { month: query.params['month'] ?? '', ...table(query.search) });
+      return read('PayrollRun', {
+        month: query.params['month'] ?? '',
+        ...table(query.search),
+        after,
+      });
     case 'RunEmployee':
       return read('PayrollRunEmployee', {
         month: query.params['month'] ?? '',
         personId: query.params['personId'] ?? '',
       });
     case 'Employees':
-      return read('PayrollEmployees', table(query.search));
+      return read('PayrollEmployees', { ...table(query.search), after });
     case 'Employee':
       return read('PayrollEmployee', { personId: query.params['personId'] ?? '' });
     case 'Settings':

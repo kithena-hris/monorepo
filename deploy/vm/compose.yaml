@@ -132,6 +132,8 @@ services:
       DOCUMENTS_URL: http://documents:4003
       # Performance's (PRF-194), likewise, once ASSISTANT_PERFORMANCE_TOKEN is in both ends.
       PERFORMANCE_URL: http://performance:4007
+      # Payroll's (PAY-058), likewise, once ASSISTANT_PAYROLL_TOKEN is in both ends.
+      PAYROLL_URL: http://payroll:4008
     stop_grace_period: 20s
     healthcheck:
       test:

@@ -12,6 +12,7 @@ import { ok, type Clock } from '@kithena/domain-kit';
 import { expect } from 'vitest';
 
 import type { Deps, UnitOfWork } from '../application/ports.js';
+import { capabilitiesHandler } from '../http/capabilities.js';
 import { restHandler } from '../http/rest.js';
 import { payrollConsumer } from '../infrastructure/consumers/handle.js';
 import { uuidv7 } from '../infrastructure/ids.js';
@@ -42,6 +43,7 @@ const fixedClock = (today: string): Clock =>
 interface Row {
   readonly personId: string;
   readonly totalMinor: number;
+  readonly lossMinor: number;
   readonly checks: readonly string[];
 }
 
@@ -59,6 +61,13 @@ interface Body {
   readonly allTotals: readonly unknown[];
   readonly lines: readonly { readonly itemKey: string; readonly amountMinor: number }[];
   readonly adjustments: readonly unknown[];
+  readonly loss: unknown;
+  readonly leave: readonly {
+    readonly name: string | null;
+    readonly paid: string;
+    readonly days: string;
+  }[];
+  readonly next: string | null;
   readonly month: string;
   readonly filename: string;
   readonly base64: string;
@@ -273,6 +282,25 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
           compHours: '0.000',
           unpaidDays: '2.000',
           negativeBalanceDays: '0.000',
+          leave: [
+            {
+              leaveTypeKey: 'unpaid',
+              name: 'Unpaid leave',
+              paid: 'unpaid',
+              from: '2026-12-03',
+              to: '2026-12-04',
+              days: '2.000',
+            },
+            // A type Time Off keeps to itself comes without its name.
+            {
+              leaveTypeKey: 'sick',
+              name: null,
+              paid: 'paid',
+              from: '2026-12-10',
+              to: '2026-12-10',
+              days: '1.000',
+            },
+          ],
         },
         {
           personId: bob,
@@ -345,6 +373,63 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
     ['bonus', 50_000],
   ]);
   expect(adasMonth.adjustments).toHaveLength(1);
+  // What the month pays less than a full one, and every absence it counted.
+  expect(adasMonth.loss).toMatchObject({
+    fullMinor: 300_000,
+    basisDays: 31,
+    unpaid: { days: '2', dayRateMinor: 9_677, amountMinor: 19_355 },
+    notEmployed: null,
+    totalMinor: 19_355,
+  });
+  expect(adasMonth.leave.map((l) => [l.name, l.paid, l.days])).toEqual([
+    ['Unpaid leave', 'unpaid', '2.000'],
+    [null, 'paid', '1.000'],
+  ]);
+  expect(rowOf(await good('admin', 'GET', '/runs/2026-12'), ada).lossMinor).toBe(19_355);
+
+  // A list answers a page at a time: a later page is its rows and where the next begins.
+  expect((await good('admin', 'GET', '/runs/2026-12')).next).toBeNull();
+  const beyond = await good('admin', 'GET', '/runs/2026-12?after=100');
+  expect(Object.keys(beyond).sort()).toEqual(['groups', 'next']);
+  expect(beyond.groups.flatMap((g) => g.rows)).toEqual([]);
+  expect((await call('admin', 'GET', '/employees?after=x')).status).toBe(400);
+
+  /* ------------------------------------------------- asked in words -- */
+  // The assistant's door: where the month stands and who needs a look, never an amount.
+  const capabilities = capabilitiesHandler({
+    deps,
+    callerFrom: (request) =>
+      ok({
+        tenantId,
+        accountId: String(request.headers['x-account']),
+        personId: null,
+        correlationId: randomUUID(),
+      }),
+  });
+  const ask = async (who: keyof typeof accounts, name: string) =>
+    capabilities({
+      method: 'POST',
+      url: `/internal/capabilities/${name}`,
+      headers: { 'x-account': accounts[who] },
+      body: JSON.stringify({ limit: 10 }),
+    });
+  const runs = await ask('admin', 'payroll.runs');
+  expect(runs.body).toMatchObject({
+    kind: 'items',
+    items: [
+      {
+        name: 'December 2026',
+        label: expect.stringMatching(/^Open · pay date 2026-12-31/u) as unknown,
+      },
+    ],
+  });
+  const changes = await ask('admin', 'payroll.changes');
+  expect(JSON.stringify(changes.body)).toContain('Joined this month');
+  for (const said of [runs, changes, await ask('admin', 'payroll.attention')])
+    expect(JSON.stringify(said.body)).not.toMatch(/\d{3,}[.,]\d{2}|EUR|€/u);
+  // Somebody with no part in payroll is told nothing.
+  expect((await ask('nobody', 'payroll.runs')).status).toBe(403);
+  expect((await ask('admin', 'payroll.salaries')).status).toBe(404);
 
   /* ------------------------------------------- two people to approve it -- */
   await good('admin', 'PUT', '/settings', {

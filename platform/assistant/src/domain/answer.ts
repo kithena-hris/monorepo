@@ -306,6 +306,24 @@ const WAITING: Readonly<Record<string, Waiting>> = {
     none: 'No review cycles are running.',
     understood: 'Running review cycles',
   },
+  'payroll.runs': {
+    one: 'pay run, with where it stands',
+    many: 'pay runs, with where each stands',
+    none: 'No pay run has been started yet.',
+    understood: 'Where payroll stands',
+  },
+  'payroll.attention': {
+    one: 'employee needs a look before this pay run is sent',
+    many: 'employees need a look before this pay run is sent',
+    none: 'Nobody needs a look: this pay run has nothing missing.',
+    understood: 'Who needs a look in this pay run',
+  },
+  'payroll.changes': {
+    one: 'employee joined, left or is paid differently this month',
+    many: 'employees joined, left or are paid differently this month',
+    none: 'Nobody joined, left or is paid differently from last month.',
+    understood: 'What changed in this pay run',
+  },
 };
 
 /** The first ten of a queue, a line each. */

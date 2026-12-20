@@ -860,6 +860,7 @@ jobs:
           ASSISTANT_TIMEOFF_TOKEN: ${{ secrets.ASSISTANT_TIMEOFF_TOKEN }}
           ASSISTANT_DOCUMENTS_TOKEN: ${{ secrets.ASSISTANT_DOCUMENTS_TOKEN }}
           ASSISTANT_PERFORMANCE_TOKEN: ${{ secrets.ASSISTANT_PERFORMANCE_TOKEN }}
+          ASSISTANT_PAYROLL_TOKEN: ${{ secrets.ASSISTANT_PAYROLL_TOKEN }}
           ASSISTANT_IDENTITY_TOKEN: ${{ secrets.ASSISTANT_IDENTITY_TOKEN }}
           # The router–assistant pair's (AST-035): `ask` for the web, written
           # into `router.env` and `assistant.env`. Unset, the router is given a
@@ -985,7 +986,7 @@ jobs:
           # Each unset piece leaves the assistant answering less, never the deploy red.
           assistant=(ASSISTANT_API_KEY TENANT_APP_BASE SLACK_ASSISTANT_TOKEN ASSISTANT_PEOPLE_TOKEN
                      ASSISTANT_TIMEOFF_TOKEN ASSISTANT_DOCUMENTS_TOKEN ASSISTANT_PERFORMANCE_TOKEN
-                     ASSISTANT_IDENTITY_TOKEN ASSISTANT_API_TOKEN)
+                     ASSISTANT_PAYROLL_TOKEN ASSISTANT_IDENTITY_TOKEN ASSISTANT_API_TOKEN)
           for name in "${assistant[@]}"; do
             [ -n "${!name}" ] || echo "::warning::$name is unset: the assistant answers less, or not at all (docs/environments.md, \"The assistant's settings\")"
           done
@@ -1072,6 +1073,8 @@ jobs:
           {
             printf 'PAYROLL_API_TOKEN=%s\n' "$PAYROLL_API_TOKEN"
             if [ -n "$PAYROLL_ENCRYPTION_KEY" ]; then printf 'PAYROLL_ENCRYPTION_KEY=%s\n' "$PAYROLL_ENCRYPTION_KEY"; fi
+            # The assistant answers questions about Payroll over this pair.
+            if [ -n "$ASSISTANT_PAYROLL_TOKEN" ]; then printf 'ASSISTANT_PAYROLL_TOKEN=%s\n' "$ASSISTANT_PAYROLL_TOKEN"; fi
           } | put payroll.env
           # The router will not start with an empty header value, so an unset
           # ASSISTANT_API_TOKEN becomes a throwaway the assistant never holds.
