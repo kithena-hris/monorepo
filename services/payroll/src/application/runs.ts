@@ -203,7 +203,7 @@ export async function runEmployeeScreen(
             // What Time Off counted, when somebody entered other days here.
             sentUnpaidDays: time.source === 'payroll' ? (sent?.unpaidDays ?? null) : null,
           },
-    /** What the month pays less than a full one, and how it was worked out (PRD §5.9). */
+    /** What the month pays less than a full one, and how it was worked out (PRD §5). */
     loss: lossOfPay(frozen.statement, ctx.settings.proration),
     /** Every absence Time Off counted in the month, paid or not. */
     leave: sent?.leave ?? [],

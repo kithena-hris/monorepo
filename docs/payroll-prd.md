@@ -92,6 +92,20 @@ Gross is the sum of earnings, deductions the sum of deductions, **total**
 gross less deductions. Every amount is in the employee's currency and totals
 are kept per currency.
 
+**Loss of pay** is what a month pays less than a full one for days not
+worked: the days outside somebody's employment and their unpaid leave. It is
+read from the statement's own lines, so an approved month explains itself as
+an open one does, and says a full month, the days not employed and what they
+would have paid, the unpaid days and what one day is worth under the
+company's rule, and the total. Hourly pay has no full month and so no loss.
+A salary changing inside a month is not a loss.
+
+**Leave.** Time Off's month close tells Payroll each absence that began in
+the month: its type, whether it is paid, unpaid or statutory, its dates and
+its working days. Payroll keeps them with the month's time and lists them on
+one employee's month, so somebody reading a month sees every absence and
+which ones changed pay. Only unpaid days change it.
+
 **Checks** on every row: no salary, no bank account, no personnel number,
 joined or left this month, salary changed, unpaid leave, no hours for an
 hourly employee, a total below zero, and a total that moved against last
@@ -184,7 +198,7 @@ No model reads pay.
 9. Bank accounts are kept in Payroll, encrypted, for the Payments sheet.
 10. Recurring items are paid in full in a part month.
 11. Working days are Monday to Friday; public holidays are not subtracted.
-12. Desktop only on the phone; no assistant capability.
+12. Desktop only on the phone.
 13. Only payroll staff see the module. An administrator, a preparer or an
     approver has Payroll in the sidebar; for everybody else it is not there,
     and its settings are an administrator's alone.
@@ -221,3 +235,26 @@ No model reads pay.
     translations workflow uses, and have not been read by a native speaker.
     A pay run is "Abrechnungslauf", "cycle de paie", "ciclo de nómina"; a pay
     item is "Lohnart", "rubrique de paie", "concepto de nómina".
+28. Time Off's close names each absence's type to Payroll, except a type
+    teammates see only as "Off" (sick, parental): that one arrives with
+    its dates, its days and whether it is paid, and without its name, and
+    Payroll shows it as "Time off".
+29. Time Off's close lists everybody who took leave, not only people who
+    clocked time, and one line a person whichever teams they clocked in.
+    Before, a month of unpaid leave with no clocked time was never sent, and
+    Payroll would have paid it in full.
+30. Loss of pay is worked out with the proration rule in force when the
+    month is read. A company that changes its rule reads old months by the
+    new one; keeping the rule on the approved month is later work.
+31. The run and the employees list answer a hundred rows at a time. Each
+    group's count and subtotals come with the first answer, from Payroll, so
+    a heading is right before its rows have arrived. The export is unchanged:
+    a file is every row.
+32. The assistant answers the people who run payroll three things: where
+    the recent pay runs stand, who needs a look before the month in hand is
+    sent and why, and who joined, left or is paid differently. Never an
+    amount, a rate or a bank account, and not a total either: an answer may
+    be read in a chat app.
+33. No model reads anybody's pay. What the screens offer at the window's
+    foot is computed by Payroll from the page's own figures. Payroll is not
+    one of the places a model may read content.

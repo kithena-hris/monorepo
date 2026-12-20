@@ -459,7 +459,7 @@ export function compute(input: ComputeInput): Statement | null {
 }
 
 /**
- * What a month pays less than a full one for days not worked (PRD §5.9): the
+ * What a month pays less than a full one for days not worked (PRD §5, Loss of pay): the
  * days outside somebody's employment and their unpaid leave. Read from the
  * statement's own lines, so it says the same of a month frozen at approval as
  * of one computed today. Null for hourly pay, which has no full month.

@@ -348,11 +348,13 @@ Off's month close, checked, approved by a second person if the company wants
 one, and exported as CSV or XLSX for a payroll provider and a bank. No tax
 and no net pay; a provider such as DATEV computes those, and a connection to
 one is later work (PRD §9). Requirements are in `docs/payroll-prd.md`; the
-tickets, `PAY-001` to `PAY-054`, are in `docs/payroll-build-plan.md`, which
+tickets, `PAY-001` to `PAY-061`, are in `docs/payroll-build-plan.md`, which
 is the record of progress and lists what was not built and what the owner
 sets before the first deploy. The decisions in PRD §11 were taken on the
 owner's behalf and are open for review. Desktop only: the phone has no
-Payroll screens.
+Payroll screens. The assistant answers payroll staff where a month stands
+and who needs a look, never an amount, and no model reads anybody's pay
+(PRD §11.30, §11.31).
 
 **The Performance and Development module is built** (`services/performance`,
 port 4007; `apps/web/performance`; the phone's Performance screens), landed as

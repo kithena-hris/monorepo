@@ -611,7 +611,10 @@ overtime and how it is paid. Totals: overtime paid (hours; money when rates are
 known), comp time banked, unpaid leave days, negative balances. Late items are
 flagged with a reminder action. "Send September to Payroll" publishes
 `timeoff.period.closed` with **hours and amounts, never punch times or
-locations**. A closed period is locked; a later correction posts to the next
+locations**, for everybody who clocked time or took leave, one line a person.
+Each line lists the absences that began in the month: the type, whether it is
+paid, its dates and its working days. A type teammates see only as "Off" goes
+without its name. A closed period is locked; a later correction posts to the next
 open period with `supersedes`.
 
 ### 11.9 Kiosk (T25, T26)
