@@ -5,7 +5,19 @@ import manifest from '../public/routes.json';
 import * as screens from './index';
 import { minorOf } from './shared';
 import { axeViolations } from './test/axe';
-import type { EmployeesData, OverviewData, Period, Row, RunData, Totals } from './types';
+import type {
+  EmployeeData,
+  EmployeesData,
+  Line,
+  OverviewData,
+  Period,
+  Row,
+  RunData,
+  RunEmployeeData,
+  RunsData,
+  SettingsData,
+  Totals,
+} from './types';
 
 const ready = <T,>(data: T) => ({ status: 'ready' as const, data });
 const routes = new Set(manifest.routes.map((r) => r.path));
@@ -254,5 +266,294 @@ describe('P5, everybody Payroll pays', () => {
   it('adds nobody where they come from People', () => {
     render(<screens.Employees load={ready({ ...employees, fromPeople: true })} />);
     expect(screen.queryByRole('button', { name: 'Add employee' })).toBeNull();
+  });
+});
+
+const items = [
+  {
+    key: 'salary',
+    name: 'Salary',
+    kind: 'earning',
+    category: 'salary',
+    code: '2000',
+    active: true,
+    system: true,
+  },
+  {
+    key: 'bonus',
+    name: 'Bonus',
+    kind: 'earning',
+    category: 'bonus',
+    code: null,
+    active: true,
+    system: false,
+  },
+  {
+    key: 'parking',
+    name: 'Parking',
+    kind: 'deduction',
+    category: 'other',
+    code: '9100',
+    active: false,
+    system: false,
+  },
+] as const;
+
+const salary = {
+  id: 'c1',
+  effectiveFrom: '2024-03-01',
+  amountMinor: 400_000,
+  currency: 'EUR',
+  unit: 'month',
+  weeklyHours: '40',
+  source: 'payroll',
+  current: true,
+} as const;
+
+const runs: RunsData = {
+  thisMonth: '2026-12',
+  rows: [
+    {
+      month: '2026-12',
+      state: 'open',
+      started: true,
+      payDate: '2026-12-31',
+      paidOn: null,
+      approvedBy: null,
+      approvedAt: null,
+      summary: [totals],
+      attention: 2,
+    },
+    {
+      month: '2026-11',
+      state: 'paid',
+      started: true,
+      payDate: '2026-11-30',
+      paidOn: '2026-11-27',
+      approvedBy: 'Dana Weiss',
+      approvedAt: '2026-11-25T10:00:00.000Z',
+      summary: [{ ...totals, totalMinor: 400_000, grossMinor: 400_000, employees: 1 }],
+      attention: 0,
+    },
+    {
+      month: '2026-10',
+      state: 'open',
+      started: false,
+      payDate: '2026-10-30',
+      paidOn: null,
+      approvedBy: null,
+      approvedAt: null,
+      summary: null,
+      attention: null,
+    },
+  ],
+};
+
+describe('P2, every month', () => {
+  it('links each month to its run and says which were never run', async () => {
+    const { container } = render(<screens.Runs load={ready(runs)} />);
+    expect(screen.getByRole('link', { name: 'November 2026' }).getAttribute('href')).toBe(
+      '/payroll/runs/2026-11',
+    );
+    expect(screen.getByText('Not run')).toBeTruthy();
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
+const line = (over: Partial<Line>): Line => ({
+  itemKey: 'salary',
+  name: 'Salary',
+  kind: 'earning',
+  category: 'salary',
+  code: '2000',
+  amountMinor: 400_000,
+  quantity: null,
+  unit: null,
+  rateMinor: null,
+  source: 'salary',
+  note: null,
+  forMonth: null,
+  from: '2026-12-01',
+  to: '2026-12-31',
+  refId: null,
+  ...over,
+});
+
+const runEmployee: RunEmployeeData = {
+  month: '2026-12',
+  period,
+  final: false,
+  row: ana,
+  lines: [
+    line({}),
+    line({
+      itemKey: 'bonus',
+      name: 'Bonus',
+      category: 'bonus',
+      code: null,
+      amountMinor: 50_000,
+      source: 'adjustment',
+      note: 'Q4 target',
+      from: null,
+      to: null,
+      refId: 'adj1',
+    }),
+    line({
+      itemKey: 'overtime',
+      name: 'Overtime',
+      category: 'overtime',
+      amountMinor: 14_423,
+      quantity: '5',
+      unit: 'hours',
+      rateMinor: 2_885,
+      source: 'time',
+      from: null,
+      to: null,
+    }),
+  ],
+  statement: {
+    currency: 'EUR',
+    grossMinor: 464_423,
+    deductionsMinor: 0,
+    totalMinor: 464_423,
+    employedFrom: '2026-12-01',
+    employedTo: '2026-12-31',
+  },
+  previous: { month: '2026-11', grossMinor: 400_000, totalMinor: 400_000 },
+  time: { unpaidDays: '0', overtimeHours: '5', workedHours: null, source: 'timeoff' },
+  adjustments: [
+    {
+      id: 'adj1',
+      itemKey: 'bonus',
+      name: 'Bonus',
+      kind: 'earning',
+      amountMinor: 50_000,
+      note: 'Q4 target',
+    },
+  ],
+  compensation: salary,
+  history: [
+    { month: '2026-11', currency: 'EUR', grossMinor: 400_000, totalMinor: 400_000 },
+    { month: '2026-10', currency: 'EUR', grossMinor: 400_000, totalMinor: 400_000 },
+  ],
+  items,
+  before: null,
+  after: 'b',
+};
+
+describe('P4, one employee’s month', () => {
+  it('shows every line the total is made of and lets an open month be adjusted', async () => {
+    const { container } = render(
+      <screens.RunEmployee
+        load={ready(runEmployee)}
+        params={{ month: '2026-12', personId: 'a' }}
+      />,
+    );
+    expect(screen.getAllByText('Q4 target').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Overtime').length).toBeGreaterThan(0);
+    expect(screen.getByRole('button', { name: 'Add adjustment' })).toBeTruthy();
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
+const employee: EmployeeData = {
+  employee: {
+    personId: 'a',
+    name: 'Ana Costa',
+    email: 'ana@example.com',
+    number: '1001',
+    department: 'Sales',
+    location: 'Lisbon',
+    entity: null,
+    costCentre: null,
+    managerId: null,
+    manager: null,
+    start: '2024-03-01',
+    end: null,
+    excluded: false,
+    source: 'payroll',
+  },
+  row: ana,
+  compensation: [salary],
+  recurring: [
+    {
+      id: 'r1',
+      itemKey: 'parking',
+      name: 'Parking',
+      kind: 'deduction',
+      amountMinor: 4_000,
+      from: '2026-01-01',
+      to: null,
+      note: null,
+      ended: false,
+    },
+  ],
+  bank: { account: 'PT50 •••• 4321', bic: null, holder: 'Ana Costa' },
+  keepsBank: true,
+  history: [
+    {
+      month: '2026-11',
+      state: 'paid',
+      currency: 'EUR',
+      grossMinor: 400_000,
+      deductionsMinor: 4_000,
+      totalMinor: 396_000,
+    },
+  ],
+  items,
+  currency: 'EUR',
+  choices: {
+    departments: ['Sales'],
+    locations: ['Lisbon'],
+    entities: [],
+    costCentres: [],
+    managers: [],
+  },
+  canEdit: true,
+};
+
+describe('P6, one employee', () => {
+  it('shows what they are paid, what repeats and where it goes', async () => {
+    const { container } = render(
+      <screens.Employee load={ready(employee)} params={{ personId: 'a' }} />,
+    );
+    expect(screen.getAllByText('Parking').length).toBeGreaterThan(0);
+    expect(screen.getByText('PT50 •••• 4321')).toBeTruthy();
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
+const settings: SettingsData = {
+  settings: {
+    currency: 'EUR',
+    proration: 'calendar_days',
+    overtimeMultiplier: '1.25',
+    payDay: { kind: 'last_working_day' },
+    thresholdPct: 10,
+    secondApprover: true,
+    preparers: ['a'],
+    approvers: ['b'],
+    csv: 'semicolon',
+  },
+  people: [
+    { personId: 'a', name: 'Ana Costa' },
+    { personId: 'b', name: 'Ben Okafor' },
+  ],
+  fromPeople: false,
+  keepsBank: true,
+  canEdit: true,
+};
+
+describe('P7 and P8, how payroll is run', () => {
+  it('draws every setting on one page', async () => {
+    const { container } = render(<screens.Settings load={ready(settings)} />);
+    expect(screen.getAllByText('Ana Costa').length).toBeGreaterThan(0);
+    expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it('lists the pay items with the code a provider knows each by', async () => {
+    const { container } = render(<screens.Items load={ready({ items, canEdit: true })} />);
+    expect(screen.getByText('9100')).toBeTruthy();
+    expect(await axeViolations(container)).toEqual([]);
   });
 });

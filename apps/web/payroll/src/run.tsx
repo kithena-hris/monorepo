@@ -679,14 +679,23 @@ function TotalsBand({ totals }: { readonly totals: readonly Totals[] }): JSX.Ele
 }
 
 /** A group's sum for a column, one currency a line: never two currencies added. */
-function sums(rows: readonly Row[], pick: (row: Row) => number): JSX.Element {
+function sums(
+  rows: readonly Row[],
+  pick: (row: Row) => number,
+  /** A change on last month, so it carries its sign as each row's does. */
+  change = false,
+): JSX.Element {
   const by = new Map<string, number>();
   for (const r of rows) by.set(r.currency, (by.get(r.currency) ?? 0) + pick(r));
   return (
     <span className="flex flex-col items-end">
-      {[...by.entries()].map(([currency, minor]) => (
-        <Amount key={currency} minor={minor} currency={currency} />
-      ))}
+      {[...by.entries()].map(([currency, minor]) =>
+        change ? (
+          <Delta key={currency} minor={minor} currency={currency} />
+        ) : (
+          <Amount key={currency} minor={minor} currency={currency} />
+        ),
+      )}
     </span>
   );
 }
@@ -791,7 +800,7 @@ function RunBody({
         ) : (
           <Delta minor={r.change.deltaMinor} pct={r.change.pct} currency={r.currency} />
         ),
-      aggregate: (leaves) => sums(leaves, (r) => r.change?.deltaMinor ?? 0),
+      aggregate: (leaves) => sums(leaves, (r) => r.change?.deltaMinor ?? 0, true),
     },
     {
       id: 'checks',

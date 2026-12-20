@@ -645,6 +645,7 @@ function EmployeesBody({
       header: t('employees.start', 'First day'),
       width: '8rem',
       hideOnCard: true,
+      className: 'whitespace-nowrap',
       cell: (r) => day(r.start),
     },
     {
@@ -652,6 +653,7 @@ function EmployeesBody({
       header: t('employees.end', 'Last day'),
       width: '8rem',
       hideOnCard: true,
+      className: 'whitespace-nowrap',
       cell: (r) => (r.end === null ? dash : day(r.end)),
     },
     {
