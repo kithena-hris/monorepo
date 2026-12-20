@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 
 import manifest from '../public/routes.json';
 import * as screens from './index';
@@ -629,6 +629,19 @@ describe('P7 and P8, how payroll is run', () => {
     const { container } = render(<screens.Settings load={ready(settings)} />);
     expect(screen.getAllByText('Ana Costa').length).toBeGreaterThan(0);
     expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it('offers Save once a setting has changed, and sends every setting', async () => {
+    const onAct = vi.fn(() => Promise.resolve({ ok: true as const, data: null }));
+    render(<screens.Settings load={ready(settings)} onAct={onAct} />);
+    expect(screen.queryByText('Unsaved changes')).toBeNull();
+    fireEvent.click(screen.getByRole('switch'));
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => {
+      expect(onAct).toHaveBeenCalledWith('SavePayrollSettings', {
+        input: { ...settings.settings, secondApprover: false },
+      });
+    });
   });
 
   it('lists the pay items with the code a provider knows each by', async () => {

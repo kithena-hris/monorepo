@@ -19045,7 +19045,11 @@
     "payroll:suggestions.set_pay": "f3691dba0fea",
     "payroll:suggestions.show_them": "cab88e281cc4",
     "payroll:suggestions.time_differs": "132bb4f242c6",
-    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae"
+    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae",
+    "payroll:settings.group_approval": "cf48751d036f",
+    "payroll:settings.group_export": "3664895579f0",
+    "payroll:settings.group_pay": "723afa394dae",
+    "payroll:settings.group_rules": "107c899fe7ea"
   },
   "de": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -37653,7 +37657,11 @@
     "payroll:suggestions.set_pay": "f3691dba0fea",
     "payroll:suggestions.show_them": "cab88e281cc4",
     "payroll:suggestions.time_differs": "132bb4f242c6",
-    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae"
+    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae",
+    "payroll:settings.group_approval": "cf48751d036f",
+    "payroll:settings.group_export": "3664895579f0",
+    "payroll:settings.group_pay": "723afa394dae",
+    "payroll:settings.group_rules": "107c899fe7ea"
   },
   "en-GB": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -56261,7 +56269,11 @@
     "payroll:suggestions.set_pay": "f3691dba0fea",
     "payroll:suggestions.show_them": "cab88e281cc4",
     "payroll:suggestions.time_differs": "132bb4f242c6",
-    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae"
+    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae",
+    "payroll:settings.group_approval": "cf48751d036f",
+    "payroll:settings.group_export": "3664895579f0",
+    "payroll:settings.group_pay": "723afa394dae",
+    "payroll:settings.group_rules": "107c899fe7ea"
   },
   "en-US": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -74869,7 +74881,11 @@
     "payroll:suggestions.set_pay": "f3691dba0fea",
     "payroll:suggestions.show_them": "cab88e281cc4",
     "payroll:suggestions.time_differs": "132bb4f242c6",
-    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae"
+    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae",
+    "payroll:settings.group_approval": "cf48751d036f",
+    "payroll:settings.group_export": "3664895579f0",
+    "payroll:settings.group_pay": "723afa394dae",
+    "payroll:settings.group_rules": "107c899fe7ea"
   },
   "es": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -93917,7 +93933,11 @@
     "payroll:suggestions.set_pay": "f3691dba0fea",
     "payroll:suggestions.show_them": "cab88e281cc4",
     "payroll:suggestions.time_differs": "132bb4f242c6",
-    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae"
+    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae",
+    "payroll:settings.group_approval": "cf48751d036f",
+    "payroll:settings.group_export": "3664895579f0",
+    "payroll:settings.group_pay": "723afa394dae",
+    "payroll:settings.group_rules": "107c899fe7ea"
   },
   "fr": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -112965,7 +112985,11 @@
     "payroll:suggestions.set_pay": "f3691dba0fea",
     "payroll:suggestions.show_them": "cab88e281cc4",
     "payroll:suggestions.time_differs": "132bb4f242c6",
-    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae"
+    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae",
+    "payroll:settings.group_approval": "cf48751d036f",
+    "payroll:settings.group_export": "3664895579f0",
+    "payroll:settings.group_pay": "723afa394dae",
+    "payroll:settings.group_rules": "107c899fe7ea"
   },
   "hi": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -131573,7 +131597,11 @@
     "payroll:suggestions.set_pay": "f3691dba0fea",
     "payroll:suggestions.show_them": "cab88e281cc4",
     "payroll:suggestions.time_differs": "132bb4f242c6",
-    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae"
+    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae",
+    "payroll:settings.group_approval": "cf48751d036f",
+    "payroll:settings.group_export": "3664895579f0",
+    "payroll:settings.group_pay": "723afa394dae",
+    "payroll:settings.group_rules": "107c899fe7ea"
   },
   "it": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -150621,7 +150649,11 @@
     "payroll:suggestions.set_pay": "f3691dba0fea",
     "payroll:suggestions.show_them": "cab88e281cc4",
     "payroll:suggestions.time_differs": "132bb4f242c6",
-    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae"
+    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae",
+    "payroll:settings.group_approval": "cf48751d036f",
+    "payroll:settings.group_export": "3664895579f0",
+    "payroll:settings.group_pay": "723afa394dae",
+    "payroll:settings.group_rules": "107c899fe7ea"
   },
   "nl": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -169229,7 +169261,11 @@
     "payroll:suggestions.set_pay": "f3691dba0fea",
     "payroll:suggestions.show_them": "cab88e281cc4",
     "payroll:suggestions.time_differs": "132bb4f242c6",
-    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae"
+    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae",
+    "payroll:settings.group_approval": "cf48751d036f",
+    "payroll:settings.group_export": "3664895579f0",
+    "payroll:settings.group_pay": "723afa394dae",
+    "payroll:settings.group_rules": "107c899fe7ea"
   },
   "pl": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -188717,7 +188753,11 @@
     "payroll:suggestions.set_pay": "f3691dba0fea",
     "payroll:suggestions.show_them": "cab88e281cc4",
     "payroll:suggestions.time_differs": "132bb4f242c6",
-    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae"
+    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae",
+    "payroll:settings.group_approval": "cf48751d036f",
+    "payroll:settings.group_export": "3664895579f0",
+    "payroll:settings.group_pay": "723afa394dae",
+    "payroll:settings.group_rules": "107c899fe7ea"
   },
   "pt": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -207765,7 +207805,11 @@
     "payroll:suggestions.set_pay": "f3691dba0fea",
     "payroll:suggestions.show_them": "cab88e281cc4",
     "payroll:suggestions.time_differs": "132bb4f242c6",
-    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae"
+    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae",
+    "payroll:settings.group_approval": "cf48751d036f",
+    "payroll:settings.group_export": "3664895579f0",
+    "payroll:settings.group_pay": "723afa394dae",
+    "payroll:settings.group_rules": "107c899fe7ea"
   },
   "ru": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -227253,7 +227297,11 @@
     "payroll:suggestions.set_pay": "f3691dba0fea",
     "payroll:suggestions.show_them": "cab88e281cc4",
     "payroll:suggestions.time_differs": "132bb4f242c6",
-    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae"
+    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae",
+    "payroll:settings.group_approval": "cf48751d036f",
+    "payroll:settings.group_export": "3664895579f0",
+    "payroll:settings.group_pay": "723afa394dae",
+    "payroll:settings.group_rules": "107c899fe7ea"
   },
   "ta": {
     "documents:answers.hr_asked": "7906a82368ed",
@@ -245861,6 +245909,10 @@
     "payroll:suggestions.set_pay": "f3691dba0fea",
     "payroll:suggestions.show_them": "cab88e281cc4",
     "payroll:suggestions.time_differs": "132bb4f242c6",
-    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae"
+    "payroll:suggestions.time_differs_detail": "3df1bdbfbcae",
+    "payroll:settings.group_approval": "cf48751d036f",
+    "payroll:settings.group_export": "3664895579f0",
+    "payroll:settings.group_pay": "723afa394dae",
+    "payroll:settings.group_rules": "107c899fe7ea"
   }
 }

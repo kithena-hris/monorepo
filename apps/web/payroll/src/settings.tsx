@@ -4,7 +4,8 @@ import {
   Button,
   Card,
   CardContent,
-  CardFooter,
+  CardHeader,
+  CardTitle,
   Combobox,
   DataTable,
   EmptyState,
@@ -12,7 +13,9 @@ import {
   FieldControl,
   FieldDescription,
   FieldLabel,
+  FormSaveBar,
   Input,
+  NumberField,
   Switch,
   icons,
   type DataColumn,
@@ -60,6 +63,10 @@ export function Settings(props: ScreenProps<SettingsData>): JSX.Element {
   );
 }
 
+/** What tells a change from none: 1.5 and 1.50 are one rate. */
+const told = (x: SettingsShape): string =>
+  JSON.stringify({ ...x, overtimeMultiplier: Number(x.overtimeMultiplier) });
+
 function SettingsBody({
   data,
   props,
@@ -69,26 +76,33 @@ function SettingsBody({
 }): JSX.Element {
   const acting = useAct(props);
   const [s, setS] = useState<SettingsShape>(data.settings);
-  const [multiplier, setMultiplier] = useState(data.settings.overtimeMultiplier);
-  const [threshold, setThreshold] = useState(String(data.settings.thresholdPct));
-  const [payDay, setPayDay] = useState(
-    data.settings.payDay.kind === 'day' ? String(data.settings.payDay.day) : '25',
+  // A number is empty while somebody retypes it, which no setting is: kept apart until saved.
+  const [rate, setRate] = useState<number | null>(Number(data.settings.overtimeMultiplier));
+  const [pct, setPct] = useState<number | null>(data.settings.thresholdPct);
+  const [day, setDay] = useState<number | null>(
+    data.settings.payDay.kind === 'day' ? data.settings.payDay.day : 25,
   );
   const set = <K extends keyof SettingsShape>(key: K, value: SettingsShape[K]): void => {
     setS((was) => ({ ...was, [key]: value }));
   };
   const off = !data.canEdit;
-  const rate = multiplier.trim().replace(',', '.');
-  const rateOk = /^\d(\.\d{1,2})?$/u.test(rate) && Number(rate) >= 1;
-  const pct = Number(threshold);
-  const pctOk = Number.isInteger(pct) && pct >= 1 && pct <= 100;
-  const dayOf = Number(payDay);
-  const dayOk = s.payDay.kind !== 'day' || (Number.isInteger(dayOf) && dayOf >= 1 && dayOf <= 31);
+  const fixed = s.payDay.kind === 'day';
+  const draft: SettingsShape | null =
+    rate === null || pct === null || (fixed && day === null)
+      ? null
+      : {
+          ...s,
+          overtimeMultiplier: String(rate),
+          thresholdPct: pct,
+          payDay: s.payDay.kind === 'day' ? { ...s.payDay, day: day ?? 25 } : s.payDay,
+        };
+  const changed = draft === null || told(draft) !== told(data.settings);
   const people = data.people.map((p) => ({ value: p.personId, label: p.name }));
   const many = (v: string | readonly string[] | null): readonly string[] =>
     Array.isArray(v) ? (v as readonly string[]) : [];
   return (
-    <div className="flex flex-col gap-4">
+    // The page's title and its cards in one column, read top to bottom and centred.
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
       <Header
         fallback={{
           title: t('settings.title', 'Payroll'),
@@ -100,7 +114,10 @@ function SettingsBody({
         <Alert tone="info" title={t('settings.read_only', 'Only an administrator changes these')} />
       ) : null}
       <Card>
-        <CardContent className="flex flex-col gap-6">
+        <CardHeader>
+          <CardTitle level={2}>{t('settings.group_pay', 'Pay')}</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-5">
           <Pick
             label={t('settings.currency', 'Currency')}
             value={s.currency}
@@ -114,6 +131,53 @@ function SettingsBody({
               'What a new salary is in, and the currency the overview adds up. Somebody paid in another is listed apart.',
             )}
           />
+          <Pick
+            label={t('settings.pay_day', 'Pay day')}
+            value={s.payDay.kind}
+            disabled={off}
+            onChange={(v) => {
+              set(
+                'payDay',
+                v === 'day' ? { kind: 'day', day: day ?? 25 } : { kind: 'last_working_day' },
+              );
+            }}
+            options={[
+              {
+                value: 'last_working_day',
+                label: t('settings.pay_day_last', 'The last working day of the month'),
+              },
+              { value: 'day', label: t('settings.pay_day_fixed', 'The same day every month') },
+            ]}
+            description={t(
+              'settings.pay_day_description',
+              'What a new run’s pay date starts as. It can be changed on each run.',
+            )}
+          />
+          {fixed ? (
+            <NumberField
+              label={t('settings.day_of_month', 'Day of the month')}
+              hint={t(
+                'settings.day_of_month_description',
+                '1 to 31. A weekend moves to the Friday before; a month too short ends on its last working day.',
+              )}
+              value={day}
+              min={1}
+              max={31}
+              precision={0}
+              disabled={off}
+              invalid={day === null}
+              onChange={(n) => {
+                setDay(n === null ? null : Math.round(n));
+              }}
+            />
+          ) : null}
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle level={2}>{t('settings.group_rules', 'Part months and overtime')}</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-5">
           <Pick
             label={t('settings.proration', 'A part month is paid by')}
             value={s.proration}
@@ -140,91 +204,48 @@ function SettingsBody({
               'For somebody who joins, leaves or changes salary inside a month, and for a day of unpaid leave. Public holidays count as working days.',
             )}
           />
-          <Field {...(rateOk ? {} : { invalid: true })}>
-            <FieldLabel>{t('settings.overtime', 'Overtime is paid at')}</FieldLabel>
-            <FieldControl>
-              <Input
-                inputMode="decimal"
-                disabled={off}
-                value={multiplier}
-                endAdornment="×"
-                onChange={(e) => {
-                  setMultiplier(e.target.value);
-                }}
-              />
-            </FieldControl>
-            <FieldDescription>
-              {t(
-                'settings.overtime_description',
-                'Times the hourly rate: 1.25 pays an overtime hour a quarter more. Between 1 and 9.99.',
-              )}
-            </FieldDescription>
-          </Field>
-          <Pick
-            label={t('settings.pay_day', 'Pay day')}
-            value={s.payDay.kind}
-            disabled={off}
-            onChange={(v) => {
-              set(
-                'payDay',
-                v === 'day'
-                  ? { kind: 'day', day: Number.isInteger(dayOf) && dayOf >= 1 ? dayOf : 25 }
-                  : { kind: 'last_working_day' },
-              );
-            }}
-            options={[
-              {
-                value: 'last_working_day',
-                label: t('settings.pay_day_last', 'The last working day of the month'),
-              },
-              { value: 'day', label: t('settings.pay_day_fixed', 'The same day every month') },
-            ]}
-            description={t(
-              'settings.pay_day_description',
-              'What a new run’s pay date starts as. It can be changed on each run.',
+          <NumberField
+            label={t('settings.overtime', 'Overtime is paid at')}
+            hint={t(
+              'settings.overtime_description',
+              'Times the hourly rate: 1.25 pays an overtime hour a quarter more. Between 1 and 9.99.',
             )}
+            value={rate}
+            min={1}
+            max={9.99}
+            step={0.05}
+            precision={2}
+            suffix="×"
+            disabled={off}
+            invalid={rate === null}
+            onChange={(n) => {
+              setRate(n === null ? null : Number(n.toFixed(2)));
+            }}
           />
-          {s.payDay.kind === 'day' ? (
-            <Field {...(dayOk ? {} : { invalid: true })}>
-              <FieldLabel>{t('settings.day_of_month', 'Day of the month')}</FieldLabel>
-              <FieldControl>
-                <Input
-                  inputMode="numeric"
-                  disabled={off}
-                  value={payDay}
-                  onChange={(e) => {
-                    setPayDay(e.target.value);
-                  }}
-                />
-              </FieldControl>
-              <FieldDescription>
-                {t(
-                  'settings.day_of_month_description',
-                  '1 to 31. A weekend moves to the Friday before; a month too short ends on its last working day.',
-                )}
-              </FieldDescription>
-            </Field>
-          ) : null}
-          <Field {...(pctOk ? {} : { invalid: true })}>
-            <FieldLabel>{t('settings.threshold', 'Flag a change of more than')}</FieldLabel>
-            <FieldControl>
-              <Input
-                inputMode="numeric"
-                disabled={off}
-                value={threshold}
-                endAdornment="%"
-                onChange={(e) => {
-                  setThreshold(e.target.value);
-                }}
-              />
-            </FieldControl>
-            <FieldDescription>
-              {t(
-                'settings.threshold_description',
-                'Somebody whose total moves by more than this on last month is flagged for a look. 1 to 100.',
-              )}
-            </FieldDescription>
-          </Field>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle level={2}>{t('settings.group_approval', 'Checks and approval')}</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-5">
+          <NumberField
+            label={t('settings.threshold', 'Flag a change of more than')}
+            hint={t(
+              'settings.threshold_description',
+              'Somebody whose total moves by more than this on last month is flagged for a look. 1 to 100.',
+            )}
+            value={pct}
+            min={1}
+            max={100}
+            precision={0}
+            suffix="%"
+            disabled={off}
+            invalid={pct === null}
+            onChange={(n) => {
+              setPct(n === null ? null : Math.round(n));
+            }}
+          />
           <Field>
             <FieldLabel>{t('settings.preparers', 'Who prepares a run')}</FieldLabel>
             <FieldControl>
@@ -289,6 +310,13 @@ function SettingsBody({
               />
             </FieldControl>
           </Field>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle level={2}>{t('settings.group_export', 'Export')}</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-5">
           <Pick
             label={t('settings.csv', 'CSV files are written with')}
             value={s.csv}
@@ -309,27 +337,6 @@ function SettingsBody({
             )}
           />
         </CardContent>
-        {off ? null : (
-          <CardFooter>
-            <Button
-              variant="primary"
-              loading={acting.pending}
-              disabled={!rateOk || !pctOk || !dayOk}
-              onClick={() => {
-                acting.run('SavePayrollSettings', {
-                  input: {
-                    ...s,
-                    overtimeMultiplier: rate,
-                    thresholdPct: pct,
-                    payDay: s.payDay.kind === 'day' ? { kind: 'day', day: dayOf } : s.payDay,
-                  },
-                });
-              }}
-            >
-              {t('settings.save', 'Save')}
-            </Button>
-          </CardFooter>
-        )}
       </Card>
       {data.keepsBank ? null : (
         <Alert tone="info" title={t('settings.no_bank_key', 'Bank accounts are not kept yet')}>
@@ -339,6 +346,20 @@ function SettingsBody({
           )}
         </Alert>
       )}
+      <FormSaveBar
+        open={!off && changed}
+        saving={acting.pending}
+        onSave={() => {
+          // An emptied number is marked where it stands; nothing is sent until it is filled.
+          if (draft !== null) acting.run('SavePayrollSettings', { input: draft });
+        }}
+        onDiscard={() => {
+          setS(data.settings);
+          setRate(Number(data.settings.overtimeMultiplier));
+          setPct(data.settings.thresholdPct);
+          setDay(data.settings.payDay.kind === 'day' ? data.settings.payDay.day : 25);
+        }}
+      />
     </div>
   );
 }
