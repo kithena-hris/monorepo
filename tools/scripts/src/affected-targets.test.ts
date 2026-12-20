@@ -84,6 +84,7 @@ describe('reason', () => {
       'recruiting',
       'onboarding',
       'performance',
+      'payroll',
       'assistant',
       'router',
     ]);

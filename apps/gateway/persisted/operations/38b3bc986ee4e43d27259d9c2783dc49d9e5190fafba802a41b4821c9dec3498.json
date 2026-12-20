@@ -1,0 +1,1 @@
+{"version":1,"body":"mutation AddPayrollAdjustments($month: String!, $input: JSON!, $key: String!) {\n    addPayrollAdjustments(month: $month, input: $input, idempotencyKey: $key)\n  }"}

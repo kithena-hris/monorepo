@@ -1,0 +1,1 @@
+{"version":1,"body":"mutation VoidPayrollCompensation($personId: String!, $id: String!, $key: String!) {\n    voidPayrollCompensation(personId: $personId, id: $id, idempotencyKey: $key)\n  }"}

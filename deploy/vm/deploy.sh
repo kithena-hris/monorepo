@@ -11,6 +11,7 @@
 #   deploy.sh <staging|production> recruiting <image>
 #   deploy.sh <staging|production> onboarding <image>
 #   deploy.sh <staging|production> performance <image>
+#   deploy.sh <staging|production> payroll <image>
 #   deploy.sh <staging|production> assistant <image>
 #
 # `migrate` runs first, as the Neon step does for identity: it makes sure
@@ -30,13 +31,13 @@
 # back never depends on the registry still having the tag.
 set -euo pipefail
 
-usage='usage: deploy.sh <staging|production> <migrate | people <image> | router <image> | slack <image> | audit <image> | timeoff <image> | documents <image> | recruiting <image> | onboarding <image> | performance <image> | assistant <image>>'
+usage='usage: deploy.sh <staging|production> <migrate | people <image> | router <image> | slack <image> | audit <image> | timeoff <image> | documents <image> | recruiting <image> | onboarding <image> | performance <image> | payroll <image> | assistant <image>>'
 env="${1:?$usage}"
 service="${2:?$usage}"
 case "$env" in staging | production) ;; *) echo "unknown environment: $env" >&2; exit 2 ;; esac
 case "$service" in
   migrate) image= ;;
-  people | router | slack | audit | timeoff | documents | recruiting | onboarding | performance | assistant) image="${3:?$usage}" ;;
+  people | router | slack | audit | timeoff | documents | recruiting | onboarding | performance | payroll | assistant) image="${3:?$usage}" ;;
   *) echo "unknown service: $service" >&2; exit 2 ;;
 esac
 
@@ -47,7 +48,7 @@ umask 077
 mkdir -p "$dir"
 chmod 700 "$root" "$dir"
 cp "$here/compose.yaml" "$here/compose.staging.yaml" "$here/debezium.env" "$dir/"
-touch "$dir/state.env" "$dir/people.env" "$dir/router.env" "$dir/slack.env" "$dir/audit.env" "$dir/timeoff.env" "$dir/documents.env" "$dir/recruiting.env" "$dir/onboarding.env" "$dir/performance.env" "$dir/assistant.env" "$dir/secrets.env" "$dir/relay.env"
+touch "$dir/state.env" "$dir/people.env" "$dir/router.env" "$dir/slack.env" "$dir/audit.env" "$dir/timeoff.env" "$dir/documents.env" "$dir/recruiting.env" "$dir/onboarding.env" "$dir/performance.env" "$dir/payroll.env" "$dir/assistant.env" "$dir/secrets.env" "$dir/relay.env"
 chmod 600 "$dir"/*
 
 get() { sed -n "s/^$1=//p" "$dir/state.env" | tail -n 1; }
@@ -57,7 +58,7 @@ put() {
   mv "$dir/state.env.new" "$dir/state.env"
 }
 
-for secret in VM_POSTGRES_PASSWORD MIGRATOR_PASSWORD PEOPLE_DB_PASSWORD SLACK_DB_PASSWORD AUDIT_DB_PASSWORD TIMEOFF_DB_PASSWORD DOCUMENTS_DB_PASSWORD RECRUITING_DB_PASSWORD JOBS_READER_DB_PASSWORD ONBOARDING_DB_PASSWORD PERFORMANCE_DB_PASSWORD DEBEZIUM_DB_PASSWORD; do
+for secret in VM_POSTGRES_PASSWORD MIGRATOR_PASSWORD PEOPLE_DB_PASSWORD SLACK_DB_PASSWORD AUDIT_DB_PASSWORD TIMEOFF_DB_PASSWORD DOCUMENTS_DB_PASSWORD RECRUITING_DB_PASSWORD JOBS_READER_DB_PASSWORD ONBOARDING_DB_PASSWORD PERFORMANCE_DB_PASSWORD PAYROLL_DB_PASSWORD DEBEZIUM_DB_PASSWORD; do
   [ -n "$(get "$secret")" ] || put "$secret" "$(openssl rand -hex 24)"
 done
 # The copy of `migrations/` and `atlas.hcl` the workflow put beside this file.
@@ -91,6 +92,7 @@ retry() {
 [ -n "$(get RECRUITING_IMAGE)" ] || export RECRUITING_IMAGE=not-deployed-yet
 [ -n "$(get ONBOARDING_IMAGE)" ] || export ONBOARDING_IMAGE=not-deployed-yet
 [ -n "$(get PERFORMANCE_IMAGE)" ] || export PERFORMANCE_IMAGE=not-deployed-yet
+[ -n "$(get PAYROLL_IMAGE)" ] || export PAYROLL_IMAGE=not-deployed-yet
 [ -n "$(get ASSISTANT_IMAGE)" ] || export ASSISTANT_IMAGE=not-deployed-yet
 
 # Postgres 17 to 18, once, before anything here starts Postgres. 18 cannot
@@ -210,7 +212,7 @@ BEGIN
   -- create it has run: the same list, for the same reason, as the production
   -- workflow's "atlas dev roles" and \`tools/scripts/init-db.sql\`. NOLOGIN;
   -- only \`svc_people\`, \`svc_slack\`, \`svc_audit\`, \`svc_timeoff\`, \`svc_documents\`,
-  -- \`svc_recruiting\`, \`svc_jobs_reader\`, \`svc_onboarding\` and \`svc_performance\` get a login, below: only
+  -- \`svc_recruiting\`, \`svc_jobs_reader\`, \`svc_onboarding\`, \`svc_performance\` and \`svc_payroll\` get a login, below: only
   -- theirs run here.
   IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'svc_people') THEN
     CREATE ROLE svc_people NOLOGIN NOBYPASSRLS;
@@ -232,6 +234,9 @@ BEGIN
   END IF;
   IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'svc_performance') THEN
     CREATE ROLE svc_performance NOLOGIN NOBYPASSRLS;
+  END IF;
+  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'svc_payroll') THEN
+    CREATE ROLE svc_payroll NOLOGIN NOBYPASSRLS;
   END IF;
   IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'svc_identity') THEN
     CREATE ROLE svc_identity NOLOGIN NOBYPASSRLS;
@@ -263,6 +268,7 @@ ALTER ROLE svc_recruiting LOGIN PASSWORD '$(get RECRUITING_DB_PASSWORD)';
 ALTER ROLE svc_jobs_reader LOGIN PASSWORD '$(get JOBS_READER_DB_PASSWORD)';
 ALTER ROLE svc_onboarding LOGIN PASSWORD '$(get ONBOARDING_DB_PASSWORD)';
 ALTER ROLE svc_performance LOGIN PASSWORD '$(get PERFORMANCE_DB_PASSWORD)';
+ALTER ROLE svc_payroll LOGIN PASSWORD '$(get PAYROLL_DB_PASSWORD)';
 -- The outbox relay's role, made NOLOGIN by its migration. REPLICATION only a
 -- superuser may give, which is why it is here and not in the migration.
 ALTER ROLE svc_debezium LOGIN REPLICATION PASSWORD '$(get DEBEZIUM_DB_PASSWORD)';
@@ -438,6 +444,23 @@ elif [ "$service" = performance ]; then
     echo "::error::Performance cannot reach its database as svc_performance" >&2
     exit 1
   }
+elif [ "$service" = payroll ]; then
+  compose up --detach --wait --wait-timeout 300 payroll
+  retry ask http://payroll:4008/healthz || {
+    echo "::error::Payroll never answered /healthz" >&2
+    compose logs --tail 80 payroll >&2
+    exit 1
+  }
+  compose exec -T payroll node -e "process.exit(process.env.PAYROLL_API_TOKEN ? 0 : 1)" || {
+    echo "::error::payroll.env has no PAYROLL_API_TOKEN; Payroll would refuse every request" >&2
+    exit 1
+  }
+  compose exec -T payroll node --input-type=module -e \
+    "import postgres from 'postgres'; const sql = postgres(process.env.PAYROLL_DATABASE_URL, { max: 1 });
+     await sql\`SELECT 1 FROM payroll.settings LIMIT 1\`; await sql.end();" || {
+    echo "::error::Payroll cannot reach its database as svc_payroll" >&2
+    exit 1
+  }
 else
   compose up --detach --wait --wait-timeout 120 router
   retry ask http://router:4000/health/ready || {
@@ -454,6 +477,6 @@ echo "$env $service: $image"
 # Every kithena image no environment is on or would roll back to.
 keep="$(cat "$root"/*/state.env | sed -nE 's/^[A-Z]+_(IMAGE|PREVIOUS)=//p' | sort -u)"
 docker images --format '{{.Repository}}:{{.Tag}}' \
-  | grep -E '/kithena-(people|router|slack|audit|timeoff|documents|recruiting|onboarding|performance|assistant):' \
+  | grep -E '/kithena-(people|router|slack|audit|timeoff|documents|recruiting|onboarding|performance|payroll|assistant):' \
   | grep -vxF -f <(printf '%s\n' "$keep") \
   | xargs -r docker rmi >/dev/null || true

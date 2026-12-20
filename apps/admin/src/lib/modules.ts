@@ -29,6 +29,10 @@ const WORDS: Record<string, { label: string; description: string }> = {
     label: 'Performance',
     description: 'Review cycles, feedback, goals, learning and calibration.',
   },
+  'module.payroll': {
+    label: 'Payroll',
+    description: 'Each month’s preliminary pay for every employee, approved and exported.',
+  },
 };
 
 export const MODULE_CHOICES: readonly {

@@ -10,6 +10,7 @@ import { OPERATIONS as DOCUMENTS } from '../../web/src/lib/documents-operations.
 import { OPERATIONS as RECRUITING } from '../../web/src/lib/recruiting-operations.ts';
 import { OPERATIONS as ONBOARDING } from '../../web/src/lib/onboarding-operations.ts';
 import { OPERATIONS as PERFORMANCE } from '../../web/src/lib/performance-operations.ts';
+import { OPERATIONS as PAYROLL } from '../../web/src/lib/payroll-operations.ts';
 
 /**
  * The router's safelist, generated from the tenant app's operations (PEO-113):
@@ -37,6 +38,7 @@ const SDLS = [
   join(HERE, '../../services/recruiting/schemas/recruiting.graphql'),
   join(HERE, '../../services/onboarding/schemas/onboarding.graphql'),
   join(HERE, '../../services/performance/schemas/performance.graphql'),
+  join(HERE, '../../services/payroll/schemas/payroll.graphql'),
   join(HERE, '../../platform/audit/schemas/audit.graphql'),
 ];
 
@@ -55,6 +57,7 @@ for (const [name, body] of [
   ...Object.entries(RECRUITING),
   ...Object.entries(ONBOARDING),
   ...Object.entries(PERFORMANCE),
+  ...Object.entries(PAYROLL),
 ]) {
   const each = schemas.map((schema) => validate(schema, parse(body)));
   const errors = each.find((e) => e.length === 0) ?? each[0] ?? [];
