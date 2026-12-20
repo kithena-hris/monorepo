@@ -223,7 +223,6 @@ function Frame({
         actions={actions}
       />
       <Stepper
-        className="max-w-4xl"
         label={t('parental.plan.planning_parental_leave', 'Planning parental leave')}
         orientation="horizontal"
         current={index}
@@ -1243,7 +1242,7 @@ function Send({
         </>
       }
     >
-      <div className="flex max-w-3xl flex-col gap-5">
+      <div className="flex flex-col gap-5">
         {blocked ? (
           <Alert
             tone="warning"
@@ -1392,7 +1391,7 @@ export function ParentalSkeleton(): JSX.Element {
         <span className="sr-only">
           {t('parental.plan.loading_your_parental_leave_plan', 'Loading your parental leave plan')}
         </span>
-        <Skeleton className="h-12 max-w-4xl rounded-lg" />
+        <Skeleton className="h-12 rounded-lg" />
         <div className="flex flex-col gap-5 @min-[56rem]/parental:grid @min-[56rem]/parental:grid-cols-2">
           <Skeleton className="h-96 rounded-lg" />
           <Skeleton className="h-80 rounded-lg" />

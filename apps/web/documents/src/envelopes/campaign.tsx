@@ -51,7 +51,7 @@ export function Campaign({ load }: { readonly load: Loadable<CampaignData> }): J
                     )
               }
             />
-            <Card padded className="max-w-2xl">
+            <Card padded>
               <CardContent className="flex flex-col gap-3 p-0 first:pt-0 touch:first:pt-0">
                 <span className="text-2xl font-semibold tabular-nums">
                   {t('envelopes.campaign.of_done', '{{done}} of {{of}} done', {
@@ -69,7 +69,7 @@ export function Campaign({ load }: { readonly load: Loadable<CampaignData> }): J
                 />
               </CardContent>
             </Card>
-            <section className="flex max-w-2xl flex-col gap-3" aria-labelledby="left">
+            <section className="flex flex-col gap-3" aria-labelledby="left">
               <h2 id="left" className="text-md font-semibold">
                 {t('envelopes.campaign.still_to_go', 'Still to go')}
               </h2>

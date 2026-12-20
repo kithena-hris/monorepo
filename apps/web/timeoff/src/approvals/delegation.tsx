@@ -93,7 +93,7 @@ export function Delegation({ load, onSave, onRemove }: DelegationProps): JSX.Ele
 }
 
 // One column: the form, then whom you cover for.
-const body = 'flex max-w-3xl flex-col gap-6';
+const body = 'flex flex-col gap-6';
 
 function Ready({
   data,

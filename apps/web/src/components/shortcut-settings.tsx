@@ -70,7 +70,7 @@ export function ShortcutSettings(): JSX.Element {
   };
 
   return (
-    <div className="flex max-w-3xl flex-col gap-8">
+    <div className="flex flex-col gap-8">
       <PageHeader
         breadcrumb={
           <Breadcrumb>

@@ -237,7 +237,7 @@ function Ready({
       <Balances balances={data.balances} />
       {/* Two to a row, each about one thing: the day, your requests, the team, the holidays.
           The page's whole width: a wide window has no empty band down its side. */}
-      <WidgetGrid className="max-w-none">
+      <WidgetGrid>
         {data.clock === null ? null : (
           <ClockCard clock={data.clock} now={data.now} zone={zone} onPunch={onPunch} />
         )}

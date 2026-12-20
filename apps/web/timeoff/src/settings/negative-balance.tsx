@@ -72,7 +72,7 @@ const DESCRIPTION = (): string =>
   );
 const page = '@container/negative flex flex-col gap-6';
 // One column: settings read top to bottom, one setting per row.
-const columns = 'flex max-w-4xl flex-col gap-6';
+const columns = 'flex flex-col gap-6';
 
 const DEFAULT_RULE: Rule = {
   limit: '3.000',

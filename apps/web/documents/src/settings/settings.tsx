@@ -79,7 +79,7 @@ function Page({
       <PageHeader title={title} description={description} />
       <Loaded load={load} what={title.toLowerCase()}>
         {(data) => (
-          <div className="flex max-w-3xl flex-col gap-6">
+          <div className="flex flex-col gap-6">
             {data.hr ? null : (
               <Alert tone="info">
                 {tr('settings.settings.only_hr_can_change_these', 'Only HR can change these.')}

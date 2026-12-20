@@ -180,7 +180,7 @@ function StartPolicy({ onStart }: { readonly onStart: () => Promise<Outcome> }):
 
 const page = '@container/policy flex flex-col gap-6';
 // One column: settings read top to bottom, one setting per row.
-const columns = 'flex max-w-4xl flex-col gap-6';
+const columns = 'flex flex-col gap-6';
 
 export function LeaveType(props: LeaveTypeProps): JSX.Element {
   const { load } = props;

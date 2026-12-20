@@ -106,7 +106,7 @@ function Ready({
               })
         }
       />
-      <div className="flex max-w-2xl flex-col gap-5">
+      <div className="flex flex-col gap-5">
         {/* The year, and the feed: one toolbar row, as every Time Off page has. */}
         <div className="flex flex-wrap items-start justify-between gap-3">
           <SegmentedControl
@@ -223,7 +223,7 @@ function HolidaysSkeleton(): JSX.Element {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader title={t('holidays.holidays.holidays', 'Holidays')} description={' '} />
-      <div role="status" className="flex max-w-2xl flex-col gap-5">
+      <div role="status" className="flex flex-col gap-5">
         <span className="sr-only">
           {t('holidays.holidays.loading_the_holidays', 'Loading the holidays')}
         </span>

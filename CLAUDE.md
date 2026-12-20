@@ -200,6 +200,16 @@ Utility classes for layout and spacing are expected. Utility classes
 reimplementing a component's appearance — a border, a radius, a padding and a
 hover state assembled into something button-shaped — are the thing this forbids.
 
+**A page fills its column.** What a screen puts on the page reaches the edge
+its header and tables reach; Reach gives the width (`PageLayout`'s column), and
+a `WidgetGrid`, a list, a card and a settings page all take it. Do not put a
+`max-w-*` on a region of a page or narrow a `WidgetGrid`. Three things are
+narrower: a column someone reads or writes top to bottom, centred with
+`mx-auto`; a control, whose measure Reach sets (`Field`) and lifts under a
+finger; and what opens over the page. `apps/web/src/lib/page-width.test.ts`
+fails the unit tests on anything else, in every app and remote under
+`apps/web`. `apps/web/DESIGN.md`, "One width", has the reasoning.
+
 **Everything that pops over the page moves the same way.** A menu, a
 popover, a select's list, a hover flyout, a combobox: each uses Reach's
 `popover-motion` utility (the sidebar flyout's motion, out of the side it opens
