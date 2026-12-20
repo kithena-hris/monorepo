@@ -140,6 +140,8 @@ export interface CyclesData {
   }[];
   /** How many cycles each view holds, whichever is open. */
   readonly counts?: Readonly<Record<string, number>>;
+  /** The rules behind the viewer's cycles, whichever view is open. */
+  readonly rules?: readonly { readonly id: string; readonly name: string }[];
   readonly hr: boolean;
 }
 
@@ -235,9 +237,12 @@ type FromRule = Pick<CycleRow, 'automation'>;
 const byRule = (c: FromRule): boolean => c.automation !== null && c.automation !== undefined;
 
 /** What the list is filtered on beyond its state: how a cycle began, and the rule that made it. */
-function listFields(rows: readonly CycleRow[]): FilterField[] {
+function listFields(data: CyclesData): FilterField[] {
+  // Every view's rules, so a chip keeps its rule's name when the view it is in has none of its cycles.
   const rules = new Map(
-    rows.flatMap((c) => (c.automation == null ? [] : [[c.automation.id, c.automation.name]])),
+    (data.rules ?? data.rows.flatMap((c) => (c.automation == null ? [] : [c.automation]))).map(
+      (r) => [r.id, r.name],
+    ),
   );
   return [
     {
@@ -394,7 +399,7 @@ export function Cycles(props: ScreenProps<CyclesData>): JSX.Element {
                   }
                   filters={
                     <FilterChips
-                      fields={listFields(data.rows)}
+                      fields={listFields(data)}
                       value={filter}
                       match={match}
                       title={tr('cycles.filter_cycles', 'Filter cycles')}

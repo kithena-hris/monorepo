@@ -131,6 +131,8 @@ export async function cyclesScreen(
   readonly rows: readonly unknown[];
   /** How many the viewer has in each view, whichever is open: the list's views say so. */
   readonly counts: Readonly<Record<string, number>>;
+  /** The rules behind the viewer's cycles, whichever view is open: the list filters on them. */
+  readonly rules: readonly { readonly id: string; readonly name: string }[];
   readonly hr: boolean;
 }> {
   const all = await ctx.tx.cycles.find();
@@ -147,9 +149,11 @@ export async function cyclesScreen(
   // The rule a cycle came from, by name: the list says which ones a rule made.
   const rules = new Map((await ctx.tx.automations.find()).map((a) => [a.id, a.name]));
   const rows = [];
+  const made = new Set<string>();
   for (const c of all.toSorted((a, b) => b.createdAt.localeCompare(a.createdAt))) {
     if (q !== '' && !c.name.toLowerCase().includes(q)) continue;
     if (!ctx.viewer.hr && !(await involved(ctx, c))) continue;
+    if (c.automationId !== null) made.add(c.automationId);
     const view = viewOf(c.state);
     views[view] = (views[view] ?? 0) + 1;
     // Everything but the archive is "all": an archived cycle shows only when asked for.
@@ -177,7 +181,12 @@ export async function cyclesScreen(
       version: c.version,
     });
   }
-  return { rows, counts: views, hr: ctx.viewer.hr };
+  return {
+    rows,
+    counts: views,
+    rules: [...made].map((id) => ({ id, name: rules.get(id) ?? '' })),
+    hr: ctx.viewer.hr,
+  };
 }
 
 /** The view of the list a cycle is under: a launch under way or failed is in progress. */
