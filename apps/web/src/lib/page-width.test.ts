@@ -30,7 +30,7 @@ function sources(dir: string): string[] {
     const path = join(dir, entry.name);
     if (entry.isDirectory())
       return ['node_modules', 'dist', '.next'].includes(entry.name) ? [] : sources(path);
-    return /\.tsx$/.test(entry.name) && !/\.(test|stories)\.tsx$/.test(entry.name) ? [path] : [];
+    return entry.name.endsWith('.tsx') && !/\.(test|stories)\.tsx$/.test(entry.name) ? [path] : [];
   });
 }
 
