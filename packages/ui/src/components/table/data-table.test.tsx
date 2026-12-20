@@ -179,6 +179,30 @@ describe('<DataTable groupBy>', () => {
     expect(screen.queryByText('Priya Shah')).not.toBeInTheDocument();
     expect(screen.getByText('Amara Okafor')).toBeInTheDocument();
   });
+
+  it('spans a group header across the row menu, and ends a row that opens where its heading ends', () => {
+    render(
+      <DataTable
+        label="People"
+        rows={people}
+        columns={columns}
+        rowId={(p) => p.id}
+        groupBy={(p) => p.team}
+        rowActions={() => [{ id: 'open', label: 'Open', onSelect: () => undefined }]}
+        onRowClick={() => undefined}
+      />,
+    );
+    const spanned = (row: HTMLElement | undefined): number =>
+      [...(row?.querySelectorAll<HTMLTableCellElement>(':scope > th, :scope > td') ?? [])]
+        .filter((cell) => !cell.hasAttribute('aria-hidden'))
+        .reduce((sum, cell) => sum + cell.colSpan, 0);
+    const [head, group, body] = screen.getAllByRole('row');
+    expect(spanned(head)).toBe(columns.length + 1);
+    expect(spanned(group)).toBe(spanned(head));
+    expect(spanned(body)).toBe(spanned(head));
+    // The card's chevron cell is the row's last child, so the menu's cell is padded by name.
+    expect(body?.querySelector('td:nth-last-child(2)')).toHaveClass('pe-5');
+  });
 });
 
 interface Scientist {
