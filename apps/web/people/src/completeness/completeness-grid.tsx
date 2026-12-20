@@ -34,6 +34,8 @@ import {
   useScreenCommand,
   VirtualList,
   type VirtualRowProps,
+  ViewMenu,
+  ViewMenuSection,
 } from '@reach/ui';
 import {
   memo,
@@ -786,7 +788,9 @@ function Missing({
                 // Beside the name at a desk; on a phone the name has the line.
                 meta: (
                   <span className="@max-md/page:hidden">
-                    {[entry.row.department, entry.row.manager].filter((x) => x !== null).join(' · ')}
+                    {[entry.row.department, entry.row.manager]
+                      .filter((x) => x !== null)
+                      .join(' · ')}
                   </span>
                 ),
               })}
@@ -1030,27 +1034,6 @@ function Missing({
                     ))}
                   </SelectContent>
                 </Select>
-                <Select
-                  value={group}
-                  onValueChange={(v) => {
-                    setGroup(v === 'none' ? null : v);
-                  }}
-                >
-                  <SelectTrigger
-                    size="sm"
-                    className="w-auto min-w-36"
-                    aria-label={t('completeness.completeness-grid.group_by', 'Group by')}
-                  >
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {GROUPS.map((g) => (
-                      <SelectItem key={g} value={g}>
-                        {GROUP_LABEL[g]}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
                 {narrowed ? (
                   <Button
                     size="sm"
@@ -1065,6 +1048,32 @@ function Missing({
                   </Button>
                 ) : null}
               </>
+            }
+            actions={
+              <ViewMenu>
+                <ViewMenuSection label={t('completeness.completeness-grid.group_by', 'Group by')}>
+                  <Select
+                    value={group}
+                    onValueChange={(v) => {
+                      setGroup(v === 'none' ? null : v);
+                    }}
+                  >
+                    <SelectTrigger
+                      size="sm"
+                      aria-label={t('completeness.completeness-grid.group_by', 'Group by')}
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {GROUPS.map((g) => (
+                        <SelectItem key={g} value={g}>
+                          {GROUP_LABEL[g]}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </ViewMenuSection>
+              </ViewMenu>
             }
           />
 

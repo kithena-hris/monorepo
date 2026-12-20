@@ -38,15 +38,14 @@ import {
   PageHeader,
   type PageHeaderFigure,
   PersonCard,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
   pressed,
   QuickLook,
   type RowAction,
   SearchField,
   SegmentedControl,
   SegmentedControlItem,
+  ViewMenu,
+  ViewMenuSection,
   Select,
   SelectContent,
   SelectItem,
@@ -2176,7 +2175,7 @@ function Body({
                 {...savePanel}
               />
             ) : null}
-            <ViewMenu
+            <DirectoryView
               columns={state.columns}
               chosen={columnsChosen}
               metrics={onSortChange === undefined ? [] : metrics}
@@ -2481,7 +2480,7 @@ function useColumns(columns: readonly DirectoryColumn[]) {
  * People's, in the address; the columns are this browser's. Grouping turns
  * sorting off, as it orders by the group.
  */
-function ViewMenu({
+function DirectoryView({
   columns,
   chosen,
   metrics,
@@ -2500,86 +2499,70 @@ function ViewMenu({
   readonly group: string | null;
   readonly onGroupChange: DirectoryProps['onGroupChange'];
 }): JSX.Element {
-  const label = 'text-xs font-semibold text-fg-subtle';
   return (
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button size="sm" variant="ghost" startIcon={<icons.adjust aria-hidden />}>
-          {t('directory.directory.view', 'View')}
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent
-        align="end"
-        aria-label={t('directory.directory.view', 'View')}
-        className="flex w-75 flex-col gap-2.5"
-      >
-        {onSortChange === undefined || metrics.length === 0 ? null : (
-          <>
-            <p className={label}>{t('directory.directory.sort_by', 'Sort by')}</p>
-            <Select
-              disabled={group !== null}
-              value={
-                sort !== null && metrics.some((m) => m.key === sort.key)
-                  ? `${sort.key}:${sort.direction}`
-                  : ANY
-              }
-              onValueChange={(value) => {
-                const [key = '', direction] = value.split(':');
-                onSortChange(
-                  value === ANY ? null : { key, direction: direction === 'asc' ? 'asc' : 'desc' },
-                );
-              }}
-            >
-              <SelectTrigger aria-label={t('directory.directory.sort_by', 'Sort by')} size="sm">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ANY}>
-                  {sort === null || metrics.every((m) => m.key !== sort.key)
-                    ? t(
-                        'directory.directory.name_or_the_column_chosen',
-                        'Name, or the column chosen',
-                      )
-                    : t('directory.directory.no_ranking', 'No ranking')}
+    <ViewMenu>
+      {onSortChange === undefined || metrics.length === 0 ? null : (
+        <ViewMenuSection label={t('directory.directory.sort_by', 'Sort by')}>
+          <Select
+            disabled={group !== null}
+            value={
+              sort !== null && metrics.some((m) => m.key === sort.key)
+                ? `${sort.key}:${sort.direction}`
+                : ANY
+            }
+            onValueChange={(value) => {
+              const [key = '', direction] = value.split(':');
+              onSortChange(
+                value === ANY ? null : { key, direction: direction === 'asc' ? 'asc' : 'desc' },
+              );
+            }}
+          >
+            <SelectTrigger aria-label={t('directory.directory.sort_by', 'Sort by')} size="sm">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ANY}>
+                {sort === null || metrics.every((m) => m.key !== sort.key)
+                  ? t('directory.directory.name_or_the_column_chosen', 'Name, or the column chosen')
+                  : t('directory.directory.no_ranking', 'No ranking')}
+              </SelectItem>
+              {metrics.flatMap((m) => [
+                <SelectItem key={`${m.key}:desc`} value={`${m.key}:desc`}>
+                  {capital(m.most)}
+                </SelectItem>,
+                <SelectItem key={`${m.key}:asc`} value={`${m.key}:asc`}>
+                  {capital(m.least)}
+                </SelectItem>,
+              ])}
+            </SelectContent>
+          </Select>
+        </ViewMenuSection>
+      )}
+      {onGroupChange === undefined || groupable.length === 0 ? null : (
+        <ViewMenuSection label={t('directory.directory.group_by', 'Group by')}>
+          <Select
+            value={group ?? ANY}
+            onValueChange={(value) => {
+              onGroupChange(value === ANY ? null : value);
+            }}
+          >
+            <SelectTrigger aria-label={t('directory.directory.group_by', 'Group by')} size="sm">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ANY}>
+                {t('directory.directory.no_grouping', 'No grouping')}
+              </SelectItem>
+              {groupable.map((f) => (
+                <SelectItem key={f.key} value={f.key}>
+                  {f.label}
                 </SelectItem>
-                {metrics.flatMap((m) => [
-                  <SelectItem key={`${m.key}:desc`} value={`${m.key}:desc`}>
-                    {capital(m.most)}
-                  </SelectItem>,
-                  <SelectItem key={`${m.key}:asc`} value={`${m.key}:asc`}>
-                    {capital(m.least)}
-                  </SelectItem>,
-                ])}
-              </SelectContent>
-            </Select>
-          </>
-        )}
-        {onGroupChange === undefined || groupable.length === 0 ? null : (
-          <>
-            <p className={label}>{t('directory.directory.group_by', 'Group by')}</p>
-            <Select
-              value={group ?? ANY}
-              onValueChange={(value) => {
-                onGroupChange(value === ANY ? null : value);
-              }}
-            >
-              <SelectTrigger aria-label={t('directory.directory.group_by', 'Group by')} size="sm">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ANY}>
-                  {t('directory.directory.no_grouping', 'No grouping')}
-                </SelectItem>
-                {groupable.map((f) => (
-                  <SelectItem key={f.key} value={f.key}>
-                    {f.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </>
-        )}
-        <p className={label}>{t('directory.directory.columns', 'Columns')}</p>
+              ))}
+            </SelectContent>
+          </Select>
+        </ViewMenuSection>
+      )}
+      <ViewMenuSection label={t('directory.directory.columns', 'Columns')}>
         <ColumnChooser
           inline
           columns={[
@@ -2603,8 +2586,8 @@ function ViewMenu({
             {t('directory.directory.kept_in_this_browser', 'Kept in this browser')}
           </span>
         </div>
-      </PopoverContent>
-    </Popover>
+      </ViewMenuSection>
+    </ViewMenu>
   );
 }
 
