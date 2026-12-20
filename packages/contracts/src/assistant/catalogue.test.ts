@@ -55,6 +55,6 @@ describe('the runtime catalogue (AST-004)', () => {
       }).success,
     ).toBe(false);
     expect(RuntimeCatalogue.safeParse({ ...people, fields: { find: [] } }).success).toBe(false);
-    expect(RuntimeCatalogue.safeParse({ ...people, module: 'payroll' }).success).toBe(false);
+    expect(RuntimeCatalogue.safeParse({ ...people, module: 'benefits' }).success).toBe(false);
   });
 });

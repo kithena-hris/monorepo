@@ -9,6 +9,7 @@ export const ModuleKey = z.enum([
   'compensation',
   'recruiting',
   'reporting',
+  'payroll',
 ]);
 export type ModuleKey = z.infer<typeof ModuleKey>;
 

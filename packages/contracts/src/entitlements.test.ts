@@ -5,7 +5,7 @@ import { deploymentEntitlements, ModuleEntitlement, moduleEntitlements } from '.
 describe('module entitlements (PEO-114)', () => {
   it('accepts a module that exists and nothing else', () => {
     expect(ModuleEntitlement.safeParse('module.people').success).toBe(true);
-    expect(ModuleEntitlement.safeParse('module.payroll').success).toBe(false);
+    expect(ModuleEntitlement.safeParse('module.benefits').success).toBe(false);
     expect(ModuleEntitlement.safeParse('people').success).toBe(false);
   });
 
