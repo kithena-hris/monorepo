@@ -30,6 +30,10 @@ subgraphs:
       protocol: sse
     schema:
       file: ../../services/performance/schemas/performance.graphql
+  - name: payroll
+    routing_url: http://host.docker.internal:4008/graphql
+    schema:
+      file: ../../services/payroll/schemas/payroll.graphql
   - name: audit
     routing_url: http://host.docker.internal:4103/graphql
     schema:

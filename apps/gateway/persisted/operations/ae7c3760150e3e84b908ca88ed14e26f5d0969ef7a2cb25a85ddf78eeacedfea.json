@@ -1,0 +1,1 @@
+{"version":1,"body":"mutation SavePayrollItem($input: JSON!, $key: String!) {\n    savePayrollItem(input: $input, idempotencyKey: $key)\n  }"}

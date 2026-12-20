@@ -1,0 +1,1 @@
+{"version":1,"body":"mutation SetPayrollBank($personId: String!, $input: JSON!, $key: String!) {\n    setPayrollBank(personId: $personId, input: $input, idempotencyKey: $key)\n  }"}

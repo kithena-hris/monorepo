@@ -1,0 +1,1 @@
+{"version":1,"body":"mutation RemovePayrollRecurring($personId: String!, $id: String!, $key: String!) {\n    removePayrollRecurring(personId: $personId, id: $id, idempotencyKey: $key)\n  }"}

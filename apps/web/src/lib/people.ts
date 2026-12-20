@@ -26,6 +26,10 @@ import {
   type OperationName as OnboardingOperationName,
 } from './onboarding-operations';
 import {
+  OPERATIONS as PAYROLL_OPERATIONS,
+  type OperationName as PayrollOperationName,
+} from './payroll-operations';
+import {
   OPERATIONS as PERFORMANCE_OPERATIONS,
   type OperationName as PerformanceOperationName,
 } from './performance-operations';
@@ -234,7 +238,10 @@ interface Area {
   readonly operations: Readonly<Record<string, string>>;
 }
 const AREAS: Readonly<
-  Record<'people' | 'timeoff' | 'documents' | 'recruiting' | 'onboarding' | 'performance', Area>
+  Record<
+    'people' | 'timeoff' | 'documents' | 'recruiting' | 'onboarding' | 'performance' | 'payroll',
+    Area
+  >
 > = {
   people: {
     get service() {
@@ -271,6 +278,12 @@ const AREAS: Readonly<
       return moduleName('performance');
     },
     operations: PERFORMANCE_OPERATIONS,
+  },
+  payroll: {
+    get service() {
+      return moduleName('payroll');
+    },
+    operations: PAYROLL_OPERATIONS,
   },
 };
 
@@ -369,6 +382,14 @@ export async function performance<T>(
   variables: Record<string, unknown> = {},
 ): Promise<PeopleAnswer<T>> {
   return ask<T>('performance', name, variables);
+}
+
+/** One of Payroll's operations (`payroll-operations.ts`), as `onboarding` runs Onboarding's. */
+export async function payroll<T>(
+  name: PayrollOperationName,
+  variables: Record<string, unknown> = {},
+): Promise<PeopleAnswer<T>> {
+  return ask<T>('payroll', name, variables);
 }
 
 /**

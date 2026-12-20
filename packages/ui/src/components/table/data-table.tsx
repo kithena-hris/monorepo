@@ -144,6 +144,14 @@ import { formatNumber } from '../../lib/intl';
  * it is on, and whether the row is selected.
  */
 
+/**
+ * The end padding `TableCell` gives a row's last cell. A row that opens ends
+ * in the card's chevron cell, hidden at a desk, so the last cell anybody sees
+ * is no longer `:last-child` and takes this by name instead: its value then
+ * ends where its heading does.
+ */
+const ROW_END = 'pe-5 [[data-dense]_&]:pe-4';
+
 /*
  * The card layout, one class list per part, so the `<table>` markup below stays
  * one tree. `!` because the desk layout pads cells with `first:` and `last:`,
@@ -1602,6 +1610,8 @@ export function DataTable<T extends TableRow>({
                     {column.aggregate?.(leaves) ?? null}
                   </TableCell>
                 ))}
+                {/* Under the row menu's column, so the heading's band reaches the table's edge. */}
+                {rowActions ? <TableCell className="h-9.5 py-0 touch:hidden" /> : null}
               </TableRow>
             );
           }
@@ -1835,6 +1845,7 @@ const BodyRow = memo(function BodyRow<T>({
   const isOpen = open && detail !== null;
   const name = describeRow?.(row) ?? id;
   const virtualized = index !== undefined;
+  const chevron = onRowClick !== undefined && !renderDetail;
 
   return (
     <>
@@ -1998,6 +2009,7 @@ const BodyRow = memo(function BodyRow<T>({
               // as the row was measured.
               fixed &&
                 'overflow-hidden text-ellipsis whitespace-nowrap touch:overflow-visible touch:whitespace-normal',
+              at === columns.length - 1 && !rowActions && chevron && ROW_END,
               column.className,
             )}
           >
@@ -2007,13 +2019,17 @@ const BodyRow = memo(function BodyRow<T>({
 
         {rowActions ? (
           <TableCell
-            className={cn('w-12', menuOnCard ? [CARD.cell, CARD.trailing] : 'touch:hidden')}
+            className={cn(
+              'w-12',
+              chevron && ROW_END,
+              menuOnCard ? [CARD.cell, CARD.trailing] : 'touch:hidden',
+            )}
           >
             <RowMenu name={name} actions={rowActions(row)} />
           </TableCell>
         ) : null}
 
-        {onRowClick && !renderDetail ? (
+        {chevron ? (
           // A card that opens something says so with a chevron. It
           // exists only on the card: a desk row has its hover instead.
           <td

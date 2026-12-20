@@ -14,7 +14,16 @@ import { describe, expect, it } from 'vitest';
  * less is a control or a line of text, never a page.
  */
 const WEB = join(import.meta.dirname, '../..');
-const ROOTS = ['src', 'documents', 'onboarding', 'people', 'performance', 'recruiting', 'timeoff'];
+const ROOTS = [
+  'src',
+  'documents',
+  'onboarding',
+  'payroll',
+  'people',
+  'performance',
+  'recruiting',
+  'timeoff',
+];
 
 const CAP = /max-w-(?:\[(?:4[2-9]|[5-9]\d|\d{3,})(?:\.\d+)?rem\]|[2-7]xl|screen-[a-z0-9]+)/;
 const ALLOWED = /mx-auto|touch:max-w-none|Content\b/;

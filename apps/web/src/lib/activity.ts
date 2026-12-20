@@ -132,6 +132,12 @@ export const MODULES = [
       return t('lib.activity.performance', 'Performance');
     },
   },
+  {
+    value: 'payroll',
+    get label() {
+      return t('lib.activity.payroll', 'Payroll');
+    },
+  },
 ] as const;
 export type Module = (typeof MODULES)[number]['value'];
 

@@ -1,0 +1,61 @@
+{
+  "routes": [
+    { "path": "/payroll/overview", "component": "Overview" },
+    { "path": "/payroll/runs", "component": "Runs" },
+    { "path": "/payroll/runs/:month", "component": "Run" },
+    { "path": "/payroll/runs/:month/:personId", "component": "RunEmployee" },
+    { "path": "/payroll/employees", "component": "Employees" },
+    { "path": "/payroll/employees/:personId", "component": "Employee" },
+    { "path": "/settings/payroll/general", "component": "Settings" },
+    { "path": "/settings/payroll/items", "component": "Items" }
+  ],
+  "actions": [],
+  "sections": [
+    {
+      "path": "/payroll/overview",
+      "label": "Overview",
+      "group": "Payroll",
+      "icon": "overview",
+      "description": "What this month comes to before it goes to your payroll provider",
+      "summary": "This month",
+      "for": ["payroll"]
+    },
+    {
+      "path": "/payroll/runs",
+      "label": "Pay runs",
+      "group": "Payroll",
+      "icon": "payroll",
+      "description": "Every month: computed, checked, approved and exported",
+      "summary": "Months",
+      "owns": ["/payroll/runs/:month", "/payroll/runs/:month/:personId"],
+      "for": ["payroll"]
+    },
+    {
+      "path": "/payroll/employees",
+      "label": "Employees",
+      "group": "Payroll",
+      "icon": "people",
+      "description": "Everybody Payroll pays, what each is paid and where it goes",
+      "summary": "Who is paid",
+      "owns": ["/payroll/employees/:personId"],
+      "for": ["payroll"]
+    }
+  ],
+  "slots": {},
+  "settings": [
+    {
+      "path": "/settings/payroll/general",
+      "label": "Payroll",
+      "description": "The currency, part months, overtime, the pay day and who may run payroll.",
+      "icon": "payroll",
+      "for": ["payrollAdmin"]
+    },
+    {
+      "path": "/settings/payroll/items",
+      "label": "Pay items",
+      "description": "What a month’s pay is made of, and the code your payroll provider knows each by.",
+      "icon": "tag",
+      "for": ["payrollAdmin"]
+    }
+  ]
+}

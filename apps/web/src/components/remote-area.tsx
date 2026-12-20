@@ -6,6 +6,7 @@ import { RemoteScreen } from './remote-screen';
 import { DocumentsScreen } from './documents-screen';
 import {
   OnboardingScreen,
+  PayrollScreen,
   PerformanceScreen,
   RecruitingScreen,
   type ActScreenProps,
@@ -24,6 +25,7 @@ import { loadScreen as loadTimeOffScreen } from '../lib/timeoff-screens';
 import { loadScreen as loadRecruitingScreen } from '../lib/recruiting-screens';
 import { loadScreen as loadOnboardingScreen } from '../lib/onboarding-screens';
 import { loadScreen as loadPerformanceScreen } from '../lib/performance-screens';
+import { loadScreen as loadPayrollScreen } from '../lib/payroll-screens';
 
 /**
  * Each area's screen data, by its name in `AREAS`: the read the screen is
@@ -47,6 +49,7 @@ const SCREENS: Partial<
   recruiting: { load: loadRecruitingScreen, Screen: RecruitingScreen },
   onboarding: { load: loadOnboardingScreen, Screen: OnboardingScreen },
   performance: { load: loadPerformanceScreen, Screen: PerformanceScreen },
+  payroll: { load: loadPayrollScreen, Screen: PayrollScreen },
 };
 
 /**

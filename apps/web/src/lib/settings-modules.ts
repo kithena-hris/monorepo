@@ -190,6 +190,30 @@ export function settingsModules(
     });
   }
 
+  // Payroll's settings, from its own manifest, where this viewer has any.
+  const payrollSettings = shell.remotes?.['payroll']?.settings ?? [];
+  if (payrollSettings.length > 0) {
+    modules.push({
+      key: 'payroll',
+      title: t('lib.settings-modules.payroll', 'Payroll'),
+      description: t(
+        'lib.settings-modules.how_a_month_is_computed_who',
+        'How a month is computed, who prepares and approves it, and the pay items.',
+      ),
+      settings: [
+        ...payrollSettings.map((place) => ({
+          path: place.path,
+          label: place.label,
+          description: place.description,
+          icon: place.icon,
+          now: null,
+          attention: null,
+        })),
+        activityOf('payroll'),
+      ],
+    });
+  }
+
   // The company's activity log (`/settings/activity`): the shell's, across
   // modules, for whoever may read it — People administrators and HR.
   if (shell.roles.admin || shell.roles.hr) {

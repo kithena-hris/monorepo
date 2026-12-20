@@ -46,6 +46,10 @@ export const SOURCES = {
     dir: 'apps/web/performance/src',
     area: 'Performance: reviews, goals, feedback, learning',
   },
+  payroll: {
+    dir: 'apps/web/payroll/src',
+    area: 'Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider',
+  },
   // The phone app and its design system. Their words live beside the app
   // (`apps/tenant-mobile/src/locales/<namespace>/<language>.json`): the phone
   // bundles them, the web never loads them.

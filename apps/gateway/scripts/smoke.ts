@@ -93,6 +93,8 @@ const container = docker(
   '--env',
   'PERFORMANCE_API_TOKEN=smoke',
   '--env',
+  'PAYROLL_API_TOKEN=smoke',
+  '--env',
   'ASSISTANT_API_TOKEN=smoke',
   '--env',
   'KITHENA_ENTITLEMENTS=[]',

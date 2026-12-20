@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { cache } from 'react';
-import { people, performance, timeOff } from './people';
+import { payroll, people, performance, timeOff } from './people';
 import { remoteNav } from './remote-manifest';
 import { AREAS, placesFor, type Area } from './remotes';
 import {
@@ -89,7 +89,7 @@ async function areaPlaces(
   area: Area,
   roles: Promise<ShellData['roles']>,
 ): Promise<AreaPlaces | null> {
-  const [found, held, viewer, performer] = await Promise.all([
+  const [found, held, viewer, performer, payer] = await Promise.all([
     remoteNav(area),
     roles,
     area === AREAS.timeoff
@@ -101,13 +101,21 @@ async function areaPlaces(
           a.ok ? a.data : null,
         )
       : null,
+    // Payroll says whether the viewer runs it: nobody else is shown any of it (PAY-041).
+    area === AREAS.payroll
+      ? payroll<Readonly<Record<string, boolean>>>('PayrollViewer').then((a) =>
+          a.ok ? a.data : null,
+        )
+      : null,
   ]);
   if (found === null) return null;
   const places = placesFor(
     found.nav,
-    performer === null
-      ? timeOffRoles(held, viewer)
-      : { ...held, ...performer, hr: held.hr || performer['hr'] === true },
+    payer !== null
+      ? { ...held, ...payer }
+      : performer === null
+        ? timeOffRoles(held, viewer)
+        : { ...held, ...performer, hr: held.hr || performer['hr'] === true },
   );
   const counts = timeOffCounts(viewer, places.sections);
   return {

@@ -12,7 +12,7 @@ Kithena is a headless, module-per-service HRIS sold to companies module by modul
 
 - **Recruiting, primary:** an in-house recruiter or HR generalist at a small or mid-size company, on a laptop, working through many candidates a day: moving them through stages, booking interviews, chasing scorecards, making offers. (Confirmed 2026-10-25.)
 - **Recruiting, occasional:** hiring managers and interviewers who drop in to score an interview, read a debrief and decide. Every screen must be clear to someone who opens it once a month.
-- Elsewhere in the app: employees, managers and HR administrators using People, Time Off, Documents, Performance and Onboarding.
+- Elsewhere in the app: employees, managers and HR administrators using People, Time Off, Documents, Performance and Onboarding; and the few who run Payroll, at a desk, with a spreadsheet open beside it.
 
 ## Product Purpose
 

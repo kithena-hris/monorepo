@@ -3,12 +3,13 @@
 type Loader = () => Promise<{ readonly default: Readonly<Record<string, string>> }>;
 
 /** Changes whenever a translation does, so a browser's stored copy is never stale. */
-export const VERSION = 'dd5a251b86e9';
+export const VERSION = 'ec67cc9c2bcd';
 
 /** Each language's words, by namespace, loaded only when a page needs them. */
 export const CATALOGUE: Readonly<Record<string, Readonly<Record<string, Loader>>>> = {
   'en-US': {
     documents: () => import('./en-US/documents.json'),
+    payroll: () => import('./en-US/payroll.json'),
     people: () => import('./en-US/people.json'),
     performance: () => import('./en-US/performance.json'),
     reach: () => import('./en-US/reach.json'),
@@ -26,6 +27,7 @@ export const CATALOGUE: Readonly<Record<string, Readonly<Record<string, Loader>>
   de: {
     documents: () => import('./de/documents.json'),
     onboarding: () => import('./de/onboarding.json'),
+    payroll: () => import('./de/payroll.json'),
     people: () => import('./de/people.json'),
     performance: () => import('./de/performance.json'),
     reach: () => import('./de/reach.json'),
@@ -36,6 +38,7 @@ export const CATALOGUE: Readonly<Record<string, Readonly<Record<string, Loader>>
   fr: {
     documents: () => import('./fr/documents.json'),
     onboarding: () => import('./fr/onboarding.json'),
+    payroll: () => import('./fr/payroll.json'),
     people: () => import('./fr/people.json'),
     performance: () => import('./fr/performance.json'),
     reach: () => import('./fr/reach.json'),
@@ -46,6 +49,7 @@ export const CATALOGUE: Readonly<Record<string, Readonly<Record<string, Loader>>
   es: {
     documents: () => import('./es/documents.json'),
     onboarding: () => import('./es/onboarding.json'),
+    payroll: () => import('./es/payroll.json'),
     people: () => import('./es/people.json'),
     performance: () => import('./es/performance.json'),
     reach: () => import('./es/reach.json'),
@@ -56,6 +60,7 @@ export const CATALOGUE: Readonly<Record<string, Readonly<Record<string, Loader>>
   it: {
     documents: () => import('./it/documents.json'),
     onboarding: () => import('./it/onboarding.json'),
+    payroll: () => import('./it/payroll.json'),
     people: () => import('./it/people.json'),
     performance: () => import('./it/performance.json'),
     reach: () => import('./it/reach.json'),
@@ -66,6 +71,7 @@ export const CATALOGUE: Readonly<Record<string, Readonly<Record<string, Loader>>
   ca: {
     documents: () => import('./ca/documents.json'),
     onboarding: () => import('./ca/onboarding.json'),
+    payroll: () => import('./ca/payroll.json'),
     people: () => import('./ca/people.json'),
     performance: () => import('./ca/performance.json'),
     reach: () => import('./ca/reach.json'),
@@ -76,6 +82,7 @@ export const CATALOGUE: Readonly<Record<string, Readonly<Record<string, Loader>>
   nl: {
     documents: () => import('./nl/documents.json'),
     onboarding: () => import('./nl/onboarding.json'),
+    payroll: () => import('./nl/payroll.json'),
     people: () => import('./nl/people.json'),
     performance: () => import('./nl/performance.json'),
     reach: () => import('./nl/reach.json'),
@@ -86,6 +93,7 @@ export const CATALOGUE: Readonly<Record<string, Readonly<Record<string, Loader>>
   pt: {
     documents: () => import('./pt/documents.json'),
     onboarding: () => import('./pt/onboarding.json'),
+    payroll: () => import('./pt/payroll.json'),
     people: () => import('./pt/people.json'),
     performance: () => import('./pt/performance.json'),
     reach: () => import('./pt/reach.json'),
@@ -96,6 +104,7 @@ export const CATALOGUE: Readonly<Record<string, Readonly<Record<string, Loader>>
   pl: {
     documents: () => import('./pl/documents.json'),
     onboarding: () => import('./pl/onboarding.json'),
+    payroll: () => import('./pl/payroll.json'),
     people: () => import('./pl/people.json'),
     performance: () => import('./pl/performance.json'),
     reach: () => import('./pl/reach.json'),
@@ -106,6 +115,7 @@ export const CATALOGUE: Readonly<Record<string, Readonly<Record<string, Loader>>
   ru: {
     documents: () => import('./ru/documents.json'),
     onboarding: () => import('./ru/onboarding.json'),
+    payroll: () => import('./ru/payroll.json'),
     people: () => import('./ru/people.json'),
     performance: () => import('./ru/performance.json'),
     reach: () => import('./ru/reach.json'),
@@ -116,6 +126,7 @@ export const CATALOGUE: Readonly<Record<string, Readonly<Record<string, Loader>>
   hi: {
     documents: () => import('./hi/documents.json'),
     onboarding: () => import('./hi/onboarding.json'),
+    payroll: () => import('./hi/payroll.json'),
     people: () => import('./hi/people.json'),
     performance: () => import('./hi/performance.json'),
     reach: () => import('./hi/reach.json'),
@@ -126,6 +137,7 @@ export const CATALOGUE: Readonly<Record<string, Readonly<Record<string, Loader>>
   ta: {
     documents: () => import('./ta/documents.json'),
     onboarding: () => import('./ta/onboarding.json'),
+    payroll: () => import('./ta/payroll.json'),
     people: () => import('./ta/people.json'),
     performance: () => import('./ta/performance.json'),
     reach: () => import('./ta/reach.json'),

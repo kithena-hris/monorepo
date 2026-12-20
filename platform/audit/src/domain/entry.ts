@@ -98,11 +98,19 @@ export const MODULES = [
   'recruiting',
   'onboarding',
   'performance',
+  'payroll',
 ] as const;
 export type Module = (typeof MODULES)[number];
 
 /** The modules that raise `<module>.activity.recorded`. */
-const ACTIVITY_MODULES = ['timeoff', 'documents', 'recruiting', 'onboarding', 'performance'] as const;
+const ACTIVITY_MODULES = [
+  'timeoff',
+  'documents',
+  'recruiting',
+  'onboarding',
+  'performance',
+  'payroll',
+] as const;
 
 /** An envelope, already parsed against its contract. */
 export interface SourceEvent {
@@ -152,7 +160,9 @@ const activity =
     action: p.action,
     detail: p.detail,
     subject:
-      p.subjectKind === null ? null : { kind: p.subjectKind, id: p.subjectId, label: p.subjectLabel },
+      p.subjectKind === null
+        ? null
+        : { kind: p.subjectKind, id: p.subjectId, label: p.subjectLabel },
     reason: p.reason,
     outcome: p.outcome,
     via: p.via,

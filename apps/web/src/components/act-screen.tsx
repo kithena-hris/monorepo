@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useTransition, type JSX } from 'react';
 
 import { onboardingAct } from '../app/(app)/onboarding/actions';
+import { payrollAct } from '../app/(app)/payroll/actions';
 import { performanceAct } from '../app/(app)/performance/actions';
 import { recruitingAct, type Done } from '../app/(app)/recruiting/actions';
 import type { ScreenLoad } from '../lib/people-screens';
@@ -60,6 +61,10 @@ export const PerformanceScreen = (props: ActScreenProps): JSX.Element => (
   <ActScreen {...props} area="performance" act={performanceAct} />
 );
 
+export const PayrollScreen = (props: ActScreenProps): JSX.Element => (
+  <ActScreen {...props} area="payroll" act={payrollAct} />
+);
+
 /**
  * Performance's live screens (PRD §8.7): the page was drawn with the current
  * state, and the cycle stream moves it on by drawing it again, at most once
@@ -108,7 +113,7 @@ function ActScreen({
   act,
   embedded,
 }: ActScreenProps & {
-  readonly area: 'recruiting' | 'onboarding' | 'performance';
+  readonly area: 'recruiting' | 'onboarding' | 'performance' | 'payroll';
   readonly act: Act;
 }): JSX.Element {
   const router = useRouter();

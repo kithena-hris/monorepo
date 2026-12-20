@@ -31,7 +31,7 @@ describe('the activity log’s address', () => {
     expect(activityVariables(activityFilters({ module: 'performance' }))).toEqual({
       module: 'performance',
     });
-    expect(activityVariables(activityFilters({ module: 'payroll' }))).toEqual({});
+    expect(activityVariables(activityFilters({ module: 'benefits' }))).toEqual({});
   });
 
   it('treats anything garbled as not there, and sends nothing for an untouched page', () => {
