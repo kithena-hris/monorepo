@@ -18,7 +18,16 @@ import { describe, expect, it } from 'vitest';
  * instead. The list only gets shorter: a new screen is never added to it.
  */
 const WEB = join(import.meta.dirname, '../..');
-const ROOTS = ['src', 'documents', 'onboarding', 'people', 'performance', 'recruiting', 'timeoff'];
+const ROOTS = [
+  'src',
+  'documents',
+  'onboarding',
+  'payroll',
+  'people',
+  'performance',
+  'recruiting',
+  'timeoff',
+];
 
 /** A grouping that is not a list's: named, with why. */
 const NOT_A_LIST: Record<string, string> = {

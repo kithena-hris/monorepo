@@ -147,6 +147,8 @@ type Query {
   payrollRuns: JSON
   """S1: how payroll is run"""
   payrollSettings: JSON
+  """Who the viewer is to Payroll, for the shell"""
+  payrollViewer: JSON
 }
 
 type _Service {

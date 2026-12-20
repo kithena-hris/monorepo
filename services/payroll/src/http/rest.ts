@@ -201,6 +201,22 @@ const EmployeeBody = z.object({
 });
 
 export const ROUTES: readonly Route[] = [
+  /* -------------------------------------------------------------- shell -- */
+  route({
+    name: 'payrollViewer',
+    method: 'GET',
+    path: `${V1}/viewer`,
+    summary: 'Who the viewer is to Payroll, for the shell',
+    // Nobody is refused: somebody with no part in payroll is told so, and the
+    // shell then shows them none of it.
+    run: (ctx) =>
+      Promise.resolve(
+        ok({
+          payroll: ctx.actor.admin || ctx.actor.preparer || ctx.actor.approver,
+          payrollAdmin: ctx.actor.admin,
+        }),
+      ),
+  }),
   /* --------------------------------------------------------------- runs -- */
   route({
     name: 'payrollOverview',

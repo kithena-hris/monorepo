@@ -243,6 +243,15 @@ const AREAS: readonly {
     built: true,
     module: 'module.performance',
   },
+  {
+    get label() {
+      return tr('components.app-shell.payroll', 'Payroll');
+    },
+    icon: <icons.payroll />,
+    href: '/payroll',
+    built: true,
+    module: 'module.payroll',
+  },
 ];
 
 /**
@@ -336,6 +345,9 @@ function shellAreas({
   };
   const list: ShellArea[] = areas
     .filter((a) => a.built)
+    // A module whose manifest opens this viewer no section is not theirs:
+    // Payroll, for everybody who does not run it.
+    .filter((a) => remoteFor(a.href)?.nav?.sections.length !== 0)
     .map((a): ShellArea => {
       const base = {
         key: a.href,

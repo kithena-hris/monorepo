@@ -32,7 +32,8 @@ export async function POST(request: Request): Promise<Response> {
     asked === 'documents' ||
     asked === 'recruiting' ||
     asked === 'onboarding' ||
-    asked === 'performance'
+    asked === 'performance' ||
+    asked === 'payroll'
       ? asked
       : 'people';
   const operation = read('operation');

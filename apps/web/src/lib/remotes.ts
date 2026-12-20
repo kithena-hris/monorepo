@@ -355,6 +355,17 @@ export const AREAS = {
     env: 'PERFORMANCE',
     dev: 'http://localhost:3007',
   },
+  payroll: {
+    name: 'payroll',
+    get label() {
+      return t('lib.remotes.payroll', 'Payroll');
+    },
+    home: '/payroll',
+    settings: '/settings/payroll',
+    entitlement: 'module.payroll',
+    env: 'PAYROLL',
+    dev: 'http://localhost:3008',
+  },
 } as const;
 export type Area = (typeof AREAS)[keyof typeof AREAS];
 

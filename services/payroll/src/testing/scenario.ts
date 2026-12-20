@@ -156,6 +156,8 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
 
   /* ------------------------------------ nobody without a part sees it -- */
   expect((await call('nobody', 'GET', '/runs/2026-12')).status).toBe(403);
+  expect(await good('nobody', 'GET', '/viewer')).toEqual({ payroll: false, payrollAdmin: false });
+  expect(await good('admin', 'GET', '/viewer')).toEqual({ payroll: true, payrollAdmin: true });
   expect((await call('bob', 'GET', '/overview')).status).toBe(403);
 
   /* --------------------------------------------------- who is paid what -- */
