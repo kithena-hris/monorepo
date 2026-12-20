@@ -159,3 +159,13 @@ The tenant app draws only from Reach (`packages/ui`): its tokens, components and
 - Every overlay (dialog, alert, sheet, modal page, palette) blurs what is behind it by one Reach token, `--reach-overlay-blur`, so the modal is the only thing to read.
 - A card's description sits under its title, never beside it (Reach's `CardHeader`); an action stays on the title's line.
 - Choices that a contract carries are picked, never typed: the region from the country pack's list, the collective agreement and group from the company's list in Settings, Pay bands.
+
+## Payroll
+
+- **A month is a table, one row an employee.** It follows One toolbar: what the run holds (everybody, needs attention, changed, joiners, leavers) is views above it, each with its count; who and how they are paid are filters; the order, the grouping and the columns are in View. All of it is in the address, the hidden columns too, so a view of the run is a link.
+- **Totals are above the table, subtotals in each group's heading.** Four figures per currency (total, gross, deductions, employees) follow the filters; a second currency is listed under them and never added in. The table has a column for each kind of pay somebody in the run has, and no others.
+- **The header has the one act that moves the month on** (Send for approval, Approve, Mark as paid) beside Export; sending back, reopening and the pay date are under More. Sending back and reopening ask why; paying asks when.
+- **What stops a run is said once, above the figures,** with the way to the people it is about. A check on a person is a badge in their row: danger stops the run, warning wants a look, the rest say what happened.
+- **Export asks three things at most:** the format, for a CSV which table and separator, and, when the list is narrowed, whether the file holds what is shown or everybody. A file made before approval says so in its name and in the dialog.
+- **Money is typed in the reader's own form** (`1.234,50` or `1,234.50`) and read exactly; a figure is never a float on its way.
+- **Only payroll staff have Payroll in the sidebar.** For everybody else the module is not there.

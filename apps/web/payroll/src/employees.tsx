@@ -1077,7 +1077,7 @@ function RecurringDialog({
       }
       description={t(
         'employees.recurring_description',
-        'An allowance or a deduction in every month between the two days. A part month is paid in part.',
+        'An allowance or a deduction in every month from the first day to the last, in full even when the month is only partly covered.',
       )}
       confirm={t('employees.save', 'Save')}
       pending={acting.pending}

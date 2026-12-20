@@ -340,6 +340,20 @@ Read-only copies: the requirements at
 https://claude.ai/artifact/CcpXLphRFuacM5NCed2BD6 and the tickets at
 https://claude.ai/artifact/RPvxsmE6skmpEaiAn7nhKa.
 
+**The Payroll module is built on the `payroll` branch** (`services/payroll`,
+port 4008; `apps/web/payroll`; `payroll` in `ModuleKey`), one pull request
+into `main`. Preliminary payroll: each month's gross pay for every employee,
+computed from dated salaries, recurring items, one-off adjustments and Time
+Off's month close, checked, approved by a second person if the company wants
+one, and exported as CSV or XLSX for a payroll provider and a bank. No tax
+and no net pay; a provider such as DATEV computes those, and a connection to
+one is later work (PRD §9). Requirements are in `docs/payroll-prd.md`; the
+tickets, `PAY-001` to `PAY-054`, are in `docs/payroll-build-plan.md`, which
+is the record of progress and lists what was not built and what the owner
+sets before the first deploy. The decisions in PRD §11 were taken on the
+owner's behalf and are open for review. Desktop only: the phone has no
+Payroll screens.
+
 **The Performance and Development module is built** (`services/performance`,
 port 4007; `apps/web/performance`; the phone's Performance screens), landed as
 one pull request from the `performance` branch. Requirements are in

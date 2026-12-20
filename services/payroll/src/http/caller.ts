@@ -90,13 +90,13 @@ export function callerFromHeaders(
 
 /**
  * The member the caller's account signs in as, from Payroll's own
- * projection (TOF-050a): People's `hired` and `identity_linked` put the
+ * projection (PAY-029): People's `hired` and `identity_linked` put the
  * account on the member, and an import may. Once per request, for every
  * transport, the way People resolves a caller's roles (`withTenantRoles`).
  *
  * Nobody, when no member holds the account or more than one does: the caller
- * is then an account and nothing more — HR's shape, refused on every screen
- * that is somebody's own.
+ * is then an account and nothing more: an administrator still runs payroll,
+ * and nobody else is a preparer or an approver.
  */
 export function withMember(callerFrom: CallerFrom, uow: UnitOfWork): CallerFrom {
   return async (request) => {

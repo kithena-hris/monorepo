@@ -32,11 +32,11 @@ a net figure and never calls a gross figure a payment.
 `dependsOn: []`, `requiresPeopleSource: 'either'`, enriched by People and
 Time Off.
 
-| Fact | With the module present | Without it |
-| --- | --- | --- |
-| Who is employed, from when to when, department, location, legal entity, cost centre, manager | People's events | Added in Payroll, or imported from CSV |
-| Salary | `people.person.compensation_changed`, when the company shares the amount in events | Entered in Payroll, or imported |
-| Unpaid days, overtime, hours worked | `timeoff.period.closed` | Entered per employee on the month |
+| Fact                                                                                         | With the module present                                                            | Without it                             |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------- |
+| Who is employed, from when to when, department, location, legal entity, cost centre, manager | People's events                                                                    | Added in Payroll, or imported from CSV |
+| Salary                                                                                       | `people.person.compensation_changed`, when the company shares the amount in events | Entered in Payroll, or imported        |
+| Unpaid days, overtime, hours worked                                                          | `timeoff.period.closed`                                                            | Entered per employee on the month      |
 
 A salary People withholds from its events is entered in Payroll; the month
 says whose is missing. An amount entered in Payroll is never overwritten by a
@@ -143,15 +143,15 @@ Desk work: the phone app lists these screens as desktop only.
 Any month, any time; an export of a month not yet approved says so in the
 file.
 
-- **XLSX**: one workbook. *Summary* (a row per employee, a column per pay
-  item, totals), *Lines* (a row per pay line: personnel number, item code,
-  quantity, rate, amount), *Payments* (name, IBAN, BIC, amount, currency,
-  reference) and *About* (month, state, who approved and when, checksum).
+- **XLSX**: one workbook. _Summary_ (a row per employee, a column per pay
+  item, totals), _Lines_ (a row per pay line: personnel number, item code,
+  quantity, rate, amount), _Payments_ (name, IBAN, BIC, amount, currency,
+  reference) and _About_ (month, state, who approved and when, checksum).
 - **CSV**: each of the first three as its own file, comma with a decimal
   point or semicolon with a decimal comma.
 - All rows, or only the rows the filters leave.
 
-The *Payments* sheet carries the preliminary total. A company whose provider
+The _Payments_ sheet carries the preliminary total. A company whose provider
 returns net amounts pays those instead; the sheet is for companies that pay
 gross (contractors) or key the net in before upload.
 
@@ -161,7 +161,7 @@ Nothing in the module knows a provider's name today. Three things make one an
 adapter, not a rewrite: the item **code** on every line, the **personnel
 number** on every employee, and an export **format** registry in the
 application layer that CSV and XLSX are the first two entries of. DATEV
-becomes a third entry (its ASCII import file from the same *Lines* rows) and,
+becomes a third entry (its ASCII import file from the same _Lines_ rows) and,
 after it, a port that sends the approved month and reads the net back.
 
 ## 10. Not in this module
@@ -185,3 +185,31 @@ No model reads pay.
 10. Recurring items are paid in full in a part month.
 11. Working days are Monday to Friday; public holidays are not subtracted.
 12. Desktop only on the phone; no assistant capability.
+13. Only payroll staff see the module. An administrator, a preparer or an
+    approver has Payroll in the sidebar; for everybody else it is not there,
+    and its settings are an administrator's alone.
+14. Back pay for a month that was never approved is paid only to somebody who
+    started within the last twelve months.
+15. People's salary event is taken only when it says what the amount is for
+    (a month, a year, an hour) or Payroll already knows from an earlier one.
+16. A bank account is an IBAN, whose checksum is verified, or a local number
+    kept as typed. It is sealed with `PAYROLL_ENCRYPTION_KEY`; without the
+    key Payroll refuses to keep one and the Payments sheet leaves the column
+    empty. Salaries and statements are not sealed: row level security only.
+17. An approved month keeps who each person was at approval (department,
+    cost centre, number). The bank account is read when the file is written.
+18. A month is reopened only while no later month is approved or paid.
+19. Time entered in Payroll wins over what Time Off sent, until it is
+    cleared. Time Off's close counts for the month it ends in.
+20. A file exported before approval is named `-preliminary`.
+21. A pay item's kind (earning or deduction) cannot change once made.
+22. Grand totals stand above the table as four figures, per currency, and
+    each group's subtotals are in its heading: Reach's table has no footer
+    row, and one was not added for a single screen.
+23. The columns shown are in the address, like every filter, so a view of
+    the run is a link.
+24. An import file is held under 700 KB (about ten thousand rows): it
+    travels in one request.
+25. A department, a location, a legal entity and a cost centre are picked
+    from the ones in use; typing a new name adds it. Standing alone, Payroll
+    has no other list to pick from.

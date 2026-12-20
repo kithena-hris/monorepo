@@ -1518,6 +1518,7 @@ until its setting exists. In this order:
      `https://www.googleapis.com/auth/calendar.events`. Without it the calendar
      still works, and the scorecards go out at the booked end instead of the
      call's real one.
+
    - **Microsoft**: the same Entra app as Time Off's Outlook calendar
      (TOF-110): the deploy writes `TIMEOFF_MICROSOFT_CLIENT_ID` and
      `TIMEOFF_MICROSOFT_CLIENT_SECRET` into `recruiting.env` as
@@ -1656,6 +1657,34 @@ is drawn on request. In order:
 3. **Selling it**: `module.performance`.
 
 Performance is not on staging.
+
+#### Payroll's settings
+
+Payroll (`services/payroll`, PAY-051) deploys as Performance does: a container
+(`payroll`, 4008, `svc_payroll`), the router's subgraph and its remote. No
+bucket: an export is built on request and handed to the browser. It sends no
+email. In order:
+
+1. **Environment secrets** in `production`: `PAYROLL_API_TOKEN` (the
+   router–Payroll pair; `openssl rand -hex 32`) and `PAYROLL_ENCRYPTION_KEY`
+   (32 random bytes, base64: `openssl rand -base64 32`), which seals every
+   bank account. Without the first the deploy skips Payroll. Without the
+   second Payroll runs and keeps no bank account: the Payments sheet leaves
+   the account column empty. Losing the key loses every account kept under
+   it, so a spare goes in 1Password after the first deploy, as Documents'
+   and Recruiting's did.
+2. **The remote**: a Vercel project for `apps/web/payroll`, then
+   `VERCEL_PROJECT_ID_PAYROLL_REMOTE_PRODUCTION`,
+   `PAYROLL_REMOTE_URL_PRODUCTION`, `PAYROLL_REMOTE_SSR_PUBLIC_KEY_PRODUCTION`
+   and the secret `PAYROLL_REMOTE_SSR_SIGNING_KEY`.
+3. **Selling it**: `module.payroll`, switched on per company in the
+   back-office. Only its administrators, preparers and approvers then see it.
+
+Until 1 and 2 are done a merge deploys everything else and warns that Payroll
+was skipped; the router carries its subgraph either way and answers a Payroll
+question with an error nobody can reach, since no company has the module.
+
+Payroll is not on staging.
 
 #### The assistant's settings
 

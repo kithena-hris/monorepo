@@ -452,7 +452,7 @@
     "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the rowActions of <DataTable>."
   },
   "employees.recurring_description": {
-    "text": "An allowance or a deduction in every month between the two days. A part month is paid in part.",
+    "text": "An allowance or a deduction in every month from the first day to the last, in full even when the month is only partly covered.",
     "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, RecurringDialog: the description of <Ask>."
   },
   "employees.remove": {
