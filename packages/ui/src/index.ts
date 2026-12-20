@@ -586,6 +586,9 @@ export {
 } from './components/popover/popover';
 export type { PopoverContentProps, PopoverProps } from './components/popover/popover';
 
+export { ViewMenu, ViewMenuSection } from './components/view-menu/view-menu';
+export type { ViewMenuProps, ViewMenuSectionProps } from './components/view-menu/view-menu';
+
 export { HoverCard, HoverCardContent, HoverCardTrigger } from './components/hover-card/hover-card';
 export { IconList, IconListItem, IconTile } from './components/icon-list/icon-list';
 export type {
