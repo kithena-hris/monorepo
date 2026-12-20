@@ -127,6 +127,10 @@
     "text": "Not something this page can do",
     "context": "the app’s frame: navigation, account menu, inbox, search. app/(app)/onboarding/actions.ts: a \"message\" value."
   },
+  "app.app.payroll.actions.not_something_this_page_can_do": {
+    "text": "Not something this page can do",
+    "context": "the app’s frame: navigation, account menu, inbox, search. app/(app)/payroll/actions.ts: a \"message\" value."
+  },
   "app.app.people.actions.done_but_the_secret_was_not_shown": {
     "text": "Done, but the secret was not shown. Rotate it to see a new one.",
     "context": "the app’s frame: navigation, account menu, inbox, search. app/(app)/people/actions.ts: a \"message\" value."
@@ -929,6 +933,10 @@
   },
   "components.app-shell.onboarding": {
     "text": "Onboarding",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/app-shell.tsx, AREAS: text built in code."
+  },
+  "components.app-shell.payroll": {
+    "text": "Payroll",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/app-shell.tsx, AREAS: text built in code."
   },
   "components.app-shell.people": {
@@ -4275,6 +4283,10 @@
     "text": "Organisation",
     "context": "the app’s frame: navigation, account menu, inbox, search. lib/activity.ts, AREAS: text built in code."
   },
+  "lib.activity.payroll": {
+    "text": "Payroll",
+    "context": "the app’s frame: navigation, account menu, inbox, search. lib/activity.ts, MODULES: text built in code."
+  },
   "lib.activity.people": {
     "text": "People",
     "context": "the app’s frame: navigation, account menu, inbox, search. lib/activity.ts, MODULES: text built in code."
@@ -4891,6 +4903,10 @@
     "text": "Onboarding",
     "context": "the app’s frame: navigation, account menu, inbox, search. lib/remotes.ts, AREAS: a \"onboarding\" value."
   },
+  "lib.remotes.payroll": {
+    "text": "Payroll",
+    "context": "the app’s frame: navigation, account menu, inbox, search. lib/remotes.ts, AREAS: a \"payroll\" value."
+  },
   "lib.remotes.people": {
     "text": "People",
     "context": "the app’s frame: navigation, account menu, inbox, search. lib/remotes.ts: text built in code."
@@ -4923,6 +4939,10 @@
     "text": "Documents",
     "context": "the app’s frame: navigation, account menu, inbox, search. lib/settings-modules.ts: a \"title\" value."
   },
+  "lib.settings-modules.how_a_month_is_computed_who": {
+    "text": "How a month is computed, who prepares and approves it, and the pay items.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. lib/settings-modules.ts: a \"description\" value."
+  },
   "lib.settings-modules.how_the_app_works_for_you": {
     "text": "How the app works for you. Only you see and change these.",
     "context": "the app’s frame: navigation, account menu, inbox, search. lib/settings-modules.ts: a \"description\" value."
@@ -4941,6 +4961,10 @@
   },
   "lib.settings-modules.onboarding": {
     "text": "Onboarding",
+    "context": "the app’s frame: navigation, account menu, inbox, search. lib/settings-modules.ts: a \"title\" value."
+  },
+  "lib.settings-modules.payroll": {
+    "text": "Payroll",
     "context": "the app’s frame: navigation, account menu, inbox, search. lib/settings-modules.ts: a \"title\" value."
   },
   "lib.settings-modules.people": {

@@ -1,0 +1,2114 @@
+{
+  "employees.account": {
+    "text": "Account",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the items of <KeyValues>."
+  },
+  "employees.add": {
+    "text": "Add",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: the confirm of <Ask>."
+  },
+  "employees.add_account": {
+    "text": "Add account",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: text inside <Button>."
+  },
+  "employees.add_description": {
+    "text": "Who they are. Their pay and bank account are set on their page next.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: text inside <Ask>."
+  },
+  "employees.add_employee": {
+    "text": "Add employee",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: the title of <Ask>."
+  },
+  "employees.add_recurring": {
+    "text": "Add something paid every month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, RecurringDialog: the title of <Ask>."
+  },
+  "employees.add_recurring_short": {
+    "text": "Add",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: text inside <Button>."
+  },
+  "employees.amount": {
+    "text": "Amount",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, PayDialog: the label of <AmountField>."
+  },
+  "employees.amount_a_month": {
+    "text": "Amount a month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, RecurringDialog: the label of <AmountField>."
+  },
+  "employees.bank_account": {
+    "text": "Bank account",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: text inside <CardTitle>."
+  },
+  "employees.bank_card_description": {
+    "text": "Where their pay goes, for the payments file.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: text inside <CardDescription>."
+  },
+  "employees.bank_description": {
+    "text": "Kept encrypted. Only its last four characters are shown again; the whole number is written into the payments file.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, BankDialog: the description of <Ask>."
+  },
+  "employees.bank_title": {
+    "text": "{{name}}’s bank account",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, BankDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "employees.bic": {
+    "text": "BIC",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, BankDialog: text inside <Ask>."
+  },
+  "employees.change_pay": {
+    "text": "Change {{name}}’s pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, PayDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "employees.change_pay_short": {
+    "text": "Change pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the actions of <Button>."
+  },
+  "employees.check_file": {
+    "text": "Check the file",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: the confirm of <Ask>."
+  },
+  "employees.chosen_file": {
+    "text": "{{name}}. Drop another to replace it.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: the label of <Dropzone>. Filled in: {{name}}."
+  },
+  "employees.cost_centre": {
+    "text": "Cost centre",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: the label of <PickOrAdd>."
+  },
+  "employees.csv_comma": {
+    "text": "Comma, decimal point (1,234.50)",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ExportDialog: the options of <Pick>."
+  },
+  "employees.csv_default": {
+    "text": "As set in Payroll’s settings",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ExportDialog: the options of <Pick>."
+  },
+  "employees.csv_semicolon": {
+    "text": "Semicolon, decimal comma (1.234,50)",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ExportDialog: the options of <Pick>."
+  },
+  "employees.csv_style": {
+    "text": "Separator",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ExportDialog: the label of <Pick>."
+  },
+  "employees.currency": {
+    "text": "Currency",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, PayDialog: the label of <Pick>."
+  },
+  "employees.deductions": {
+    "text": "Deductions",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the columns of <DataTable>."
+  },
+  "employees.department": {
+    "text": "Department",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: the label of <PickOrAdd>."
+  },
+  "employees.description": {
+    "text": "Everybody Payroll pays, what each is paid and where it goes.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the fallback of <Header>."
+  },
+  "employees.details": {
+    "text": "Details",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: text inside <CardTitle>."
+  },
+  "employees.download": {
+    "text": "Download",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ExportDialog: the confirm of <Ask>."
+  },
+  "employees.download_template": {
+    "text": "Download a template",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: text inside <Button>."
+  },
+  "employees.drop_csv": {
+    "text": "Drop a CSV here, or choose one",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: the label of <Dropzone>."
+  },
+  "employees.drop_hint": {
+    "text": "Comma or semicolon separated. Up to 700 KB.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: the hint of <Dropzone>."
+  },
+  "employees.edit": {
+    "text": "Edit",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: text inside <DataTable>."
+  },
+  "employees.edit_details": {
+    "text": "Edit details",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the actions of <DropdownMenuItem>."
+  },
+  "employees.edit_named": {
+    "text": "Edit {{name}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "employees.edit_recurring": {
+    "text": "Edit {{name}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, RecurringDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "employees.email": {
+    "text": "Email",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: text inside <div>."
+  },
+  "employees.employee": {
+    "text": "Employee",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: a \"header\" value."
+  },
+  "employees.employees": {
+    "text": "employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, Employees: the what of <Loaded>."
+  },
+  "employees.end": {
+    "text": "Last day",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: text inside <FieldLabel>."
+  },
+  "employees.end_hint": {
+    "text": "Empty while they work here.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: text inside <FieldDescription>."
+  },
+  "employees.ended": {
+    "text": "Ended",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the columns of <Badge>."
+  },
+  "employees.entity": {
+    "text": "Legal entity",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: the label of <PickOrAdd>."
+  },
+  "employees.every_month": {
+    "text": "Every month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: text inside <CardTitle>."
+  },
+  "employees.every_month_description": {
+    "text": "Allowances and deductions added to each run without being entered again.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: text inside <CardDescription>."
+  },
+  "employees.export": {
+    "text": "Export",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the actions of <DropdownMenuItem>."
+  },
+  "employees.export_description": {
+    "text": "Everybody with their pay, in the columns the import reads: change it in a spreadsheet and import it back.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ExportDialog: the description of <Ask>."
+  },
+  "employees.export_title": {
+    "text": "Export employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ExportDialog: the title of <Ask>."
+  },
+  "employees.fix_file": {
+    "text": "Fix these in the file, then drop it again",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: the title of <Alert>."
+  },
+  "employees.flagged": {
+    "text": "Flagged in this month’s run",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the title of <Alert>."
+  },
+  "employees.format": {
+    "text": "Format",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ExportDialog: the label of <Pick>."
+  },
+  "employees.format_csv": {
+    "text": "CSV",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ExportDialog: the options of <Pick>."
+  },
+  "employees.format_xlsx": {
+    "text": "Excel workbook (.xlsx)",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ExportDialog: the options of <Pick>."
+  },
+  "employees.from": {
+    "text": "From",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, PayDialog: text inside <FieldLabel>."
+  },
+  "employees.from_people": {
+    "text": "Employees come from People",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the title of <Alert>."
+  },
+  "employees.from_people_description": {
+    "text": "Names, departments and dates are changed in People. Pay, the personnel number and the bank account are kept here.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: text inside <Alert>."
+  },
+  "employees.gross": {
+    "text": "Gross",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the columns of <DataTable>."
+  },
+  "employees.holder": {
+    "text": "Account holder",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, BankDialog: text inside <Ask>."
+  },
+  "employees.iban": {
+    "text": "IBAN or account number",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, BankDialog: text inside <Ask>."
+  },
+  "employees.iban_hint": {
+    "text": "An IBAN is checked; another number is kept as typed.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, BankDialog: text inside <Ask>."
+  },
+  "employees.iban_replace": {
+    "text": "Replaces {{account}}.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, BankDialog: text inside <Ask>. Filled in: {{account}}."
+  },
+  "employees.import_count_one": {
+    "text": "Import {{count}} row",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: the confirm of <Ask>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "employees.import_count_other": {
+    "text": "Import {{count}} rows",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: the confirm of <Ask>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "employees.import_description": {
+    "text": "A CSV with one row an employee: who they are, their pay and their bank account. Somebody already here, matched by personnel number or email, is updated.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: the description of <Ask>."
+  },
+  "employees.import_from_csv": {
+    "text": "Import from a CSV",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the actions of <DropdownMenuItem>."
+  },
+  "employees.import_title": {
+    "text": "Import employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: the title of <Ask>."
+  },
+  "employees.in_force": {
+    "text": "In force",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the columns of <Badge>."
+  },
+  "employees.item_deduction": {
+    "text": "{{name}} (deduction)",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, RecurringDialog: the options of <Pick>. Filled in: {{name}}."
+  },
+  "employees.kept_here": {
+    "text": "Kept in Payroll.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: text inside <CardDescription>."
+  },
+  "employees.kept_in_people": {
+    "text": "From People, where they are changed.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: text inside <CardDescription>."
+  },
+  "employees.leave_out": {
+    "text": "Leave out of payroll",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the rowActions of <DataTable>."
+  },
+  "employees.left_out": {
+    "text": "Left out",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: text inside <Badge>."
+  },
+  "employees.left_out_of_payroll": {
+    "text": "Left out of payroll",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the meta of <Badge>."
+  },
+  "employees.location": {
+    "text": "Location",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: the label of <PickOrAdd>."
+  },
+  "employees.manager": {
+    "text": "Manager",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: text inside <FieldLabel>."
+  },
+  "employees.month": {
+    "text": "Month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the columns of <DataTable>."
+  },
+  "employees.monthly": {
+    "text": "A full month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: a \"header\" value."
+  },
+  "employees.months": {
+    "text": "Months",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: text inside <CardTitle>."
+  },
+  "employees.more": {
+    "text": "More",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the aria-label of <Button>."
+  },
+  "employees.more_problems": {
+    "text": "and {{count}} more",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: text inside <li>. Filled in: {{count}}."
+  },
+  "employees.name": {
+    "text": "Name",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: text inside <div>."
+  },
+  "employees.no_bank": {
+    "text": "No account on file.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: text inside <p>."
+  },
+  "employees.no_bank_here": {
+    "text": "Bank accounts are not kept yet",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the title of <Alert>."
+  },
+  "employees.no_bank_here_description": {
+    "text": "This installation has no key to encrypt them with. The payments file leaves the account column empty.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: text inside <Alert>."
+  },
+  "employees.no_end": {
+    "text": "No end",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the columns of <DataTable>."
+  },
+  "employees.no_items": {
+    "text": "No pay items to choose from",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, RecurringDialog: the title of <Alert>."
+  },
+  "employees.no_items_description": {
+    "text": "Add one under Settings, Payroll, Pay items.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, RecurringDialog: text inside <Alert>."
+  },
+  "employees.no_pay": {
+    "text": "No pay set",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the title of <EmptyState>."
+  },
+  "employees.no_pay_description": {
+    "text": "Until it is, this employee stops the run from being sent for approval.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the description of <EmptyState>."
+  },
+  "employees.nobody_matches": {
+    "text": "Nobody matches",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the title of <EmptyState>."
+  },
+  "employees.nobody_matches_description": {
+    "text": "Change the view, the search or the filters.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the description of <EmptyState>."
+  },
+  "employees.nobody_yet": {
+    "text": "Nobody to pay yet",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the title of <EmptyState>."
+  },
+  "employees.nobody_yet_description": {
+    "text": "Add them one by one, or import everybody with their pay from a CSV.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the description of <EmptyState>."
+  },
+  "employees.nobody_yet_people": {
+    "text": "Employees appear here as they are added in People.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the description of <EmptyState>."
+  },
+  "employees.not_csv": {
+    "text": "That is not a CSV file",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: the rejectMessage of <Dropzone>."
+  },
+  "employees.note": {
+    "text": "Note",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, PayDialog: text inside <FieldLabel>."
+  },
+  "employees.nothing_every_month": {
+    "text": "Nothing is added every month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the title of <EmptyState>."
+  },
+  "employees.nothing_every_month_description": {
+    "text": "A travel allowance, a company pension, a meal deduction.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the description of <EmptyState>."
+  },
+  "employees.now_paid": {
+    "text": "Now {{amount}} {{unit}}.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, PayDialog: text inside <AmountField>. Filled in: {{amount}}, {{unit}}."
+  },
+  "employees.number_description": {
+    "text": "The number your payroll provider knows them by. It is written into every export.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, NumberDialog: the description of <Ask>."
+  },
+  "employees.number_title": {
+    "text": "{{name}}’s personnel number",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, NumberDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "employees.open": {
+    "text": "Open",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the rowActions of <DataTable>."
+  },
+  "employees.paid": {
+    "text": "Paid",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, PayDialog: the label of <Pick>."
+  },
+  "employees.pay": {
+    "text": "Pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: a \"header\" value."
+  },
+  "employees.pay_card_description": {
+    "text": "Each change with the day it applies from.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: text inside <CardDescription>."
+  },
+  "employees.pay_description": {
+    "text": "It applies from the day you choose. A day in a month already approved is paid as back pay in the next run.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, PayDialog: the description of <Ask>."
+  },
+  "employees.pay_item": {
+    "text": "Pay item",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, RecurringDialog: the label of <Pick>."
+  },
+  "employees.payroll": {
+    "text": "Payroll",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the columns of <DataTable>."
+  },
+  "employees.people": {
+    "text": "People",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the columns of <DataTable>."
+  },
+  "employees.personnel_number": {
+    "text": "Personnel number",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: text inside <div>."
+  },
+  "employees.personnel_number_hint": {
+    "text": "The number your payroll provider knows them by.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: text inside <div>."
+  },
+  "employees.problem_line": {
+    "text": "Line {{line}}: {{message}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: text inside <li>. Filled in: {{line}}, {{message}}."
+  },
+  "employees.put_back": {
+    "text": "Put back into payroll",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the rowActions of <DataTable>."
+  },
+  "employees.recurring_description": {
+    "text": "An allowance or a deduction in every month between the two days. A part month is paid in part.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, RecurringDialog: the description of <Ask>."
+  },
+  "employees.remove": {
+    "text": "Remove",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: text inside <Button>."
+  },
+  "employees.remove_bank_description": {
+    "text": "The payments file leaves their account empty until one is added again.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the description of <Ask>."
+  },
+  "employees.remove_bank_title": {
+    "text": "Remove {{name}}’s bank account?",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the title of <Ask>. Filled in: {{name}}."
+  },
+  "employees.replace_account": {
+    "text": "Replace account",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: text inside <Button>."
+  },
+  "employees.replaced": {
+    "text": "Replaced",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the columns of <Badge>."
+  },
+  "employees.rows_by_outcome": {
+    "text": "Rows by outcome",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: the label of <ImportSummary>."
+  },
+  "employees.rows_changed": {
+    "text": "Updated",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: the tiles of <ImportSummary>."
+  },
+  "employees.rows_new": {
+    "text": "New employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: the tiles of <ImportSummary>."
+  },
+  "employees.rows_problems": {
+    "text": "Problems",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: the tiles of <ImportSummary>."
+  },
+  "employees.save": {
+    "text": "Save",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: the confirm of <Ask>."
+  },
+  "employees.search": {
+    "text": "Search employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the searchLabel of <ListToolbar>."
+  },
+  "employees.set_in": {
+    "text": "Set in",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the columns of <DataTable>."
+  },
+  "employees.set_number": {
+    "text": "Set the personnel number",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the actions of <DropdownMenuItem>."
+  },
+  "employees.set_pay": {
+    "text": "Set {{name}}’s pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, PayDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "employees.set_pay_short": {
+    "text": "Set pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the actions of <Button>."
+  },
+  "employees.show_everybody": {
+    "text": "Show everybody",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the action of <Button>."
+  },
+  "employees.sort_base_least": {
+    "text": "Pay, lowest first",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx: a \"label\" value."
+  },
+  "employees.sort_base_most": {
+    "text": "Pay, highest first",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx: a \"label\" value."
+  },
+  "employees.sort_department": {
+    "text": "Department",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx: a \"label\" value."
+  },
+  "employees.sort_name": {
+    "text": "Name",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx: a \"label\" value."
+  },
+  "employees.start": {
+    "text": "First day",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: text inside <FieldLabel>."
+  },
+  "employees.state": {
+    "text": "State",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the columns of <DataTable>."
+  },
+  "employees.status": {
+    "text": "Status",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: a \"header\" value."
+  },
+  "employees.take_back": {
+    "text": "Take this change back",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: text inside <DataTable>."
+  },
+  "employees.thats_everyone_one": {
+    "text": "That’s everyone · {{count}} employee",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the endLabel of <DataTable>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "employees.thats_everyone_other": {
+    "text": "That’s everyone · {{count}} employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the endLabel of <DataTable>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "employees.this_employee": {
+    "text": "this employee",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, Employee: the what of <Loaded>."
+  },
+  "employees.title": {
+    "text": "Employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the fallback of <Header>."
+  },
+  "employees.too_big": {
+    "text": "That file is over 700 KB. Split it in two and import each.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: the onFiles of <Dropzone>."
+  },
+  "employees.total": {
+    "text": "Total to pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the columns of <DataTable>."
+  },
+  "employees.unit_hour": {
+    "text": "By the hour",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, PayDialog: the options of <Pick>."
+  },
+  "employees.unit_month": {
+    "text": "A salary a month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, PayDialog: the options of <Pick>."
+  },
+  "employees.unit_year": {
+    "text": "A salary a year",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, PayDialog: the options of <Pick>."
+  },
+  "employees.until": {
+    "text": "Until",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, RecurringDialog: text inside <FieldLabel>."
+  },
+  "employees.until_hint": {
+    "text": "Empty for no end.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, RecurringDialog: text inside <FieldDescription>."
+  },
+  "employees.upcoming": {
+    "text": "Upcoming",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the columns of <Badge>."
+  },
+  "employees.view_active": {
+    "text": "Paid now",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx: text built in code."
+  },
+  "employees.view_all": {
+    "text": "Everybody",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx: text built in code."
+  },
+  "employees.view_leavers": {
+    "text": "Leaving or left",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx: text built in code."
+  },
+  "employees.view_left_out": {
+    "text": "Left out of payroll",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx: text built in code."
+  },
+  "employees.views": {
+    "text": "Views",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeesBody: the aria-label of <ChipGroup>."
+  },
+  "employees.weekly_hours": {
+    "text": "Hours a week",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, PayDialog: text inside <FieldLabel>."
+  },
+  "employees.weekly_hours_hint": {
+    "text": "What a full week is for them: it sets the hourly rate overtime is paid at.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, PayDialog: text inside <FieldDescription>."
+  },
+  "frame.back": {
+    "text": "Back",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. frame.tsx, ScreenFrame: the aria-label of <nav>."
+  },
+  "frame.framed": {
+    "text": "Framed({{value}})",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. frame.tsx: text built in code. Filled in: {{value}}."
+  },
+  "frame.in": {
+    "text": "In {{section}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. frame.tsx, ScreenFrame: the groups of <BreadcrumbMenu>. Filled in: {{section}}."
+  },
+  "frame.more": {
+    "text": "More",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. frame.tsx, ScreenFrame: the aria-label of <Button>."
+  },
+  "frame.page_tabs": {
+    "text": "Page tabs",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. frame.tsx, ScreenFrame: the label of <TertiaryNav>."
+  },
+  "frame.payroll": {
+    "text": "Payroll",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. frame.tsx: a \"label\" value."
+  },
+  "frame.sections": {
+    "text": "Sections",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. frame.tsx, ScreenFrame: text built in code."
+  },
+  "frame.showing_the_page_without_it": {
+    "text": "Showing the page without it.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. frame.tsx, ScreenFrame: text inside <Alert>."
+  },
+  "frame.switch": {
+    "text": "{{siblingsLabel}}, switch",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. frame.tsx, ScreenFrame: the menuLabel of <BreadcrumbMenu>. Filled in: {{siblingsLabel}}."
+  },
+  "frame.tabs": {
+    "text": "{{value}} tabs",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. frame.tsx, ScreenFrame: the label of <TertiaryNav>. Filled in: {{value}}."
+  },
+  "frame.tabs_2": {
+    "text": "{{section}} tabs",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. frame.tsx, ScreenFrame: the menuLabel of <BreadcrumbMenu>. Filled in: {{section}}."
+  },
+  "frame.waiting": {
+    "text": "waiting",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. frame.tsx: text inside <span>."
+  },
+  "load.could_not_load": {
+    "text": "Could not load {{what}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. load.tsx, Loaded: the title of <Alert>. Filled in: {{what}}."
+  },
+  "load.loading": {
+    "text": "Loading {{what}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. load.tsx, Loaded: the label of <Spinner>. Filled in: {{what}}."
+  },
+  "load.try_again": {
+    "text": "Try again",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. load.tsx, Loaded: the action of <Button>."
+  },
+  "nav./payroll/employees.description": {
+    "text": "Everybody Payroll pays, what each is paid and where it goes",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. Navigation, a section of the area (/payroll/employees): one sentence under its name in a menu or on a card."
+  },
+  "nav./payroll/employees.group": {
+    "text": "Payroll",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. Navigation, a section of the area (/payroll/employees): the heading of the group it is listed under."
+  },
+  "nav./payroll/employees.label": {
+    "text": "Employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. Navigation, a section of the area (/payroll/employees): its name in the sidebar, the breadcrumb and the menus."
+  },
+  "nav./payroll/employees.summary": {
+    "text": "Who is paid",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. Navigation, a section of the area (/payroll/employees): a short line under its name on a phone’s row."
+  },
+  "nav./payroll/overview.description": {
+    "text": "What this month comes to before it goes to your payroll provider",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. Navigation, a section of the area (/payroll/overview): one sentence under its name in a menu or on a card."
+  },
+  "nav./payroll/overview.group": {
+    "text": "Payroll",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. Navigation, a section of the area (/payroll/overview): the heading of the group it is listed under."
+  },
+  "nav./payroll/overview.label": {
+    "text": "Overview",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. Navigation, a section of the area (/payroll/overview): its name in the sidebar, the breadcrumb and the menus."
+  },
+  "nav./payroll/overview.summary": {
+    "text": "This month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. Navigation, a section of the area (/payroll/overview): a short line under its name on a phone’s row."
+  },
+  "nav./payroll/runs.description": {
+    "text": "Every month: computed, checked, approved and exported",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. Navigation, a section of the area (/payroll/runs): one sentence under its name in a menu or on a card."
+  },
+  "nav./payroll/runs.group": {
+    "text": "Payroll",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. Navigation, a section of the area (/payroll/runs): the heading of the group it is listed under."
+  },
+  "nav./payroll/runs.label": {
+    "text": "Pay runs",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. Navigation, a section of the area (/payroll/runs): its name in the sidebar, the breadcrumb and the menus."
+  },
+  "nav./payroll/runs.summary": {
+    "text": "Months",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. Navigation, a section of the area (/payroll/runs): a short line under its name on a phone’s row."
+  },
+  "nav./settings/payroll/general.description": {
+    "text": "The currency, part months, overtime, the pay day and who may run payroll.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. Navigation, a page of the area’s settings (/settings/payroll/general): one sentence under its name in a menu or on a card."
+  },
+  "nav./settings/payroll/general.label": {
+    "text": "Payroll",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. Navigation, a page of the area’s settings (/settings/payroll/general): its name in the sidebar, the breadcrumb and the menus."
+  },
+  "nav./settings/payroll/items.description": {
+    "text": "What a month’s pay is made of, and the code your payroll provider knows each by.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. Navigation, a page of the area’s settings (/settings/payroll/items): one sentence under its name in a menu or on a card."
+  },
+  "nav./settings/payroll/items.label": {
+    "text": "Pay items",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. Navigation, a page of the area’s settings (/settings/payroll/items): its name in the sidebar, the breadcrumb and the menus."
+  },
+  "overview.add_employees": {
+    "text": "Add employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the action of <a>."
+  },
+  "overview.also_paid_in": {
+    "text": "Also paid in other currencies:",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: text inside <p>."
+  },
+  "overview.approved_by": {
+    "text": "Approved by",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, Runs: text inside <Loaded>."
+  },
+  "overview.biggest_changes": {
+    "text": "Biggest changes on last month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the title of <Widget>."
+  },
+  "overview.blocked_one": {
+    "text": "{{count}} employee stops {{month}} from being sent",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the title of <Alert>. Filled in: {{count}}, {{month}}. Plural: the words for a {{count}} of one."
+  },
+  "overview.blocked_other": {
+    "text": "{{count}} employees stop {{month}} from being sent",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the title of <Alert>. Filled in: {{count}}, {{month}}. Plural: the words for any other {{count}}."
+  },
+  "overview.blocked_why": {
+    "text": "Somebody has no salary, an hourly employee has no hours, or a month comes to less than zero.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: text inside <Alert>."
+  },
+  "overview.by_department": {
+    "text": "By department",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the title of <Widget>."
+  },
+  "overview.count_blocking_one": {
+    "text": "{{count}} stops the run",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the description of <Stat>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "overview.count_blocking_other": {
+    "text": "{{count}} stop the run",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the description of <Stat>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "overview.count_employees_one": {
+    "text": "{{count}} employee",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: text inside <span>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "overview.count_employees_other": {
+    "text": "{{count}} employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: text inside <span>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "overview.description": {
+    "text": "What this month comes to before it goes to your payroll provider.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the fallback of <Header>."
+  },
+  "overview.employees": {
+    "text": "Employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the label of <Stat>."
+  },
+  "overview.gross": {
+    "text": "Gross",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, Runs: text inside <Loaded>."
+  },
+  "overview.joined_left": {
+    "text": "{{joined}} joined, {{left}} left",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the description of <Stat>. Filled in: {{joined}}, {{left}}."
+  },
+  "overview.joined_on": {
+    "text": "Joined on {{date}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the detail of <Person>. Filled in: {{date}}."
+  },
+  "overview.joiners_and_leavers": {
+    "text": "Joiners and leavers",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the title of <Widget>."
+  },
+  "overview.left_on": {
+    "text": "Left on {{date}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the detail of <Person>. Filled in: {{date}}."
+  },
+  "overview.month": {
+    "text": "Month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, Runs: text inside <Loaded>."
+  },
+  "overview.needs_attention": {
+    "text": "Needs attention",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the label of <Stat>."
+  },
+  "overview.next_approve": {
+    "text": "Sent by {{name}}. It waits for an approver.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx: text built in code. Filled in: {{name}}."
+  },
+  "overview.next_done": {
+    "text": "Paid on {{date}}.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx: text built in code. Filled in: {{date}}."
+  },
+  "overview.next_fix_one": {
+    "text": "{{count}} employee has to be fixed before this run can be sent for approval.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx: text built in code. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "overview.next_fix_other": {
+    "text": "{{count}} employees have to be fixed before this run can be sent for approval.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx: text built in code. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "overview.next_pay": {
+    "text": "Approved. Export the payments file, pay it, then mark the run as paid.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx: text built in code."
+  },
+  "overview.next_send": {
+    "text": "Check the figures, then send the run for approval.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx: text built in code."
+  },
+  "overview.no_department": {
+    "text": "No department",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the detail of <Person>."
+  },
+  "overview.nobody_description": {
+    "text": "Add the people you pay, with what each is paid, or import them from a file. A month is computed as soon as somebody has a salary.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the description of <EmptyState>."
+  },
+  "overview.nobody_joined_description": {
+    "text": "Everybody is paid for the whole month.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the description of <EmptyState>."
+  },
+  "overview.nobody_joined_or_left": {
+    "text": "Nobody joined or left",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the title of <EmptyState>."
+  },
+  "overview.nobody_to_pay_yet": {
+    "text": "Nobody to pay yet",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the title of <EmptyState>."
+  },
+  "overview.none_blocking": {
+    "text": "None stops the run",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the description of <Stat>."
+  },
+  "overview.not_run": {
+    "text": "Not run",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, Runs: text inside <span>."
+  },
+  "overview.nothing_flagged": {
+    "text": "Nothing is flagged",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the title of <EmptyState>."
+  },
+  "overview.nothing_flagged_description": {
+    "text": "Everybody has a salary, a bank account and a personnel number, and nobody’s pay moved by much.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the description of <EmptyState>."
+  },
+  "overview.nothing_moved": {
+    "text": "Nobody’s pay changed",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the title of <EmptyState>."
+  },
+  "overview.nothing_moved_description": {
+    "text": "Everybody comes to what they came to last month.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the description of <EmptyState>."
+  },
+  "overview.on_last_month": {
+    "text": "on last month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the description of <span>."
+  },
+  "overview.open_run": {
+    "text": "Open {{month}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the actions of <a>. Filled in: {{month}}."
+  },
+  "overview.paid_on": {
+    "text": "Paid on",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the label of <Stat>."
+  },
+  "overview.pay_date": {
+    "text": "Pay date",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the label of <Stat>."
+  },
+  "overview.pay_runs": {
+    "text": "pay runs",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, Runs: the what of <Loaded>."
+  },
+  "overview.pay_runs_description": {
+    "text": "Every month, from the one being prepared back to the first.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, Runs: the fallback of <Header>."
+  },
+  "overview.pay_runs_title": {
+    "text": "Pay runs",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, Runs: the fallback of <Header>."
+  },
+  "overview.payroll": {
+    "text": "payroll",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, Overview: the what of <Loaded>."
+  },
+  "overview.review_them": {
+    "text": "Review them",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the action of <a>."
+  },
+  "overview.see_all": {
+    "text": "See all {{count}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, SeeAll: text inside <a>. Filled in: {{count}}."
+  },
+  "overview.somebody": {
+    "text": "somebody",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx: a \"name\" value."
+  },
+  "overview.state": {
+    "text": "State",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, Runs: text inside <Loaded>."
+  },
+  "overview.title": {
+    "text": "Overview",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the fallback of <Header>."
+  },
+  "overview.total": {
+    "text": "Total to pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, Runs: text inside <Loaded>."
+  },
+  "overview.total_by_month": {
+    "text": "Total to pay by month, in {{currency}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the label of <BarChart>. Filled in: {{currency}}."
+  },
+  "overview.total_to_pay": {
+    "text": "{{month}}, total to pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the label of <Stat>. Filled in: {{month}}."
+  },
+  "overview.twelve_months": {
+    "text": "Twelve months",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the title of <Widget>."
+  },
+  "overview.twelve_months_description": {
+    "text": "What each approved month came to, and this one as it stands.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. overview.tsx, OverviewBody: the description of <Widget>."
+  },
+  "run.act_approve": {
+    "text": "Approve",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
+  },
+  "run.act_mark_paid": {
+    "text": "Mark as paid",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
+  },
+  "run.act_reopen": {
+    "text": "Reopen",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
+  },
+  "run.act_send_back": {
+    "text": "Send back",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
+  },
+  "run.act_submit": {
+    "text": "Send for approval",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
+  },
+  "run.add": {
+    "text": "Add",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, AdjustmentDialog: the confirm of <Ask>."
+  },
+  "run.add_adjustment": {
+    "text": "Add adjustment",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: text inside <Button>."
+  },
+  "run.adjust_description": {
+    "text": "A line for this month only. For something paid every month, add it on the employee’s page.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, AdjustmentDialog: the description of <Ask>."
+  },
+  "run.adjust_many_one": {
+    "text": "Add to {{count}} employee",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, AdjustmentDialog: the title of <Ask>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "run.adjust_many_other": {
+    "text": "Add to {{count}} employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, AdjustmentDialog: the title of <Ask>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "run.adjust_one": {
+    "text": "Add to {{name}}’s {{month}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, AdjustmentDialog: the title of <Ask>. Filled in: {{name}}, {{month}}."
+  },
+  "run.amount": {
+    "text": "Amount",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, AdjustmentDialog: the label of <AmountField>."
+  },
+  "run.amount_each": {
+    "text": "Amount each",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, AdjustmentDialog: the label of <AmountField>."
+  },
+  "run.approve_description": {
+    "text": "Approving fixes every figure of {{month}} as it stands now. A change made later is paid as back pay in the next month.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, MoveDialog: text built in code. Filled in: {{month}}."
+  },
+  "run.bank_account": {
+    "text": "Bank account",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the items of <KeyValues>."
+  },
+  "run.blocked_one": {
+    "text": "{{count}} employee stops this run from being sent",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the title of <Alert>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "run.blocked_other": {
+    "text": "{{count}} employees stop this run from being sent",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the title of <Alert>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "run.blocked_why": {
+    "text": "Give each a salary or their hours, or leave them out of payroll on their page.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: text inside <Alert>."
+  },
+  "run.cannot_send_why_one": {
+    "text": "{{count}} employee has no salary, no hours or a total below zero. Fix them, or leave them out of payroll.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, MoveDialog: text inside <Alert>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "run.cannot_send_why_other": {
+    "text": "{{count}} employees have no salary, no hours or a total below zero. Fix them, or leave them out of payroll.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, MoveDialog: text inside <Alert>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "run.cannot_send_yet": {
+    "text": "This run cannot be sent yet",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, MoveDialog: the title of <Alert>."
+  },
+  "run.change_pay_date": {
+    "text": "Change the pay date",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the actions of <DropdownMenuItem>."
+  },
+  "run.checks": {
+    "text": "Checks",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: a \"header\" value."
+  },
+  "run.clear_filters": {
+    "text": "Clear filters",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the action of <Button>."
+  },
+  "run.code": {
+    "text": "Provider code",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: a \"header\" value."
+  },
+  "run.count_employees_one": {
+    "text": "{{count}} employee",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TotalsBand: text inside <span>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "run.count_employees_other": {
+    "text": "{{count}} employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TotalsBand: text inside <span>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "run.csv_comma": {
+    "text": "Comma, decimal point (1,234.50)",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the options of <Pick>."
+  },
+  "run.csv_default": {
+    "text": "As set in Payroll’s settings",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the options of <Pick>."
+  },
+  "run.csv_semicolon": {
+    "text": "Semicolon, decimal comma (1.234,50)",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the options of <Pick>."
+  },
+  "run.csv_style": {
+    "text": "Separator",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the label of <Pick>."
+  },
+  "run.days": {
+    "text": "days",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text inside <span>."
+  },
+  "run.deduction_hint": {
+    "text": "Taken off the total.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, AdjustmentDialog: the description of <AmountField>."
+  },
+  "run.deductions": {
+    "text": "Deductions",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TotalsBand: the label of <Stat>."
+  },
+  "run.department": {
+    "text": "Department",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: a \"header\" value."
+  },
+  "run.download": {
+    "text": "Download",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the confirm of <Ask>."
+  },
+  "run.earlier_months": {
+    "text": "Earlier months",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: text inside <CardTitle>."
+  },
+  "run.earning_hint": {
+    "text": "Added to the total. A minus takes it off.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, AdjustmentDialog: the description of <AmountField>."
+  },
+  "run.employee": {
+    "text": "Employee",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: a \"header\" value."
+  },
+  "run.employee_month_description": {
+    "text": "{{month}} · {{state}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the description of <Header>. Filled in: {{month}}, {{state}}."
+  },
+  "run.employees": {
+    "text": "Employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TotalsBand: the label of <Stat>."
+  },
+  "run.employment": {
+    "text": "Employment",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: text inside <CardTitle>."
+  },
+  "run.enter_time": {
+    "text": "Enter time",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: text inside <Button>."
+  },
+  "run.entered_here": {
+    "text": "Entered here",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the items of <KeyValues>."
+  },
+  "run.export": {
+    "text": "Export",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the actions of <Button>."
+  },
+  "run.export_final": {
+    "text": "The approved figures, with who approved them and a checksum of the run.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the description of <Ask>."
+  },
+  "run.export_preliminary": {
+    "text": "This run is not approved yet: the file is named preliminary and its figures can still change.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the description of <Ask>."
+  },
+  "run.export_title": {
+    "text": "Export {{month}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the title of <Ask>. Filled in: {{month}}."
+  },
+  "run.flagged": {
+    "text": "Flagged in this run",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the title of <Alert>."
+  },
+  "run.for_month": {
+    "text": "for {{month}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code. Filled in: {{month}}."
+  },
+  "run.format": {
+    "text": "Format",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the label of <Pick>."
+  },
+  "run.format_csv": {
+    "text": "CSV",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the options of <Pick>."
+  },
+  "run.format_csv_description": {
+    "text": "One table, for a bank, a provider or a script.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the description of <Pick>."
+  },
+  "run.format_xlsx": {
+    "text": "Excel workbook (.xlsx)",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the options of <Pick>."
+  },
+  "run.format_xlsx_description": {
+    "text": "Four sheets: one row an employee, every line, the payments, and about this run.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the description of <Pick>."
+  },
+  "run.from": {
+    "text": "From",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: a \"header\" value."
+  },
+  "run.from_time_off": {
+    "text": "Time Off’s month close",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the items of <KeyValues>."
+  },
+  "run.from_to": {
+    "text": "{{from}} to {{to}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code. Filled in: {{from}}, {{to}}."
+  },
+  "run.go_to": {
+    "text": "Go to {{month}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the actions of <DropdownMenuItem>. Filled in: {{month}}."
+  },
+  "run.gross": {
+    "text": "Gross",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TotalsBand: the label of <Stat>."
+  },
+  "run.hours": {
+    "text": "hours",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text inside <span>."
+  },
+  "run.hours_worked": {
+    "text": "Hours worked",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TimeDialog: text inside <Ask>."
+  },
+  "run.hours_worked_hint": {
+    "text": "Paid at the hourly rate.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TimeDialog: text inside <Ask>."
+  },
+  "run.item_deduction": {
+    "text": "{{name}} (deduction)",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, AdjustmentDialog: the options of <Pick>. Filled in: {{name}}."
+  },
+  "run.layout_lines": {
+    "text": "Every line of every employee",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the options of <Pick>."
+  },
+  "run.layout_lines_description": {
+    "text": "Each pay item with its provider code, for import into payroll software.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the description of <Pick>."
+  },
+  "run.layout_payments": {
+    "text": "Payments: name, account, amount",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the options of <Pick>."
+  },
+  "run.layout_payments_description": {
+    "text": "What your bank or payment provider needs to pay everybody. Preliminary pay is before tax: pay only what your payroll provider confirms.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the description of <Pick>."
+  },
+  "run.layout_summary": {
+    "text": "One row an employee",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the options of <Pick>."
+  },
+  "run.layout_summary_description": {
+    "text": "The table on this page, with a column for each kind of pay.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the description of <Pick>."
+  },
+  "run.lines": {
+    "text": "What the month is made of",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: text inside <CardTitle>."
+  },
+  "run.mark_paid_description": {
+    "text": "Records that {{month}} was paid.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, MoveDialog: text built in code. Filled in: {{month}}."
+  },
+  "run.missing": {
+    "text": "Missing",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the items of <KeyValues>."
+  },
+  "run.month": {
+    "text": "Month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the columns of <DataTable>."
+  },
+  "run.more": {
+    "text": "More",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the aria-label of <Button>."
+  },
+  "run.move_title": {
+    "text": "{{action}}: {{month}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, MoveDialog: the title of <Ask>. Filled in: {{action}}, {{month}}."
+  },
+  "run.new": {
+    "text": "New",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: text inside <span>."
+  },
+  "run.next_employee": {
+    "text": "Next",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: text inside <a>."
+  },
+  "run.no_items": {
+    "text": "No pay items to choose from",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, AdjustmentDialog: the title of <Alert>."
+  },
+  "run.no_items_description": {
+    "text": "Add one under Settings, Payroll, Pay items.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, AdjustmentDialog: text inside <Alert>."
+  },
+  "run.no_lines": {
+    "text": "Nothing to pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the title of <EmptyState>."
+  },
+  "run.no_lines_description": {
+    "text": "No salary is in force for this month and nothing was added.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the description of <EmptyState>."
+  },
+  "run.no_month_before": {
+    "text": "No approved month before this one",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the description of <Stat>."
+  },
+  "run.no_pay_set": {
+    "text": "No pay set",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the items of <KeyValues>."
+  },
+  "run.nobody_in_month": {
+    "text": "Nobody is paid in this month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the title of <EmptyState>."
+  },
+  "run.nobody_in_month_description": {
+    "text": "Employees appear here once they have started and are not left out of payroll.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the description of <EmptyState>."
+  },
+  "run.nobody_matches": {
+    "text": "Nobody matches",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the title of <EmptyState>."
+  },
+  "run.nobody_matches_description": {
+    "text": "Change the view, the search or the filters.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the description of <EmptyState>."
+  },
+  "run.not_entered": {
+    "text": "Not entered",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the items of <KeyValues>."
+  },
+  "run.note": {
+    "text": "Note",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, AdjustmentDialog: text inside <FieldLabel>."
+  },
+  "run.note_description": {
+    "text": "Written beside the line in the file.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, AdjustmentDialog: text inside <FieldDescription>."
+  },
+  "run.nothing_recorded": {
+    "text": "Nothing recorded",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the items of <KeyValues>."
+  },
+  "run.on_file": {
+    "text": "On file",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the items of <KeyValues>."
+  },
+  "run.on_last_month": {
+    "text": "on last month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TotalsBand: the description of <Stat>."
+  },
+  "run.on_last_month_column": {
+    "text": "On last month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: a \"header\" value."
+  },
+  "run.open_employees": {
+    "text": "Open employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the action of <a>."
+  },
+  "run.open_their_month": {
+    "text": "Open their month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the rowActions of <DataTable>."
+  },
+  "run.open_their_page": {
+    "text": "Open their pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the action of <a>."
+  },
+  "run.open_their_pay": {
+    "text": "Open their pay and bank account",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the rowActions of <DataTable>."
+  },
+  "run.other_currencies": {
+    "text": "In other currencies, never added to the above:",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TotalsBand: text inside <p>."
+  },
+  "run.overtime_hours": {
+    "text": "Overtime hours",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TimeDialog: text inside <Ask>."
+  },
+  "run.overtime_hours_hint": {
+    "text": "Paid at the overtime rate set in Payroll’s settings.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TimeDialog: text inside <Ask>."
+  },
+  "run.paid_for": {
+    "text": "Paid for",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the items of <KeyValues>."
+  },
+  "run.paid_on": {
+    "text": "Paid on",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, MoveDialog: text inside <FieldLabel>."
+  },
+  "run.pay": {
+    "text": "Pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the items of <KeyValues>."
+  },
+  "run.pay_date": {
+    "text": "Pay date",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, PayDateDialog: text inside <FieldLabel>."
+  },
+  "run.pay_date_description": {
+    "text": "The day the money should arrive. It is written into the payments file.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, PayDateDialog: the description of <Ask>."
+  },
+  "run.pay_date_title": {
+    "text": "Pay date for {{month}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, PayDateDialog: the title of <Ask>. Filled in: {{month}}."
+  },
+  "run.pay_item": {
+    "text": "Pay item",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, AdjustmentDialog: the label of <Pick>."
+  },
+  "run.personnel_number": {
+    "text": "Personnel number",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the items of <KeyValues>."
+  },
+  "run.previous_employee": {
+    "text": "Previous",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: text inside <a>."
+  },
+  "run.reason": {
+    "text": "Reason",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, MoveDialog: text inside <FieldLabel>."
+  },
+  "run.reason_description": {
+    "text": "Kept in the activity log and shown on the run.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, MoveDialog: text inside <FieldDescription>."
+  },
+  "run.remove_adjustment": {
+    "text": "Remove this adjustment",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: text inside <DataTable>."
+  },
+  "run.reopen_description": {
+    "text": "The approved figures of {{month}} are dropped and it is computed again. Files already exported no longer match.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, MoveDialog: text built in code. Filled in: {{month}}."
+  },
+  "run.same_as_last_month": {
+    "text": "As last month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TotalsBand: the description of <Stat>."
+  },
+  "run.save": {
+    "text": "Save",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, PayDateDialog: the confirm of <Ask>."
+  },
+  "run.scope_everybody": {
+    "text": "Everybody in the run ({{count}})",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the options of <Pick>. Filled in: {{count}}."
+  },
+  "run.scope_shown_one": {
+    "text": "The {{count}} employee shown",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the options of <Pick>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "run.scope_shown_other": {
+    "text": "The {{count}} employees shown",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the options of <Pick>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "run.search": {
+    "text": "Search employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the searchLabel of <ListToolbar>."
+  },
+  "run.send_back_description": {
+    "text": "{{month}} goes back to whoever prepares it.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, MoveDialog: text built in code. Filled in: {{month}}."
+  },
+  "run.show_them": {
+    "text": "Show them",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the action of <Button>."
+  },
+  "run.somebody": {
+    "text": "somebody",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: a \"name\" value."
+  },
+  "run.sort_base": {
+    "text": "Base pay, highest first",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: a \"label\" value."
+  },
+  "run.sort_delta_down": {
+    "text": "Change, biggest fall first",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: a \"label\" value."
+  },
+  "run.sort_delta_up": {
+    "text": "Change, biggest rise first",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: a \"label\" value."
+  },
+  "run.sort_department": {
+    "text": "Department",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: a \"label\" value."
+  },
+  "run.sort_gross": {
+    "text": "Gross, highest first",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: a \"label\" value."
+  },
+  "run.sort_name": {
+    "text": "Name",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: a \"label\" value."
+  },
+  "run.sort_total_least": {
+    "text": "Total, lowest first",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: a \"label\" value."
+  },
+  "run.sort_total_most": {
+    "text": "Total, highest first",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: a \"label\" value."
+  },
+  "run.source_adjustment": {
+    "text": "This month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
+  },
+  "run.source_recurring": {
+    "text": "Every month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
+  },
+  "run.source_retro": {
+    "text": "Back pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
+  },
+  "run.source_salary": {
+    "text": "Salary",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
+  },
+  "run.source_time": {
+    "text": "Time",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
+  },
+  "run.standing_approved": {
+    "text": "Approved by {{name}} on {{on}}. Pay date {{date}}.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code. Filled in: {{name}}, {{on}}, {{date}}."
+  },
+  "run.standing_in_review": {
+    "text": "Sent by {{name}}. Pay date {{date}}.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code. Filled in: {{name}}, {{date}}."
+  },
+  "run.standing_open": {
+    "text": "Being prepared. Pay date {{date}}.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code. Filled in: {{date}}."
+  },
+  "run.standing_paid": {
+    "text": "Approved by {{name}}. Paid on {{date}}.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code. Filled in: {{name}}, {{date}}."
+  },
+  "run.standing_reopened": {
+    "text": "Being prepared. Last note: {{reason}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code. Filled in: {{reason}}."
+  },
+  "run.submit_description": {
+    "text": "Nothing in {{month}} can be changed while it waits for approval.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, MoveDialog: text built in code. Filled in: {{month}}."
+  },
+  "run.table": {
+    "text": "Table",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the label of <Pick>."
+  },
+  "run.table_label": {
+    "text": "Pay run for {{month}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the label of <DataTable>. Filled in: {{month}}."
+  },
+  "run.thats_everyone_one": {
+    "text": "That’s everyone · {{count}} employee",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the endLabel of <DataTable>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "run.thats_everyone_other": {
+    "text": "That’s everyone · {{count}} employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the endLabel of <DataTable>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "run.this_employees_month": {
+    "text": "this employee’s month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployee: the what of <Loaded>."
+  },
+  "run.this_pay_run": {
+    "text": "this pay run",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, Run: the what of <Loaded>."
+  },
+  "run.time": {
+    "text": "Time",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: text inside <CardTitle>."
+  },
+  "run.time_description": {
+    "text": "What is entered here is used instead of what Time Off sent for this month.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TimeDialog: the description of <Ask>."
+  },
+  "run.time_title": {
+    "text": "{{name}}’s time in {{month}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TimeDialog: the title of <Ask>. Filled in: {{name}}, {{month}}."
+  },
+  "run.total": {
+    "text": "Total to pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: text built in code."
+  },
+  "run.total_to_pay": {
+    "text": "Total to pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TotalsBand: the label of <Stat>."
+  },
+  "run.unpaid_days": {
+    "text": "Unpaid days",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TimeDialog: text inside <Ask>."
+  },
+  "run.unpaid_days_hint": {
+    "text": "Days of unpaid leave, taken off the salary.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TimeDialog: text inside <Ask>."
+  },
+  "run.use_time_offs": {
+    "text": "Use Time Off’s figures",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: text inside <Button>."
+  },
+  "run.view_all": {
+    "text": "Everybody",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
+  },
+  "run.view_attention": {
+    "text": "Needs attention",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
+  },
+  "run.view_changed": {
+    "text": "Changed",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
+  },
+  "run.view_joiners": {
+    "text": "Joiners",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
+  },
+  "run.view_leavers": {
+    "text": "Leavers",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
+  },
+  "run.views": {
+    "text": "Views",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the aria-label of <ChipGroup>."
+  },
+  "run.who": {
+    "text": "Who",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, ExportDialog: the label of <Pick>."
+  },
+  "settings.add_item": {
+    "text": "Add pay item",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemDialog: the title of <Ask>."
+  },
+  "settings.approvers": {
+    "text": "Who approves a run",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldLabel>."
+  },
+  "settings.approvers_description": {
+    "text": "They see everybody’s pay and approve, send back or reopen a run. Administrators always can.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldDescription>."
+  },
+  "settings.built_in": {
+    "text": "Built in",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemsBody: text inside <Badge>."
+  },
+  "settings.csv": {
+    "text": "CSV files are written with",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the label of <Pick>."
+  },
+  "settings.csv_comma": {
+    "text": "Comma, decimal point (1,234.50)",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the options of <Pick>."
+  },
+  "settings.csv_description": {
+    "text": "What a spreadsheet in your country opens cleanly. An export can still choose the other.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the description of <Pick>."
+  },
+  "settings.csv_semicolon": {
+    "text": "Semicolon, decimal comma (1.234,50)",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the options of <Pick>."
+  },
+  "settings.currency": {
+    "text": "Currency",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the label of <Pick>."
+  },
+  "settings.currency_description": {
+    "text": "What a new salary is in, and the currency the overview adds up. Somebody paid in another is listed apart.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the description of <Pick>."
+  },
+  "settings.day_of_month": {
+    "text": "Day of the month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldLabel>."
+  },
+  "settings.day_of_month_description": {
+    "text": "1 to 31. A weekend moves to the Friday before; a month too short ends on its last working day.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldDescription>."
+  },
+  "settings.description": {
+    "text": "How a month is computed, and who may run it.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the fallback of <Header>."
+  },
+  "settings.edit": {
+    "text": "Edit",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemsBody: text inside <DataTable>."
+  },
+  "settings.edit_item": {
+    "text": "Edit {{name}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "settings.item_active": {
+    "text": "In use",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemDialog: text inside <FieldLabel>."
+  },
+  "settings.item_active_description": {
+    "text": "Off, it can no longer be chosen; lines that already use it stay.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemDialog: text inside <FieldDescription>."
+  },
+  "settings.item_category": {
+    "text": "Column in the run",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemDialog: the label of <Pick>."
+  },
+  "settings.item_code": {
+    "text": "Provider code",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemDialog: text inside <FieldLabel>."
+  },
+  "settings.item_code_description": {
+    "text": "The wage type number your payroll provider uses for it. Written beside every line in an export.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemDialog: text inside <FieldDescription>."
+  },
+  "settings.item_kind": {
+    "text": "It is",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemDialog: the label of <Pick>."
+  },
+  "settings.item_name": {
+    "text": "Name",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemDialog: text inside <FieldLabel>."
+  },
+  "settings.kind_deduction": {
+    "text": "Taken off pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemDialog: the options of <Pick>."
+  },
+  "settings.kind_earning": {
+    "text": "Added to pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemDialog: the options of <Pick>."
+  },
+  "settings.kind_fixed": {
+    "text": "Fixed once made: months already approved were computed with it.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemDialog: text inside <Pick>."
+  },
+  "settings.no_bank_key": {
+    "text": "Bank accounts are not kept yet",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the title of <Alert>."
+  },
+  "settings.no_bank_key_description": {
+    "text": "This installation has no key to encrypt them with, so the payments file leaves the account column empty.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <Alert>."
+  },
+  "settings.no_items": {
+    "text": "No pay items",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemsBody: the title of <EmptyState>."
+  },
+  "settings.not_in_use": {
+    "text": "Not in use",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemsBody: text inside <Badge>."
+  },
+  "settings.overtime": {
+    "text": "Overtime is paid at",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldLabel>."
+  },
+  "settings.overtime_description": {
+    "text": "Times the hourly rate: 1.25 pays an overtime hour a quarter more. Between 1 and 9.99.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldDescription>."
+  },
+  "settings.pay_day": {
+    "text": "Pay day",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the label of <Pick>."
+  },
+  "settings.pay_day_description": {
+    "text": "What a new run’s pay date starts as. It can be changed on each run.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the description of <Pick>."
+  },
+  "settings.pay_day_fixed": {
+    "text": "The same day every month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the options of <Pick>."
+  },
+  "settings.pay_day_last": {
+    "text": "The last working day of the month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the options of <Pick>."
+  },
+  "settings.pay_items": {
+    "text": "pay items",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, Items: the what of <Loaded>."
+  },
+  "settings.pay_items_description": {
+    "text": "What a month’s pay is made of, each with the code your payroll provider knows it by.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemsBody: the fallback of <Header>."
+  },
+  "settings.pay_items_title": {
+    "text": "Pay items",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemsBody: the fallback of <Header>."
+  },
+  "settings.payrolls_settings": {
+    "text": "Payroll’s settings",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, Settings: the what of <Loaded>."
+  },
+  "settings.preparers": {
+    "text": "Who prepares a run",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldLabel>."
+  },
+  "settings.preparers_description": {
+    "text": "They see everybody’s pay, change it and send a run for approval. Administrators always can.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldDescription>."
+  },
+  "settings.proration": {
+    "text": "A part month is paid by",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the label of <Pick>."
+  },
+  "settings.proration_calendar": {
+    "text": "Calendar days of the month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the options of <Pick>."
+  },
+  "settings.proration_description": {
+    "text": "For somebody who joins, leaves or changes salary inside a month, and for a day of unpaid leave. Public holidays count as working days.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the description of <Pick>."
+  },
+  "settings.proration_thirtieths": {
+    "text": "Thirtieths: every month is 30 days",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the options of <Pick>."
+  },
+  "settings.proration_working": {
+    "text": "Working days, Monday to Friday",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the options of <Pick>."
+  },
+  "settings.read_only": {
+    "text": "Only an administrator changes these",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the title of <Alert>."
+  },
+  "settings.save": {
+    "text": "Save",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <Button>."
+  },
+  "settings.second_approver": {
+    "text": "A second person approves",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldLabel>."
+  },
+  "settings.second_approver_description": {
+    "text": "Whoever sent a run for approval cannot approve it themselves.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldDescription>."
+  },
+  "settings.threshold": {
+    "text": "Flag a change of more than",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldLabel>."
+  },
+  "settings.threshold_description": {
+    "text": "Somebody whose total moves by more than this on last month is flagged for a look. 1 to 100.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldDescription>."
+  },
+  "settings.title": {
+    "text": "Payroll",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the fallback of <Header>."
+  },
+  "shared.add_filter": {
+    "text": "Add filter",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, FilterChips: text inside <Chip>."
+  },
+  "shared.add_named": {
+    "text": "Add “{{name}}”",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, PickOrAdd: the options of <Combobox>. Filled in: {{name}}."
+  },
+  "shared.any_of": {
+    "text": "Any of:",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, FilterChips: text inside <span>."
+  },
+  "shared.apply": {
+    "text": "Apply",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, FilterChips: text inside <Button>."
+  },
+  "shared.cancel": {
+    "text": "Cancel",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, Ask: text inside <Button>."
+  },
+  "shared.category_allowance": {
+    "text": "Allowances",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.category_bonus": {
+    "text": "Bonus",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.category_commission": {
+    "text": "Commission",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.category_other": {
+    "text": "Other",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.category_overtime": {
+    "text": "Overtime",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.category_reimbursement": {
+    "text": "Reimbursements",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.category_retro": {
+    "text": "Back pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.category_salary": {
+    "text": "Base pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.category_unpaid_leave": {
+    "text": "Unpaid leave",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.check_joined": {
+    "text": "Joined",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_left": {
+    "text": "Left",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_moved": {
+    "text": "Large change",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_negative": {
+    "text": "Below zero",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_no_bank": {
+    "text": "No bank account",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_no_hours": {
+    "text": "No hours",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_no_number": {
+    "text": "No personnel number",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_no_salary": {
+    "text": "No salary",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_retro": {
+    "text": "Back pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_salary_changed": {
+    "text": "Salary changed",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_unpaid_leave": {
+    "text": "Unpaid leave",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.clear": {
+    "text": "Clear",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, FilterChips: text inside <Button>."
+  },
+  "shared.clear_all": {
+    "text": "Clear all",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, FilterChips: text inside <Button>."
+  },
+  "shared.columns": {
+    "text": "Columns",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, ListToolbar: the label of <ViewMenuSection>."
+  },
+  "shared.conditions": {
+    "text": "Conditions",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, FilterChips: the label of <FilterBuilder>."
+  },
+  "shared.count_employees_one": {
+    "text": "{{count}} employee",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, ListToolbar: the actions of <span>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "shared.count_employees_other": {
+    "text": "{{count}} employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, ListToolbar: the actions of <span>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "shared.field_check": {
+    "text": "Check",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.field_cost_centre": {
+    "text": "Cost centre",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.field_currency": {
+    "text": "Currency",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.field_department": {
+    "text": "Department",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.field_entity": {
+    "text": "Legal entity",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.field_location": {
+    "text": "Location",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.field_manager": {
+    "text": "Manager",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.field_pay_type": {
+    "text": "Pay type",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.filter_description": {
+    "text": "Who they are, how they are paid and what was flagged. Nothing applies until you press Apply.",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, FilterChips: text inside <DialogDescription>."
+  },
+  "shared.filter_employees": {
+    "text": "Filter employees",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, FilterChips: text inside <DialogTitle>."
+  },
+  "shared.filters_in_force": {
+    "text": "Filters in force",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, FilterChips: the aria-label of <ChipRow>."
+  },
+  "shared.group_by": {
+    "text": "Group by",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, ListToolbar: the label of <ViewMenuSection>."
+  },
+  "shared.is_any_of": {
+    "text": "is any of",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: a \"label\" value."
+  },
+  "shared.is_none_of": {
+    "text": "is none of",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: a \"label\" value."
+  },
+  "shared.no_group_value": {
+    "text": "No {{field}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code. Filled in: {{field}}."
+  },
+  "shared.no_grouping": {
+    "text": "No grouping",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, ListToolbar: the actions of <SelectItem>."
+  },
+  "shared.none": {
+    "text": "None",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.not": {
+    "text": "not {{named}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, FilterChips: text inside <ChipRow>. Filled in: {{named}}."
+  },
+  "shared.not_available_here": {
+    "text": "Not available here",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, useAct: a \"message\" value."
+  },
+  "shared.pay_hourly": {
+    "text": "Hourly",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.pay_none": {
+    "text": "No pay set",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.pay_salaried": {
+    "text": "Salaried",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.per_hour": {
+    "text": "an hour",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.per_month": {
+    "text": "a month",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.per_year": {
+    "text": "a year",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
+  },
+  "shared.remove_filter": {
+    "text": "Remove {{field}} {{text}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, FilterChips: the removeLabel of <Chip>. Filled in: {{field}}, {{text}}."
+  },
+  "shared.reset_columns": {
+    "text": "Reset columns",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, ListToolbar: the actions of <Button>."
+  },
+  "shared.shown_of": {
+    "text": "{{shown}} of {{all}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, ListToolbar: the actions of <span>. Filled in: {{shown}}, {{all}}."
+  },
+  "shared.sort_by": {
+    "text": "Sort by",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, ListToolbar: the label of <ViewMenuSection>."
+  },
+  "shared.state_approved": {
+    "text": "Approved",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, STATE: a \"label\" value."
+  },
+  "shared.state_in_review": {
+    "text": "Waiting for approval",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, STATE: a \"label\" value."
+  },
+  "shared.state_open": {
+    "text": "Open",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, STATE: a \"label\" value."
+  },
+  "shared.state_paid": {
+    "text": "Paid",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, STATE: a \"label\" value."
+  },
+  "shared.that_did_not_go_through": {
+    "text": "That did not go through",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, Refusal: the title of <Alert>."
+  },
+  "shared.view_by": {
+    "text": "View · by {{value}}",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, ListToolbar: the actions of <ViewMenu>. Filled in: {{value}}."
+  },
+  "split.split": {
+    "text": "Split({{name}})",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. split.tsx: text built in code. Filled in: {{name}}."
+  }
+}
