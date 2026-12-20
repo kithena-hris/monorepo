@@ -141,6 +141,7 @@ export interface Totals {
   readonly grossMinor: number;
   readonly deductionsMinor: number;
   readonly totalMinor: number;
+  readonly lossMinor: number;
   /** Against last month, over the rows that have one. */
   readonly deltaMinor: number;
   readonly byCategory: Readonly<Partial<Record<ItemCategory, number>>>;
@@ -156,6 +157,7 @@ export function totalsOf(rows: readonly Row[]): Totals[] {
       grossMinor: 0,
       deductionsMinor: 0,
       totalMinor: 0,
+      lossMinor: 0,
       deltaMinor: 0,
       byCategory: {},
     };
@@ -168,6 +170,7 @@ export function totalsOf(rows: readonly Row[]): Totals[] {
       grossMinor: t.grossMinor + r.grossMinor,
       deductionsMinor: t.deductionsMinor + r.deductionsMinor,
       totalMinor: t.totalMinor + r.totalMinor,
+      lossMinor: t.lossMinor + r.lossMinor,
       deltaMinor: t.deltaMinor + (r.change?.deltaMinor ?? 0),
       byCategory,
     });

@@ -2,6 +2,7 @@
 
 import { payroll } from '../../../lib/people';
 import type { OperationName } from '../../../lib/payroll-operations';
+import { loadScreen } from '../../../lib/payroll-screens';
 import type { Done } from '../recruiting/actions';
 import { serverWords } from '../../../lib/server-words';
 
@@ -54,4 +55,20 @@ export async function payrollAct(
   return answer.ok
     ? { ok: true, data: answer.data }
     : { ok: false, message: answer.message, code: answer.code };
+}
+
+/**
+ * The rows of a list from `after` on, as the page before them was asked for:
+ * the same screen, the same address. Null when nothing came, which the shell
+ * never keeps, so the next scroll asks again.
+ */
+export async function payrollPage(
+  component: string,
+  params: Readonly<Record<string, string>>,
+  search: Readonly<Record<string, string>>,
+  after: string,
+): Promise<unknown> {
+  if (component !== 'Run' && component !== 'Employees') return null;
+  const load = await loadScreen(component, { params, search }, after);
+  return load.status === 'ready' ? load.data : null;
 }

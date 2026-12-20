@@ -17,6 +17,8 @@ export interface ScreenProps<T> {
   readonly onFilter?: (patch: Readonly<Record<string, string | null>>) => void;
   readonly onAct?: (name: string, variables: Readonly<Record<string, unknown>>) => Promise<Done>;
   readonly onRefresh?: () => void;
+  /** The rows of a list from `after` on, as `{ groups, next }`; null when nothing came. */
+  readonly onLoadMore?: (after: string) => Promise<unknown>;
   readonly frame?: Frame;
   readonly path?: string;
   readonly params?: Readonly<Record<string, string>>;
@@ -92,6 +94,8 @@ export interface Row {
   readonly grossMinor: number;
   readonly deductionsMinor: number;
   readonly totalMinor: number;
+  /** What the month pays less than a full one for days not worked. */
+  readonly lossMinor: number;
   readonly change: Change | null;
   readonly checks: readonly Check[];
 }
@@ -102,6 +106,7 @@ export interface Totals {
   readonly grossMinor: number;
   readonly deductionsMinor: number;
   readonly totalMinor: number;
+  readonly lossMinor: number;
   readonly deltaMinor: number;
   readonly byCategory: Readonly<Partial<Record<Category, number>>>;
 }
@@ -109,7 +114,10 @@ export interface Totals {
 export interface Grouped<R = Row> {
   readonly key: string;
   readonly label: string | null;
+  /** The rows of this page: the rest arrive as the reader scrolls. */
   readonly rows: readonly R[];
+  /** How many rows the group holds in all. */
+  readonly count?: number;
   readonly totals: readonly Totals[];
 }
 
@@ -208,6 +216,8 @@ export interface RunData {
   readonly blocking: number;
   readonly views: Readonly<Record<string, number>>;
   readonly groups: readonly Grouped[];
+  /** Where the next page of rows begins; null when these are all. */
+  readonly next?: string | null;
   readonly totals: readonly Totals[];
   readonly allTotals: readonly Totals[];
   readonly options: Options;
@@ -247,6 +257,29 @@ export interface Compensation {
   readonly replaced?: boolean;
 }
 
+export interface LossOfPay {
+  readonly rule: 'calendar_days' | 'working_days' | 'thirtieths';
+  readonly basisDays: number;
+  readonly fullMinor: number;
+  readonly notEmployed: { readonly days: number; readonly amountMinor: number } | null;
+  readonly unpaid: {
+    readonly days: string;
+    readonly dayRateMinor: number | null;
+    readonly amountMinor: number;
+  } | null;
+  readonly totalMinor: number;
+}
+
+export interface Absence {
+  readonly leaveTypeKey: string;
+  /** Null for a type Time Off shows teammates only as "Off". */
+  readonly name: string | null;
+  readonly paid: 'paid' | 'unpaid' | 'statutory';
+  readonly from: string;
+  readonly to: string;
+  readonly days: string;
+}
+
 export interface RunEmployeeData {
   readonly month: string;
   readonly period: Period;
@@ -271,7 +304,14 @@ export interface RunEmployeeData {
     readonly overtimeHours: string;
     readonly workedHours: string | null;
     readonly source: 'timeoff' | 'payroll';
+    /** What Time Off counted, when other days were entered here. */
+    readonly sentUnpaidDays?: string | null;
   } | null;
+  /** What the month pays less than a full one, and how; null for hourly pay. */
+  readonly loss?: LossOfPay | null;
+  /** Every absence Time Off counted in the month, paid or not. */
+  readonly leave?: readonly Absence[];
+  readonly overtimeMultiplier?: string;
   readonly adjustments: readonly {
     readonly id: string;
     readonly itemKey: string;
@@ -302,6 +342,7 @@ export interface EmployeeRow extends Row {
 export interface EmployeesData {
   readonly views: Readonly<Record<string, number>>;
   readonly groups: readonly Grouped<EmployeeRow>[];
+  readonly next?: string | null;
   readonly totals: readonly Totals[];
   readonly options: Options;
   readonly count: { readonly shown: number; readonly all: number };

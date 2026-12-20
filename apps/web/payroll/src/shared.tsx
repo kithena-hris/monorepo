@@ -36,7 +36,16 @@ import {
   type FilterField,
   type FilterGroup,
 } from '@reach/ui';
-import { useState, useTransition, type JSX, type MouseEvent, type ReactNode } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useTransition,
+  type JSX,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
 
 import { t } from './i18n';
 import type {
@@ -46,9 +55,11 @@ import type {
   Done,
   Field as TableField,
   FileAnswer,
+  Grouped,
   Options,
   PeriodState,
   ScreenProps,
+  Totals,
 } from './types';
 
 /**
@@ -968,3 +979,87 @@ export const groupName = (label: string | null, field: string): string =>
       : field === 'payType'
         ? payTypeLabel(label)
         : label;
+
+/**
+ * A list's rows: the first page as the shell drew it, then each page after
+ * it, a page ahead of the reader (People's directory's rule). The second is
+ * asked for as soon as the first is drawn, each place once, and a new query
+ * is a new first page. Every group arrives whole in the first answer but for
+ * its rows, so a heading counts and totals its group before the rows are here.
+ */
+export function usePaged<R extends { readonly personId: string }>(
+  first: readonly Grouped<R>[],
+  next: string | null | undefined,
+  field: string,
+  onLoadMore: ScreenProps<unknown>['onLoadMore'],
+) {
+  const start = next ?? null;
+  const [more, setMore] = useState<{
+    pages: readonly (readonly Grouped<R>[])[];
+    next: string | null;
+  }>({ pages: [], next: start });
+  const [loading, setLoading] = useState(false);
+  // Reset while rendering, not after: an effect would leave one render holding the old query's place.
+  const [query, setQuery] = useState(first);
+  if (query !== first) {
+    setQuery(first);
+    setMore({ pages: [], next: start });
+  }
+  const asked = useRef<{ first: unknown; places: Set<string> }>({ first, places: new Set() });
+  const loadMore =
+    onLoadMore === undefined || more.next === null
+      ? undefined
+      : () => {
+          const after = more.next;
+          if (asked.current.first !== first) asked.current = { first, places: new Set() };
+          if (after === null || asked.current.places.has(after)) return;
+          asked.current.places.add(after);
+          setLoading(true);
+          void onLoadMore(after).then((answer) => {
+            setLoading(false);
+            const page = answer as { groups: readonly Grouped<R>[]; next: string | null } | null;
+            // Nothing came: the next trigger may ask again.
+            if (page === null) {
+              asked.current.places.delete(after);
+              return;
+            }
+            setMore((m) =>
+              m.next === after ? { pages: [...m.pages, page.groups], next: page.next } : m,
+            );
+          });
+        };
+  const ahead = useRef(loadMore);
+  ahead.current = loadMore;
+  useEffect(() => {
+    ahead.current?.();
+  }, [first]);
+  // One list for as long as nothing in it changes: a new array on every render redraws every row.
+  const { rows, byPerson, byName } = useMemo(() => {
+    const all: R[] = [];
+    const person = new Map<string, string>();
+    const name = new Map<string, Grouped<R>>();
+    for (const g of first) {
+      const heading = groupName(g.label, field);
+      name.set(heading, g);
+      for (const page of [first, ...more.pages])
+        for (const r of page.find((x) => x.key === g.key)?.rows ?? []) {
+          all.push(r);
+          person.set(r.personId, heading);
+        }
+    }
+    return { rows: all, byPerson: person, byName: name };
+  }, [first, more.pages, field]);
+  return {
+    rows,
+    loading,
+    loadMore,
+    /** The heading a row sits under. */
+    groupOf: (row: R): string => byPerson.get(row.personId) ?? '',
+    /** How many rows a group holds, loaded or not. */
+    held: (heading: string): number | undefined => byName.get(heading)?.count,
+    /** A group's totals as Payroll added them, from any of its rows. */
+    totalsOf: (leaves: readonly R[]): readonly Totals[] =>
+      (leaves[0] === undefined ? undefined : byName.get(byPerson.get(leaves[0].personId) ?? ''))
+        ?.totals ?? [],
+  };
+}

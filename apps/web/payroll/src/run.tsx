@@ -50,21 +50,23 @@ import {
   condsOf,
   day,
   download,
-  groupName,
   hiddenOf,
   minorOf,
   monthName,
   payTypeLabel,
   unitLabel,
   useAct,
+  usePaged,
   type Acting,
 } from './shared';
 import type {
+  Absence,
   Act,
   Category,
   FileAnswer,
   Item,
   Line,
+  LossOfPay,
   Period,
   Row,
   RunData,
@@ -678,22 +680,20 @@ function TotalsBand({ totals }: { readonly totals: readonly Totals[] }): JSX.Ele
   );
 }
 
-/** A group's sum for a column, one currency a line: never two currencies added. */
+/** A group's sum for a column as Payroll added it, one currency a line: never two currencies added. */
 function sums(
-  rows: readonly Row[],
-  pick: (row: Row) => number,
+  totals: readonly Totals[],
+  pick: (totals: Totals) => number,
   /** A change on last month, so it carries its sign as each row's does. */
   change = false,
 ): JSX.Element {
-  const by = new Map<string, number>();
-  for (const r of rows) by.set(r.currency, (by.get(r.currency) ?? 0) + pick(r));
   return (
     <span className="flex flex-col items-end">
-      {[...by.entries()].map(([currency, minor]) =>
+      {totals.map((x) =>
         change ? (
-          <Delta key={currency} minor={minor} currency={currency} />
+          <Delta key={x.currency} minor={pick(x)} currency={x.currency} />
         ) : (
-          <Amount key={currency} minor={minor} currency={currency} />
+          <Amount key={x.currency} minor={pick(x)} currency={x.currency} />
         ),
       )}
     </span>
@@ -715,10 +715,8 @@ function RunBody({
   const view = search?.['view'] ?? 'all';
   const group = search?.['group'] ?? '';
   const hidden = hiddenOf(search);
-  const rows = data.groups.flatMap((g) => g.rows);
-  const groupOf = new Map(
-    data.groups.flatMap((g) => g.rows.map((r) => [r.personId, groupName(g.label, group)] as const)),
-  );
+  const paged = usePaged(data.groups, data.next, group, props.onLoadMore);
+  const { rows } = paged;
   const currency = data.allTotals[0]?.currency ?? rows[0]?.currency ?? 'EUR';
   const open = (to: string): void => {
     props.onNavigate?.(to);
@@ -731,6 +729,7 @@ function RunBody({
     id: string,
     header: string,
     pick: (row: Row) => number,
+    sum: (totals: Totals) => number,
     extra: Partial<DataColumn<Row>> = {},
   ): DataColumn<Row> => ({
     id,
@@ -746,7 +745,7 @@ function RunBody({
         <Amount minor={minor} currency={r.currency} signed />
       );
     },
-    aggregate: (leaves) => sums(leaves, pick),
+    aggregate: (leaves) => sums(paged.totalsOf(leaves), sum),
     ...extra,
   });
   const all: DataColumn<Row>[] = [
@@ -775,19 +774,51 @@ function RunBody({
       cell: (r) => r.department ?? <span className="text-fg-subtle">—</span>,
     },
     ...present.map((c: Category) =>
-      money(`cat_${c}`, categoryLabel(c), (r) => r.byCategory[c] ?? 0),
-    ),
-    money('gross', t('run.gross', 'Gross'), (r) => r.grossMinor),
-    money('deductions', t('run.deductions', 'Deductions'), (r) => r.deductionsMinor),
-    money('total', t('run.total', 'Total to pay'), (r) => r.totalMinor, {
-      hideOnCard: false,
-      cardTrailing: true,
-      cell: (r) => (
-        <span className="font-semibold">
-          <Amount minor={r.totalMinor} currency={r.currency} signed />
-        </span>
+      money(
+        `cat_${c}`,
+        categoryLabel(c),
+        (r) => r.byCategory[c] ?? 0,
+        (x) => x.byCategory[c] ?? 0,
       ),
-    }),
+    ),
+    // What the month pays less than a full one, when anybody's does.
+    ...(data.allTotals.some((x) => x.lossMinor !== 0)
+      ? [
+          money(
+            'loss',
+            t('run.loss_of_pay', 'Loss of pay'),
+            (r) => -r.lossMinor,
+            (x) => -x.lossMinor,
+          ),
+        ]
+      : []),
+    money(
+      'gross',
+      t('run.gross', 'Gross'),
+      (r) => r.grossMinor,
+      (x) => x.grossMinor,
+    ),
+    money(
+      'deductions',
+      t('run.deductions', 'Deductions'),
+      (r) => r.deductionsMinor,
+      (x) => x.deductionsMinor,
+    ),
+    money(
+      'total',
+      t('run.total', 'Total to pay'),
+      (r) => r.totalMinor,
+      (x) => x.totalMinor,
+      {
+        hideOnCard: false,
+        cardTrailing: true,
+        cell: (r) => (
+          <span className="font-semibold">
+            <Amount minor={r.totalMinor} currency={r.currency} signed />
+          </span>
+        ),
+      },
+    ),
     {
       id: 'change',
       header: t('run.on_last_month_column', 'On last month'),
@@ -800,7 +831,7 @@ function RunBody({
         ) : (
           <Delta minor={r.change.deltaMinor} pct={r.change.pct} currency={r.currency} />
         ),
-      aggregate: (leaves) => sums(leaves, (r) => r.change?.deltaMinor ?? 0, true),
+      aggregate: (leaves) => sums(paged.totalsOf(leaves), (x) => x.deltaMinor, true),
     },
     {
       id: 'checks',
@@ -962,7 +993,10 @@ function RunBody({
           describeRow={(r) => r.name}
           columns={columns}
           estimateRowHeight={57}
-          {...(group === '' ? {} : { groupBy: (r: Row) => groupOf.get(r.personId) ?? '' })}
+          {...(group === '' ? {} : { groupBy: paged.groupOf, groupCount: paged.held })}
+          {...(paged.loadMore === undefined ? {} : { onEndReached: paged.loadMore })}
+          loadingMore={paged.loading}
+          total={data.count.shown}
           onRowClick={(r) => {
             open(`/payroll/runs/${month}/${r.personId}`);
           }}
@@ -1020,7 +1054,7 @@ function RunBody({
               one: 'That’s everyone · {{count}} employee',
               other: 'That’s everyone · {{count}} employees',
             },
-            { count: rows.length },
+            { count: data.count.shown },
           )}
           empty={
             <EmptyState
@@ -1248,6 +1282,238 @@ function TimeDialog({
   );
 }
 
+const daysOf = (count: string | number): string =>
+  t('run.count_days', { one: '{{count}} day', other: '{{count}} days' }, { count: Number(count) });
+
+/** What a day is worth, by the company's rule, in a sentence. */
+function ruleSentence(loss: LossOfPay, month: string): string {
+  const values = { days: loss.basisDays, month: monthName(month) };
+  switch (loss.rule) {
+    case 'calendar_days':
+      return t(
+        'run.rule_calendar_days',
+        'One day is the monthly salary divided by the {{days}} calendar days of {{month}}.',
+        values,
+      );
+    case 'working_days':
+      return t(
+        'run.rule_working_days',
+        'One day is the monthly salary divided by the {{days}} working days, Monday to Friday, of {{month}}.',
+        values,
+      );
+    case 'thirtieths':
+      return t(
+        'run.rule_thirtieths',
+        'One day is a thirtieth of the monthly salary, whatever the length of the month.',
+      );
+  }
+}
+
+/**
+ * Loss of pay, worked out in the open: a full month, what the days outside
+ * somebody's employment and their unpaid leave took off, and what one day is
+ * worth. Payroll's own figures: the screen adds nothing.
+ */
+function LossCard({ data }: { readonly data: RunEmployeeData }): JSX.Element {
+  const { loss, statement, month } = data;
+  const currency = statement.currency;
+  const overtime = data.lines.find((l) => l.itemKey === 'overtime');
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle level={2}>{t('run.loss_of_pay', 'Loss of pay')}</CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        {loss === null || loss === undefined ? (
+          <p className="text-sm text-fg-muted">
+            {t(
+              'run.loss_hourly',
+              'Paid by the hour: the month pays the hours worked, so nothing is taken off for leave or a part month.',
+            )}
+          </p>
+        ) : (
+          <>
+            <KeyValues
+              layout="split"
+              items={[
+                {
+                  label: t('run.full_month', 'A full month'),
+                  value: <Amount minor={loss.fullMinor} currency={currency} />,
+                },
+                ...(loss.notEmployed === null
+                  ? []
+                  : [
+                      {
+                        label: t(
+                          'run.not_employed',
+                          'Not employed for {{days}} of {{basis}} days · paid {{from}} to {{to}}',
+                          {
+                            days: loss.notEmployed.days,
+                            basis: loss.basisDays,
+                            from: day(statement.employedFrom),
+                            to: day(statement.employedTo),
+                          },
+                        ),
+                        value: (
+                          <Amount
+                            minor={-loss.notEmployed.amountMinor}
+                            currency={currency}
+                            signed
+                          />
+                        ),
+                      },
+                    ]),
+                ...(loss.unpaid === null
+                  ? []
+                  : [
+                      {
+                        id: 'unpaid',
+                        label:
+                          loss.unpaid.dayRateMinor === null ? (
+                            t('run.unpaid_leave_of', 'Unpaid leave · {{days}}', {
+                              days: daysOf(loss.unpaid.days),
+                            })
+                          ) : (
+                            <>
+                              {t('run.unpaid_leave_of', 'Unpaid leave · {{days}}', {
+                                days: daysOf(loss.unpaid.days),
+                              })}{' '}
+                              × <Amount minor={loss.unpaid.dayRateMinor} currency={currency} />
+                            </>
+                          ),
+                        value: (
+                          <Amount minor={-loss.unpaid.amountMinor} currency={currency} signed />
+                        ),
+                      },
+                    ]),
+                {
+                  label: (
+                    <span className="font-semibold text-fg">
+                      {t('run.loss_total', 'Taken off this month')}
+                    </span>
+                  ),
+                  id: 'total',
+                  value:
+                    loss.totalMinor === 0 ? (
+                      t('run.loss_none', 'Nothing')
+                    ) : (
+                      <span className="font-semibold">
+                        <Amount minor={-loss.totalMinor} currency={currency} signed />
+                      </span>
+                    ),
+                },
+              ]}
+            />
+            <p className="text-sm text-fg-muted">
+              {loss.totalMinor === 0
+                ? t(
+                    'run.loss_none_description',
+                    'Employed for the whole month, with no unpaid leave.',
+                  )
+                : ruleSentence(loss, month)}{' '}
+              {t('run.paid_leave_no_change', 'Paid and statutory leave do not change pay.')}
+              {overtime === undefined || data.overtimeMultiplier === undefined
+                ? null
+                : ` ${t(
+                    'run.overtime_basis',
+                    'An overtime hour is the monthly salary × 12 ÷ 52 ÷ the weekly hours, paid {{multiplier}} times.',
+                    { multiplier: data.overtimeMultiplier },
+                  )}`}
+            </p>
+          </>
+        )}
+        {data.time?.sentUnpaidDays === undefined ||
+        data.time.sentUnpaidDays === null ||
+        Number(data.time.sentUnpaidDays) === Number(data.time.unpaidDays) ? null : (
+          <Alert
+            tone="info"
+            title={t(
+              'run.unpaid_entered_here',
+              'Unpaid days were entered here: {{entered}}. Time Off counted {{sent}}.',
+              {
+                entered: daysOf(data.time.unpaidDays),
+                sent: daysOf(data.time.sentUnpaidDays),
+              },
+            )}
+          />
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function paidLabel(paid: Absence['paid']): string {
+  switch (paid) {
+    case 'paid':
+      return t('run.leave_paid', 'Paid · no change to pay');
+    case 'statutory':
+      return t('run.leave_statutory', 'Statutory · no change to pay');
+    case 'unpaid':
+      return t('run.leave_unpaid', 'Unpaid · taken off pay');
+  }
+}
+
+/** Every absence Time Off counted in the month, by type, and what each does to pay. */
+function LeaveCard({ leave }: { readonly leave: readonly Absence[] }): JSX.Element {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle level={2}>{t('run.leave_in_month', 'Leave in this month')}</CardTitle>
+      </CardHeader>
+      <DataTable
+        fill
+        label={t('run.leave_in_month', 'Leave in this month')}
+        rows={leave.map((l, i) => ({ ...l, at: i }))}
+        rowId={(l) => String(l.at)}
+        describeRow={(l) => l.name ?? t('run.leave_unnamed', 'Time off')}
+        columns={[
+          {
+            id: 'type',
+            header: t('run.leave_type', 'Leave type'),
+            cell: (l) => (
+              <span className="flex flex-col">
+                <span className="font-medium">{l.name ?? t('run.leave_unnamed', 'Time off')}</span>
+                <span className="text-xs text-fg-muted">
+                  {l.from === l.to
+                    ? day(l.from)
+                    : t('run.from_to', '{{from}} to {{to}}', { from: day(l.from), to: day(l.to) })}
+                </span>
+              </span>
+            ),
+          },
+          {
+            id: 'days',
+            header: t('run.working_days', 'Working days'),
+            numeric: true,
+            width: '8rem',
+            cardTrailing: true,
+            cell: (l) => String(Number(l.days)),
+          },
+          {
+            id: 'paid',
+            header: t('run.effect_on_pay', 'Effect on pay'),
+            width: '13rem',
+            cell: (l) => (
+              <Badge size="sm" tone={l.paid === 'unpaid' ? 'warning' : 'neutral'}>
+                {paidLabel(l.paid)}
+              </Badge>
+            ),
+          },
+        ]}
+        empty={
+          <EmptyState
+            title={t('run.no_leave', 'No leave counted')}
+            description={t(
+              'run.no_leave_description',
+              'Leave appears here, by type, once Time Off sends the month to Payroll.',
+            )}
+          />
+        }
+      />
+    </Card>
+  );
+}
+
 function RunEmployeeBody({
   data,
   props,
@@ -1437,6 +1703,10 @@ function RunEmployeeBody({
           }
         />
       </Card>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <LossCard data={data} />
+        <LeaveCard leave={data.leave ?? []} />
+      </div>
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>

@@ -95,6 +95,7 @@ const person = (over: Partial<Row>): Row => ({
   grossMinor: 450_000,
   deductionsMinor: 0,
   totalMinor: 450_000,
+  lossMinor: 0,
   change: { deltaMinor: 50_000, pct: '12.5', reasons: [{ category: 'bonus', deltaMinor: 50_000 }] },
   checks: ['moved'],
   ...over,
@@ -121,6 +122,7 @@ const totals: Totals = {
   grossMinor: 450_000,
   deductionsMinor: 0,
   totalMinor: 450_000,
+  lossMinor: 0,
   deltaMinor: 50_000,
   byCategory: { salary: 400_000, bonus: 50_000 },
 };
@@ -185,6 +187,44 @@ describe('P3, a month as a table', () => {
     expect(screen.getByRole('button', { name: 'Send for approval' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Export' })).toBeTruthy();
     expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it('asks for the rows after the first page, and a heading counts its whole group', async () => {
+    const cy = person({ personId: 'c', name: 'Cy Lund', lossMinor: 19_355 });
+    const lost = { ...totals, lossMinor: 19_355 };
+    const asked: string[] = [];
+    render(
+      <screens.Run
+        load={ready({
+          ...run,
+          groups: [
+            { key: 'Engineering', label: 'Engineering', rows: [ben], count: 1, totals: [] },
+            { key: 'Sales', label: 'Sales', rows: [ana], count: 2, totals: [lost] },
+          ],
+          next: '2',
+          allTotals: [lost],
+          count: { shown: 3, all: 3 },
+        })}
+        params={{ month: '2026-12' }}
+        search={{ group: 'department' }}
+        onLoadMore={(after) => {
+          asked.push(after);
+          return Promise.resolve({
+            groups: [
+              { key: 'Engineering', label: 'Engineering', rows: [], count: 1, totals: [] },
+              { key: 'Sales', label: 'Sales', rows: [cy], count: 2, totals: [lost] },
+            ],
+            next: null,
+          });
+        }}
+      />,
+    );
+    // Before the second page is here, Sales already says it holds two.
+    expect(screen.getByRole('button', { name: 'Sales 2 rows' })).toBeTruthy();
+    expect(await screen.findByRole('link', { name: 'Cy Lund' })).toBeTruthy();
+    expect(asked).toEqual(['2']);
+    // Somebody lost pay, so the run has the column.
+    expect(screen.getByRole('columnheader', { name: /Loss of pay/u })).toBeTruthy();
   });
 });
 
@@ -420,7 +460,34 @@ const runEmployee: RunEmployeeData = {
     employedTo: '2026-12-31',
   },
   previous: { month: '2026-11', grossMinor: 400_000, totalMinor: 400_000 },
-  time: { unpaidDays: '0', overtimeHours: '5', workedHours: null, source: 'timeoff' },
+  time: { unpaidDays: '2', overtimeHours: '5', workedHours: null, source: 'timeoff' },
+  loss: {
+    rule: 'calendar_days',
+    basisDays: 31,
+    fullMinor: 400_000,
+    notEmployed: null,
+    unpaid: { days: '2', dayRateMinor: 12_903, amountMinor: 25_806 },
+    totalMinor: 25_806,
+  },
+  leave: [
+    {
+      leaveTypeKey: 'unpaid',
+      name: 'Unpaid leave',
+      paid: 'unpaid',
+      from: '2026-12-03',
+      to: '2026-12-04',
+      days: '2.000',
+    },
+    {
+      leaveTypeKey: 'sick',
+      name: null,
+      paid: 'paid',
+      from: '2026-12-10',
+      to: '2026-12-10',
+      days: '1.000',
+    },
+  ],
+  overtimeMultiplier: '1.5',
   adjustments: [
     {
       id: 'adj1',
@@ -452,6 +519,15 @@ describe('P4, one employee’s month', () => {
     expect(screen.getAllByText('Q4 target').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Overtime').length).toBeGreaterThan(0);
     expect(screen.getByRole('button', { name: 'Add adjustment' })).toBeTruthy();
+    // Loss of pay worked out in the open, and every absence by type.
+    expect(
+      screen.getByText(/One day is the monthly salary divided by the 31 calendar days/u),
+    ).toBeTruthy();
+    expect(screen.getByText(/Unpaid leave · 2 days/u)).toBeTruthy();
+    expect(screen.getAllByText('Unpaid · taken off pay').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Paid · no change to pay').length).toBeGreaterThan(0);
+    // A type Time Off keeps to itself is not named.
+    expect(screen.getAllByText('Time off').length).toBeGreaterThan(0);
     expect(await axeViolations(container)).toEqual([]);
   });
 });

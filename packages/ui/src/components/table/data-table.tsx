@@ -454,6 +454,11 @@ export interface DataTableProps<T extends TableRow> {
    * rows cannot be dragged while grouped.
    */
   groupBy?: (row: T) => string;
+  /**
+   * How many rows a group holds, for a table that pages: its heading then
+   * counts the whole group rather than the rows loaded so far.
+   */
+  groupCount?: (group: string) => number | undefined;
   /** Groups, by value, that start collapsed. */
   defaultCollapsedGroups?: readonly string[];
 
@@ -616,6 +621,7 @@ export function DataTable<T extends TableRow>({
   defaultSort = null,
   multiSort = false,
   groupBy,
+  groupCount,
   defaultCollapsedGroups,
   striped = false,
   resizable = false,
@@ -1555,6 +1561,7 @@ export function DataTable<T extends TableRow>({
             const value = String(group.groupingValue);
             const isShut = shut.has(value);
             const leaves = group.getLeafRows().map((leaf) => leaf.original);
+            const held = groupCount?.(value) ?? leaves.length;
             return (
               <TableRow
                 key={group.id}
@@ -1590,13 +1597,12 @@ export function DataTable<T extends TableRow>({
                     />
                     {/* Named by its words, the value then the count, two words apart
                         (WCAG 2.5.3, Label in Name). */}
-                    {value}{' '}
-                    <span className="font-medium text-fg-muted tabular-nums">{leaves.length}</span>{' '}
+                    {value} <span className="font-medium text-fg-muted tabular-nums">{held}</span>{' '}
                     <span className="sr-only">
                       {t(
                         'components.table.data-table.rows_word',
                         { one: 'row', other: 'rows' },
-                        { count: leaves.length },
+                        { count: held },
                       )}
                     </span>
                   </button>

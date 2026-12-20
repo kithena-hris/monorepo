@@ -203,6 +203,21 @@ describe('<DataTable groupBy>', () => {
     // The card's chevron cell is the row's last child, so the menu's cell is padded by name.
     expect(body?.querySelector('td:nth-last-child(2)')).toHaveClass('pe-5');
   });
+
+  it('counts a whole group in its heading when the table says how many it holds', () => {
+    const team = people[0]?.team ?? '';
+    render(
+      <DataTable
+        label="People"
+        rows={people}
+        columns={columns}
+        rowId={(p) => p.id}
+        groupBy={(p) => p.team}
+        groupCount={(group) => (group === team ? 240 : undefined)}
+      />,
+    );
+    expect(screen.getByRole('button', { name: `${team} 240 rows` })).toBeInTheDocument();
+  });
 });
 
 interface Scientist {
