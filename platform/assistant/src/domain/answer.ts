@@ -91,6 +91,7 @@ const MODULE_NAMES: Readonly<Record<ModuleKey, string>> = {
   compensation: 'Compensation',
   recruiting: 'Recruiting',
   reporting: 'Reporting',
+  payroll: 'Payroll',
 };
 /** What a missing module would have shown: "I can’t see time off". */
 const MISSING: Partial<Record<ModuleKey, string>> = {
