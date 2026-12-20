@@ -65,7 +65,7 @@ box is ticked when its ticket lands. Branch `payroll`, one pull request.
       settings, persisted operations.
 - [x] **PAY-051** Gateway graphs, compose, VM deploy, CI matrix, production
       workflow, back-office module list, audit.
-- [ ] **PAY-052** Words in every language.
+- [x] **PAY-052** Words in every language.
 - [x] **PAY-053** Phone: desktop only.
 - [x] **PAY-054** `CLAUDE.md`, `DESIGN.md`, `PRODUCT.md`.
 

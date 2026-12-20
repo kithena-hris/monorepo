@@ -213,3 +213,11 @@ No model reads pay.
 25. A department, a location, a legal entity and a cost centre are picked
     from the ones in use; typing a new name adds it. Standing alone, Payroll
     has no other list to pick from.
+26. Time Off's first-load JavaScript budget went from 566 KB to 567 KB
+    (`apps/web/acceptance/perf.acceptance.test.ts`). Payroll adds to the
+    shell what every module adds, a sidebar entry, an area and its actions,
+    and the page measured 566.14.
+27. Payroll's words were translated in the session, not by the model the
+    translations workflow uses, and have not been read by a native speaker.
+    A pay run is "Abrechnungslauf", "cycle de paie", "ciclo de nómina"; a pay
+    item is "Lohnart", "rubrique de paie", "concepto de nómina".
