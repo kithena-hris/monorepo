@@ -369,7 +369,9 @@ describe('Time Off with People absent', () => {
       body: { from: '2026-10-01', to: '2026-10-31', members: 5 },
     });
     const event = app.state(TENANT).events.find((e) => e.eventName === 'timeoff.period.closed');
-    const told = (event?.payload as { members: { personId: string; leave: unknown[] }[] }).members;
+    const told =
+      (event?.payload as { members?: { personId: string; leave: unknown[] }[] } | undefined)
+        ?.members ?? [];
     expect(told).toContainEqual(
       expect.objectContaining({
         personId: people.hana,

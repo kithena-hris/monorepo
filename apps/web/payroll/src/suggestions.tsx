@@ -13,8 +13,8 @@ import type { OverviewData, Row, RunData, RunEmployeeData } from './types';
  *
  * One suggestion at a time: what stops the month, what to check, or what the
  * next step is, one line on why, and the one press that opens it. Putting it
- * away brings the next, and what was put away stays away while the browser is
- * open.
+ * away brings the next, and what was put away stays away until the page is
+ * loaded again.
  *
  * Every figure and every sentence is Payroll's own, from what the page
  * already holds. No model reads anybody's pay (PRD §11), and nothing here
@@ -260,18 +260,12 @@ export function employeeSuggestions(data: RunEmployeeData): Suggestion[] {
   return out;
 }
 
-const KEY = 'payroll.suggestions.put-away';
-
-/** The ids put away in this browser session. */
-function putAway(): string[] {
-  try {
-    const kept: unknown = JSON.parse(sessionStorage.getItem(KEY) ?? '[]');
-    return Array.isArray(kept) ? kept.filter((id): id is string => typeof id === 'string') : [];
-  } catch {
-    // No storage, or something else's value under the key: nothing is put away.
-    return [];
-  }
-}
+/*
+ * The ids put away, kept in memory only. An id carries the figure it was said
+ * about, so that a changed figure is offered again, and a figure about
+ * somebody's pay is never written to the browser's storage.
+ */
+const putAway = new Set<string>();
 
 export function Suggestions({
   items,
@@ -282,7 +276,7 @@ export function Suggestions({
   // and a page drawn inside another (the Inbox's pane) has no window foot of its own.
   const [away, setAway] = useState<readonly string[] | null>(null);
   useEffect(() => {
-    if (window.self === window.top) setAway(putAway());
+    if (window.self === window.top) setAway([...putAway]);
   }, []);
   // The suggestion's own link: the button presses it, so the host follows it as it follows any link.
   const link = useRef<HTMLAnchorElement>(null);
@@ -309,13 +303,8 @@ export function Suggestions({
                 }),
             })}
         onDismiss={() => {
-          const next = [...putAway().filter((id) => id !== shown.id), shown.id];
-          setAway(next);
-          try {
-            sessionStorage.setItem(KEY, JSON.stringify(next));
-          } catch {
-            // Private windows and blocked storage: put away until the page is left.
-          }
+          putAway.add(shown.id);
+          setAway([...putAway]);
         }}
         // Clear of the tab bar under a finger.
         className="touch:bottom-24"
