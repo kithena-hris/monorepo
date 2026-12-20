@@ -9,7 +9,7 @@ describe('which modules a company holds (PEO-114)', () => {
   });
 
   it('refuses a module that does not exist, rather than dropping it', () => {
-    const checked = checkEntitlements(['module.people', 'module.payroll']);
+    const checked = checkEntitlements(['module.people', 'module.benefits']);
     expect(checked.ok).toBe(false);
     if (!checked.ok) {
       expect(checked.error.code).toBe('ENTITLEMENT_UNKNOWN');

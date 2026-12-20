@@ -133,7 +133,10 @@ export async function importEmployees(
       [...all.values()].find((e) => email !== null && e.email?.toLowerCase() === email) ??
       null;
     const name = cell('name');
-    if (found === null && name === null) return bad('A new employee needs a name');
+    if (found === null && name === null) {
+      bad('A new employee needs a name');
+      return;
+    }
 
     const day = (c: Column): string | null | undefined => {
       const text = cell(c);

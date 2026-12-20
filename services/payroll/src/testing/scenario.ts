@@ -39,9 +39,40 @@ const fixedClock = (today: string): Clock =>
     instant: () => `${today}T09:00:00.000Z` as never,
   }) as unknown as Clock;
 
+interface Row {
+  readonly personId: string;
+  readonly totalMinor: number;
+  readonly checks: readonly string[];
+}
+
+/** What the scenario reads of an answer's JSON, whichever screen it is. */
+interface Body {
+  readonly error: { readonly code: string };
+  readonly bank: { readonly account: string };
+  readonly problems: unknown;
+  readonly count: { readonly all: number };
+  readonly groups: readonly { readonly label: string; readonly rows: readonly Row[] }[];
+  readonly period: { readonly checksum: string };
+  readonly blocking: number;
+  readonly views: unknown;
+  readonly totals: readonly unknown[];
+  readonly allTotals: readonly unknown[];
+  readonly lines: readonly { readonly itemKey: string; readonly amountMinor: number }[];
+  readonly adjustments: readonly unknown[];
+  readonly month: string;
+  readonly filename: string;
+  readonly base64: string;
+  readonly rows: readonly {
+    readonly month: string;
+    readonly state: string;
+    readonly summary: readonly unknown[];
+  }[];
+  readonly trend: readonly unknown[];
+}
+
 interface Answer {
   readonly status: number;
-  readonly body: any; // eslint-disable-line @typescript-eslint/no-explicit-any -- a screen's JSON, read as a screen would
+  readonly body: Body;
 }
 
 export async function decemberToJanuary(h: Harness): Promise<void> {
@@ -89,7 +120,7 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
     if (answer === null) throw new Error(`no route for ${path}`);
     return answer as Answer;
   };
-  const good = async (...args: Parameters<typeof call>): Promise<any> => {
+  const good = async (...args: Parameters<typeof call>): Promise<Body> => {
     const answer = await call(...args);
     expect(answer.status, JSON.stringify(answer.body)).toBe(200);
     return answer.body;
@@ -222,11 +253,11 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
     changed: 0,
   });
   const directory = await good('admin', 'GET', '/employees?group=department&sort=base&dir=desc');
-  expect(directory.groups.map((g: any) => [g.label, g.rows.length])).toEqual([
+  expect(directory.groups.map((g) => [g.label, g.rows.length])).toEqual([
     ['Engineering', 3],
     ['Sales', 1],
   ]);
-  const dee = directory.groups[1].rows[0].personId as string;
+  const dee = directory.groups[1]?.rows[0]?.personId ?? '';
 
   /* ------------------------------------------- Time Off closes December -- */
   const closed = await consume(
@@ -260,8 +291,11 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
   let run = await good('admin', 'GET', '/runs/2026-12');
   expect(run.count.all).toBe(4);
   expect(run.period).toMatchObject({ state: 'open', payDate: '2026-12-31', canEdit: true });
-  const rowOf = (r: any, personId: string) =>
-    r.groups.flatMap((g: any) => g.rows).find((x: any) => x.personId === personId);
+  const rowOf = (r: Body, personId: string): Row => {
+    const row = r.groups.flatMap((g) => g.rows).find((x) => x.personId === personId);
+    if (row === undefined) throw new Error(`${personId} is not in the run`);
+    return row;
+  };
   // 3,000.00 less 2 of 31 days.
   expect(rowOf(run, ada)).toMatchObject({ totalMinor: 280_645, department: 'Engineering' });
   expect(rowOf(run, ada).checks).toContain('unpaid_leave');
@@ -305,7 +339,7 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
     entry: { unpaidDays: '0', overtimeHours: '0', workedHours: '90' },
   });
   const adasMonth = await good('admin', 'GET', `/runs/2026-12/employees/${ada}`);
-  expect(adasMonth.lines.map((l: any) => [l.itemKey, l.amountMinor])).toEqual([
+  expect(adasMonth.lines.map((l) => [l.itemKey, l.amountMinor])).toEqual([
     ['base_salary', 300_000],
     ['unpaid_leave', -19_355],
     ['bonus', 50_000],
@@ -407,7 +441,7 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
   await pay(ada, 330_000, 'month', '2026-12-01');
   const january = await good('admin', 'GET', `/runs/2027-01/employees/${ada}`);
   // December was approved at 3,000.00 less two unpaid days; at 3,300.00 it is 280.65 more.
-  expect(january.lines.find((l: any) => l.itemKey === 'retro_pay')).toMatchObject({
+  expect(january.lines.find((l) => l.itemKey === 'retro_pay')).toMatchObject({
     amountMinor: 28_065,
     forMonth: '2026-12',
   });
@@ -418,11 +452,11 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
   ).toBe('REASON_REQUIRED');
   await good('admin', 'POST', '/runs/2026-12/move', { act: 'mark_paid', paidOn: '2026-12-28' });
   const months = await good('admin', 'GET', '/runs');
-  expect(months.rows.slice(0, 2).map((r: any) => [r.month, r.state])).toEqual([
+  expect(months.rows.slice(0, 2).map((r) => [r.month, r.state])).toEqual([
     ['2027-01', 'open'],
     ['2026-12', 'paid'],
   ]);
-  expect(months.rows[1].summary[0]).toMatchObject({ employees: 3, totalMinor: 845_645 });
+  expect(months.rows[1]?.summary[0]).toMatchObject({ employees: 3, totalMinor: 845_645 });
   const overview = await good('admin', 'GET', '/overview');
   expect(overview).toMatchObject({ month: '2027-01', currency: 'EUR', empty: false });
   expect(overview.trend.at(-2)).toMatchObject({
