@@ -43,6 +43,18 @@ describe('writing a file', () => {
     const xml = sheetXml(rows);
     expect(xml).toContain('<c r="B2" s="4"><v>1234.50</v></c>');
     expect(sheetXml([['x'], [{ money: '1234' }]])).toContain('s="3"><v>1234</v>');
+    // A marked cell is its style's yellow twin, and an empty one is still filled.
+    const lit = sheetXml(
+      [
+        ['x', 'y'],
+        ['a', { money: '1.50' }],
+        [null, 'b'],
+      ],
+      new Set(['1:1', '2:0']),
+    );
+    expect(lit).toContain('<c r="B2" s="10"><v>1.50</v></c>');
+    expect(lit).toContain('<c r="A3" s="6"/>');
+    expect(lit).toContain('<c r="A2" t="inlineStr">');
     const book = xlsxOf([{ name: 'Summary', rows }]);
     expect(Buffer.from(book.subarray(0, 2)).toString()).toBe('PK');
   });

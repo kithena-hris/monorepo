@@ -1237,7 +1237,7 @@
   },
   "run.hours_worked": {
     "text": "Hours worked",
-    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TimeDialog: text inside <Ask>."
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: text built in code."
   },
   "run.hours_worked_hint": {
     "text": "Paid at the hourly rate.",
@@ -1275,13 +1275,25 @@
     "text": "Leave in this month",
     "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, LeaveCard: text inside <CardTitle>."
   },
+  "run.leave_left": {
+    "text": "Leave left",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: text built in code."
+  },
   "run.leave_paid": {
     "text": "Paid · no change to pay",
     "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
   },
+  "run.leave_pending": {
+    "text": "Leave pending",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: text built in code."
+  },
   "run.leave_statutory": {
     "text": "Statutory · no change to pay",
     "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
+  },
+  "run.leave_taken": {
+    "text": "Leave taken",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: text built in code."
   },
   "run.leave_type": {
     "text": "Leave type",
@@ -1457,7 +1469,7 @@
   },
   "run.overtime_hours": {
     "text": "Overtime hours",
-    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TimeDialog: text inside <Ask>."
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: text built in code."
   },
   "run.overtime_hours_hint": {
     "text": "Paid at the overtime rate set in Payroll’s settings.",
@@ -1689,7 +1701,7 @@
   },
   "run.unpaid_days": {
     "text": "Unpaid days",
-    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, TimeDialog: text inside <Ask>."
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: text built in code."
   },
   "run.unpaid_days_hint": {
     "text": "Days of unpaid leave, taken off the salary.",
@@ -1725,6 +1737,10 @@
   },
   "run.view_leavers": {
     "text": "Leavers",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
+  },
+  "run.view_retrospective": {
+    "text": "Retrospective",
     "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: text built in code."
   },
   "run.views": {
@@ -2011,8 +2027,8 @@
     "text": "Reimbursements",
     "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
   },
-  "shared.category_retro": {
-    "text": "Back pay",
+  "shared.category_retrospective": {
+    "text": "Retrospective pay",
     "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx: text built in code."
   },
   "shared.category_salary": {
@@ -2055,8 +2071,8 @@
     "text": "No salary",
     "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, CHECK: a \"label\" value."
   },
-  "shared.check_retro": {
-    "text": "Back pay",
+  "shared.check_retrospective": {
+    "text": "Retrospective",
     "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. shared.tsx, CHECK: a \"label\" value."
   },
   "shared.check_salary_changed": {

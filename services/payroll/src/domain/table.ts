@@ -26,6 +26,22 @@ export interface Person {
   readonly hasBank: boolean;
 }
 
+/**
+ * What Time Off counted for somebody's month, beside what they are paid (PRD
+ * §3): decimals as it sends them. Null on a row: it has not closed the month.
+ */
+export interface TimeFacts {
+  /** Null: nobody said. */
+  readonly workedHours: string | null;
+  readonly overtimeHours: string;
+  readonly unpaidDays: string;
+  /** Working days away in the absences that began in the month, paid or not. */
+  readonly leaveDays: string;
+  /** What is left of their leave at the month's end, and what waits for a decision; null where Time Off did not say. */
+  readonly leaveLeftDays: string | null;
+  readonly leavePendingDays: string | null;
+}
+
 export interface Row extends Person {
   readonly payType: PayType;
   readonly currency: string;
@@ -39,6 +55,7 @@ export interface Row extends Person {
   readonly lossMinor: number;
   readonly change: Change | null;
   readonly checks: readonly Check[];
+  readonly time: TimeFacts | null;
 }
 
 export function rowOf(
@@ -48,6 +65,7 @@ export function rowOf(
   items: readonly PayItem[],
   thresholdPct: number,
   rule: ProrationRule,
+  time: TimeFacts | null = null,
 ): Row {
   const byCategory: Partial<Record<ItemCategory, number>> = {};
   for (const l of statement.lines) {
@@ -67,10 +85,12 @@ export function rowOf(
     lossMinor: lossOfPay(statement, rule)?.totalMinor ?? 0,
     change: change(statement, previous, items),
     checks: checksOf({ statement, previous, person, thresholdPct }),
+    time,
   };
 }
 
-export const VIEWS = ['all', 'attention', 'changed', 'joiners', 'leavers'] as const;
+/** `retro`: the rows a change made after a month was approved pays or takes back (PRD §5.7). */
+export const VIEWS = ['all', 'attention', 'changed', 'retro', 'joiners', 'leavers'] as const;
 export type View = (typeof VIEWS)[number];
 
 export function inView(row: Row, view: View): boolean {
@@ -81,6 +101,8 @@ export function inView(row: Row, view: View): boolean {
       return row.checks.some((c) => ATTENTION.includes(c));
     case 'changed':
       return row.change !== null && row.change.deltaMinor !== 0;
+    case 'retro':
+      return row.checks.includes('retro');
     case 'joiners':
       return row.checks.includes('joined');
     case 'leavers':

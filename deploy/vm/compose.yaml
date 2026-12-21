@@ -399,7 +399,7 @@ services:
     env_file: payroll.env
     environment:
       NODE_ENV: production
-      NODE_OPTIONS: --max-old-space-size=112
+      NODE_OPTIONS: --max-old-space-size=160
       KAFKA_BROKERS: redpanda:9092
       PAYROLL_DATABASE_URL: postgres://svc_payroll:${PAYROLL_DB_PASSWORD:?PAYROLL_DB_PASSWORD is set by deploy.sh}@postgres:5432/kithena
     stop_grace_period: 30s
@@ -421,9 +421,11 @@ services:
       redpanda: { condition: service_healthy }
     deploy:
       resources:
-        # ponytail: a guess; a month is a few rows a person, and a workbook is
-        # built in memory. Measure after the first deploy.
-        limits: { memory: 192m, cpus: '0.5' }
+        # Measured with 5,000 employees: 146 MiB at rest, and a month computed
+        # from all of them is CPU for most of a second at half a core. A whole
+        # core, as People and Time Off have, and room for the months and the
+        # directory it keeps between reads (`application/kept.ts`).
+        limits: { memory: 256m, cpus: '1.0' }
 
   # The outbox relay: Debezium Server, one per database, each tailing one
   # outbox and publishing its rows to Redpanda (`debezium.env` has the

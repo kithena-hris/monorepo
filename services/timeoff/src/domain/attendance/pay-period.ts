@@ -176,7 +176,14 @@ export function close(args: {
   /** From the ledger (TOF-014). A member missing here had neither, and took no leave. */
   balances: ReadonlyMap<
     PersonId,
-    { unpaidDays: DayAmount; negativeBalanceDays: DayAmount; leave?: readonly LeaveTaken[] }
+    {
+      unpaidDays: DayAmount;
+      negativeBalanceDays: DayAmount;
+      leave?: readonly LeaveTaken[];
+      /** What is left of the tracked day types, and what waits for a decision. */
+      leaveLeftDays?: DayAmount;
+      leavePendingDays?: DayAmount;
+    }
   >;
   /** Hourly rates, where known; a member missing here is sent hours only. */
   rates?: ReadonlyMap<PersonId, Money>;
@@ -222,6 +229,8 @@ export function close(args: {
     negativeBalanceDays: args.balances.get(personId)?.negativeBalanceDays ?? zero,
     overtimeAmount: priced(m.paidMinutes, args.rates?.get(personId), args.multiplier ?? '1'),
     leave: args.balances.get(personId)?.leave ?? [],
+    leaveLeftDays: args.balances.get(personId)?.leaveLeftDays ?? null,
+    leavePendingDays: args.balances.get(personId)?.leavePendingDays ?? null,
   }));
 
   return ok({

@@ -3,8 +3,12 @@ import { createYoga } from 'graphql-yoga';
 import { TenantId } from '@kithena/contracts';
 import { logger } from '@kithena/telemetry';
 
+import { contextOf } from './application/context.js';
+import { directoryOf } from './application/employees.js';
 import { kept, telling } from './application/kept.js';
 import type { Deps, UnitOfWork } from './application/ports.js';
+import { workingMonth } from './application/runs.js';
+import { monthList } from './application/world.js';
 import { yogaOptions } from './graphql/schema.js';
 import { callerFromHeaders, withMember, type RecordedEntitlements } from './http/caller.js';
 import { payrollListener, payrollServer } from './http/server.js';
@@ -26,6 +30,30 @@ export interface Composed {
   readonly storage: { readonly uow: UnitOfWork; readonly deps: Deps } | null;
 }
 
+/**
+ * `run` for a company once nothing has asked for it for `wait` ms: People
+ * sending five thousand employees is one run, after the last of them.
+ * A timer started by the write itself, never a sweep.
+ */
+function afterQuiet(
+  run: (tenantId: string) => Promise<unknown>,
+  wait = 200,
+): (tenantId: string) => void {
+  const timers = new Map<string, NodeJS.Timeout>();
+  return (tenantId) => {
+    clearTimeout(timers.get(tenantId));
+    const timer = setTimeout(() => {
+      timers.delete(tenantId);
+      run(tenantId).catch((error: unknown) => {
+        logger.warn({ module: 'payroll', err: error }, 'could not work a company out ahead');
+      });
+    }, wait);
+    // Never what keeps the process alive.
+    timer.unref();
+    timers.set(tenantId, timer);
+  };
+}
+
 export function composePayroll(env: NodeJS.ProcessEnv = process.env): Composed {
   const db = payrollDatabase(env);
   if (db === null) {
@@ -45,7 +73,27 @@ export function composePayroll(env: NodeJS.ProcessEnv = process.env): Composed {
       'PAYROLL_ENCRYPTION_KEY is not set; bank accounts cannot be kept',
     );
   const answers = kept();
-  const uow = telling(drizzleUnitOfWork(db, sealer), answers.wrote);
+  const stored = drizzleUnitOfWork(db, sealer);
+  /** The server's dependencies, once it is built below: a write cannot land before then. */
+  const warmed: { deps: Deps | null } = { deps: null };
+  // A write drops what was kept for the company; a moment later it is worked
+  // out again, so the next page somebody opens does not wait for it.
+  const warm = afterQuiet((tenantId) =>
+    stored.run(TenantId.parse(tenantId), async (tx) => {
+      if (warmed.deps === null) return;
+      const ctx = await contextOf(warmed.deps, tx, {
+        tenantId: TenantId.parse(tenantId),
+        accountId: 'system',
+        personId: null,
+        correlationId: uuidv7(),
+      });
+      await Promise.all([directoryOf(ctx), monthList(ctx, await workingMonth(ctx))]);
+    }),
+  );
+  const uow = telling(stored, (tenantId) => {
+    answers.wrote(tenantId);
+    warm(tenantId);
+  });
   const internalToken = env['PAYROLL_API_TOKEN'] ?? env['INTERNAL_API_TOKEN'] ?? '';
   const recorded: RecordedEntitlements = async (tenantId) => {
     const kept = (await uow.run(TenantId.parse(tenantId), (tx) =>
@@ -69,5 +117,6 @@ export function composePayroll(env: NodeJS.ProcessEnv = process.env): Composed {
     },
     uuidv7,
   );
+  warmed.deps = deps;
   return { listener, storage: { uow, deps } };
 }

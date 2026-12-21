@@ -29,10 +29,11 @@ import type { PeriodRecord, Summary, TimeRecord } from './ports.js';
 import {
   blank,
   isFinal,
-  listOf,
   monthList,
   monthView,
+  personWorld,
   standing,
+  viewOf,
   worldOf,
   type MonthList,
 } from './world.js';
@@ -113,7 +114,7 @@ export async function runScreen(
   const { groups, next } = pageOf<Grouped>(groupRows(shown, query.group), after);
   // A later page is rows alone: the first read already said everything else.
   if (after > 0) return ok({ groups, next });
-  const stored = (await ctx.tx.periods.list()).map((p) => p.month);
+  const stored = view.periods.map((p) => p.month);
   return ok({
     month,
     // The months a reader can switch to from this one, itself among them.
@@ -134,6 +135,8 @@ export async function runScreen(
     options: optionsOf(view.rows),
     items: view.items.map((i) => ({ ...i, name: itemName(view.items, i.key) })),
     count: { shown: shown.length, all: view.rows.length },
+    /** Time Off has said something of somebody in the month: the table has its columns. */
+    timed: view.rows.some((r) => r.time !== null),
   });
 }
 
@@ -152,11 +155,16 @@ export async function runEmployeeScreen(
 ): Promise<Result<unknown>> {
   const may = staff(ctx);
   if (!may.ok) return may;
-  const view = await monthView(ctx, month);
-  const row = view.rows.find((r) => r.personId === personId);
-  const frozen = view.current.find((f) => f.statement.personId === personId);
+  // Their own facts, read for them alone; the month's list only says who comes before and after.
+  const [list, world] = await Promise.all([
+    monthList(ctx, month),
+    personWorld(ctx, month, personId),
+  ]);
+  const view = viewOf(ctx, world, month);
+  const row = view.rows[0];
+  const frozen = view.current[0];
   if (row === undefined || frozen === undefined) return err(notFound('employee in this month'));
-  const employee = view.world.employees.find((e) => e.personId === personId) ?? null;
+  const employee = world.employees[0] ?? null;
   const time = view.world.time.get(`${month}:${personId}`) ?? null;
   const sent = view.world.sent.get(`${month}:${personId}`) ?? null;
   const before = view.previous.get(personId) ?? null;
@@ -172,11 +180,11 @@ export async function runEmployeeScreen(
       grossMinor: s.grossMinor,
       totalMinor: s.totalMinor,
     }));
-  const ids = view.rows.map((r) => r.personId);
+  const ids = list.rows.map((r) => r.personId);
   const at = ids.indexOf(personId);
   return ok({
     month,
-    period: periodOf(ctx, listOf(view)),
+    period: periodOf(ctx, list),
     final: isFinal(view.period),
     row,
     lines: frozen.statement.lines.map((l) => describe(items, l)),
@@ -243,12 +251,16 @@ export async function workingMonth(ctx: Ctx): Promise<Month> {
   return started[0] ?? ctx.month;
 }
 
+/** How many rows the overview sends of each of its lists: what a widget shows. */
+export const LISTED = 5;
+
 /** P1: where payroll stands. */
 export async function overviewScreen(ctx: Ctx): Promise<Result<unknown>> {
   const may = staff(ctx);
   if (!may.ok) return may;
   const month = await workingMonth(ctx);
-  const view = await monthView(ctx, month);
+  const view = await monthList(ctx, month);
+  const periods = new Map(view.periods.map((p) => [p.month, p]));
   const totals = totalsOf(view.rows);
   const currency = totals[0]?.currency ?? ctx.settings.currency;
   const own = view.rows.filter((r) => r.currency === currency);
@@ -261,7 +273,7 @@ export async function overviewScreen(ctx: Ctx): Promise<Result<unknown>> {
   }));
   // Twelve months to here: what each approved month came to, and this one as it stands.
   const trend = Array.from({ length: 12 }, (_, i) => shift(month, i - 11)).map((m) => {
-    const period = view.world.periods.get(m);
+    const period = periods.get(m);
     const sum =
       m === month
         ? totals.find((x) => x.currency === currency)
@@ -274,27 +286,34 @@ export async function overviewScreen(ctx: Ctx): Promise<Result<unknown>> {
     };
   });
   const flagged = (check: Check) => view.rows.filter((r) => r.checks.includes(check));
+  const moved = (r: Row) => Math.abs(r.change?.deltaMinor ?? 0);
+  const lists = {
+    attention: view.rows.filter((r) => inView(r, 'attention')),
+    // The largest change first, whichever way it went.
+    movers: view.rows.filter((r) => moved(r) !== 0).sort((a, b) => moved(b) - moved(a)),
+    joiners: flagged('joined'),
+    leavers: flagged('left'),
+  };
   return ok({
     month,
     thisMonth: ctx.month,
     currency,
-    period: periodOf(ctx, listOf(view)),
+    period: periodOf(ctx, view),
     final: isFinal(view.period),
     totals,
     blocking: blockingIn(view.rows),
     employees: view.rows.length,
-    attention: view.rows.filter((r) => inView(r, 'attention')),
-    movers: sortRows(
-      view.rows.filter((r) => r.change !== null && r.change.deltaMinor !== 0),
-      'delta',
-      'desc',
-    ),
-    joiners: flagged('joined'),
-    leavers: flagged('left'),
+    // A widget lists a handful: the lists are cut here and counted whole.
+    ...(Object.fromEntries(
+      Object.entries(lists).map(([list, rows]) => [list, rows.slice(0, LISTED)]),
+    ) as Record<keyof typeof lists, Row[]>),
+    counts: Object.fromEntries(
+      Object.entries(lists).map(([list, rows]) => [list, rows.length]),
+    ) as Record<keyof typeof lists, number>,
     byDepartment,
     trend,
     /** Nobody to pay yet: the screen says how to add people instead of showing zeros. */
-    empty: view.world.employees.length === 0,
+    empty: view.employed === 0,
   });
 }
 
@@ -315,13 +334,10 @@ export function monthsListed(stored: readonly Month[], thisMonth: Month): Month[
 export async function runsScreen(ctx: Ctx): Promise<Result<unknown>> {
   const may = staff(ctx);
   if (!may.ok) return may;
-  const periods = new Map((await ctx.tx.periods.list()).map((p) => [p.month, p]));
+  // This month's list knows every month's record and who approved it.
+  const here = await monthList(ctx, ctx.month);
+  const periods = new Map(here.periods.map((p) => [p.month, p]));
   const months = monthsListed([...periods.keys()], ctx.month);
-  const names = new Map(
-    (await ctx.tx.employees.list()).flatMap((e) =>
-      e.accountId === null ? [] : [[e.accountId, e.name] as const],
-    ),
-  );
   const rows = [];
   for (const month of months) {
     const period = periods.get(month) ?? blank(month, ctx.settings);
@@ -331,7 +347,7 @@ export async function runsScreen(ctx: Ctx): Promise<Result<unknown>> {
     let attention: number | null = null;
     if (computes) {
       // eslint-disable-next-line no-await-in-loop -- one or two months, each its own read
-      const view = await monthView(ctx, month);
+      const view = month === ctx.month ? here : await monthList(ctx, month);
       summary = summaryOf(totalsOf(view.rows));
       attention = view.rows.filter((r) => inView(r, 'attention')).length;
     }
@@ -341,7 +357,7 @@ export async function runsScreen(ctx: Ctx): Promise<Result<unknown>> {
       started: periods.has(month),
       payDate: period.payDate,
       paidOn: period.paidOn,
-      approvedBy: period.approvedBy === null ? null : (names.get(period.approvedBy) ?? null),
+      approvedBy: period.approvedBy === null ? null : (here.actors[period.approvedBy] ?? null),
       approvedAt: period.approvedAt,
       summary,
       attention,

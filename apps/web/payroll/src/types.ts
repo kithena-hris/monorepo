@@ -106,6 +106,18 @@ export interface Row extends Named {
   readonly lossMinor: number;
   readonly change: Change | null;
   readonly checks: readonly Check[];
+  /** What Time Off counted for the month, as decimals; null before it has closed it. */
+  readonly time?: TimeFacts | null;
+}
+
+export interface TimeFacts {
+  readonly workedHours: string | null;
+  readonly overtimeHours: string;
+  readonly unpaidDays: string;
+  /** Working days away, paid or not. */
+  readonly leaveDays: string;
+  readonly leaveLeftDays: string | null;
+  readonly leavePendingDays: string | null;
 }
 
 export interface Totals {
@@ -179,10 +191,12 @@ export interface OverviewData {
   readonly totals: readonly Totals[];
   readonly blocking: number;
   readonly employees: number;
+  /** The first few of each list, as a widget shows them; `counts` says how many there are. */
   readonly attention: readonly Row[];
   readonly movers: readonly Row[];
   readonly joiners: readonly Row[];
   readonly leavers: readonly Row[];
+  readonly counts: Readonly<Record<'attention' | 'movers' | 'joiners' | 'leavers', number>>;
   readonly byDepartment: readonly {
     readonly key: string;
     readonly label: string | null;
@@ -225,6 +239,8 @@ export interface RunData {
   readonly final: boolean;
   readonly blocking: number;
   readonly views: Readonly<Record<string, number>>;
+  /** Time Off has said something of somebody in the month: the table shows what it counted. */
+  readonly timed?: boolean;
   readonly groups: readonly Grouped[];
   /** Where the next page of rows begins; null when these are all. */
   readonly next?: string | null;

@@ -4,7 +4,7 @@ import type { Month } from './calendar.js';
 import { itemOf, type PayItem } from './items.js';
 import type { Statement } from './pay.js';
 import type { PeriodState } from './period.js';
-import type { Person } from './table.js';
+import type { Person, TimeFacts } from './table.js';
 
 /**
  * A month as the tables a file holds (PRD §8): a row an employee, a row a pay
@@ -20,6 +20,12 @@ export interface Table {
   readonly name: string;
   /** The first row is the header. */
   readonly rows: readonly (readonly Cell[])[];
+  /**
+   * The cells a retrospective change stands in, as `row:column` from 0: what
+   * a change made after its month was approved pays or takes back. A workbook
+   * fills them yellow; a CSV has no colour and says it in a column.
+   */
+  readonly marked?: ReadonlySet<string>;
 }
 
 export interface BankAccount {
@@ -60,6 +66,8 @@ export interface ExportInput {
   readonly statements: readonly Statement[];
   readonly items: readonly PayItem[];
   readonly bank: (personId: string) => BankAccount | null;
+  /** What Time Off counted for each of them in the month; absent, the file has no such columns. */
+  readonly time?: (personId: string) => TimeFacts | null;
   readonly month: Month;
   readonly t: Words;
 }
@@ -95,6 +103,19 @@ export function summaryTable(input: ExportInput): Table {
   ];
   const of = (s: Statement, key: string): number =>
     s.lines.filter((l) => l.itemKey === key).reduce((sum, l) => sum + l.amountMinor, 0);
+  // What Time Off counted, when it has said anything of anybody here.
+  const times = new Map(rows.map((r) => [r.person.personId, input.time?.(r.person.personId)]));
+  const timed = [...times.values()].some((x) => x != null);
+  const FIRST = 7;
+  const marked = new Set<string>();
+  rows.forEach(({ statement: s }, i) => {
+    const retro = columns.flatMap((key, c) =>
+      s.lines.some((l) => l.itemKey === key && l.source === 'retro') ? [c] : [],
+    );
+    // The amount, and the name, so the row is found in a long sheet.
+    for (const c of retro) marked.add(`${String(i + 1)}:${String(FIRST + c)}`);
+    if (retro.length > 0) marked.add(`${String(i + 1)}:1`);
+  });
   const header: Cell[] = [
     t('export.number', 'Personnel number'),
     t('export.employee', 'Employee'),
@@ -107,7 +128,31 @@ export function summaryTable(input: ExportInput): Table {
     t('export.gross', 'Gross'),
     t('export.deductions', 'Deductions'),
     t('export.total', 'Total'),
+    ...(timed
+      ? [
+          t('export.worked_hours', 'Hours worked'),
+          t('export.overtime_hours', 'Overtime hours'),
+          t('export.unpaid_days', 'Unpaid days'),
+          t('export.leave_days', 'Leave taken (days)'),
+          t('export.leave_left', 'Leave left (days)'),
+          t('export.leave_pending', 'Leave pending (days)'),
+        ]
+      : []),
   ];
+  const timeCells = (personId: string): Cell[] => {
+    if (!timed) return [];
+    const x = times.get(personId) ?? null;
+    return x === null
+      ? [null, null, null, null, null, null]
+      : [
+          x.workedHours,
+          x.overtimeHours,
+          x.unpaidDays,
+          x.leaveDays,
+          x.leaveLeftDays,
+          x.leavePendingDays,
+        ];
+  };
   const body = rows.map(({ person: p, statement: s }): Cell[] => [
     p.number,
     p.name,
@@ -122,6 +167,7 @@ export function summaryTable(input: ExportInput): Table {
     money(s.grossMinor, s.currency),
     money(s.deductionsMinor, s.currency),
     money(s.totalMinor, s.currency),
+    ...timeCells(p.personId),
   ]);
   const currencies = [...new Set(rows.map((r) => r.statement.currency))].sort();
   const totals = currencies.map((currency): Cell[] => {
@@ -145,7 +191,7 @@ export function summaryTable(input: ExportInput): Table {
       add((s) => s.totalMinor),
     ];
   });
-  return { name: t('export.summary', 'Summary'), rows: [header, ...body, ...totals] };
+  return { name: t('export.summary', 'Summary'), rows: [header, ...body, ...totals], marked };
 }
 
 /** A row a pay line: what a provider's import reads. */
@@ -163,7 +209,9 @@ export function linesTable(input: ExportInput): Table {
     t('export.currency', 'Currency'),
     t('export.for_month', 'For month'),
     t('export.note', 'Note'),
+    t('export.retrospective', 'Retrospective'),
   ];
+  const yes = t('export.yes', 'Yes');
   const body = pairs(input).flatMap(({ person: p, statement: s }) =>
     s.lines.map((l): Cell[] => [
       p.number,
@@ -181,9 +229,15 @@ export function linesTable(input: ExportInput): Table {
       s.currency,
       l.forMonth ?? s.month,
       l.note,
+      l.source === 'retro' ? yes : null,
     ]),
   );
-  return { name: t('export.lines', 'Lines'), rows: [header, ...body] };
+  // A retrospective line, whole.
+  const marked = new Set<string>();
+  body.forEach((row, i) => {
+    if (row.at(-1) === yes) row.forEach((_, c) => marked.add(`${String(i + 1)}:${String(c)}`));
+  });
+  return { name: t('export.lines', 'Lines'), rows: [header, ...body], marked };
 }
 
 /** A row a person owed something: what a payment file is keyed from. */
@@ -251,6 +305,13 @@ export function aboutTable(
       [t('export.approved_at', 'Approved at'), input.approvedAt],
       [t('export.checksum', 'Checksum'), input.checksum],
       [t('export.exported_at', 'Exported at'), input.exportedAt],
+      [
+        t('export.retrospective_changes', 'Retrospective changes'),
+        t(
+          'export.retrospective_note',
+          'A change made after its month was approved is paid in this one: a line marked Retrospective, naming the month it corrects, and highlighted in yellow in a workbook.',
+        ),
+      ],
       [
         t('export.basis', 'Basis'),
         t(

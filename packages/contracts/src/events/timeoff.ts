@@ -388,6 +388,15 @@ export const PeriodClosed = defineEvent(
               }),
             )
             .default([]),
+          /**
+           * What the member has left of every tracked day type at the
+           * period's end, added up; a type below zero counts for nothing here
+           * and is `negativeBalanceDays`. `null` on messages written before
+           * it existed.
+           */
+          leaveLeftDays: DayAmount.nullable().default(null),
+          /** Working days asked for and not decided when the period closed, whenever they fall. */
+          leavePendingDays: DayAmount.nullable().default(null),
         }),
       )
       // Amounts of pay: financial, classified whole as the walk does not descend arrays.

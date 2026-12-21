@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { daysIn, lastDay, previous, workingDays } from './calendar.js';
 import {
   compute,
+  daysAway,
   derived,
   lossOfPay,
   type Adjustment,
@@ -208,6 +209,13 @@ describe('hours, unpaid days and overtime', () => {
       time: { overtimeHours: '10', overtimeAmountMinor: 20_000 },
     });
     expect(amounts(s, 'overtime')).toEqual([20_000]);
+  });
+});
+
+describe('days away', () => {
+  it('adds the absences of a month as decimals, never as floats', () => {
+    expect(daysAway([])).toBe('0');
+    expect(daysAway([{ days: '2.000' }, { days: '0.500' }, { days: '0.100' }])).toBe('2.6');
   });
 });
 

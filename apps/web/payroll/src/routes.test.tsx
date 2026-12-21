@@ -20,6 +20,7 @@ import type {
   Line,
   OverviewData,
   Period,
+  Grouped,
   Row,
   RunData,
   RunEmployeeData,
@@ -236,6 +237,52 @@ describe('P3, a month as a table', () => {
     expect(screen.getByRole('columnheader', { name: /Loss of pay/u })).toBeTruthy();
   });
 
+  it('shows what Time Off counted beside the pay, and a retrospective change in yellow', () => {
+    const time = {
+      workedHours: '152.500',
+      overtimeHours: '0.000',
+      unpaidDays: '2.000',
+      leaveDays: '3',
+      leaveLeftDays: '12.500',
+      leavePendingDays: null,
+    };
+    const late: Row = {
+      ...ana,
+      time,
+      checks: ['retro'],
+      byCategory: { ...ana.byCategory, retro: 28_065 },
+    };
+    render(
+      <screens.Run
+        load={ready({
+          ...run,
+          timed: true,
+          views: { ...run.views, retro: 1 },
+          allTotals: run.allTotals.map((x) => ({
+            ...x,
+            byCategory: { ...x.byCategory, retro: 28_065 },
+          })),
+          groups: [{ ...(run.groups[0] as Grouped), rows: [late] }],
+        })}
+        params={{ month: '2026-12' }}
+        search={{}}
+      />,
+    );
+    for (const header of ['Hours worked', 'Leave taken', 'Leave left', 'Leave pending'])
+      expect(screen.getByRole('columnheader', { name: header })).toBeTruthy();
+    // As Time Off counted them, in the reader's own format; nothing said is a dash.
+    expect(screen.getByText('152.5')).toBeTruthy();
+    expect(screen.getByText('12.5')).toBeTruthy();
+    // Its own view, and its own word on the row.
+    expect(screen.getByRole('radio', { name: /Retrospective/u })).toBeTruthy();
+    expect(screen.getAllByText('Retrospective').length).toBeGreaterThan(1);
+  });
+
+  it('keeps Time Off’s columns out of a month it has said nothing of', () => {
+    render(<screens.Run load={ready(run)} params={{ month: '2026-12' }} search={{}} />);
+    expect(screen.queryByRole('columnheader', { name: 'Hours worked' })).toBeNull();
+  });
+
   it('names its month in the trail, as a menu of the months to switch to', () => {
     const months = ['2027-01', '2026-12', '2026-11'];
     expect(Run.crumbs({ load: ready({ ...run, months }), params: { month: '2026-12' } })).toEqual([
@@ -329,6 +376,7 @@ const overview: OverviewData = {
   movers: [ana],
   joiners: [],
   leavers: [],
+  counts: { attention: 2, movers: 1, joiners: 0, leavers: 0 },
   byDepartment: [
     { key: 'Sales', label: 'Sales', employees: 1, totalMinor: 450_000, deltaMinor: 50_000 },
     { key: 'Engineering', label: 'Engineering', employees: 1, totalMinor: 0, deltaMinor: 0 },

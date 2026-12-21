@@ -14,7 +14,7 @@ import { storedZip } from './zip.js';
  * places as the text has. It is never a float on the way.
  *
  * ponytail: text, numbers and money only, one bold frozen header row, widths
- * from the content. Dates stay text ("2026-10-18") so no locale reads them
+ * from the content, and one highlight: a table's `marked` cells filled yellow. Dates stay text ("2026-10-18") so no locale reads them
  * wrong; formulas and merged cells come with a library when one is worth its
  * weight.
  */
@@ -83,8 +83,11 @@ function sheetNames(sheets: readonly Sheet[]): string[] {
   });
 }
 
+/** A style's yellow twin: the same six again, filled (`styles.xml`). */
+const MARKED = 6;
+
 /** One worksheet: text inline (never a formula), numbers as numbers, the header bold and frozen. */
-export function sheetXml(rows: Sheet['rows']): string {
+export function sheetXml(rows: Sheet['rows'], marked?: Sheet['marked']): string {
   const widths: number[] = [];
   const body = rows
     .map((row, r) => {
@@ -94,14 +97,17 @@ export function sheetXml(rows: Sheet['rows']): string {
           // The longest line of a cell, capped: a comment should wrap, not push the sheet wide.
           const wide = Math.min(60, Math.max(...text.split('\n').map((l) => l.length), 0));
           widths[c] = Math.max(widths[c] ?? 8, wide + 2);
-          if (v === null || text === '') return '';
           const ref = `${column(c)}${String(r + 1)}`;
-          const style =
-            r === 0 ? ' s="1"' : typeof v === 'string' && text.length > 60 ? ' s="2"' : '';
+          const lit = marked?.has(`${String(r)}:${String(c)}`) === true ? MARKED : 0;
+          // An empty cell of a highlighted row is still yellow.
+          if (v === null || text === '')
+            return lit === 0 ? '' : `<c r="${ref}" s="${String(lit)}"/>`;
+          const plain = r === 0 ? 1 : typeof v === 'string' && text.length > 60 ? 2 : 0;
+          const style = plain + lit === 0 ? '' : ` s="${String(plain + lit)}"`;
           if (isMoney(v)) {
             // Style 3, 4 or 5: a number shown with the places the amount has.
             const places = Math.min(3, (v.money.split('.')[1] ?? '').length);
-            return `<c r="${ref}" s="${String(places === 0 ? 3 : places === 3 ? 5 : 4)}"><v>${v.money}</v></c>`;
+            return `<c r="${ref}" s="${String((places === 0 ? 3 : places === 3 ? 5 : 4) + lit)}"><v>${v.money}</v></c>`;
           }
           return typeof v === 'number' && Number.isFinite(v)
             ? `<c r="${ref}"${style}><v>${String(v)}</v></c>`
@@ -188,19 +194,30 @@ export function xlsxOf(sheets: readonly Sheet[]): Uint8Array {
       `${HEAD}<styleSheet xmlns="${MAIN}">` +
         '<numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.000"/></numFmts>' +
         '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +
-        '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>' +
+        '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+        // The highlight of a retrospective change.
+        '<fill><patternFill patternType="solid"><fgColor rgb="FFFFF176"/><bgColor indexed="64"/></patternFill></fill></fills>' +
         '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
         '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
-        '<cellXfs count="6">' +
+        '<cellXfs count="12">' +
         '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
         '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
         '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>' +
         '<xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
         '<xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
         '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+        // 6 to 11: the same six, filled yellow.
+        '<xf numFmtId="0" fontId="0" fillId="2" borderId="0" xfId="0" applyFill="1"/>' +
+        '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>' +
+        '<xf numFmtId="0" fontId="0" fillId="2" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>' +
+        '<xf numFmtId="3" fontId="0" fillId="2" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1"/>' +
+        '<xf numFmtId="4" fontId="0" fillId="2" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1"/>' +
+        '<xf numFmtId="164" fontId="0" fillId="2" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1"/>' +
         '</cellXfs>' +
         '</styleSheet>',
     ),
-    ...sheets.map((s, i) => part(`xl/worksheets/sheet${String(i + 1)}.xml`, sheetXml(s.rows))),
+    ...sheets.map((s, i) =>
+      part(`xl/worksheets/sheet${String(i + 1)}.xml`, sheetXml(s.rows, s.marked)),
+    ),
   ]);
 }

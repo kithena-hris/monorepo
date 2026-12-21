@@ -2,14 +2,16 @@ import { previous, shift, type Month } from '../domain/calendar.js';
 import { kindOf, type PayItem } from '../domain/items.js';
 import {
   compute,
+  daysAway,
   LOOKBACK_MONTHS,
   NO_TIME,
   type Statement,
   type TimeInput,
 } from '../domain/pay.js';
 import { payDay, type Period } from '../domain/period.js';
-import { rowOf, type Person, type Row } from '../domain/table.js';
+import { rowOf, type Person, type Row, type TimeFacts } from '../domain/table.js';
 import { itemsOf, type Ctx, type Settings } from './context.js';
+import { wroteIn } from './kept.js';
 import type {
   AdjustmentRecord,
   Employee,
@@ -92,6 +94,16 @@ const grouped = <T>(items: readonly T[], key: (item: T) => string): Map<string, 
   return out;
 };
 
+/**
+ * What a read worked out, kept until the company is next written to
+ * (`kept.ts`), where the service keeps anything; made afresh in a transaction
+ * that has itself written.
+ */
+export function keptOf<T>(ctx: Ctx, key: string, make: () => Promise<T>): Promise<T> {
+  const { kept } = ctx.deps;
+  return kept === undefined || wroteIn(ctx.tx) ? make() : kept.of(ctx.caller.tenantId, key, make);
+}
+
 /** Everything a month and the month before it are computed from, read once. */
 export async function worldOf(ctx: Ctx, month: Month): Promise<World> {
   const { tx } = ctx;
@@ -106,8 +118,60 @@ export async function worldOf(ctx: Ctx, month: Month): Promise<World> {
     tx.adjustments.forMonth(month),
     tx.adjustments.forMonth(previous(month)),
   ]);
-  const labelNames = new Map(labels.map((l) => [`${l.kind}:${l.id}`, l.name]));
   const names = new Map(employees.map((e) => [e.personId, e.name]));
+  return worldFrom(month, { employees, names, labels, items, periods, frozen, time, now, before });
+}
+
+/**
+ * The same for one employee: what their month's page reads, without reading
+ * everybody else to draw it.
+ */
+export async function personWorld(ctx: Ctx, month: Month, personId: string): Promise<World> {
+  const { tx } = ctx;
+  const from = shift(month, -(LOOKBACK_MONTHS + 1));
+  const [e, labels, items, periods, frozen, time, now, before] = await Promise.all([
+    tx.employees.get(personId),
+    tx.labels.list(),
+    itemsOf(tx),
+    tx.periods.list(),
+    tx.frozen.forPerson(personId),
+    tx.time.forPerson(personId, from, month),
+    tx.adjustments.forMonth(month),
+    tx.adjustments.forMonth(previous(month)),
+  ]);
+  const manager = e?.managerId == null ? null : await tx.employees.get(e.managerId);
+  const theirs = <T extends { readonly personId: string }>(all: readonly T[]) =>
+    all.filter((a) => a.personId === personId);
+  return worldFrom(month, {
+    employees: e === null ? [] : [e],
+    names: new Map(manager === null ? [] : [[manager.personId, manager.name]]),
+    labels,
+    items,
+    periods,
+    frozen: frozen.filter((f) => f.statement.month >= from && f.statement.month <= month),
+    time,
+    now: theirs(now),
+    before: theirs(before),
+  });
+}
+
+function worldFrom(
+  month: Month,
+  read: {
+    readonly employees: readonly Employee[];
+    /** Names by person, for a manager's. */
+    readonly names: ReadonlyMap<string, string>;
+    readonly labels: readonly Label[];
+    readonly items: readonly PayItem[];
+    readonly periods: readonly PeriodRecord[];
+    readonly frozen: readonly Frozen[];
+    readonly time: readonly TimeRecord[];
+    readonly now: readonly AdjustmentRecord[];
+    readonly before: readonly AdjustmentRecord[];
+  },
+): World {
+  const { employees, names, labels, items, periods, frozen, time, now, before } = read;
+  const labelNames = new Map(labels.map((l) => [`${l.kind}:${l.id}`, l.name]));
   // What was entered here wins over what Time Off sent.
   const timeBy = new Map<string, TimeRecord>();
   for (const t of [...time].sort(
@@ -134,6 +198,21 @@ export async function worldOf(ctx: Ctx, month: Month): Promise<World> {
 
 export const timeOf = (w: World, month: Month, personId: string): TimeInput =>
   w.time.get(`${month}:${personId}`) ?? NO_TIME;
+
+/** What Time Off counted for somebody's month, with what was entered here over it; null before it says. */
+export function timeFacts(w: World, month: Month, personId: string): TimeFacts | null {
+  const sent = w.sent.get(`${month}:${personId}`);
+  const used = w.time.get(`${month}:${personId}`) ?? sent;
+  if (used === undefined) return null;
+  return {
+    workedHours: used.workedHours,
+    overtimeHours: used.overtimeHours,
+    unpaidDays: used.unpaidDays,
+    leaveDays: daysAway(sent?.leave ?? []),
+    leaveLeftDays: sent?.leaveLeftDays ?? null,
+    leavePendingDays: sent?.leavePendingDays ?? null,
+  };
+}
 
 /** A month from today's facts: one row an employee who is owed something or was employed in it. */
 export function live(w: World, month: Month, settings: Settings): Frozen[] {
@@ -194,36 +273,48 @@ export interface MonthList {
   readonly period: PeriodRecord;
   readonly items: readonly PayItem[];
   readonly rows: readonly Row[];
-  /** The names behind the accounts that sent and approved the month, when Payroll knows them. */
+  /** Every month with a record, for the lists of months. */
+  readonly periods: readonly PeriodRecord[];
+  /** How many employees Payroll holds, whether or not the month pays them. */
+  readonly employed: number;
+  /** The names behind the accounts that sent or approved any month, when Payroll knows them. */
+  readonly actors: Readonly<Record<string, string>>;
   readonly submittedBy: string | null;
   readonly approvedBy: string | null;
 }
 
-/** The name behind an account that acted on a month, when Payroll knows them. */
-export function nameOf(view: MonthView, accountId: string | null): string | null {
-  if (accountId === null) return null;
-  return view.world.employees.find((e) => e.accountId === accountId)?.name ?? null;
+export function listOf(view: MonthView): MonthList {
+  const periods = [...view.world.periods.values()];
+  const acted = new Set([view.period, ...periods].flatMap((p) => [p.submittedBy, p.approvedBy]));
+  const actors = Object.fromEntries(
+    view.world.employees.flatMap((e) =>
+      e.accountId !== null && acted.has(e.accountId) ? [[e.accountId, e.name] as const] : [],
+    ),
+  );
+  const named = (accountId: string | null) =>
+    accountId === null ? null : (actors[accountId] ?? null);
+  return {
+    period: view.period,
+    items: view.world.items,
+    rows: view.rows,
+    periods,
+    employed: view.world.employees.length,
+    actors,
+    submittedBy: named(view.period.submittedBy),
+    approvedBy: named(view.period.approvedBy),
+  };
 }
-
-export const listOf = (view: MonthView): MonthList => ({
-  period: view.period,
-  items: view.world.items,
-  rows: view.rows,
-  submittedBy: nameOf(view, view.period.submittedBy),
-  approvedBy: nameOf(view, view.period.approvedBy),
-});
 
 /** A month's list: computed, or the one a read before this one computed from the same facts. */
-export async function monthList(ctx: Ctx, month: Month): Promise<MonthList> {
-  const make = async (): Promise<MonthList> => listOf(await monthView(ctx, month));
-  return ctx.deps.kept === undefined
-    ? make()
-    : ctx.deps.kept.of(ctx.caller.tenantId, `list:${month}:${ctx.today}`, make);
-}
+export const monthList = (ctx: Ctx, month: Month): Promise<MonthList> =>
+  keptOf(ctx, `list:${month}:${ctx.today}`, async () => listOf(await monthView(ctx, month)));
 
 /** A month with the month before it beside each row. */
-export async function monthView(ctx: Ctx, month: Month): Promise<MonthView> {
-  const world = await worldOf(ctx, month);
+export const monthView = async (ctx: Ctx, month: Month): Promise<MonthView> =>
+  viewOf(ctx, await worldOf(ctx, month), month);
+
+/** A month as its world stands: everybody's, or one employee's (`personWorld`). */
+export function viewOf(ctx: Ctx, world: World, month: Month): MonthView {
   const period = world.periods.get(month) ?? blank(month, ctx.settings);
   const current = standing(world, month, ctx.settings);
   const before = new Map(
@@ -238,6 +329,7 @@ export async function monthView(ctx: Ctx, month: Month): Promise<MonthView> {
       world.items,
       ctx.settings.thresholdPct,
       ctx.settings.proration,
+      timeFacts(world, month, f.statement.personId),
     ),
   );
   return { month, period, world, current, previous: before, rows };

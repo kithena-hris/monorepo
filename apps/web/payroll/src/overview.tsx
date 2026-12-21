@@ -237,8 +237,8 @@ function OverviewBody({
           tone="chart-2"
           value={String(data.employees)}
           description={t('overview.joined_left', '{{joined}} joined, {{left}} left', {
-            joined: String(data.joiners.length),
-            left: String(data.leavers.length),
+            joined: String(data.counts.joiners),
+            left: String(data.counts.leavers),
           })}
         />
         <Stat
@@ -247,7 +247,7 @@ function OverviewBody({
           icon={<icons.warning aria-hidden />}
           iconPosition="start"
           tone="chart-3"
-          value={String(data.attention.length)}
+          value={String(data.counts.attention)}
           description={
             data.blocking === 0
               ? t('overview.none_blocking', 'None stops the run')
@@ -316,18 +316,18 @@ function OverviewBody({
           title={t('overview.needs_attention', 'Needs attention')}
           icon={<icons.warning aria-hidden />}
           tone="chart-3"
-          {...(data.attention.length === 0 ? {} : { meta: data.attention.length })}
+          {...(data.counts.attention === 0 ? {} : { meta: data.counts.attention })}
           action={
             <SeeAll
               href={`${run}?view=attention`}
-              count={data.attention.length}
+              count={data.counts.attention}
               onNavigate={onNavigate}
             />
           }
           span={2}
-          flush={data.attention.length > 0}
+          flush={data.counts.attention > 0}
         >
-          {data.attention.length === 0 ? (
+          {data.counts.attention === 0 ? (
             <EmptyState
               title={t('overview.nothing_flagged', 'Nothing is flagged')}
               description={t(
@@ -354,18 +354,18 @@ function OverviewBody({
           title={t('overview.biggest_changes', 'Biggest changes on last month')}
           icon={<icons.history aria-hidden />}
           tone="chart-2"
-          {...(data.movers.length === 0 ? {} : { meta: data.movers.length })}
+          {...(data.counts.movers === 0 ? {} : { meta: data.counts.movers })}
           action={
             <SeeAll
               href={`${run}?view=changed&sort=delta&dir=desc`}
-              count={data.movers.length}
+              count={data.counts.movers}
               onNavigate={onNavigate}
             />
           }
           span={2}
-          flush={data.movers.length > 0}
+          flush={data.counts.movers > 0}
         >
-          {data.movers.length === 0 ? (
+          {data.counts.movers === 0 ? (
             <EmptyState
               title={t('overview.nothing_moved', 'Nobody’s pay changed')}
               description={t(
@@ -437,13 +437,13 @@ function OverviewBody({
           title={t('overview.joiners_and_leavers', 'Joiners and leavers')}
           icon={<icons.people aria-hidden />}
           tone="chart-5"
-          {...(data.joiners.length + data.leavers.length === 0
+          {...(data.counts.joiners + data.counts.leavers === 0
             ? {}
-            : { meta: data.joiners.length + data.leavers.length })}
+            : { meta: data.counts.joiners + data.counts.leavers })}
           span={2}
-          flush={data.joiners.length + data.leavers.length > 0}
+          flush={data.counts.joiners + data.counts.leavers > 0}
         >
-          {data.joiners.length + data.leavers.length === 0 ? (
+          {data.counts.joiners + data.counts.leavers === 0 ? (
             <EmptyState
               title={t('overview.nobody_joined_or_left', 'Nobody joined or left')}
               description={t(

@@ -268,6 +268,8 @@ export function payrollConsumer(deps: Deps): (raw: unknown) => Promise<Outcome> 
               workedHours: m.workedHours,
               overtimeAmountMinor: m.overtimeAmount?.amountMinor ?? null,
               leave: m.leave,
+              leaveLeftDays: m.leaveLeftDays,
+              leavePendingDays: m.leavePendingDays,
             });
           return 'applied' as const;
         });
