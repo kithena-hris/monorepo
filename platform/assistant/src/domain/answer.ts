@@ -324,6 +324,24 @@ const WAITING: Readonly<Record<string, Waiting>> = {
     none: 'Nobody joined, left or is paid differently from last month.',
     understood: 'What changed in this pay run',
   },
+  'compensation.cycles': {
+    one: 'compensation cycle, with where it stands',
+    many: 'compensation cycles, with where each stands',
+    none: 'There are no compensation cycles you have a part in.',
+    understood: 'Where compensation cycles stand',
+  },
+  'compensation.attention': {
+    one: 'person’s compensation record needs a look',
+    many: 'people’s compensation records need a look',
+    none: 'Nobody’s compensation record needs a look.',
+    understood: 'Who needs a look in compensation',
+  },
+  'compensation.waiting': {
+    one: 'thing waits for you in compensation',
+    many: 'things wait for you in compensation',
+    none: 'Nothing waits for you in compensation.',
+    understood: 'What waits for you in compensation',
+  },
 };
 
 /** The first ten of a queue, a line each. */

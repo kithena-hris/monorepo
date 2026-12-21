@@ -6,7 +6,7 @@ pull request.
 
 ## Contracts
 
-- [ ] **CMP-001** `module.compensation` offered and administered; events in
+- [x] **CMP-001** `module.compensation` offered and administered; events in
       `packages/contracts/src/events/compensation.ts`, every field
       classified: `compensation.activity.recorded`,
       `compensation.salary.changed`, `compensation.award.granted`,
@@ -14,44 +14,44 @@ pull request.
 
 ## Domain (`services/compensation/src/domain`, test first)
 
-- [ ] **CMP-010** Money and pay: annual base from a year, a month or an
+- [x] **CMP-010** Money and pay: annual base from a year, a month or an
       hour; the row in force on a day; the change between two rows.
-- [ ] **CMP-011** Bands: the band in force for a grade, currency and
+- [x] **CMP-011** Bands: the band in force for a grade, currency and
       location; compa-ratio and range position.
-- [ ] **CMP-012** Components: target cash; a recurring component's dates.
-- [ ] **CMP-013** Ratings: the one in force on a day, its tier.
-- [ ] **CMP-014** Guidelines: the matrix and what it suggests.
-- [ ] **CMP-015** Cycles: states and who may move them; eligibility; budget,
+- [x] **CMP-012** Components: target cash; a recurring component's dates.
+- [x] **CMP-013** Ratings: the one in force on a day, its tier.
+- [x] **CMP-014** Guidelines: the matrix and what it suggests.
+- [x] **CMP-015** Cycles: states and who may move them; eligibility; budget,
       spent and each manager's share.
-- [ ] **CMP-016** Proposals: states, the approval chain, what may be changed
+- [x] **CMP-016** Proposals: states, the approval chain, what may be changed
       by whom, the checks (outside the guideline, over the band, over
       budget).
-- [ ] **CMP-017** The people table: row, filter, group, sort, totals per
+- [x] **CMP-017** The people table: row, filter, group, sort, totals per
       currency.
-- [ ] **CMP-018** Export tables.
+- [x] **CMP-018** Export tables.
 
 ## Application and storage
 
-- [ ] **CMP-020** Ports, context and roles (administrator, partner, manager,
+- [x] **CMP-020** Ports, context and roles (administrator, partner, manager,
       employee); the management chain.
-- [ ] **CMP-021** People: add, edit, base pay with corrections, grade,
+- [x] **CMP-021** People: add, edit, base pay with corrections, grade,
       components, awards, ratings, leave out.
-- [ ] **CMP-022** CSV import of people and pay, bands and ratings.
-- [ ] **CMP-023** Bands, components catalogue and settings.
-- [ ] **CMP-024** Cycles: set up, eligibility, open, propose, submit,
+- [x] **CMP-022** CSV import of people and pay, bands and ratings.
+- [x] **CMP-023** Bands, components catalogue and settings.
+- [x] **CMP-024** Cycles: set up, eligibility, open, propose, submit,
       approve, send back, close proposing, approve, apply, cancel.
-- [ ] **CMP-025** Requests outside a cycle.
-- [ ] **CMP-026** Screens: overview, people, a person, cycles, a cycle,
+- [x] **CMP-025** Requests outside a cycle.
+- [x] **CMP-026** Screens: overview, people, a person, cycles, a cycle,
       requests, bands, my pay, settings.
-- [ ] **CMP-027** Exports: CSV and XLSX.
-- [ ] **CMP-028** Kept answers between reads.
-- [ ] **CMP-030** Postgres: schema `compensation`, role `svc_compensation`,
+- [x] **CMP-027** Exports: CSV and XLSX.
+- [x] **CMP-028** Kept answers between reads.
+- [x] **CMP-030** Postgres: schema `compensation`, role `svc_compensation`,
       row level security, outbox, Drizzle unit of work; the audit consumer's
       table.
-- [ ] **CMP-031** Consumers: People, Performance, identity.
-- [ ] **CMP-032** REST `/v1/compensation`, OpenAPI, the subgraph, the
+- [x] **CMP-031** Consumers: People, Performance, identity.
+- [x] **CMP-032** REST `/v1/compensation`, OpenAPI, the subgraph, the
       manifest's contract test.
-- [ ] **CMP-033** Standalone suite: a cycle from set-up to applied, alone.
+- [x] **CMP-033** Standalone suite: a cycle from set-up to applied, alone.
 
 ## Payroll
 
@@ -70,7 +70,7 @@ pull request.
 
 ## Platform
 
-- [ ] **CMP-060** Assistant: where a cycle stands, who has not proposed.
+- [x] **CMP-060** Assistant: where a cycle stands, who has not proposed.
 - [ ] **CMP-061** Router subgraph, persisted operations.
 - [ ] **CMP-062** Local compose, the VM's compose and deploy script, the
       relay, CI's standalone matrix, the production workflow, the remote's

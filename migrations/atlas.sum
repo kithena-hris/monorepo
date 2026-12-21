@@ -1,4 +1,4 @@
-h1:MwBf/0iRweUj9fi+0YF3hOSGo/BU9/EQJCEf2rtUljo=
+h1:9OnptQYExYyBQv9RpsYxeclYL4onjzc5ZWtjU/OeWBA=
 20260821120000_tenant_registry.sql h1:Oby3na8tGFmaE1yhYlDeebc208OszRYGU1w9Os/5Uno=
 20260821230000_identity.sql h1:/7efY2fP7aBYW80nWrLPZUUdLCCSjalYdNXUZFSq5sA=
 20260822010000_enrolment_token.sql h1:ENJ1x5cPrZX42ZWnVliCrXT3CEZDvWFUc4aT+7xt0mU=
@@ -172,3 +172,7 @@ h1:MwBf/0iRweUj9fi+0YF3hOSGo/BU9/EQJCEf2rtUljo=
 20261220120005_payroll_outbox.sql h1:Z++YBtnrD7H/wmtSJ+7hUGLq9EQP5AWJjGBayWrIqDU=
 20261220120010_payroll_core.sql h1:UMq6R/M/w6ofOhxWDCbeCMtuK18d+f1fX4j0dq88QhM=
 20261220120020_audit_payroll.sql h1:KcTCabY1vrfUFs9OPw113NcyGyorSAqFu7y1RZ9UDyo=
+20261221120000_compensation_bootstrap.sql h1:hjSc8M7ga7mmU65Y2ZdABAygK0otOZN1heT4FRINwVg=
+20261221120005_compensation_outbox.sql h1:aGpCWuo8KHKJoXcP3Ki0NM/aLFPoYv99fqFiS9Rsios=
+20261221120010_compensation_core.sql h1:0bL4TsI5cJP2ygVWfIdRm+rYZaDhWaqJnxCN25e3XWg=
+20261221120020_audit_compensation.sql h1:6PpTjA281+1vHIcLaeYxDSoG3gy0lGSyDXcDkH7WV68=
