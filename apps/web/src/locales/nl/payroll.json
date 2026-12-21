@@ -324,6 +324,7 @@
   "run.mark_paid_description": "Legt vast dat {{month}} is betaald.",
   "run.missing": "Ontbreekt",
   "run.month": "Maand",
+  "run.months": "Maanden",
   "run.more": "Meer",
   "run.new": "Nieuw",
   "run.next_employee": "Volgende",

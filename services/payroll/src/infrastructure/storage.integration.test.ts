@@ -6,6 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { TenantId } from '@kithena/contracts';
 import { startPostgres } from '@kithena/testing';
 
+import { kept, telling } from '../application/kept.js';
 import type { Employee } from '../application/ports.js';
 import { decemberToJanuary } from '../testing/scenario.js';
 import { aesSealer } from './sealer.js';
@@ -72,10 +73,12 @@ const employee = (name: string): Employee => ({
 });
 
 describe('Payroll over Postgres', () => {
-  it('runs December to January', async () => {
-    const uow = drizzleUnitOfWork(drizzle(service), sealer);
+  it('runs December to January, with a month’s rows kept between reads', async () => {
+    const answers = kept();
+    const uow = telling(drizzleUnitOfWork(drizzle(service), sealer), answers.wrote);
     await decemberToJanuary({
       uow,
+      kept: answers,
       events: async (tenantId) =>
         (
           await admin`SELECT envelope FROM payroll.outbox WHERE tenant_id = ${tenantId} ORDER BY created_at, event_id`
@@ -94,6 +97,26 @@ describe('Payroll over Postgres', () => {
     expect(await uow.run(theirs, (tx) => tx.employees.list())).toEqual([]);
     expect((await uow.run(mine, (tx) => tx.employees.list())).map((e) => e.name)).toEqual(['Ada']);
     expect(await service`SELECT * FROM payroll.employee`).toHaveLength(0);
+  });
+
+  it('says a company was written to once the write stands, and never for a read', async () => {
+    const written: string[] = [];
+    const uow = telling(drizzleUnitOfWork(drizzle(service), sealer), (tenantId) =>
+      written.push(tenantId),
+    );
+    const tenant = randomUUID() as TenantId;
+    await uow.run(tenant, (tx) => tx.employees.list());
+    expect(written).toEqual([]);
+    await uow.run(tenant, (tx) => tx.employees.save(employee('Ada')));
+    expect(written).toEqual([tenant]);
+    // A transaction undone wrote nothing.
+    await expect(
+      uow.run(tenant, async (tx) => {
+        await tx.employees.save(employee('Ben'));
+        throw new Error('undone');
+      }),
+    ).rejects.toThrow('undone');
+    expect(written).toEqual([tenant]);
   });
 
   it('keeps a bank account sealed, and unreadable with no key or another row’s', async () => {

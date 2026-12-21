@@ -349,6 +349,7 @@
   "run.mark_paid_description": "Фиксирует, что {{month}} выплачен.",
   "run.missing": "Отсутствует",
   "run.month": "Месяц",
+  "run.months": "Месяцы",
   "run.more": "Ещё",
   "run.new": "Новый",
   "run.next_employee": "Далее",

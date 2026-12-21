@@ -344,6 +344,7 @@
   "run.mark_paid_description": "Zapisuje, że {{month}} został wypłacony.",
   "run.missing": "Brak",
   "run.month": "Miesiąc",
+  "run.months": "Miesiące",
   "run.more": "Więcej",
   "run.new": "Nowy",
   "run.next_employee": "Dalej",

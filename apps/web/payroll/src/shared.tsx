@@ -1,5 +1,6 @@
 import {
   Alert,
+  Avatar,
   Badge,
   Button,
   Chip,
@@ -56,6 +57,7 @@ import type {
   Field as TableField,
   FileAnswer,
   Grouped,
+  Named,
   Options,
   PeriodState,
   ScreenProps,
@@ -972,6 +974,20 @@ export function ListToolbar({
   );
 }
 
+/** Somebody's name with their face before it: a page's title. */
+export function Faced({ who }: { readonly who: Named }): JSX.Element {
+  return (
+    <span className="flex min-w-0 items-center gap-3">
+      <Avatar size="md" name={who.name} src={who.photo} aria-hidden />
+      <span className="truncate">{who.name}</span>
+    </span>
+  );
+}
+
+/** "2026-12", and nothing else: an address can say anything where a month goes. */
+export const isMonth = (text: string | undefined): text is string =>
+  text !== undefined && /^\d{4}-(?:0[1-9]|1[0-2])$/u.test(text);
+
 /** A group's name as its heading: the nameless group says so. */
 export const groupName = (label: string | null, field: string): string =>
   field === ''
@@ -986,13 +1002,15 @@ export const groupName = (label: string | null, field: string): string =>
 
 /**
  * A list's rows: the first page as the shell drew it, then each page after
- * it, a page ahead of the reader (People's directory's rule). The second is
- * asked for as soon as the first is drawn, each place once, and a new query
- * is a new first page. Every group arrives whole in the first answer but for
- * its rows, so a heading counts and totals its group before the rows are here.
+ * it. One page is always fetched and held beyond what is drawn, so the end
+ * of the list shows it at once instead of asking and waiting; the page after
+ * that is then asked for. Each place is asked for once, and a new query is a
+ * new first page. Every group arrives whole in the first answer but for its
+ * rows, so a heading counts and totals its group before the rows are here.
  */
 export interface Paged<R> {
   readonly rows: readonly R[];
+  /** The reader is at the end and the next page has not landed. */
   readonly loading: boolean;
   /** Absent once every row is here. */
   readonly loadMore: (() => void) | undefined;
@@ -1011,45 +1029,52 @@ export function usePaged<R extends { readonly personId: string }>(
   onLoadMore: ScreenProps<unknown>['onLoadMore'],
 ): Paged<R> {
   const start = next ?? null;
-  const [more, setMore] = useState<{
+  // Every page fetched, and how many of them are drawn: one more than is
+  // fetched while the reader waits at the end.
+  const [got, setGot] = useState<{
     pages: readonly (readonly Grouped<R>[])[];
     next: string | null;
   }>({ pages: [], next: start });
-  const [loading, setLoading] = useState(false);
+  const [shown, setShown] = useState(0);
   // Reset while rendering, not after: an effect would leave one render holding the old query's place.
   const [query, setQuery] = useState(first);
   if (query !== first) {
     setQuery(first);
-    setMore({ pages: [], next: start });
+    setGot({ pages: [], next: start });
+    setShown(0);
   }
+  const fetched = got.pages.length;
   const asked = useRef<{ first: unknown; places: Set<string> }>({ first, places: new Set() });
+  const fetchAhead = (): void => {
+    const after = got.next;
+    // Nothing to ask, or a page is in hand already.
+    if (onLoadMore === undefined || after === null || fetched > shown) return;
+    if (asked.current.first !== first) asked.current = { first, places: new Set() };
+    if (asked.current.places.has(after)) return;
+    asked.current.places.add(after);
+    void onLoadMore(after).then((answer) => {
+      const page = answer as { groups: readonly Grouped<R>[]; next: string | null } | null;
+      // Nothing came: the reader stops waiting, and the next trigger asks again.
+      if (page === null) {
+        asked.current.places.delete(after);
+        setShown((n) => Math.min(n, fetched));
+        return;
+      }
+      setGot((g) => (g.next === after ? { pages: [...g.pages, page.groups], next: page.next } : g));
+    });
+  };
+  const ahead = useRef(fetchAhead);
+  ahead.current = fetchAhead;
+  useEffect(() => {
+    ahead.current();
+  }, [first, fetched, shown]);
   const loadMore =
-    onLoadMore === undefined || more.next === null
+    onLoadMore === undefined || (got.next === null && shown >= fetched)
       ? undefined
       : () => {
-          const after = more.next;
-          if (asked.current.first !== first) asked.current = { first, places: new Set() };
-          if (after === null || asked.current.places.has(after)) return;
-          asked.current.places.add(after);
-          setLoading(true);
-          void onLoadMore(after).then((answer) => {
-            setLoading(false);
-            const page = answer as { groups: readonly Grouped<R>[]; next: string | null } | null;
-            // Nothing came: the next trigger may ask again.
-            if (page === null) {
-              asked.current.places.delete(after);
-              return;
-            }
-            setMore((m) =>
-              m.next === after ? { pages: [...m.pages, page.groups], next: page.next } : m,
-            );
-          });
+          setShown((n) => Math.min(n + 1, fetched + (got.next === null ? 0 : 1)));
         };
-  const ahead = useRef(loadMore);
-  ahead.current = loadMore;
-  useEffect(() => {
-    ahead.current?.();
-  }, [first]);
+  const pages = useMemo(() => got.pages.slice(0, shown), [got.pages, shown]);
   // One list for as long as nothing in it changes: a new array on every render redraws every row.
   const { rows, byPerson, byName } = useMemo(() => {
     const all: R[] = [];
@@ -1058,17 +1083,17 @@ export function usePaged<R extends { readonly personId: string }>(
     for (const g of first) {
       const heading = groupName(g.label, field);
       name.set(heading, g);
-      for (const page of [first, ...more.pages])
+      for (const page of [first, ...pages])
         for (const r of page.find((x) => x.key === g.key)?.rows ?? []) {
           all.push(r);
           person.set(r.personId, heading);
         }
     }
     return { rows: all, byPerson: person, byName: name };
-  }, [first, more.pages, field]);
+  }, [first, pages, field]);
   return {
     rows,
-    loading,
+    loading: shown > fetched,
     loadMore,
     groupOf: (row: R): string => byPerson.get(row.personId) ?? '',
     held: (heading: string): number | undefined => byName.get(heading)?.count,

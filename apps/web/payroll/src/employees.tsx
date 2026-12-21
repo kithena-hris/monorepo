@@ -1,5 +1,6 @@
 import {
   Alert,
+  Avatar,
   Badge,
   Button,
   Card,
@@ -38,6 +39,7 @@ import {
   Amount,
   AmountField,
   Ask,
+  Faced,
   Flags,
   ListToolbar,
   Pick,
@@ -65,6 +67,7 @@ import type {
   EmployeesData,
   FileAnswer,
   ImportAnswer,
+  Named,
   ScreenProps,
 } from './types';
 
@@ -112,7 +115,7 @@ interface Choices {
   readonly locations: readonly string[];
   readonly entities: readonly string[];
   readonly costCentres: readonly string[];
-  readonly managers: readonly { readonly personId: string; readonly name: string }[];
+  readonly managers: readonly Named[];
 }
 
 interface Details {
@@ -234,7 +237,11 @@ function EmployeeDialog({
               }}
               options={choices.managers
                 .filter((m) => m.personId !== initial.personId)
-                .map((m) => ({ value: m.personId, label: m.name }))}
+                .map((m) => ({
+                  value: m.personId,
+                  label: m.name,
+                  icon: <Avatar size="xs" name={m.name} src={m.photo} />,
+                }))}
             />
           </FieldControl>
         </Field>
@@ -570,7 +577,7 @@ function EmployeesBody({
     locations: names('location'),
     entities: names('entity'),
     costCentres: names('costCentre'),
-    managers: rows.map((r) => ({ personId: r.personId, name: r.name })),
+    managers: rows.map((r) => ({ personId: r.personId, name: r.name, photo: r.photo })),
   };
   const open = (personId: string): void => {
     props.onNavigate?.(`/payroll/employees/${personId}`);
@@ -583,11 +590,14 @@ function EmployeesBody({
       width: '16rem',
       sticky: true,
       cell: (r) => (
-        <span className="flex min-w-0 flex-col">
-          <To href={`/payroll/employees/${r.personId}`} onNavigate={props.onNavigate}>
-            {r.name}
-          </To>
-          <span className="truncate text-xs text-fg-muted">{r.number ?? ''}</span>
+        <span className="flex min-w-0 items-center gap-2.5">
+          <Avatar size="sm" name={r.name} src={r.photo} aria-hidden />
+          <span className="flex min-w-0 flex-col">
+            <To href={`/payroll/employees/${r.personId}`} onNavigate={props.onNavigate}>
+              {r.name}
+            </To>
+            <span className="truncate text-xs text-fg-muted">{r.number ?? ''}</span>
+          </span>
         </span>
       ),
     },
@@ -776,6 +786,9 @@ function EmployeesBody({
           rowId={(r) => r.personId}
           describeRow={(r) => r.name}
           columns={columns}
+          // Laid out on the declared widths: a column sized on the rows in
+          // view moved as they scrolled past.
+          columnSizing="fill"
           estimateRowHeight={57}
           {...(group === '' ? {} : { groupBy: paged.groupOf, groupCount: paged.held })}
           {...(paged.loadMore === undefined ? {} : { onEndReached: paged.loadMore })}
@@ -1314,7 +1327,7 @@ function EmployeeBody({
   return (
     <div className="flex flex-col gap-4">
       <Header
-        title={employee.name}
+        title={<Faced who={employee} />}
         description={
           [employee.number, employee.department, employee.location]
             .filter((x) => x !== null && x !== '')

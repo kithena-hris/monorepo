@@ -26,7 +26,16 @@ import {
 } from '../domain/table.js';
 import { activity, event, invalid, notFound, preparer, staff, type Ctx } from './context.js';
 import type { PeriodRecord, Summary, TimeRecord } from './ports.js';
-import { blank, isFinal, monthView, standing, worldOf, type MonthView } from './world.js';
+import {
+  blank,
+  isFinal,
+  listOf,
+  monthList,
+  monthView,
+  standing,
+  worldOf,
+  type MonthList,
+} from './world.js';
 import { t } from './reader-words.js';
 
 /**
@@ -64,18 +73,12 @@ const summaryOf = (totals: readonly Totals[]): Summary[] =>
     totalMinor: x.totalMinor,
   }));
 
-/** The name behind an account that acted on a month, when Payroll knows them. */
-function nameOf(view: MonthView, accountId: string | null): string | null {
-  if (accountId === null) return null;
-  return view.world.employees.find((e) => e.accountId === accountId)?.name ?? null;
-}
-
 const itemName = (items: readonly PayItem[], key: string): string => {
   const item = itemOf(items, key);
   return item === undefined ? key : item.system === true ? t(`items.${key}`, item.name) : item.name;
 };
 
-function periodOf(ctx: Ctx, view: MonthView) {
+function periodOf(ctx: Ctx, view: Pick<MonthList, 'period' | 'submittedBy' | 'approvedBy'>) {
   const { period } = view;
   return {
     month: period.month,
@@ -84,9 +87,9 @@ function periodOf(ctx: Ctx, view: MonthView) {
     paidOn: period.paidOn,
     reason: period.reason,
     checksum: period.checksum,
-    submittedBy: nameOf(view, period.submittedBy),
+    submittedBy: view.submittedBy,
     submittedAt: period.submittedAt,
-    approvedBy: nameOf(view, period.approvedBy),
+    approvedBy: view.approvedBy,
     approvedAt: period.approvedAt,
     acts: acts(period, ctx.actor, ctx.settings.secondApprover),
     /** The month's inputs can be changed: open, by somebody who prepares it. */
@@ -104,14 +107,17 @@ export async function runScreen(
 ): Promise<Result<unknown>> {
   const may = staff(ctx);
   if (!may.ok) return may;
-  // ponytail: every page computes the month again; keep a month's rows between reads if a company of thousands scrolls slowly.
-  const view = await monthView(ctx, month);
+  // Every page of a month and every way of narrowing it read the same rows.
+  const view = await monthList(ctx, month);
   const shown = narrowed(view.rows, query);
   const { groups, next } = pageOf<Grouped>(groupRows(shown, query.group), after);
   // A later page is rows alone: the first read already said everything else.
   if (after > 0) return ok({ groups, next });
+  const stored = (await ctx.tx.periods.list()).map((p) => p.month);
   return ok({
     month,
+    // The months a reader can switch to from this one, itself among them.
+    months: monthsListed([...stored, month], ctx.month),
     previousMonth: previous(month),
     nextMonth: shift(month, 1),
     thisMonth: ctx.month,
@@ -126,7 +132,7 @@ export async function runScreen(
     totals: totalsOf(shown),
     allTotals: totalsOf(view.rows),
     options: optionsOf(view.rows),
-    items: view.world.items.map((i) => ({ ...i, name: itemName(view.world.items, i.key) })),
+    items: view.items.map((i) => ({ ...i, name: itemName(view.items, i.key) })),
     count: { shown: shown.length, all: view.rows.length },
   });
 }
@@ -170,7 +176,7 @@ export async function runEmployeeScreen(
   const at = ids.indexOf(personId);
   return ok({
     month,
-    period: periodOf(ctx, view),
+    period: periodOf(ctx, listOf(view)),
     final: isFinal(view.period),
     row,
     lines: frozen.statement.lines.map((l) => describe(items, l)),
@@ -272,7 +278,7 @@ export async function overviewScreen(ctx: Ctx): Promise<Result<unknown>> {
     month,
     thisMonth: ctx.month,
     currency,
-    period: periodOf(ctx, view),
+    period: periodOf(ctx, listOf(view)),
     final: isFinal(view.period),
     totals,
     blocking: blockingIn(view.rows),
@@ -292,16 +298,25 @@ export async function overviewScreen(ctx: Ctx): Promise<Result<unknown>> {
   });
 }
 
+/**
+ * The months Payroll lists, newest first: the last twelve, and every month
+ * with a run before or after them.
+ */
+export function monthsListed(stored: readonly Month[], thisMonth: Month): Month[] {
+  const known = [...stored].sort();
+  const first = [known[0] ?? thisMonth, shift(thisMonth, -11)].sort()[0] ?? thisMonth;
+  const last = [known.at(-1) ?? thisMonth, thisMonth].sort().at(-1) ?? thisMonth;
+  const months: Month[] = [];
+  for (let m = last; m >= first; m = previous(m)) months.push(m);
+  return months;
+}
+
 /** P2: every month. */
 export async function runsScreen(ctx: Ctx): Promise<Result<unknown>> {
   const may = staff(ctx);
   if (!may.ok) return may;
   const periods = new Map((await ctx.tx.periods.list()).map((p) => [p.month, p]));
-  const stored = [...periods.keys()].sort();
-  const first = [stored[0] ?? ctx.month, shift(ctx.month, -11)].sort()[0] ?? ctx.month;
-  const last = [stored.at(-1) ?? ctx.month, ctx.month].sort().at(-1) ?? ctx.month;
-  const months: Month[] = [];
-  for (let m = last; m >= first; m = previous(m)) months.push(m);
+  const months = monthsListed([...periods.keys()], ctx.month);
   const names = new Map(
     (await ctx.tx.employees.list()).flatMap((e) =>
       e.accountId === null ? [] : [[e.accountId, e.name] as const],

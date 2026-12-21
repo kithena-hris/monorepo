@@ -249,6 +249,12 @@ const LEAD_PX = 48;
 const COMING_ROWS = 3;
 /** How near the end, in px, counts as the end. */
 const END_MARGIN = 480;
+/**
+ * Rows drawn above and below the view at rest: about three screens each way
+ * on a desk. At twenty, a wheel turned after a pause reached the spacers
+ * before the lead (`drawAhead`) had a direction to draw in.
+ */
+const OVERSCAN = 40;
 
 /**
  * How far from the end of what is loaded the next page is asked for: the
@@ -978,7 +984,7 @@ export function DataTable<T extends TableRow>({
   const inPage = useWindowVirtualizer({
     count: virtualized && page ? items.length : 0,
     estimateSize,
-    overscan: 20,
+    overscan: OVERSCAN,
     rangeExtractor,
     onChange: catchUp.onChange,
     scrollMargin: margin,
@@ -995,7 +1001,7 @@ export function DataTable<T extends TableRow>({
     // mostly lands on rows already drawn. Where it outruns them, the spacers
     // are plain rows (`SpacerRow`): every row there is loaded, so none of
     // them is drawn as if it were still coming.
-    overscan: 20,
+    overscan: OVERSCAN,
     rangeExtractor,
     onChange: catchUp.onChange,
     // Before its box has a size of its own (on the server, while hydrating,

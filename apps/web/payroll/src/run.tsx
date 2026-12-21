@@ -1,5 +1,6 @@
 import {
   Alert,
+  Avatar,
   Badge,
   Button,
   Card,
@@ -30,7 +31,7 @@ import {
 } from '@reach/ui';
 import { useState, type JSX } from 'react';
 
-import { Header } from './frame';
+import { Header, type Crumb } from './frame';
 import { t } from './i18n';
 import { Loaded } from './load';
 import {
@@ -39,6 +40,7 @@ import {
   Ask,
   CATEGORIES,
   Delta,
+  Faced,
   Flags,
   ListToolbar,
   Pick,
@@ -51,6 +53,7 @@ import {
   day,
   download,
   hiddenOf,
+  isMonth,
   minorOf,
   monthName,
   payTypeLabel,
@@ -701,6 +704,26 @@ function sums(
   );
 }
 
+/** Payroll › Pay runs › December 2026: the month is a menu of the others. */
+Run.crumbs = (props: ScreenProps<RunData>): readonly Crumb[] => {
+  const data = props.load.status === 'ready' ? props.load.data : undefined;
+  const month = data?.month ?? props.params?.['month'];
+  if (!isMonth(month)) return [];
+  return [
+    {
+      label: monthName(month),
+      others: {
+        label: t('run.months', 'Months'),
+        items: (data?.months ?? [month]).filter(isMonth).map((m) => ({
+          href: `/payroll/runs/${m}`,
+          label: monthName(m),
+          current: m === month,
+        })),
+      },
+    },
+  ];
+};
+
 function RunBody({
   data,
   props,
@@ -756,14 +779,17 @@ function RunBody({
       width: '16rem',
       sticky: true,
       cell: (r) => (
-        <span className="flex min-w-0 flex-col">
-          <To href={`/payroll/runs/${month}/${r.personId}`} onNavigate={props.onNavigate}>
-            {r.name}
-          </To>
-          <span className="truncate text-xs text-fg-muted">
-            {[r.number, r.payType === 'hourly' ? payTypeLabel('hourly') : null]
-              .filter((x) => x !== null && x !== '')
-              .join(' · ')}
+        <span className="flex min-w-0 items-center gap-2.5">
+          <Avatar size="sm" name={r.name} src={r.photo} aria-hidden />
+          <span className="flex min-w-0 flex-col">
+            <To href={`/payroll/runs/${month}/${r.personId}`} onNavigate={props.onNavigate}>
+              {r.name}
+            </To>
+            <span className="truncate text-xs text-fg-muted">
+              {[r.number, r.payType === 'hourly' ? payTypeLabel('hourly') : null]
+                .filter((x) => x !== null && x !== '')
+                .join(' · ')}
+            </span>
           </span>
         </span>
       ),
@@ -993,6 +1019,9 @@ function RunBody({
           rowId={(r) => r.personId}
           describeRow={(r) => r.name}
           columns={columns}
+          // Laid out on the declared widths: a column sized on the rows in
+          // view moved as they scrolled past.
+          columnSizing="fill"
           estimateRowHeight={57}
           {...(group === '' ? {} : { groupBy: paged.groupOf, groupCount: paged.held })}
           {...(paged.loadMore === undefined ? {} : { onEndReached: paged.loadMore })}
@@ -1516,6 +1545,17 @@ function LeaveCard({ leave }: { readonly leave: readonly Absence[] }): JSX.Eleme
   );
 }
 
+/** Payroll › Pay runs › December 2026 › Ana Costa: the month leads back to its run. */
+RunEmployee.crumbs = (props: ScreenProps<RunEmployeeData>): readonly Crumb[] => {
+  const data = props.load.status === 'ready' ? props.load.data : undefined;
+  const month = data?.month ?? props.params?.['month'];
+  if (!isMonth(month)) return [];
+  return [
+    { label: monthName(month), href: `/payroll/runs/${month}` },
+    ...(data === undefined ? [] : [{ label: data.row.name }]),
+  ];
+};
+
 function RunEmployeeBody({
   data,
   props,
@@ -1586,7 +1626,7 @@ function RunEmployeeBody({
   return (
     <div className="flex flex-col gap-4">
       <Header
-        title={row.name}
+        title={<Faced who={row} />}
         description={t('run.employee_month_description', '{{month}} · {{state}}', {
           month: monthName(month),
           state: standing(period),

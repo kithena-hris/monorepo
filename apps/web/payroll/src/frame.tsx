@@ -103,6 +103,32 @@ export interface Frame {
   }[];
 }
 
+/**
+ * A page's own place after its section: a month, then an employee in it. The
+ * screen says them from its own data (`crumbs` on the screen), so the trail is
+ * drawn with the page, on the server too.
+ */
+export interface Crumb {
+  readonly label: string;
+  /** Where it leads, when it is not the page itself. */
+  readonly href?: string;
+  /** Others of its kind to switch to: the crumb is then a menu of them. */
+  readonly others?: {
+    /** What they are, for the menu's heading and a screen reader: "Months". */
+    readonly label: string;
+    readonly items: readonly {
+      readonly href: string;
+      readonly label: string;
+      readonly current?: boolean;
+    }[];
+  };
+}
+
+/** A screen that names its own crumbs from its props. */
+export type Crumbed<P> = ComponentType<P> & {
+  crumbs?: (props: P) => readonly Crumb[];
+};
+
 /** The section and its line, for every screen's `Header`. */
 const SectionContext = createContext<{
   readonly section: string | null;
@@ -182,9 +208,12 @@ function countOf(href: string, count: number | undefined): ReactNode {
  */
 export function ScreenFrame({
   frame,
+  crumbs = [],
   children,
 }: {
   readonly frame: Frame;
+  /** The page's own place after the section (`Crumb`). */
+  readonly crumbs?: readonly Crumb[];
   readonly children: ReactNode;
 }): JSX.Element {
   const {
@@ -251,7 +280,7 @@ export function ScreenFrame({
                 ))}
                 <BreadcrumbItem>
                   {siblings.length === 0 ? (
-                    tab === undefined ? (
+                    tab === undefined && crumbs.length === 0 ? (
                       <BreadcrumbPage>{section}</BreadcrumbPage>
                     ) : (
                       <span className="font-medium text-fg-muted">{section}</span>
@@ -259,7 +288,7 @@ export function ScreenFrame({
                   ) : (
                     <BreadcrumbMenu
                       label={section}
-                      current={tab === undefined}
+                      current={tab === undefined && crumbs.length === 0}
                       menuLabel={siblingsLabel}
                       groups={
                         tab === undefined
@@ -300,6 +329,25 @@ export function ScreenFrame({
                     </BreadcrumbItem>
                   </>
                 )}
+                {crumbs.map((crumb, i) => (
+                  <Fragment key={`${String(i)} ${crumb.label}`}>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                      {crumb.others !== undefined ? (
+                        <BreadcrumbMenu
+                          label={crumb.label}
+                          current={i === crumbs.length - 1}
+                          menuLabel={crumb.others.label}
+                          groups={[{ label: crumb.others.label, items: crumb.others.items }]}
+                        />
+                      ) : crumb.href !== undefined && i < crumbs.length - 1 ? (
+                        <BreadcrumbLink href={crumb.href}>{crumb.label}</BreadcrumbLink>
+                      ) : (
+                        <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
+                      )}
+                    </BreadcrumbItem>
+                  </Fragment>
+                ))}
               </BreadcrumbList>
             </Breadcrumb>
             {/*
@@ -415,17 +463,24 @@ export function ScreenFrame({
 
 /** A screen with the host's frame applied to its header. Links are plain: the host follows them. */
 export function framed<P extends object>(
-  Screen: ComponentType<P>,
+  Screen: Crumbed<P>,
 ): ComponentType<P & { readonly frame?: Frame }> {
   function Framed({ frame, ...props }: P & { readonly frame?: Frame }): JSX.Element {
     const screen = <Screen {...(props as P)} />;
+    const crumbs = Screen.crumbs?.(props as P) ?? [];
     // The screen's own tooltip provider. In the browser the shell's surrounds
     // it; on the server the shell renders the screen alone
     // (`lib/remote-renderer.ts`), and a chart's tooltip without one threw,
     // so Insights fell back to the browser (React #419).
     return (
       <TooltipProvider>
-        {frame === undefined ? screen : <ScreenFrame frame={frame}>{screen}</ScreenFrame>}
+        {frame === undefined ? (
+          screen
+        ) : (
+          <ScreenFrame frame={frame} crumbs={crumbs}>
+            {screen}
+          </ScreenFrame>
+        )}
       </TooltipProvider>
     );
   }

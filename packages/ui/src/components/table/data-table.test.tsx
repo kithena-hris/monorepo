@@ -660,8 +660,8 @@ describe('<DataTable> pinned header and a virtualized body', () => {
       (row) => row.dataset['rowId'],
     );
     const entered = after.filter((id) => !before.has(id));
-    // A window and its overscan drawn (48 here), and of them only the one
-    // that entered rendered: before rows were memoised, all 48 were.
+    // A window and its overscan drawn, and of them only the one that
+    // entered rendered: before rows were memoised, every one of them was.
     expect(after.length).toBeGreaterThan(40);
     expect(entered).toHaveLength(1);
     expect(rendered).toEqual(entered);

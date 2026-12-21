@@ -74,9 +74,17 @@ export interface Change {
   readonly reasons: readonly { readonly category: Category; readonly deltaMinor: number }[];
 }
 
-export interface Row {
+/**
+ * Somebody a screen names. `photo` is the shell's, from People as the reader
+ * may see it; Payroll holds none, so without People a face is initials.
+ */
+export interface Named {
   readonly personId: string;
   readonly name: string;
+  readonly photo?: string | undefined;
+}
+
+export interface Row extends Named {
   readonly number: string | null;
   readonly department: string | null;
   readonly location: string | null;
@@ -208,6 +216,8 @@ export interface RunsData {
 
 export interface RunData {
   readonly month: string;
+  /** The months a reader can switch to, newest first, this one among them. */
+  readonly months?: readonly string[];
   readonly previousMonth: string;
   readonly nextMonth: string;
   readonly thisMonth: string;
@@ -354,6 +364,7 @@ export interface EmployeeData {
   readonly employee: {
     readonly personId: string;
     readonly name: string;
+    readonly photo?: string | undefined;
     readonly email: string | null;
     readonly number: string | null;
     readonly department: string | null;
@@ -401,7 +412,7 @@ export interface EmployeeData {
     readonly locations: readonly string[];
     readonly entities: readonly string[];
     readonly costCentres: readonly string[];
-    readonly managers: readonly { readonly personId: string; readonly name: string }[];
+    readonly managers: readonly Named[];
   };
   readonly canEdit: boolean;
 }
@@ -421,7 +432,7 @@ export interface Settings {
 
 export interface SettingsData {
   readonly settings: Settings;
-  readonly people: readonly { readonly personId: string; readonly name: string }[];
+  readonly people: readonly Named[];
   readonly fromPeople: boolean;
   readonly keepsBank: boolean;
   readonly canEdit: boolean;
