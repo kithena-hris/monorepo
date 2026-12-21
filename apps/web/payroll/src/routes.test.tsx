@@ -1,8 +1,17 @@
-import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import manifest from '../public/routes.json';
 import * as screens from './index';
+import { Run, RunEmployee } from './run';
 import { minorOf, usePaged } from './shared';
 import { axeViolations } from './test/axe';
 import type {
@@ -225,6 +234,47 @@ describe('P3, a month as a table', () => {
     expect(asked).toEqual(['2']);
     // Somebody lost pay, so the run has the column.
     expect(screen.getByRole('columnheader', { name: /Loss of pay/u })).toBeTruthy();
+  });
+
+  it('names its month in the trail, as a menu of the months to switch to', () => {
+    const months = ['2027-01', '2026-12', '2026-11'];
+    expect(Run.crumbs({ load: ready({ ...run, months }), params: { month: '2026-12' } })).toEqual([
+      {
+        label: 'December 2026',
+        others: {
+          label: 'Months',
+          items: [
+            { href: '/payroll/runs/2027-01', label: 'January 2027', current: false },
+            { href: '/payroll/runs/2026-12', label: 'December 2026', current: true },
+            { href: '/payroll/runs/2026-11', label: 'November 2026', current: false },
+          ],
+        },
+      },
+    ]);
+    // Still loading: the month the address names, alone.
+    expect(Run.crumbs({ load: { status: 'loading' }, params: { month: '2026-11' } })).toEqual([
+      {
+        label: 'November 2026',
+        others: {
+          label: 'Months',
+          items: [{ href: '/payroll/runs/2026-11', label: 'November 2026', current: true }],
+        },
+      },
+    ]);
+    // An address that names no month draws no crumb, and does not throw.
+    expect(Run.crumbs({ load: { status: 'loading' }, params: { month: 'nope' } })).toEqual([]);
+
+    render(
+      <screens.Run
+        load={ready({ ...run, months })}
+        params={{ month: '2026-12' }}
+        search={{}}
+        frame={{ section: 'Pay runs' }}
+      />,
+    );
+    const trail = screen.getByRole('navigation', { name: /breadcrumb/iu });
+    expect(within(trail).getByRole('button', { name: /December 2026/u })).toBeTruthy();
+    expect(within(trail).getByText('Pay runs')).toBeTruthy();
   });
 
   it('holds the next page in hand, so the end of the list draws it without waiting', async () => {
@@ -547,6 +597,18 @@ const runEmployee: RunEmployeeData = {
 };
 
 describe('P4, one employee’s month', () => {
+  it('leads back to its month from the trail', () => {
+    expect(
+      RunEmployee.crumbs({
+        load: ready(runEmployee),
+        params: { month: '2026-12', personId: 'a' },
+      }),
+    ).toEqual([
+      { label: 'December 2026', href: '/payroll/runs/2026-12' },
+      { label: runEmployee.row.name },
+    ]);
+  });
+
   it('shows every line the total is made of and lets an open month be adjusted', async () => {
     const { container } = render(
       <screens.RunEmployee

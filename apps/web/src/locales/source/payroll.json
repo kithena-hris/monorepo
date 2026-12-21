@@ -1331,6 +1331,10 @@
     "text": "Month",
     "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunEmployeeBody: the columns of <DataTable>."
   },
+  "run.months": {
+    "text": "Months",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx: a \"label\" value."
+  },
   "run.more": {
     "text": "More",
     "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. run.tsx, RunBody: the aria-label of <Button>."

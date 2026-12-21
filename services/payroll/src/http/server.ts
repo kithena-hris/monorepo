@@ -85,7 +85,7 @@ export function payrollListener(
   };
 }
 
-export interface PayrollServerOptions extends Pick<Deps, 'uow' | 'keepsBank'> {
+export interface PayrollServerOptions extends Pick<Deps, 'uow' | 'keepsBank' | 'kept'> {
   readonly callerFrom: CallerFrom;
   /** The assistant's, over `ASSISTANT_PAYROLL_TOKEN`; without it its capabilities refuse everybody. */
   readonly assistantCallerFrom?: CallerFrom;
@@ -103,6 +103,7 @@ export function payrollServer(
     clock: options.clock ?? systemClock,
     newId: options.newId ?? newId,
     keepsBank: options.keepsBank,
+    ...(options.kept === undefined ? {} : { kept: options.kept }),
   };
   const rest = restHandler({ deps, callerFrom: options.callerFrom });
   const capabilities = capabilitiesHandler({

@@ -216,6 +216,8 @@ export interface RunsData {
 
 export interface RunData {
   readonly month: string;
+  /** The months a reader can switch to, newest first, this one among them. */
+  readonly months?: readonly string[];
   readonly previousMonth: string;
   readonly nextMonth: string;
   readonly thisMonth: string;
@@ -362,6 +364,7 @@ export interface EmployeeData {
   readonly employee: {
     readonly personId: string;
     readonly name: string;
+    readonly photo?: string | undefined;
     readonly email: string | null;
     readonly number: string | null;
     readonly department: string | null;

@@ -1,5 +1,6 @@
 import {
   Alert,
+  Avatar,
   Badge,
   Button,
   Chip,
@@ -56,6 +57,7 @@ import type {
   Field as TableField,
   FileAnswer,
   Grouped,
+  Named,
   Options,
   PeriodState,
   ScreenProps,
@@ -971,6 +973,20 @@ export function ListToolbar({
     />
   );
 }
+
+/** Somebody's name with their face before it: a page's title. */
+export function Faced({ who }: { readonly who: Named }): JSX.Element {
+  return (
+    <span className="flex min-w-0 items-center gap-3">
+      <Avatar size="md" name={who.name} src={who.photo} aria-hidden />
+      <span className="truncate">{who.name}</span>
+    </span>
+  );
+}
+
+/** "2026-12", and nothing else: an address can say anything where a month goes. */
+export const isMonth = (text: string | undefined): text is string =>
+  text !== undefined && /^\d{4}-(?:0[1-9]|1[0-2])$/u.test(text);
 
 /** A group's name as its heading: the nameless group says so. */
 export const groupName = (label: string | null, field: string): string =>

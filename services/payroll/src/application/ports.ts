@@ -165,12 +165,22 @@ export interface UnitOfWork {
   run<T>(tenantId: TenantId, fn: (tx: Tx) => Promise<T>): Promise<T>;
 }
 
+/** Answers kept between reads until the company's data is next written (`kept.ts`). */
+export interface Kept {
+  /** `make`'s answer for the key: made once, then the same one until the company is written to. */
+  readonly of: <T>(tenantId: string, key: string, make: () => Promise<T>) => Promise<T>;
+  /** The company's data changed: nothing kept for it is served again. */
+  readonly wrote: (tenantId: string) => void;
+}
+
 export interface Deps {
   readonly uow: UnitOfWork;
   readonly clock: Clock;
   readonly newId: () => string;
   /** Whether bank accounts can be sealed: false with no `PAYROLL_ENCRYPTION_KEY`. */
   readonly keepsBank: boolean;
+  /** Answers kept between reads; without it every read works its own out. */
+  readonly kept?: Kept;
 }
 
 export type { PayItem };

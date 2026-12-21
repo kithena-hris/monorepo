@@ -39,6 +39,7 @@ import {
   Amount,
   AmountField,
   Ask,
+  Faced,
   Flags,
   ListToolbar,
   Pick,
@@ -1326,7 +1327,7 @@ function EmployeeBody({
   return (
     <div className="flex flex-col gap-4">
       <Header
-        title={employee.name}
+        title={<Faced who={employee} />}
         description={
           [employee.number, employee.department, employee.location]
             .filter((x) => x !== null && x !== '')

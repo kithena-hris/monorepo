@@ -31,7 +31,7 @@ import {
 } from '@reach/ui';
 import { useState, type JSX } from 'react';
 
-import { Header } from './frame';
+import { Header, type Crumb } from './frame';
 import { t } from './i18n';
 import { Loaded } from './load';
 import {
@@ -40,6 +40,7 @@ import {
   Ask,
   CATEGORIES,
   Delta,
+  Faced,
   Flags,
   ListToolbar,
   Pick,
@@ -52,6 +53,7 @@ import {
   day,
   download,
   hiddenOf,
+  isMonth,
   minorOf,
   monthName,
   payTypeLabel,
@@ -701,6 +703,26 @@ function sums(
     </span>
   );
 }
+
+/** Payroll › Pay runs › December 2026: the month is a menu of the others. */
+Run.crumbs = (props: ScreenProps<RunData>): readonly Crumb[] => {
+  const data = props.load.status === 'ready' ? props.load.data : undefined;
+  const month = data?.month ?? props.params?.['month'];
+  if (!isMonth(month)) return [];
+  return [
+    {
+      label: monthName(month),
+      others: {
+        label: t('run.months', 'Months'),
+        items: (data?.months ?? [month]).filter(isMonth).map((m) => ({
+          href: `/payroll/runs/${m}`,
+          label: monthName(m),
+          current: m === month,
+        })),
+      },
+    },
+  ];
+};
 
 function RunBody({
   data,
@@ -1523,6 +1545,17 @@ function LeaveCard({ leave }: { readonly leave: readonly Absence[] }): JSX.Eleme
   );
 }
 
+/** Payroll › Pay runs › December 2026 › Ana Costa: the month leads back to its run. */
+RunEmployee.crumbs = (props: ScreenProps<RunEmployeeData>): readonly Crumb[] => {
+  const data = props.load.status === 'ready' ? props.load.data : undefined;
+  const month = data?.month ?? props.params?.['month'];
+  if (!isMonth(month)) return [];
+  return [
+    { label: monthName(month), href: `/payroll/runs/${month}` },
+    ...(data === undefined ? [] : [{ label: data.row.name }]),
+  ];
+};
+
 function RunEmployeeBody({
   data,
   props,
@@ -1593,7 +1626,7 @@ function RunEmployeeBody({
   return (
     <div className="flex flex-col gap-4">
       <Header
-        title={row.name}
+        title={<Faced who={row} />}
         description={t('run.employee_month_description', '{{month}} · {{state}}', {
           month: monthName(month),
           state: standing(period),

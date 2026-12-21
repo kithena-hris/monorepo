@@ -11,7 +11,7 @@ import {
 import { ok, type Clock } from '@kithena/domain-kit';
 import { expect } from 'vitest';
 
-import type { Deps, UnitOfWork } from '../application/ports.js';
+import type { Deps, Kept, UnitOfWork } from '../application/ports.js';
 import { capabilitiesHandler } from '../http/capabilities.js';
 import { restHandler } from '../http/rest.js';
 import { payrollConsumer } from '../infrastructure/consumers/handle.js';
@@ -32,6 +32,8 @@ export interface Harness {
   ) => Promise<readonly { eventName: string; payload: unknown }[]>;
   /** False where no key seals a bank account. */
   readonly keepsBank?: boolean;
+  /** Answers kept between reads, when the unit of work tells it of writes (`telling`). */
+  readonly kept?: Kept;
 }
 
 const fixedClock = (today: string): Clock =>
@@ -57,6 +59,7 @@ interface Body {
   readonly period: { readonly checksum: string };
   readonly blocking: number;
   readonly views: unknown;
+  readonly months: readonly string[];
   readonly totals: readonly unknown[];
   readonly allTotals: readonly unknown[];
   readonly lines: readonly { readonly itemKey: string; readonly amountMinor: number }[];
@@ -99,6 +102,7 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
     },
     newId: randomUUID,
     keepsBank: h.keepsBank ?? true,
+    ...(h.kept === undefined ? {} : { kept: h.kept }),
   };
   const rest = restHandler({
     deps,
@@ -333,6 +337,9 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
   expect(run.blocking).toBe(1);
   // Bob has no number or account yet, and Cy no salary.
   expect(run.views).toMatchObject({ all: 4, attention: deps.keepsBank ? 2 : 4, joiners: 1 });
+  // The months a reader can switch to: the last twelve, newest first.
+  expect(run.months).toHaveLength(12);
+  expect(run.months.slice(0, 2)).toEqual(['2026-12', '2026-11']);
 
   // Narrowed and grouped as the screen asks, with subtotals a currency.
   const sales = await good(

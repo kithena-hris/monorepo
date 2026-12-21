@@ -1,5 +1,6 @@
 import {
   Alert,
+  Avatar,
   BarChart,
   Button,
   Card,
@@ -77,7 +78,11 @@ function Person({
   readonly onNavigate: ScreenProps<unknown>['onNavigate'];
 }): JSX.Element {
   return (
-    <ListItem description={detail} trailing={end}>
+    <ListItem
+      leading={<Avatar size="sm" name={row.name} src={row.photo} aria-hidden />}
+      description={detail}
+      trailing={end}
+    >
       <To href={`${runPath(month)}/${row.personId}`} onNavigate={onNavigate}>
         {row.name}
       </To>

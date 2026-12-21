@@ -333,6 +333,7 @@
   "run.mark_paid_description": "Enregistre que {{month}} a été payé.",
   "run.missing": "Manquant",
   "run.month": "Mois",
+  "run.months": "Mois",
   "run.more": "Plus",
   "run.move_title": "{{action}} : {{month}}",
   "run.new": "Nouveau",

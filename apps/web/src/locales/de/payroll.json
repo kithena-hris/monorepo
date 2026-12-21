@@ -320,6 +320,7 @@
   "run.mark_paid_description": "Hält fest, dass {{month}} bezahlt wurde.",
   "run.missing": "Fehlt",
   "run.month": "Monat",
+  "run.months": "Monate",
   "run.more": "Mehr",
   "run.new": "Neu",
   "run.next_employee": "Weiter",

@@ -3,6 +3,7 @@ import { createYoga } from 'graphql-yoga';
 import { TenantId } from '@kithena/contracts';
 import { logger } from '@kithena/telemetry';
 
+import { kept, telling } from './application/kept.js';
 import type { Deps, UnitOfWork } from './application/ports.js';
 import { yogaOptions } from './graphql/schema.js';
 import { callerFromHeaders, withMember, type RecordedEntitlements } from './http/caller.js';
@@ -43,7 +44,8 @@ export function composePayroll(env: NodeJS.ProcessEnv = process.env): Composed {
       { module: 'payroll' },
       'PAYROLL_ENCRYPTION_KEY is not set; bank accounts cannot be kept',
     );
-  const uow = drizzleUnitOfWork(db, sealer);
+  const answers = kept();
+  const uow = telling(drizzleUnitOfWork(db, sealer), answers.wrote);
   const internalToken = env['PAYROLL_API_TOKEN'] ?? env['INTERNAL_API_TOKEN'] ?? '';
   const recorded: RecordedEntitlements = async (tenantId) => {
     const kept = (await uow.run(TenantId.parse(tenantId), (tx) =>
@@ -56,6 +58,7 @@ export function composePayroll(env: NodeJS.ProcessEnv = process.env): Composed {
   const { listener, deps } = payrollServer(
     {
       uow,
+      kept: answers,
       keepsBank: sealer !== null,
       callerFrom: withMember(callerFromHeaders(internalToken, recorded), uow),
       // The assistant's secret for its pair (assistant PRD §15.3); empty refuses it.

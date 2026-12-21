@@ -185,6 +185,42 @@ export interface MonthView {
   readonly rows: readonly Row[];
 }
 
+/**
+ * What a month's list is drawn from, without the employees it was computed
+ * from: kept between reads (`Kept`), so a reader scrolling a month computes
+ * it once and no bank account stays in memory for it.
+ */
+export interface MonthList {
+  readonly period: PeriodRecord;
+  readonly items: readonly PayItem[];
+  readonly rows: readonly Row[];
+  /** The names behind the accounts that sent and approved the month, when Payroll knows them. */
+  readonly submittedBy: string | null;
+  readonly approvedBy: string | null;
+}
+
+/** The name behind an account that acted on a month, when Payroll knows them. */
+export function nameOf(view: MonthView, accountId: string | null): string | null {
+  if (accountId === null) return null;
+  return view.world.employees.find((e) => e.accountId === accountId)?.name ?? null;
+}
+
+export const listOf = (view: MonthView): MonthList => ({
+  period: view.period,
+  items: view.world.items,
+  rows: view.rows,
+  submittedBy: nameOf(view, view.period.submittedBy),
+  approvedBy: nameOf(view, view.period.approvedBy),
+});
+
+/** A month's list: computed, or the one a read before this one computed from the same facts. */
+export async function monthList(ctx: Ctx, month: Month): Promise<MonthList> {
+  const make = async (): Promise<MonthList> => listOf(await monthView(ctx, month));
+  return ctx.deps.kept === undefined
+    ? make()
+    : ctx.deps.kept.of(ctx.caller.tenantId, `list:${month}:${ctx.today}`, make);
+}
+
 /** A month with the month before it beside each row. */
 export async function monthView(ctx: Ctx, month: Month): Promise<MonthView> {
   const world = await worldOf(ctx, month);
