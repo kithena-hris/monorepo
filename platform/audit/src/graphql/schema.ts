@@ -122,7 +122,7 @@ builder.queryType({
       args: {
         module: t.arg.string({
           description:
-            'One module’s activity: people, identity, timeoff, documents, recruiting, onboarding, performance, payroll.',
+            'One module’s activity: people, identity, timeoff, documents, recruiting, onboarding, performance, payroll, compensation.',
         }),
         areas: t.arg.stringList(),
         by: t.arg.string({ description: 'person, support, system or integration.' }),

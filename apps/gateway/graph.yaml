@@ -34,6 +34,10 @@ subgraphs:
     routing_url: http://localhost:4008/graphql
     introspection:
       url: http://localhost:4008/graphql
+  - name: compensation
+    routing_url: http://localhost:4009/graphql
+    introspection:
+      url: http://localhost:4009/graphql
   - name: audit
     routing_url: http://localhost:4103/graphql
     introspection:

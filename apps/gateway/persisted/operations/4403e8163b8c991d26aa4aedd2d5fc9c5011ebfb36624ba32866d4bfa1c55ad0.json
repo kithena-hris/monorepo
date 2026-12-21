@@ -1,0 +1,1 @@
+{"version":1,"body":"mutation GiveCompensationAward($personId: String!, $input: JSON!, $key: String!) {\n    giveCompensationAward(personId: $personId, input: $input, idempotencyKey: $key)\n  }"}

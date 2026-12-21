@@ -1,0 +1,1 @@
+{"version":1,"body":"mutation SetCompensationExcluded($personId: String!, $input: JSON!, $key: String!) {\n    setCompensationExcluded(personId: $personId, input: $input, idempotencyKey: $key)\n  }"}

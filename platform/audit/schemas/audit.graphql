@@ -69,7 +69,7 @@ type Query {
     """The first day, YYYY-MM-DD, on the reader’s clock."""
     from: String
     """
-    One module’s activity: people, identity, timeoff, documents, recruiting, onboarding, performance.
+    One module’s activity: people, identity, timeoff, documents, recruiting, onboarding, performance, payroll, compensation.
     """
     module: String
     search: String

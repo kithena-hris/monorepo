@@ -1,0 +1,1 @@
+{"version":1,"body":"mutation SaveCompensationSettings($input: JSON!, $key: String!) {\n    saveCompensationSettings(input: $input, idempotencyKey: $key)\n  }"}

@@ -1,0 +1,1 @@
+{"version":1,"body":"mutation SaveCompensationRecurring($personId: String!, $input: JSON!, $key: String!) {\n    saveCompensationRecurring(personId: $personId, input: $input, idempotencyKey: $key)\n  }"}

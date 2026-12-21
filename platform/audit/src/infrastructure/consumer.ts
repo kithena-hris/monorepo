@@ -1,5 +1,6 @@
 import { Kafka } from 'kafkajs';
 import {
+  CompensationActivityRecorded,
   DocumentsActivityRecorded,
   OnboardingActivityRecorded,
   PayrollActivityRecorded,
@@ -31,6 +32,7 @@ export const TOPICS = [
   OnboardingActivityRecorded.topic,
   PerformanceActivityRecorded.topic,
   PayrollActivityRecorded.topic,
+  CompensationActivityRecorded.topic,
 ] as const;
 
 export async function startConsumer(

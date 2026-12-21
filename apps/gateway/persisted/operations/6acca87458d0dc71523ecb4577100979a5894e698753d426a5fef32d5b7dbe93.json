@@ -1,0 +1,1 @@
+{"version":1,"body":"query MyCompensation {\n    myCompensation\n  }"}

@@ -62,22 +62,39 @@ pull request.
 ## Web
 
 - [x] **CMP-050** Remote `apps/web/compensation`: screens, types, routes.
-- [ ] **CMP-051** Shell: area, sidebar entry, actions, operations, settings
+- [x] **CMP-051** Shell: area, sidebar entry, actions, operations, settings
       pages, who sees the module.
-- [ ] **CMP-052** Inbox: proposals due and approvals waiting.
+- [x] **CMP-052** Inbox: proposals due and approvals waiting.
 - [ ] **CMP-053** Words in the thirteen languages.
-- [ ] **CMP-054** The activity log names Compensation's acts.
+- [x] **CMP-054** The activity log names Compensation's acts.
 
 ## Platform
 
 - [x] **CMP-060** Assistant: where a cycle stands, who has not proposed.
-- [ ] **CMP-061** Router subgraph, persisted operations.
-- [ ] **CMP-062** Local compose, the VM's compose and deploy script, the
+- [x] **CMP-061** Router subgraph, persisted operations.
+- [x] **CMP-062** Local compose, the VM's compose and deploy script, the
       relay, CI's standalone matrix, the production workflow, the remote's
       Vercel project.
-- [ ] **CMP-063** `docs/environments.md`: what the owner sets before the
+- [x] **CMP-063** `docs/environments.md`: what the owner sets before the
       first deploy.
 
 ## Not built
 
-Listed here as each is decided.
+- **Market benchmarks.** Bands are the company's own; no survey data is
+  bought or shown.
+- **Equity with vesting.** Equity is a component with an amount and a date,
+  not a grant with a schedule.
+- **Pay-equity reports** by gender or another protected characteristic:
+  Compensation holds none of those fields.
+- **Letters.** No compensation statement or increase letter; Documents'
+  templates when wanted.
+- **Benefits enrolment.** A benefit is a component with a value, not a plan
+  somebody enrols in.
+- **Reminders by date.** A cycle's due date shows in the Inbox; nothing is
+  sent as it nears.
+- **The phone.** No Compensation screens; its Inbox rows show on a phone and
+  open nothing there.
+- **Typing a proposal in the worksheet's row.** A proposal is made in a
+  dialog, since it also carries a grade, an award and a note.
+- **The remote's Vercel project** and the secrets in
+  `docs/environments.md`, "Compensation's settings": the owner's to create.

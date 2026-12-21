@@ -99,6 +99,7 @@ export const MODULES = [
   'onboarding',
   'performance',
   'payroll',
+  'compensation',
 ] as const;
 export type Module = (typeof MODULES)[number];
 
@@ -110,6 +111,7 @@ const ACTIVITY_MODULES = [
   'onboarding',
   'performance',
   'payroll',
+  'compensation',
 ] as const;
 
 /** An envelope, already parsed against its contract. */

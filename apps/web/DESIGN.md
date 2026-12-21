@@ -169,3 +169,13 @@ The tenant app draws only from Reach (`packages/ui`): its tokens, components and
 - **Export asks three things at most:** the format, for a CSV which table and separator, and, when the list is narrowed, whether the file holds what is shown or everybody. A file made before approval says so in its name and in the dialog.
 - **Money is typed in the reader's own form** (`1.234,50` or `1,234.50`) and read exactly; a figure is never a float on its way.
 - **Only payroll staff have Payroll in the sidebar.** For everybody else the module is not there.
+
+## Compensation
+
+- **A review cycle is a worksheet, one row a person.** Beside what they are paid now sit the three things a decision is read against: where that pay falls in their band, their score from Performance, and the increase the cycle's guideline gives the two together. It follows One toolbar: what is left to do (to propose, waiting for me, submitted, approved, flagged) is views above it, each with its count.
+- **The budget is above the worksheet and moves as proposals are drafted.** One line a currency: spent, the budget, what is left, and over in danger when it is.
+- **A proposal is made in a dialog, amount and percentage in step.** Typing either writes the other. It is saved as a draft or submitted; "Draft everybody at their guideline" fills the rows nobody has touched.
+- **A proposal's history ends with who it waits for.** Each step up the chain is a line; the step not yet taken is the last, named.
+- **A person's page is their pay over time.** The amount in force, where it sits in the band drawn as a bar, then every dated change with its reason and who made it. A correction replaces a line and the replaced one stays, marked.
+- **A band is drawn with the people in it,** as shares below, low, middle, high and above; a grade with people and no band is said above the table.
+- **Who sees Compensation is its own settings' to say.** The people who run it see everything; a manager their team and an employee their own pay only where the company switched that on.

@@ -42,6 +42,10 @@ subgraphs:
     routing_url: http://localhost:4008/graphql
     schema:
       file: ../../services/payroll/schemas/payroll.graphql
+  - name: compensation
+    routing_url: http://localhost:4009/graphql
+    schema:
+      file: ../../services/compensation/schemas/compensation.graphql
   - name: audit
     routing_url: http://localhost:4103/graphql
     schema:

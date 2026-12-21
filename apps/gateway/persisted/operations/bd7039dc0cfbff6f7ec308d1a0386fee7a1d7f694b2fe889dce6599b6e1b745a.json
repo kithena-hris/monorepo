@@ -1,0 +1,1 @@
+{"version":1,"body":"mutation RemoveCompensationBand($id: String!, $key: String!) {\n    removeCompensationBand(id: $id, idempotencyKey: $key)\n  }"}
