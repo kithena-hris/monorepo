@@ -446,6 +446,18 @@ const waitsFor = (ctx: Ctx, p: Pick<Proposal, 'awaiting' | 'state'>): boolean =>
     ? ctx.actor.office
     : p.awaiting !== null && p.awaiting === ctx.actor.personId);
 
+/** What a cycle's eligibility is picked from: the departments and locations people are in. */
+function choicesOf(w: World): { departments: string[]; locations: string[] } {
+  const distinct = (values: readonly (string | null)[]): string[] =>
+    [...new Set(values.filter((v): v is string => v !== null && v !== ''))].sort((a, b) =>
+      a.localeCompare(b),
+    );
+  return {
+    departments: distinct(w.rows.map((r) => r.department)),
+    locations: distinct(w.rows.map((r) => r.location)),
+  };
+}
+
 export async function cyclesScreen(ctx: Ctx): Promise<Result<unknown>> {
   const w = await worldOf(ctx);
   const [cycles, waiting] = await Promise.all([ctx.tx.cycles.list(), ctx.tx.proposals.waiting()]);
@@ -467,6 +479,7 @@ export async function cyclesScreen(ctx: Ctx): Promise<Result<unknown>> {
       forMe: waiting.filter((p) => p.cycleId === c.id && waitsFor(ctx, p)).length,
     })),
     canEdit: ctx.actor.office,
+    ...(ctx.actor.office ? { choices: choicesOf(w), currency: ctx.settings.currency } : {}),
     today: ctx.today,
   });
 }
@@ -608,6 +621,7 @@ export async function cycleScreen(
       ...new Set([...w.bands.map((b) => b.grade), ...all.flatMap((r) => r.grade ?? [])]),
     ].sort((a, b) => a.localeCompare(b)),
     canEdit: ctx.actor.office,
+    ...(ctx.actor.office ? { choices: choicesOf(w), currency: ctx.settings.currency } : {}),
     today: ctx.today,
   });
 }
@@ -1000,6 +1014,16 @@ export async function requestsScreen(ctx: Ctx, view: RequestView): Promise<Resul
     },
     awards: (await componentsOf(ctx.tx)).filter((t) => t.active && t.frequency === 'one_time'),
     grades: [...new Set(w.bands.map((b) => b.grade))].sort((a, b) => a.localeCompare(b)),
+    /**
+     * Who the caller can ask for: the people they manage directly, as they are
+     * paid today. A manager sees the pay they propose a change to, as in a cycle.
+     */
+    reports:
+      me === null
+        ? []
+        : w.rows
+            .filter((r) => !r.excluded && r.amountMinor !== null && w.chain(r.personId)[0] === me)
+            .map((r) => ({ ...r, range: null, proposal: null, acts: [] })),
     canRequest: ctx.actor.office || manager,
     today: ctx.today,
   });

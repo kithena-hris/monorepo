@@ -284,13 +284,14 @@ export const ROUTES: readonly Route[] = [
     run: async (ctx) => {
       const w = await worldOf(ctx);
       const manager = ctx.actor.personId !== null && w.manages(ctx.actor.personId);
+      // Named for the module: the shell holds every module's roles in one record.
       return ok({
-        office: ctx.actor.office,
-        admin: ctx.actor.admin,
-        manager,
+        compensation: ctx.actor.office,
+        compensationAdmin: ctx.actor.admin,
+        compensationManager: manager,
         /** The list of people's pay: the office, and managers where the company says so. */
-        people: ctx.actor.office || (manager && ctx.settings.managersSeeTeam),
-        own: ctx.me !== null && ctx.settings.employeesSeeOwn,
+        compensationPeople: ctx.actor.office || (manager && ctx.settings.managersSeeTeam),
+        compensationOwn: ctx.me !== null && ctx.settings.employeesSeeOwn,
       });
     },
   }),

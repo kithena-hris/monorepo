@@ -215,14 +215,20 @@ export async function aReviewCycle(h: Harness): Promise<void> {
   ).toBe('applied');
 
   /* --------------------------------------------- who sees what at all -- */
-  expect(await good('admin', 'GET', '/viewer')).toMatchObject({ office: true, people: true });
-  expect(await good('bob', 'GET', '/viewer')).toMatchObject({
-    office: false,
-    manager: true,
-    people: false,
-    own: true,
+  expect(await good('admin', 'GET', '/viewer')).toMatchObject({
+    compensation: true,
+    compensationPeople: true,
   });
-  expect(await good('nobody', 'GET', '/viewer')).toMatchObject({ office: false, own: false });
+  expect(await good('bob', 'GET', '/viewer')).toMatchObject({
+    compensation: false,
+    compensationManager: true,
+    compensationPeople: false,
+    compensationOwn: true,
+  });
+  expect(await good('nobody', 'GET', '/viewer')).toMatchObject({
+    compensation: false,
+    compensationOwn: false,
+  });
   expect((await call('bob', 'GET', '/people')).status).toBe(403);
   expect((await call('ada', 'GET', '/cycles')).status).toBe(403);
   expect((await call('bob', 'GET', `/people/${people.ada}`)).status).toBe(403);

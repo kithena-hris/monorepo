@@ -94,6 +94,8 @@ export async function peopleScreen(ctx: Ctx, query: Query, after = 0): Promise<R
     options: optionsOf(inThisView),
     count: { shown: shown.length, all: inThisView.length },
     canEdit: ctx.actor.office,
+    /** People owns who they are: nobody is added here. */
+    fromPeople: [...w.employees.values()].some((e) => e.source === 'people'),
     currency: ctx.settings.currency,
   });
 }

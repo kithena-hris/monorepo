@@ -61,7 +61,7 @@ pull request.
 
 ## Web
 
-- [ ] **CMP-050** Remote `apps/web/compensation`: screens, types, routes.
+- [x] **CMP-050** Remote `apps/web/compensation`: screens, types, routes.
 - [ ] **CMP-051** Shell: area, sidebar entry, actions, operations, settings
       pages, who sees the module.
 - [ ] **CMP-052** Inbox: proposals due and approvals waiting.
