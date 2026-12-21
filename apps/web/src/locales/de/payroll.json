@@ -16,6 +16,7 @@
   "employees.change_pay_short": "Vergütung ändern",
   "employees.check_file": "Datei prüfen",
   "employees.chosen_file": "{{name}}. Legen Sie eine andere Datei ab, um sie zu ersetzen.",
+  "employees.compensation": "Vergütung",
   "employees.cost_centre": "Kostenstelle",
   "employees.csv_comma": "Komma, Dezimalpunkt (1,234.50)",
   "employees.csv_default": "Wie in den Einstellungen der Lohnabrechnung",

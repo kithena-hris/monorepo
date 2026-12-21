@@ -3,11 +3,12 @@
 type Loader = () => Promise<{ readonly default: Readonly<Record<string, string>> }>;
 
 /** Changes whenever a translation does, so a browser's stored copy is never stale. */
-export const VERSION = '1497fba12e96';
+export const VERSION = '575a5c711a24';
 
 /** Each language's words, by namespace, loaded only when a page needs them. */
 export const CATALOGUE: Readonly<Record<string, Readonly<Record<string, Loader>>>> = {
   'en-US': {
+    compensation: () => import('./en-US/compensation.json'),
     documents: () => import('./en-US/documents.json'),
     payroll: () => import('./en-US/payroll.json'),
     people: () => import('./en-US/people.json'),
@@ -18,13 +19,16 @@ export const CATALOGUE: Readonly<Record<string, Readonly<Record<string, Loader>>
     timeoff: () => import('./en-US/timeoff.json'),
   },
   'en-GB': {
+    compensation: () => import('./en-GB/compensation.json'),
     documents: () => import('./en-GB/documents.json'),
     people: () => import('./en-GB/people.json'),
     performance: () => import('./en-GB/performance.json'),
     recruiting: () => import('./en-GB/recruiting.json'),
+    shell: () => import('./en-GB/shell.json'),
     timeoff: () => import('./en-GB/timeoff.json'),
   },
   de: {
+    compensation: () => import('./de/compensation.json'),
     documents: () => import('./de/documents.json'),
     onboarding: () => import('./de/onboarding.json'),
     payroll: () => import('./de/payroll.json'),
