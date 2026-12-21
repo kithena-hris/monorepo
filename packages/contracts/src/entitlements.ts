@@ -28,6 +28,7 @@ export const OFFERED_MODULES: readonly ModuleEntitlement[] = [
   'module.onboarding',
   'module.performance',
   'module.payroll',
+  'module.compensation',
 ];
 
 /**
@@ -50,6 +51,7 @@ export const ADMINISTERED_MODULES: readonly ModuleEntitlement[] = [
   'module.onboarding',
   'module.performance',
   'module.payroll',
+  'module.compensation',
 ];
 
 /**

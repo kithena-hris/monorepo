@@ -22,6 +22,7 @@ import {
   onboardingEvents,
   performanceEvents,
   payrollEvents,
+  compensationEvents,
   identityEvents,
   policy,
   peopleEvents,
@@ -37,6 +38,7 @@ const allEvents = [
   ...onboardingEvents,
   ...performanceEvents,
   ...payrollEvents,
+  ...compensationEvents,
 ];
 
 function jsonSchemas(): Record<string, unknown> {
