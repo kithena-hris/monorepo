@@ -33,6 +33,10 @@ const WORDS: Record<string, { label: string; description: string }> = {
     label: 'Payroll',
     description: 'Each month’s preliminary pay for every employee, approved and exported.',
   },
+  'module.compensation': {
+    label: 'Compensation',
+    description: 'Everybody’s pay and its history, pay bands, and review cycles with budgets.',
+  },
 };
 
 export const MODULE_CHOICES: readonly {

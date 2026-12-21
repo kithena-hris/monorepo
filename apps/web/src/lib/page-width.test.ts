@@ -16,6 +16,7 @@ import { describe, expect, it } from 'vitest';
 const WEB = join(import.meta.dirname, '../..');
 const ROOTS = [
   'src',
+  'compensation',
   'documents',
   'onboarding',
   'payroll',

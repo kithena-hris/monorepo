@@ -1,0 +1,1 @@
+{"version":1,"body":"mutation RequestCompensationChange($input: JSON!, $key: String!) {\n    requestCompensationChange(input: $input, idempotencyKey: $key)\n  }"}

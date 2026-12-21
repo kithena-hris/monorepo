@@ -356,6 +356,21 @@ Payroll screens. The assistant answers payroll staff where a month stands
 and who needs a look, never an amount, and no model reads anybody's pay
 (PRD §11.30, §11.31).
 
+**The Compensation module is built on the `compensation` branch**
+(`services/compensation`, port 4009; `apps/web/compensation`; `compensation`
+in `ModuleKey`), one pull request into `main`. What each employee is paid and
+its history, pay components and awards, pay bands, and review cycles: who is
+eligible, a budget, a guideline from the band position and the Performance
+score, proposals approved up the chain and then by the people who run
+compensation, and applied on a day. Requests outside a cycle go the same way.
+Payroll, where a company has both, reads pay and awards from Compensation's
+events. Requirements are in `docs/compensation-prd.md`; the tickets,
+`CMP-001` to `CMP-063`, are in `docs/compensation-build-plan.md`, which is the
+record of progress and lists what was not built. The decisions in PRD §10 were
+taken on the owner's behalf and are open for review. Desktop only. The
+assistant answers where a cycle stands and who has not proposed, never an
+amount.
+
 **The Performance and Development module is built** (`services/performance`,
 port 4007; `apps/web/performance`; the phone's Performance screens), landed as
 one pull request from the `performance` branch. Requirements are in

@@ -1,7 +1,15 @@
 import 'server-only';
 import { cache } from 'react';
 
-import { documents, onboarding, people, performance, recruiting, timeOff } from '../people';
+import {
+  compensation,
+  documents,
+  onboarding,
+  people,
+  performance,
+  recruiting,
+  timeOff,
+} from '../people';
 import { readPreference, writePreference } from '../preferences';
 import { currentPerson } from '../session';
 import { prune, stateOf, type InboxState } from './model';
@@ -23,6 +31,7 @@ const RUNS = {
   recruiting,
   onboarding,
   performance,
+  compensation,
 } as unknown as Readonly<
   Record<Parameters<Run>[0], (name: string, variables: Record<string, unknown>) => ReturnType<Run>>
 >;

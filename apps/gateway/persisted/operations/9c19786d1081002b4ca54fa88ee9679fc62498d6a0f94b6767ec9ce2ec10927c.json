@@ -1,0 +1,1 @@
+{"version":1,"body":"query CompensationRequests($view: String) {\n    compensationRequests(view: $view)\n  }"}

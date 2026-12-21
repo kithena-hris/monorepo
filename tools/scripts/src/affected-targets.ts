@@ -50,6 +50,7 @@ export const TARGETS = {
   'onboarding-remote': { packages: ['@kithena/web-onboarding'] },
   'performance-remote': { packages: ['@kithena/web-performance'] },
   'payroll-remote': { packages: ['@kithena/web-payroll'] },
+  'compensation-remote': { packages: ['@kithena/web-compensation'] },
   // Kithena Jobs (REC-090): the public job site, its own Vercel project.
   jobs: { packages: ['@kithena/jobs'] },
   // The image is People plus the Compose files that run it on the VM.
@@ -73,6 +74,8 @@ export const TARGETS = {
   performance: { packages: ['@kithena/performance'], paths: [/^deploy\/vm\//u] },
   // Payroll (PAY-046): a container beside Performance.
   payroll: { packages: ['@kithena/payroll'], paths: [/^deploy\/vm\//u] },
+  // Compensation (CMP-062): a container beside Payroll.
+  compensation: { packages: ['@kithena/compensation'], paths: [/^deploy\/vm\//u] },
   // The assistant (assistant PRD §15): a container beside Slack on the VM,
   // which asks it every question.
   assistant: { packages: ['@kithena/assistant'], paths: [/^deploy\/vm\//u] },
@@ -90,6 +93,7 @@ export const TARGETS = {
       /^services\/onboarding\/schemas\//u,
       /^services\/performance\/schemas\//u,
       /^services\/payroll\/schemas\//u,
+      /^services\/compensation\/schemas\//u,
       /^platform\/audit\/schemas\//u,
       /^platform\/assistant\/schemas\//u,
     ],
@@ -310,6 +314,7 @@ function main(argv: string[]): void {
       t === 'onboarding' ||
       t === 'performance' ||
       t === 'payroll' ||
+      t === 'compensation' ||
       t === 'assistant' ||
       t === 'migrations',
   );

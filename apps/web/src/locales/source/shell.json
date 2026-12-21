@@ -43,6 +43,10 @@
     "text": "Viewing as them could not be started. Try again.",
     "context": "the app’s frame: navigation, account menu, inbox, search. app/api/mobile/view-as/route.ts, POST: a \"message\" value."
   },
+  "app.app.compensation.actions.not_something_this_page_can_do": {
+    "text": "Not something this page can do",
+    "context": "the app’s frame: navigation, account menu, inbox, search. app/(app)/compensation/actions.ts: a \"message\" value."
+  },
   "app.app.documents.actions.documents_refused": {
     "text": "Documents refused",
     "context": "the app’s frame: navigation, account menu, inbox, search. app/(app)/documents/actions.ts: a \"message\" value."
@@ -806,6 +810,10 @@
   "components.app-shell.administrator": {
     "text": "Administrator",
     "context": "the app’s frame: navigation, account menu, inbox, search. components/app-shell.tsx: text built in code."
+  },
+  "components.app-shell.compensation": {
+    "text": "Compensation",
+    "context": "the app’s frame: navigation, account menu, inbox, search. components/app-shell.tsx, AREAS: text built in code."
   },
   "components.app-shell.create": {
     "text": "Create… {{label}}",
@@ -4255,6 +4263,10 @@
     "text": "AI",
     "context": "the app’s frame: navigation, account menu, inbox, search. lib/activity.ts, AREAS: text built in code."
   },
+  "lib.activity.compensation": {
+    "text": "Compensation",
+    "context": "the app’s frame: navigation, account menu, inbox, search. lib/activity.ts, MODULES: text built in code."
+  },
   "lib.activity.documents": {
     "text": "Documents",
     "context": "the app’s frame: navigation, account menu, inbox, search. lib/activity.ts, MODULES: text built in code."
@@ -4839,6 +4851,10 @@
     "text": "Your requests are decided",
     "context": "the app’s frame: navigation, account menu, inbox, search. lib/inbox/notifications.ts, UPDATE_ROWS: text built in code."
   },
+  "lib.inbox.plain.compensation": {
+    "text": "Compensation",
+    "context": "the app’s frame: navigation, account menu, inbox, search. lib/inbox/plain.ts: text built in code."
+  },
   "lib.inbox.plain.documents": {
     "text": "Documents",
     "context": "the app’s frame: navigation, account menu, inbox, search. lib/inbox/plain.ts: text built in code."
@@ -4895,6 +4911,10 @@
     "text": "Sign in again",
     "context": "the app’s frame: navigation, account menu, inbox, search. lib/people.ts: text built in code."
   },
+  "lib.remotes.compensation": {
+    "text": "Compensation",
+    "context": "the app’s frame: navigation, account menu, inbox, search. lib/remotes.ts, AREAS: a \"compensation\" value."
+  },
   "lib.remotes.documents": {
     "text": "Documents",
     "context": "the app’s frame: navigation, account menu, inbox, search. lib/remotes.ts, AREAS: a \"documents\" value."
@@ -4935,12 +4955,20 @@
     "text": "Activity log",
     "context": "the app’s frame: navigation, account menu, inbox, search. lib/settings-modules.ts: a \"label\" value."
   },
+  "lib.settings-modules.compensation": {
+    "text": "Compensation",
+    "context": "the app’s frame: navigation, account menu, inbox, search. lib/settings-modules.ts: a \"title\" value."
+  },
   "lib.settings-modules.documents": {
     "text": "Documents",
     "context": "the app’s frame: navigation, account menu, inbox, search. lib/settings-modules.ts: a \"title\" value."
   },
   "lib.settings-modules.how_a_month_is_computed_who": {
     "text": "How a month is computed, who prepares and approves it, and the pay items.",
+    "context": "the app’s frame: navigation, account menu, inbox, search. lib/settings-modules.ts: a \"description\" value."
+  },
+  "lib.settings-modules.how_pay_is_read_who_sees": {
+    "text": "How pay is read, who runs compensation and sees pay, and the pay components.",
     "context": "the app’s frame: navigation, account menu, inbox, search. lib/settings-modules.ts: a \"description\" value."
   },
   "lib.settings-modules.how_the_app_works_for_you": {

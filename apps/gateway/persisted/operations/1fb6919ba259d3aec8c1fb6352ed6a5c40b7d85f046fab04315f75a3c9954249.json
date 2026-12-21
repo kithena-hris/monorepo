@@ -1,0 +1,1 @@
+{"version":1,"body":"mutation ImportCompensation($kind: String!, $input: JSON!, $key: String!) {\n    importCompensation(kind: $kind, input: $input, idempotencyKey: $key)\n  }"}

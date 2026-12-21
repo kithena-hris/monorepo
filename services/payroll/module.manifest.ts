@@ -10,7 +10,7 @@ export default ModuleManifest.parse({
   key: 'payroll',
   version: '0.1.0',
   dependsOn: [],
-  enrichedBy: ['people', 'timeoff'],
+  enrichedBy: ['people', 'timeoff', 'compensation'],
   publishes: [
     'payroll.activity.recorded',
     'payroll.period.state_changed',
@@ -31,6 +31,9 @@ export default ModuleManifest.parse({
     'people.legal_entity.created',
     'people.legal_entity.updated',
     'timeoff.period.closed',
+    'compensation.salary.changed',
+    'compensation.award.granted',
+    'compensation.award.revoked',
     'identity.tenant.administrator_named',
     'identity.tenant.administrator_removed',
     'identity.tenant.entitlements_changed',

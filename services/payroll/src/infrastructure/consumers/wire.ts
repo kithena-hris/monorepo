@@ -1,5 +1,10 @@
 import { Kafka } from 'kafkajs';
-import { PeriodClosed, PersonHired, TenantAdministratorNamed } from '@kithena/contracts';
+import {
+  PeriodClosed,
+  PersonHired,
+  SalaryChanged,
+  TenantAdministratorNamed,
+} from '@kithena/contracts';
 import { kafkaConfigFrom } from '@kithena/db-kit';
 import { logger, onShutdown } from '@kithena/telemetry';
 
@@ -36,6 +41,7 @@ async function startConsumers(
   const consumers = await Promise.all([
     consume(new Kafka(kafka), 'payroll', PersonHired.topic, handle),
     consume(new Kafka(kafka), 'payroll-timeoff', PeriodClosed.topic, handle),
+    consume(new Kafka(kafka), 'payroll-compensation', SalaryChanged.topic, handle),
     consume(new Kafka(kafka), 'payroll-identity', TenantAdministratorNamed.topic, handle),
   ]);
   return {

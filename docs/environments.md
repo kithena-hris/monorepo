@@ -1689,6 +1689,42 @@ question with an error nobody can reach, since no company has the module.
 
 Payroll is not on staging.
 
+#### Compensation's settings
+
+Compensation (`services/compensation`, CMP-062) deploys as Payroll does: a
+container (`compensation`, 4009, `svc_compensation`), the router's subgraph
+and its remote. No bucket and no key of its own: an export is built on request
+and handed to the browser, and it sends no email. In order:
+
+1. **Environment secrets** in `production`: `COMPENSATION_API_TOKEN` (the
+   router–Compensation pair; `openssl rand -hex 32`). Without it the deploy
+   skips Compensation. `ASSISTANT_COMPENSATION_TOKEN` (`openssl rand -hex 32`),
+   the assistant–Compensation pair, is optional: with it the assistant answers
+   where a review cycle stands and who has not proposed (never an amount);
+   without it the assistant treats Compensation as absent.
+2. **The remote**: a Vercel project for `apps/web/compensation`, then
+   `VERCEL_PROJECT_ID_COMPENSATION_REMOTE_PRODUCTION`,
+   `COMPENSATION_REMOTE_URL_PRODUCTION`,
+   `COMPENSATION_REMOTE_SSR_PUBLIC_KEY_PRODUCTION` and the secret
+   `COMPENSATION_REMOTE_SSR_SIGNING_KEY`.
+3. **Selling it**: `module.compensation`, switched on per company in the
+   back-office. Who runs it is chosen in its settings; a manager sees their
+   team's pay and an employee their own only where those settings say so.
+
+Until 1 and 2 are done a merge deploys everything else and warns that
+Compensation was skipped; the router carries its subgraph either way.
+
+The container is limited to 192 MB on the VM, a guess to be measured after the
+first deploy; the limits of everything on the VM already add up to more than
+its 4 GB, so watch `docker stats` once it runs.
+
+With Payroll in the same company, Payroll takes pay and awards from
+Compensation's events and goes on accepting an amount entered there
+(`docs/compensation-prd.md`, §10.1). With Performance, a finalized rating
+arrives by event and sits beside each proposal.
+
+Compensation is not on staging.
+
 #### The assistant's settings
 
 The assistant (`platform/assistant`, `docs/assistant-prd.md` §15) runs on the

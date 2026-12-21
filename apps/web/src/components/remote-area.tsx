@@ -6,6 +6,7 @@ import { RemoteScreen } from './remote-screen';
 import { DocumentsScreen } from './documents-screen';
 import {
   OnboardingScreen,
+  CompensationScreen,
   PayrollScreen,
   PerformanceScreen,
   RecruitingScreen,
@@ -25,6 +26,7 @@ import { loadScreen as loadTimeOffScreen } from '../lib/timeoff-screens';
 import { loadScreen as loadRecruitingScreen } from '../lib/recruiting-screens';
 import { loadScreen as loadOnboardingScreen } from '../lib/onboarding-screens';
 import { loadScreen as loadPerformanceScreen } from '../lib/performance-screens';
+import { loadScreen as loadCompensationScreen } from '../lib/compensation-screens';
 import { loadScreen as loadPayrollScreen } from '../lib/payroll-screens';
 
 /**
@@ -50,6 +52,7 @@ const SCREENS: Partial<
   onboarding: { load: loadOnboardingScreen, Screen: OnboardingScreen },
   performance: { load: loadPerformanceScreen, Screen: PerformanceScreen },
   payroll: { load: loadPayrollScreen, Screen: PayrollScreen },
+  compensation: { load: loadCompensationScreen, Screen: CompensationScreen },
 };
 
 /**

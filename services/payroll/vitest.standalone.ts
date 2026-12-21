@@ -28,7 +28,7 @@ export default defineConfig({
     dedupe: ['graphql'],
     alias: [
       {
-        find: /^@kithena\/(people|timeoff|documents|recruiting|onboarding|performance)(\/.*)?$/,
+        find: /^@kithena\/(people|timeoff|documents|recruiting|onboarding|performance|compensation)(\/.*)?$/,
         replacement: absentSibling,
       },
     ],

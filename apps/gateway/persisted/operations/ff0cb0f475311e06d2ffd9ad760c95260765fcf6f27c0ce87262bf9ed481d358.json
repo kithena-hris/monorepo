@@ -1,0 +1,1 @@
+{"version":1,"body":"query CompensationPerson($personId: String!) {\n    compensationPerson(personId: $personId)\n  }"}

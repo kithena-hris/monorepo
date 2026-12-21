@@ -1,5 +1,7 @@
 import type * as z from 'zod';
 import {
+  AwardGranted,
+  AwardRevoked,
   LegalEntityCreated,
   LegalEntityUpdated,
   LocationCreated,
@@ -14,6 +16,7 @@ import {
   PersonOrgChanged,
   PersonSnapshot,
   PersonTerminated,
+  SalaryChanged,
   TenantAdministratorNamed,
   TenantAdministratorRemoved,
   TenantEntitlementsChanged,
@@ -24,13 +27,14 @@ import { logger } from '@kithena/telemetry';
 
 import { withCompensation } from '../../application/employees.js';
 import type { Deps, Employee, LabelKind, Tx } from '../../application/ports.js';
-import { monthOf } from '../../domain/calendar.js';
+import { monthOf, shift, type Month } from '../../domain/calendar.js';
 import { onDay } from '../../domain/pay.js';
 
 /**
  * What Payroll learns from its siblings (PRD §3, PAY-029): who is employed
  * and where, from People; unpaid days and overtime, from Time Off's month
- * close; its administrators and whether it was bought, from identity.
+ * close; base pay and one-time awards decided in Compensation; its
+ * administrators and whether it was bought, from identity.
  * Onboarding's consumer: idempotent, one transaction per event, a malformed
  * message logged and skipped.
  *
@@ -93,6 +97,22 @@ async function person(
   if (held !== null && JSON.stringify(held) === JSON.stringify(next)) return 'unchanged';
   await tx.employees.save(next);
   return 'applied';
+}
+
+/**
+ * The month a one-time payment is paid in: its own, or the first after it
+ * still open when that run is already with its approver or approved.
+ */
+async function payableMonth(tx: Tx, from: Month): Promise<Month> {
+  let month = from;
+  // ponytail: one read a month; a company is never more than a few runs ahead of an award's day.
+  for (let i = 0; i < 24; i += 1) {
+    // eslint-disable-next-line no-await-in-loop -- each month depends on the one before being closed
+    const period = await tx.periods.get(month);
+    if (period === null || period.state === 'open') return month;
+    month = shift(month, 1);
+  }
+  return month;
 }
 
 async function label(tx: Tx, kind: LabelKind, id: string, name: string): Promise<Outcome> {
@@ -219,6 +239,71 @@ export function payrollConsumer(deps: Deps): (raw: unknown) => Promise<Outcome> 
             });
           }),
         );
+      }
+      case SalaryChanged.name: {
+        // Compensation's word on somebody's base pay (CMP-040), kept as People's is:
+        // a dated row, so a change behind an approved month is paid as retroactive pay.
+        const event = parse(SalaryChanged, raw);
+        if (!event) return 'rejected';
+        const p = event.payload;
+        const from = event.effectiveFrom ?? event.occurredAt.slice(0, 10);
+        return deps.uow.run(event.tenantId, async (tx) => {
+          const e = await tx.employees.get(p.personId);
+          if (e === null) return 'ignored';
+          if (e.compensation.some((c) => c.id === event.eventId)) return 'unchanged';
+          await tx.employees.save(
+            withCompensation(e, {
+              id: event.eventId,
+              effectiveFrom: from,
+              amountMinor: p.amount.amountMinor,
+              currency: p.amount.currency,
+              unit: p.basis,
+              weeklyHours: p.weeklyHours ?? onDay(e.compensation, from)?.weeklyHours ?? '40',
+              source: 'compensation',
+              note: null,
+              by: 'compensation',
+              at: event.occurredAt,
+            }),
+          );
+          return 'applied';
+        });
+      }
+      case AwardGranted.name: {
+        // A one-time award is a bonus in the month of its day.
+        const event = parse(AwardGranted, raw);
+        if (!event) return 'rejected';
+        const p = event.payload;
+        const on = event.effectiveFrom ?? event.occurredAt.slice(0, 10);
+        return deps.uow.run(event.tenantId, async (tx) => {
+          if ((await tx.employees.get(p.personId)) === null) return 'ignored';
+          if ((await tx.adjustments.get(p.awardId)) !== null) return 'unchanged';
+          await tx.adjustments.save({
+            id: p.awardId,
+            month: await payableMonth(tx, monthOf(on)),
+            personId: p.personId,
+            itemKey: 'bonus',
+            amountMinor: p.amount.amountMinor,
+            quantity: null,
+            rateMinor: null,
+            note: p.label,
+            by: 'compensation',
+            at: event.occurredAt,
+          });
+          return 'applied';
+        });
+      }
+      case AwardRevoked.name: {
+        const event = parse(AwardRevoked, raw);
+        if (!event) return 'rejected';
+        return deps.uow.run(event.tenantId, async (tx) => {
+          const held = await tx.adjustments.get(event.payload.awardId);
+          if (held === null) return 'ignored';
+          // Taken back once its run is with an approver or approved, it stays: that run says what was paid.
+          const period = await tx.periods.get(held.month);
+          if (period !== null && period.state !== 'open') return 'ignored';
+          await tx.adjustments.remove(held.id);
+          return 'applied';
+        });
       }
       case OrgUnitCreated.name:
       case OrgUnitUpdated.name: {

@@ -1,0 +1,90 @@
+{
+  "routes": [
+    { "path": "/compensation/overview", "component": "Overview" },
+    { "path": "/compensation/people", "component": "People" },
+    { "path": "/compensation/people/:personId", "component": "Person" },
+    { "path": "/compensation/cycles", "component": "Cycles" },
+    { "path": "/compensation/cycles/:cycleId", "component": "Cycle" },
+    { "path": "/compensation/requests", "component": "Requests" },
+    { "path": "/compensation/bands", "component": "Bands" },
+    { "path": "/compensation/me", "component": "Me" },
+    { "path": "/settings/compensation/general", "component": "Settings" },
+    { "path": "/settings/compensation/components", "component": "Components" }
+  ],
+  "actions": [],
+  "sections": [
+    {
+      "path": "/compensation/overview",
+      "label": "Overview",
+      "group": "Compensation",
+      "icon": "overview",
+      "description": "What everybody is paid, where it sits in their band and what is about to change",
+      "summary": "Where pay stands",
+      "for": ["compensation"]
+    },
+    {
+      "path": "/compensation/people",
+      "label": "People",
+      "group": "Compensation",
+      "icon": "people",
+      "description": "Everybody’s pay today, with its history, their band and their performance score",
+      "summary": "Who is paid what",
+      "owns": ["/compensation/people/:personId"],
+      "for": ["compensationPeople"]
+    },
+    {
+      "path": "/compensation/cycles",
+      "label": "Review cycles",
+      "group": "Compensation",
+      "icon": "calendar",
+      "description": "Pay reviewed together: managers propose against a budget, the people above them approve",
+      "summary": "Reviews",
+      "owns": ["/compensation/cycles/:cycleId"],
+      "for": ["compensation", "compensationManager"]
+    },
+    {
+      "path": "/compensation/requests",
+      "label": "Requests",
+      "group": "Compensation",
+      "icon": "inbox",
+      "description": "A change to one person’s pay outside a review, and where its approval stands",
+      "summary": "Outside a review",
+      "for": ["compensation", "compensationManager"]
+    },
+    {
+      "path": "/compensation/bands",
+      "label": "Pay bands",
+      "group": "Compensation",
+      "icon": "adjust",
+      "description": "What each grade is paid a year, at the least and at the most",
+      "summary": "Grades",
+      "for": ["compensation"]
+    },
+    {
+      "path": "/compensation/me",
+      "label": "My pay",
+      "group": "Compensation",
+      "icon": "pay",
+      "description": "What you are paid, and how it got there",
+      "summary": "Yours",
+      "for": ["compensationOwn"]
+    }
+  ],
+  "slots": {},
+  "settings": [
+    {
+      "path": "/settings/compensation/general",
+      "label": "Compensation",
+      "description": "The currency, who runs compensation, who sees pay and how a performance score is read.",
+      "icon": "pay",
+      "for": ["compensation"]
+    },
+    {
+      "path": "/settings/compensation/components",
+      "label": "Pay components",
+      "description": "What pay is made of beside the base: target bonuses, allowances and one-time awards.",
+      "icon": "tag",
+      "for": ["compensation"]
+    }
+  ]
+}

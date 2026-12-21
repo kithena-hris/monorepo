@@ -14,6 +14,10 @@ vi.mock('../app/(app)/recruiting/actions', () => ({ recruitingAct: vi.fn() }));
 vi.mock('../app/(app)/onboarding/actions', () => ({ onboardingAct: vi.fn() }));
 vi.mock('../app/(app)/performance/actions', () => ({ performanceAct: vi.fn() }));
 vi.mock('../app/(app)/payroll/actions', () => ({ payrollAct: vi.fn(), payrollPage: vi.fn() }));
+vi.mock('../app/(app)/compensation/actions', () => ({
+  compensationAct: vi.fn(),
+  compensationPage: vi.fn(),
+}));
 vi.mock('./app-shell', () => ({ useShellData: () => ({ sections: [], remotes: {} }) }));
 let shown: Record<string, unknown> = {};
 vi.mock('./remote-screen', () => ({

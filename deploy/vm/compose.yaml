@@ -134,6 +134,8 @@ services:
       PERFORMANCE_URL: http://performance:4007
       # Payroll's (PAY-058), likewise, once ASSISTANT_PAYROLL_TOKEN is in both ends.
       PAYROLL_URL: http://payroll:4008
+      # Compensation's (CMP-060), likewise, once ASSISTANT_COMPENSATION_TOKEN is in both ends.
+      COMPENSATION_URL: http://compensation:4009
     stop_grace_period: 20s
     healthcheck:
       test:
@@ -427,6 +429,39 @@ services:
         # directory it keeps between reads (`application/kept.ts`).
         limits: { memory: 256m, cpus: '1.0' }
 
+  compensation:
+    image: ${COMPENSATION_IMAGE:?COMPENSATION_IMAGE is set by deploy.sh}
+    restart: unless-stopped
+    env_file: compensation.env
+    environment:
+      NODE_ENV: production
+      NODE_OPTIONS: --max-old-space-size=112
+      KAFKA_BROKERS: redpanda:9092
+      COMPENSATION_DATABASE_URL: postgres://svc_compensation:${COMPENSATION_DB_PASSWORD:?COMPENSATION_DB_PASSWORD is set by deploy.sh}@postgres:5432/kithena
+    stop_grace_period: 30s
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:4009/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      start_interval: 3s
+      retries: 3
+    depends_on:
+      postgres: { condition: service_healthy }
+      redpanda: { condition: service_healthy }
+    deploy:
+      resources:
+        # ponytail: a guess, Payroll's first one; a worksheet is a row a
+        # person, and everybody's pay is kept between reads
+        # (`application/world.ts`). Measure after the first deploy.
+        limits: { memory: 192m, cpus: '0.5' }
+
   # The outbox relay: Debezium Server, one per database, each tailing one
   # outbox and publishing its rows to Redpanda (`debezium.env` has the
   # shared settings and why). Started by `deploy.sh migrate`, after the
@@ -450,7 +485,7 @@ services:
       # Redpanda: their consumers, the activity log (`docs/audit.md`) and each
       # module's webhooks. One relay, because one Debezium source reads one
       # database; the name and slot stay People's so its offsets carry on.
-      DEBEZIUM_SOURCE_TABLE_INCLUDE_LIST: people.outbox,timeoff.outbox,documents.outbox,recruiting.outbox,onboarding.outbox,performance.outbox,payroll.outbox
+      DEBEZIUM_SOURCE_TABLE_INCLUDE_LIST: people.outbox,timeoff.outbox,documents.outbox,recruiting.outbox,onboarding.outbox,performance.outbox,payroll.outbox,compensation.outbox
       DEBEZIUM_SOURCE_SLOT_NAME: kithena_relay_people
       # From now, not from the start. People's events have never been
       # delivered here, and replaying them would start an approval workflow,

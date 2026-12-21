@@ -1,0 +1,1 @@
+{"version":1,"body":"mutation ExportCompensationBands($input: JSON!, $key: String!) {\n    exportCompensationBands(input: $input, idempotencyKey: $key)\n  }"}

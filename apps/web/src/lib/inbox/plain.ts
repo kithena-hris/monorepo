@@ -32,6 +32,8 @@ export const moduleName = (module: string): string => {
       return t('lib.inbox.plain.onboarding', 'Onboarding');
     case 'performance':
       return t('lib.inbox.plain.performance', 'Performance');
+    case 'compensation':
+      return t('lib.inbox.plain.compensation', 'Compensation');
     default:
       return module.charAt(0).toUpperCase() + module.slice(1);
   }

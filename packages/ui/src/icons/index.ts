@@ -40,6 +40,7 @@ import {
   ArrowUp,
   Baby,
   Ban,
+  Banknote,
   Bell,
   Briefcase,
   Building2,
@@ -259,6 +260,8 @@ export const iconGroups = {
     calendar: Calendar,
     leave: CalendarDays,
     payroll: Wallet,
+    /** What somebody is paid, as against the run that pays it. */
+    pay: Banknote,
     payment: CreditCard,
     document: FileText,
     file: File,

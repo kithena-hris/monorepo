@@ -141,6 +141,7 @@ const OPENS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   recruiting: { job: '/recruiting/jobs/', candidate: '/recruiting/candidates/' },
   onboarding: { plan: '/onboarding/plans/' },
   payroll: { pay_run: '/payroll/runs/', employee: '/payroll/employees/' },
+  compensation: { person: '/compensation/people/', cycle: '/compensation/cycles/' },
 };
 
 /** What it was done to, in words: a label, or the person's name as the reader may see it. */
