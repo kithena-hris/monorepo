@@ -1,5 +1,6 @@
 import {
   Alert,
+  Avatar,
   Badge,
   Button,
   Card,
@@ -97,7 +98,11 @@ function SettingsBody({
           payDay: s.payDay.kind === 'day' ? { ...s.payDay, day: day ?? 25 } : s.payDay,
         };
   const changed = draft === null || told(draft) !== told(data.settings);
-  const people = data.people.map((p) => ({ value: p.personId, label: p.name }));
+  const people = data.people.map((p) => ({
+    value: p.personId,
+    label: p.name,
+    icon: <Avatar size="xs" name={p.name} src={p.photo} />,
+  }));
   const many = (v: string | readonly string[] | null): readonly string[] =>
     Array.isArray(v) ? (v as readonly string[]) : [];
   return (

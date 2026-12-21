@@ -1,5 +1,6 @@
 import {
   Alert,
+  Avatar,
   Badge,
   Button,
   Card,
@@ -756,14 +757,17 @@ function RunBody({
       width: '16rem',
       sticky: true,
       cell: (r) => (
-        <span className="flex min-w-0 flex-col">
-          <To href={`/payroll/runs/${month}/${r.personId}`} onNavigate={props.onNavigate}>
-            {r.name}
-          </To>
-          <span className="truncate text-xs text-fg-muted">
-            {[r.number, r.payType === 'hourly' ? payTypeLabel('hourly') : null]
-              .filter((x) => x !== null && x !== '')
-              .join(' · ')}
+        <span className="flex min-w-0 items-center gap-2.5">
+          <Avatar size="sm" name={r.name} src={r.photo} aria-hidden />
+          <span className="flex min-w-0 flex-col">
+            <To href={`/payroll/runs/${month}/${r.personId}`} onNavigate={props.onNavigate}>
+              {r.name}
+            </To>
+            <span className="truncate text-xs text-fg-muted">
+              {[r.number, r.payType === 'hourly' ? payTypeLabel('hourly') : null]
+                .filter((x) => x !== null && x !== '')
+                .join(' · ')}
+            </span>
           </span>
         </span>
       ),
@@ -993,6 +997,9 @@ function RunBody({
           rowId={(r) => r.personId}
           describeRow={(r) => r.name}
           columns={columns}
+          // Laid out on the declared widths: a column sized on the rows in
+          // view moved as they scrolled past.
+          columnSizing="fill"
           estimateRowHeight={57}
           {...(group === '' ? {} : { groupBy: paged.groupOf, groupCount: paged.held })}
           {...(paged.loadMore === undefined ? {} : { onEndReached: paged.loadMore })}

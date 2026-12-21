@@ -1,9 +1,9 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import manifest from '../public/routes.json';
 import * as screens from './index';
-import { minorOf } from './shared';
+import { minorOf, usePaged } from './shared';
 import { axeViolations } from './test/axe';
 import type {
   EmployeeData,
@@ -225,6 +225,44 @@ describe('P3, a month as a table', () => {
     expect(asked).toEqual(['2']);
     // Somebody lost pay, so the run has the column.
     expect(screen.getByRole('columnheader', { name: /Loss of pay/u })).toBeTruthy();
+  });
+
+  it('holds the next page in hand, so the end of the list draws it without waiting', async () => {
+    const page = (personId: string, next: string | null) => ({
+      groups: [{ key: '', label: null, rows: [person({ personId })], count: 3, totals: [] }],
+      next,
+    });
+    const asked: string[] = [];
+    const first = page('a', '2').groups;
+    const { result } = renderHook(() =>
+      usePaged(first, '2', '', (after) => {
+        asked.push(after);
+        return Promise.resolve(after === '2' ? page('b', '3') : page('c', null));
+      }),
+    );
+    const drawn = (): string[] => result.current.rows.map((r) => r.personId);
+    // Asked for before anybody scrolls, and kept back until they do.
+    await waitFor(() => {
+      expect(asked).toEqual(['2']);
+    });
+    await act(async () => {});
+    expect(drawn()).toEqual(['a']);
+    act(() => {
+      result.current.loadMore?.();
+    });
+    // Drawn in the same turn: nothing was waited for.
+    expect(drawn()).toEqual(['a', 'b']);
+    expect(result.current.loading).toBe(false);
+    // And the page after it is already on its way.
+    await waitFor(() => {
+      expect(asked).toEqual(['2', '3']);
+    });
+    await act(async () => {});
+    act(() => {
+      result.current.loadMore?.();
+    });
+    expect(drawn()).toEqual(['a', 'b', 'c']);
+    expect(result.current.loadMore).toBeUndefined();
   });
 });
 

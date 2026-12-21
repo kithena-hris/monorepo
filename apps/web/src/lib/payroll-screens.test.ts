@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
 const payroll = vi.fn();
-vi.mock('./people', () => ({ payroll }));
+const people = vi.fn();
+vi.mock('./people', () => ({ payroll, people }));
 const { loadPage, loadScreen } = await import('./payroll-screens');
 
 /**
@@ -13,6 +14,7 @@ const { loadPage, loadScreen } = await import('./payroll-screens');
 beforeEach(() => {
   vi.resetAllMocks();
   payroll.mockResolvedValue({ ok: true, data: {} });
+  people.mockResolvedValue({ ok: false, code: 'NOT_ENTITLED', message: '' });
 });
 
 describe('a pay run', () => {
@@ -31,5 +33,69 @@ describe('a pay run', () => {
       'PayrollEmployees',
       expect.objectContaining({ group: 'department', after: '100' }),
     );
+  });
+});
+
+describe('the faces of the people a screen names', () => {
+  const rows = {
+    groups: [
+      {
+        rows: [
+          { personId: 'a', name: 'Ada' },
+          { personId: 'b', name: 'Ben' },
+        ],
+      },
+    ],
+    next: null,
+  };
+
+  it('are People’s, on everybody it has one for', async () => {
+    payroll.mockResolvedValue({ ok: true, data: rows });
+    people.mockResolvedValue({
+      ok: true,
+      data: {
+        people: [
+          { personId: 'a', avatarUrl: '/people/photos/a?v=1' },
+          { personId: 'b', avatarUrl: null },
+        ],
+      },
+    });
+    const load = await loadPage('Employees', { params: {}, search: {} }, null);
+    expect(people).toHaveBeenCalledWith('Names', { personIds: ['a', 'b'] });
+    expect(load).toEqual({
+      status: 'ready',
+      data: {
+        groups: [
+          {
+            rows: [
+              { personId: 'a', name: 'Ada', photo: '/people/photos/a?v=1' },
+              { personId: 'b', name: 'Ben' },
+            ],
+          },
+        ],
+        next: null,
+      },
+    });
+  });
+
+  it('are left out where People does not answer: the screen is Payroll’s own', async () => {
+    payroll.mockResolvedValue({ ok: true, data: rows });
+    const load = await loadPage('Employees', { params: {}, search: {} }, null);
+    expect(load).toEqual({ status: 'ready', data: rows });
+  });
+
+  it('name the settings’ preparers and approvers before a list too long for one ask', async () => {
+    const everybody = Array.from({ length: 150 }, (_, i) => ({
+      personId: `p${String(i)}`,
+      name: `Person ${String(i)}`,
+    }));
+    payroll.mockResolvedValue({
+      ok: true,
+      data: { settings: { preparers: ['p149'], approvers: ['p140'] }, people: everybody },
+    });
+    await loadPage('Settings', { params: {}, search: {} }, null);
+    const asked = (people.mock.calls[0]?.[1] as { personIds: string[] }).personIds;
+    expect(asked).toHaveLength(100);
+    expect(asked.slice(0, 3)).toEqual(['p149', 'p140', 'p0']);
   });
 });
