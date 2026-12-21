@@ -10,6 +10,7 @@ import {
   onboardingEvents,
   performanceEvents,
   payrollEvents,
+  compensationEvents,
   type DefinedEvent,
 } from '@kithena/contracts';
 import { classifiedFieldsOf } from '@kithena/testing';
@@ -36,6 +37,7 @@ const REGISTRY: readonly DefinedEvent[] = [
   ...onboardingEvents,
   ...performanceEvents,
   ...payrollEvents,
+  ...compensationEvents,
 ];
 const nameOf = (event: DefinedEvent): string => event.name;
 
@@ -83,12 +85,15 @@ describe('the module stays sellable alone', () => {
   it('works against an external people source', () => {
     expect(manifest.requiresPeopleSource).toBe('either');
     // People's events an external provider fills, or an import does; Time
-    // Off's month close, which a preparer enters by hand without it; and
+    // Off's month close, which a preparer enters by hand without it;
+    // Compensation's pay and awards, which are entered here without it; and
     // identity's, which every deployment has. Nothing consumed is something
     // only a sibling could produce.
     for (const name of manifest.consumes) {
       expect(
-        ['people.', 'identity.', 'timeoff.period.closed'].some((p) => name.startsWith(p)),
+        ['people.', 'identity.', 'timeoff.period.closed', 'compensation.'].some((p) =>
+          name.startsWith(p),
+        ),
       ).toBe(true);
     }
   });

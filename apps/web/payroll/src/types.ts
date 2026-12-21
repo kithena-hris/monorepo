@@ -276,7 +276,7 @@ export interface Compensation {
   readonly currency: string;
   readonly unit: PayUnit;
   readonly weeklyHours: string;
-  readonly source?: 'people' | 'payroll';
+  readonly source?: 'people' | 'compensation' | 'payroll';
   readonly note?: string | null;
   readonly at?: string;
   readonly current?: boolean;

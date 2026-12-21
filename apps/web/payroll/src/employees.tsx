@@ -1565,7 +1565,9 @@ function EmployeeBody({
               cell: (c) =>
                 c.source === 'people'
                   ? t('employees.people', 'People')
-                  : t('employees.payroll', 'Payroll'),
+                  : c.source === 'compensation'
+                    ? t('employees.compensation', 'Compensation')
+                    : t('employees.payroll', 'Payroll'),
             },
             {
               id: 'note',

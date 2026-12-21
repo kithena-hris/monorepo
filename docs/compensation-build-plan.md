@@ -55,7 +55,7 @@ pull request.
 
 ## Payroll
 
-- [ ] **CMP-040** Payroll takes `compensation.salary.changed` as dated
+- [x] **CMP-040** Payroll takes `compensation.salary.changed` as dated
       compensation and `compensation.award.granted` as an adjustment in an
       open month.
 

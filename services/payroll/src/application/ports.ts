@@ -30,8 +30,8 @@ export interface Caller {
 
 /** A compensation row as it is kept: who wrote it, and where it came from. */
 export interface CompensationRecord extends Compensation {
-  /** `people`: sent by People's event. `payroll`: entered or imported here. */
-  readonly source: 'people' | 'payroll';
+  /** `people`, `compensation`: sent by that module's event. `payroll`: entered or imported here. */
+  readonly source: 'people' | 'compensation' | 'payroll';
   readonly note: string | null;
   readonly by: string;
   readonly at: string;
