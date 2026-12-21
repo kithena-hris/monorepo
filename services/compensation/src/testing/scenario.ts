@@ -399,6 +399,16 @@ export async function aReviewCycle(h: Harness): Promise<void> {
   expect((await good('bob', 'GET', '/tasks')).tasks).toEqual([
     expect.objectContaining({ kind: 'propose', count: 2, due: '2027-02-15' }),
   ]);
+  // The same, as the Inbox reads every module.
+  expect((await good('bob', 'GET', '/inbox')).items).toEqual([
+    expect.objectContaining({
+      id: `compensation:propose:${cycle}`,
+      lane: 'task',
+      title: expect.stringContaining('Propose pay for 2 people') as unknown,
+      link: `/compensation/cycles/${cycle}?view=todo`,
+      count: 2,
+    }),
+  ]);
 
   const propose = (who: string, body: Record<string, unknown>) =>
     call(who, 'POST', `/cycles/${cycle}/proposals`, {

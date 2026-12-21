@@ -177,6 +177,8 @@ type Query {
   compensationCycles: JSON
   """An empty file with an import’s columns"""
   compensationImportTemplate(kind: String!): JSON
+  """The Inbox: Compensation’s items for me"""
+  compensationInbox: JSON
   """C1: where compensation stands"""
   compensationOverview: JSON
   """C2: everybody’s pay"""

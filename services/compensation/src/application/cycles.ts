@@ -1,4 +1,8 @@
-import { CompensationCycleStateChanged } from '@kithena/contracts';
+import {
+  CompensationCycleStateChanged,
+  type CalendarDate,
+  type InboxItem,
+} from '@kithena/contracts';
 import { Decimal } from 'decimal.js';
 import { err, failure, ok, type Result } from '@kithena/domain-kit';
 
@@ -66,6 +70,7 @@ import {
 } from './context.js';
 import { awarded, paid, writers } from './people.js';
 import type { Employee } from './ports.js';
+import { t } from './reader-words.js';
 import { keptOf, worldOf, type Listed, type World } from './world.js';
 
 /**
@@ -1124,4 +1129,70 @@ export async function tasksScreen(ctx: Ctx): Promise<Result<{ tasks: Task[] }>> 
       });
   }
   return ok({ tasks });
+}
+
+/**
+ * The same, as the Inbox reads every module (`InboxAnswer`): a row a queue,
+ * counted once, opening the worksheet or the requests where it is done.
+ *
+ * ponytail: `at` is now, since a queue has no one moment it arrived at; the
+ * oldest waiting proposal's time when the Inbox's order by age matters here.
+ */
+export async function inboxScreen(ctx: Ctx): Promise<Result<{ items: InboxItem[] }>> {
+  const tasks = await tasksScreen(ctx);
+  if (!tasks.ok) return tasks;
+  const area = t('inbox.compensation', 'Compensation');
+  const titleOf = (task: Task): string => {
+    const vars = { count: task.count, cycle: task.cycle ?? '', name: task.person ?? '' };
+    switch (task.kind) {
+      case 'approve_cycle':
+        return task.count === 1
+          ? t('inbox.approve_one', 'A pay proposal to approve in {{cycle}}', vars)
+          : t('inbox.approve_many', '{{count}} pay proposals to approve in {{cycle}}', vars);
+      case 'approve_request':
+        return t('inbox.approve_request', 'A pay change for {{name}} to approve', vars);
+      case 'propose':
+        return task.count === 1
+          ? t('inbox.propose_one', 'Propose pay for one person in {{cycle}}', vars)
+          : t('inbox.propose_many', 'Propose pay for {{count}} people in {{cycle}}', vars);
+      case 'returned':
+        return task.cycleId === null
+          ? t('inbox.returned_request', 'Your pay change for {{name}} was sent back', vars)
+          : task.count === 1
+            ? t('inbox.returned_one', 'A pay proposal was sent back in {{cycle}}', vars)
+            : t('inbox.returned_many', '{{count}} pay proposals were sent back in {{cycle}}', vars);
+    }
+  };
+  return ok({
+    items: tasks.value.tasks.map((task): InboxItem => {
+      const approval = task.kind === 'approve_cycle' || task.kind === 'approve_request';
+      return {
+        id: `compensation:${task.id}`,
+        lane: 'task',
+        kind: approval ? 'compensation.approval' : 'compensation.proposal',
+        module: 'compensation',
+        area,
+        icon: 'pay',
+        tone: task.kind === 'returned' ? 'warning' : null,
+        title: titleOf(task),
+        summary: null,
+        from: null,
+        at: ctx.at,
+        due: task.due as CalendarDate | null,
+        dueVerb: approval ? 'decide' : 'due',
+        status: null,
+        outcome: null,
+        count: task.cycleId === null ? null : task.count,
+        team: null,
+        replies: 0,
+        link:
+          task.cycleId === null
+            ? '/compensation/requests'
+            : `/compensation/cycles/${task.cycleId}?view=${approval ? 'for_me' : 'todo'}`,
+        openIn: area,
+        message: null,
+        detail: null,
+      };
+    }),
+  });
 }

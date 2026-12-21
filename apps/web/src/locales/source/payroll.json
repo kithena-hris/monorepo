@@ -71,6 +71,10 @@
     "text": "{{name}}. Drop another to replace it.",
     "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, ImportDialog: the label of <Dropzone>. Filled in: {{name}}."
   },
+  "employees.compensation": {
+    "text": "Compensation",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeBody: the columns of <DataTable>."
+  },
   "employees.cost_centre": {
     "text": "Cost centre",
     "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. employees.tsx, EmployeeDialog: the label of <PickOrAdd>."

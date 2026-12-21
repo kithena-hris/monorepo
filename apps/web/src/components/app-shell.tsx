@@ -252,6 +252,15 @@ const AREAS: readonly {
     built: true,
     module: 'module.payroll',
   },
+  {
+    get label() {
+      return tr('components.app-shell.compensation', 'Compensation');
+    },
+    icon: <icons.pay />,
+    href: '/compensation',
+    built: true,
+    module: 'module.compensation',
+  },
 ];
 
 /**

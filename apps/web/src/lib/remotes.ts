@@ -366,6 +366,17 @@ export const AREAS = {
     env: 'PAYROLL',
     dev: 'http://localhost:3008',
   },
+  compensation: {
+    name: 'compensation',
+    get label() {
+      return t('lib.remotes.compensation', 'Compensation');
+    },
+    home: '/compensation',
+    settings: '/settings/compensation',
+    entitlement: 'module.compensation',
+    env: 'COMPENSATION',
+    dev: 'http://localhost:3009',
+  },
 } as const;
 export type Area = (typeof AREAS)[keyof typeof AREAS];
 

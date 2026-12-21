@@ -1,0 +1,2578 @@
+{
+  "bands.add": {
+    "text": "Add a band",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: the actions of <Button>."
+  },
+  "bands.add_description": {
+    "text": "What somebody at this grade is paid a year, at the least and at the most.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandDialog: the description of <Ask>."
+  },
+  "bands.add_for": {
+    "text": "Add one for {{grade}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: text inside <Button>. Filled in: {{grade}}."
+  },
+  "bands.add_title": {
+    "text": "Add a pay band",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandDialog: the title of <Ask>."
+  },
+  "bands.anywhere": {
+    "text": "Everywhere",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandDialog: the options of <Pick>."
+  },
+  "bands.change": {
+    "text": "Change from a day",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: text inside <DataTable>."
+  },
+  "bands.change_description": {
+    "text": "From the day you choose. Until then, and for every day before, the band as it is stands.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandDialog: the description of <Ask>."
+  },
+  "bands.change_title": {
+    "text": "Change the band for {{grade}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandDialog: the title of <Ask>. Filled in: {{grade}}."
+  },
+  "bands.correct": {
+    "text": "Correct this",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: text inside <DataTable>."
+  },
+  "bands.correct_description": {
+    "text": "What was recorded is kept and marked as replaced: a correction, never an edit.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandDialog: the description of <Ask>."
+  },
+  "bands.correct_title": {
+    "text": "Correct the band for {{grade}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandDialog: the title of <Ask>. Filled in: {{grade}}."
+  },
+  "bands.currency": {
+    "text": "Currency",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandDialog: the label of <Pick>."
+  },
+  "bands.description": {
+    "text": "What each grade is paid a year, at the least and at the most. Pay is read against these.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: the fallback of <Header>."
+  },
+  "bands.export": {
+    "text": "Export",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: the actions of <DropdownMenuItem>."
+  },
+  "bands.export_description": {
+    "text": "Every band in force, a row each.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: the description of <ExportDialog>."
+  },
+  "bands.export_title": {
+    "text": "Export the pay bands",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: the title of <ExportDialog>."
+  },
+  "bands.from": {
+    "text": "From",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandDialog: the label of <DayField>."
+  },
+  "bands.from_people": {
+    "text": "From People",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: text inside <Badge>."
+  },
+  "bands.grade": {
+    "text": "Grade",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandDialog: the label of <PickOrAdd>."
+  },
+  "bands.location": {
+    "text": "Location",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandDialog: the label of <Pick>."
+  },
+  "bands.location_description": {
+    "text": "A band for one location wins over the one for everywhere.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandDialog: the description of <Pick>."
+  },
+  "bands.max": {
+    "text": "Maximum",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandDialog: the label of <AmountField>."
+  },
+  "bands.mid": {
+    "text": "Midpoint",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandDialog: the label of <AmountField>."
+  },
+  "bands.mid_description": {
+    "text": "Empty: halfway.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandDialog: the description of <AmountField>."
+  },
+  "bands.min": {
+    "text": "Minimum",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandDialog: the label of <AmountField>."
+  },
+  "bands.more": {
+    "text": "More",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: the aria-label of <Button>."
+  },
+  "bands.nobody": {
+    "text": "Nobody yet",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: text inside <span>."
+  },
+  "bands.none": {
+    "text": "No pay bands yet",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: the title of <EmptyState>."
+  },
+  "bands.none_description": {
+    "text": "With a band for a grade, everybody’s pay shows where it sits and a review suggests an increase from it.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: the description of <EmptyState>."
+  },
+  "bands.people": {
+    "text": "People",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: a \"header\" value."
+  },
+  "bands.people_in_one": {
+    "text": "{{count}} person",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: the label of <Progress>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "bands.people_in_other": {
+    "text": "{{count}} people",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: the label of <Progress>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "bands.remove": {
+    "text": "Remove",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: text inside <DataTable>."
+  },
+  "bands.remove_description": {
+    "text": "For one entered by mistake. A band it had replaced stands again.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: the description of <Ask>."
+  },
+  "bands.remove_title": {
+    "text": "Remove the band for {{grade}}?",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: the title of <Ask>. Filled in: {{grade}}."
+  },
+  "bands.save": {
+    "text": "Save",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandDialog: the confirm of <Ask>."
+  },
+  "bands.since": {
+    "text": "Since",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: a \"header\" value."
+  },
+  "bands.the_pay_bands": {
+    "text": "the pay bands",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, Bands: the what of <Loaded>."
+  },
+  "bands.title": {
+    "text": "Pay bands",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: the fallback of <Header>."
+  },
+  "bands.unbanded_one": {
+    "text": "{{count}} grade has people and no band",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: the title of <Alert>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "bands.unbanded_other": {
+    "text": "{{count}} grades have people and no band",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: the title of <Alert>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "bands.upcoming": {
+    "text": "Changes coming",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: text inside <CardTitle>."
+  },
+  "bands.upcoming_description": {
+    "text": "Bands recorded for a later day.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. bands.tsx, BandsBody: text inside <CardDescription>."
+  },
+  "cycles.act_apply": {
+    "text": "Apply the changes",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"label\" value."
+  },
+  "cycles.act_apply_description": {
+    "text": "Each person’s pay changes from the cycle’s day, their award is recorded, and Payroll is told.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"description\" value."
+  },
+  "cycles.act_apply_title": {
+    "text": "Apply every approved change?",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"title\" value."
+  },
+  "cycles.act_approve": {
+    "text": "Approve the cycle",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"label\" value."
+  },
+  "cycles.act_approve_description": {
+    "text": "Possible once nothing is waiting for an approval. Nobody’s pay changes until you apply it.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"description\" value."
+  },
+  "cycles.act_approve_title": {
+    "text": "Approve this cycle?",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"title\" value."
+  },
+  "cycles.act_cancel": {
+    "text": "Cancel the cycle",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"label\" value."
+  },
+  "cycles.act_cancel_description": {
+    "text": "Its proposals are kept to read and nobody’s pay changes.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"description\" value."
+  },
+  "cycles.act_cancel_title": {
+    "text": "Cancel this cycle?",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"title\" value."
+  },
+  "cycles.act_close": {
+    "text": "Close proposals",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"label\" value."
+  },
+  "cycles.act_close_description": {
+    "text": "Managers can no longer propose or change. What is submitted is still approved.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"description\" value."
+  },
+  "cycles.act_close_title": {
+    "text": "Close proposals?",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"title\" value."
+  },
+  "cycles.act_open": {
+    "text": "Open for proposals",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"label\" value."
+  },
+  "cycles.act_open_description": {
+    "text": "Every manager with somebody in it is asked to propose their pay.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"description\" value."
+  },
+  "cycles.act_open_title": {
+    "text": "Open this cycle?",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"title\" value."
+  },
+  "cycles.act_reopen": {
+    "text": "Reopen proposals",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"label\" value."
+  },
+  "cycles.act_reopen_description": {
+    "text": "Managers can propose and change again.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"description\" value."
+  },
+  "cycles.act_reopen_title": {
+    "text": "Reopen proposals?",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"title\" value."
+  },
+  "cycles.add": {
+    "text": "Add",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the confirm of <Ask>."
+  },
+  "cycles.add_person": {
+    "text": "Add somebody",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the actions of <DropdownMenuItem>."
+  },
+  "cycles.add_person_description": {
+    "text": "Somebody its dates or departments leave out, who is reviewed all the same.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the description of <Ask>."
+  },
+  "cycles.add_person_title": {
+    "text": "Add somebody to this cycle",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the title of <Ask>."
+  },
+  "cycles.after": {
+    "text": "In band after",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: a \"header\" value."
+  },
+  "cycles.approve_all": {
+    "text": "Approve everything waiting for me",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the actions of <DropdownMenuItem>."
+  },
+  "cycles.ask": {
+    "text": "Ask for a pay change",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, RequestsBody: text inside <Button>."
+  },
+  "cycles.ask_who": {
+    "text": "Whose pay?",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, RequestsBody: the title of <Ask>."
+  },
+  "cycles.asked_by": {
+    "text": "Asked by",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, RequestsBody: a \"header\" value."
+  },
+  "cycles.asked_for": {
+    "text": "Asked for",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, RequestsBody: a \"header\" value."
+  },
+  "cycles.award": {
+    "text": "Award",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: a \"header\" value."
+  },
+  "cycles.budget": {
+    "text": "Budget",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: the label of <Pick>."
+  },
+  "cycles.budget_amount": {
+    "text": "Budget a year, {{currency}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: the label of <AmountField>. Filled in: {{currency}}."
+  },
+  "cycles.budget_amounts": {
+    "text": "An amount a year",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: the options of <Pick>."
+  },
+  "cycles.budget_in": {
+    "text": "Budget, {{currency}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, BudgetLine: the label of <Progress>. Filled in: {{currency}}."
+  },
+  "cycles.budget_none": {
+    "text": "None",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: the options of <Pick>."
+  },
+  "cycles.budget_percent": {
+    "text": "A share of the pay of everybody in it",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: the options of <Pick>."
+  },
+  "cycles.budget_share": {
+    "text": "Share of pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: the label of <NumberField>."
+  },
+  "cycles.budget_share_hint": {
+    "text": "Each manager has this share of their own team’s pay to spend.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: the hint of <NumberField>."
+  },
+  "cycles.budget_whole": {
+    "text": "A year of increases, across the cycle.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: text inside <CardDescription>."
+  },
+  "cycles.budget_yours": {
+    "text": "A year of increases, for the people you propose for.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: text inside <CardDescription>."
+  },
+  "cycles.bulk_done_one": {
+    "text": "{{count}} done",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: text built in code. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "cycles.bulk_done_other": {
+    "text": "{{count}} done",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: text built in code. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "cycles.bulk_done_skipped": {
+    "text": "{{done}} done, {{skipped}} left as they were",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: text built in code. Filled in: {{done}}, {{skipped}}."
+  },
+  "cycles.change_guideline": {
+    "text": "Change the guideline",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the actions of <DropdownMenuItem>."
+  },
+  "cycles.continue": {
+    "text": "Continue",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, RequestsBody: the confirm of <Ask>."
+  },
+  "cycles.cutoff": {
+    "text": "For people who started by",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: the label of <DayField>."
+  },
+  "cycles.cutoff_hint": {
+    "text": "Somebody hired after it waits for the next one.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: the description of <DayField>."
+  },
+  "cycles.departments": {
+    "text": "Departments",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: text inside <FieldLabel>."
+  },
+  "cycles.departments_hint": {
+    "text": "Empty: every department.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: text inside <FieldDescription>."
+  },
+  "cycles.description": {
+    "text": "Everybody’s pay reviewed together: managers propose, the people above them approve.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CyclesBody: the fallback of <Header>."
+  },
+  "cycles.due_on": {
+    "text": "Proposals due by",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: the label of <DayField>."
+  },
+  "cycles.edit_title": {
+    "text": "Set up {{name}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "cycles.effective_from": {
+    "text": "New pay starts on",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: the label of <DayField>."
+  },
+  "cycles.effective_from_hint": {
+    "text": "Fixed once the cycle is open.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: the description of <DayField>."
+  },
+  "cycles.export": {
+    "text": "Export",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the actions of <DropdownMenuItem>."
+  },
+  "cycles.export_description": {
+    "text": "Everybody this list shows, with what is proposed for them.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the description of <ExportDialog>."
+  },
+  "cycles.export_title": {
+    "text": "Export this cycle",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the title of <ExportDialog>."
+  },
+  "cycles.fill": {
+    "text": "Draft everybody at their guideline",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the actions of <DropdownMenuItem>."
+  },
+  "cycles.from": {
+    "text": "From",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, RequestsBody: a \"header\" value."
+  },
+  "cycles.guideline": {
+    "text": "Guideline",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: a \"header\" value."
+  },
+  "cycles.guideline_description": {
+    "text": "The increase, in percent, suggested for a score and a place in the band: \"3-5\". A proposal outside it needs a note.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, MatrixDialog: the description of <Ask>."
+  },
+  "cycles.guideline_title": {
+    "text": "The guideline",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, MatrixDialog: the title of <Ask>."
+  },
+  "cycles.hard": {
+    "text": "Nothing over the budget is submitted",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: text inside <FieldLabel>."
+  },
+  "cycles.hard_description": {
+    "text": "Off, a proposal over it is flagged and still goes up for approval.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: text inside <FieldDescription>."
+  },
+  "cycles.in_band": {
+    "text": "In their band",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: a \"header\" value."
+  },
+  "cycles.locations": {
+    "text": "Locations",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: text inside <FieldLabel>."
+  },
+  "cycles.locations_hint": {
+    "text": "Empty: every location.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: text inside <FieldDescription>."
+  },
+  "cycles.more": {
+    "text": "More",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the aria-label of <Button>."
+  },
+  "cycles.n_approved": {
+    "text": "{{count}} approved",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the segments of <Progress>. Filled in: {{count}}."
+  },
+  "cycles.n_drafts": {
+    "text": "{{count}} in draft",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the segments of <Progress>. Filled in: {{count}}."
+  },
+  "cycles.n_waiting": {
+    "text": "{{count}} waiting",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the segments of <Progress>. Filled in: {{count}}."
+  },
+  "cycles.name": {
+    "text": "Name",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: the label of <TextField>."
+  },
+  "cycles.new": {
+    "text": "New cycle",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CyclesBody: text inside <Button>."
+  },
+  "cycles.new_title": {
+    "text": "New review cycle",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: the title of <Ask>."
+  },
+  "cycles.no_requests": {
+    "text": "No open requests",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, RequestsBody: the title of <EmptyState>."
+  },
+  "cycles.no_requests_description": {
+    "text": "A manager asks; it goes up their management chain, then to the people who run compensation.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, RequestsBody: the description of <EmptyState>."
+  },
+  "cycles.no_requests_done": {
+    "text": "Nothing decided yet",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, RequestsBody: the title of <EmptyState>."
+  },
+  "cycles.nobody_in": {
+    "text": "Nobody is in this cycle",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the title of <EmptyState>."
+  },
+  "cycles.nobody_in_description": {
+    "text": "It takes people with base pay who started by its day. Check how it is set up.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the description of <EmptyState>."
+  },
+  "cycles.nobody_matches": {
+    "text": "Nobody matches",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the title of <EmptyState>."
+  },
+  "cycles.nobody_matches_description": {
+    "text": "Change the view, the search or the filters.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the description of <EmptyState>."
+  },
+  "cycles.none": {
+    "text": "No review cycle yet",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CyclesBody: the title of <EmptyState>."
+  },
+  "cycles.none_description": {
+    "text": "A cycle gathers everybody’s proposed pay against one budget, with each person’s performance score beside it.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CyclesBody: the description of <EmptyState>."
+  },
+  "cycles.none_for_you": {
+    "text": "When one opens for your team, it appears here.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CyclesBody: the description of <EmptyState>."
+  },
+  "cycles.nothing_proposed": {
+    "text": "Nothing proposed",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: text inside <span>."
+  },
+  "cycles.nothing_yet": {
+    "text": "Nothing proposed yet.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: text inside <p>."
+  },
+  "cycles.over_budget": {
+    "text": "What is proposed is over the budget",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the title of <Alert>."
+  },
+  "cycles.over_budget_hard": {
+    "text": "Nothing more is submitted until it is back under.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: text inside <Alert>."
+  },
+  "cycles.over_budget_soft": {
+    "text": "It can still be submitted and approved.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: text inside <Alert>."
+  },
+  "cycles.over_by": {
+    "text": "{{spent}} of {{budget}}, {{over}} over",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, BudgetLine: the valueLabel of <Progress>. Filled in: {{spent}}, {{budget}}, {{over}}."
+  },
+  "cycles.pay_now": {
+    "text": "Pay now",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: a \"header\" value."
+  },
+  "cycles.performance": {
+    "text": "Performance",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: a \"header\" value."
+  },
+  "cycles.person": {
+    "text": "Person",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: a \"header\" value."
+  },
+  "cycles.progress": {
+    "text": "Progress",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: text inside <CardTitle>."
+  },
+  "cycles.progress_description_one": {
+    "text": "{{count}} person in this cycle",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: text inside <CardDescription>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "cycles.progress_description_other": {
+    "text": "{{count}} people in this cycle",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: text inside <CardDescription>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "cycles.propose": {
+    "text": "Propose",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the rowActions of <DataTable>."
+  },
+  "cycles.proposed": {
+    "text": "Proposed",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: a \"header\" value."
+  },
+  "cycles.proposed_a_year": {
+    "text": "a year proposed, with no budget set",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, BudgetLine: text inside <p>."
+  },
+  "cycles.reason": {
+    "text": "Why",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the label of <TextField>."
+  },
+  "cycles.reason_column": {
+    "text": "Reason",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, RequestsBody: a \"header\" value."
+  },
+  "cycles.requests_description": {
+    "text": "A change to one person’s pay outside a review: a promotion, a counter-offer, a correction.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, RequestsBody: the fallback of <Header>."
+  },
+  "cycles.requests_done": {
+    "text": "Decided",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, RequestsBody: text inside <ChipGroupItem>."
+  },
+  "cycles.requests_open": {
+    "text": "Open",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, RequestsBody: text inside <ChipGroupItem>."
+  },
+  "cycles.requests_title": {
+    "text": "Requests",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, RequestsBody: the fallback of <Header>."
+  },
+  "cycles.save": {
+    "text": "Save",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: the confirm of <Ask>."
+  },
+  "cycles.search": {
+    "text": "Search people",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the searchLabel of <ListToolbar>."
+  },
+  "cycles.see_history": {
+    "text": "See what happened",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the rowActions of <DataTable>."
+  },
+  "cycles.setup": {
+    "text": "Set up",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the actions of <DropdownMenuItem>."
+  },
+  "cycles.setup_description": {
+    "text": "Who is in it, the day their new pay starts and what there is to spend. Nobody is told until you open it.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleDialog: the description of <Ask>."
+  },
+  "cycles.show_everybody": {
+    "text": "Show everybody",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the action of <Button>."
+  },
+  "cycles.sort_base_most": {
+    "text": "Pay, highest first",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"label\" value."
+  },
+  "cycles.sort_changed": {
+    "text": "Longest since a change",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"label\" value."
+  },
+  "cycles.sort_compa_least": {
+    "text": "Compa-ratio, lowest first",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"label\" value."
+  },
+  "cycles.sort_department": {
+    "text": "Department",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"label\" value."
+  },
+  "cycles.sort_name": {
+    "text": "Name",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"label\" value."
+  },
+  "cycles.sort_rating": {
+    "text": "Performance, highest first",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: a \"label\" value."
+  },
+  "cycles.spent_of": {
+    "text": "{{spent}} of {{budget}}, {{left}} left",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, BudgetLine: the valueLabel of <Progress>. Filled in: {{spent}}, {{budget}}, {{left}}."
+  },
+  "cycles.starts_due": {
+    "text": "New pay starts on {{date}} · proposals due by {{due}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the description of <Header>. Filled in: {{date}}, {{due}}."
+  },
+  "cycles.starts_on": {
+    "text": "New pay starts on {{date}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the description of <Header>. Filled in: {{date}}."
+  },
+  "cycles.state": {
+    "text": "State",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CyclesBody: a \"header\" value."
+  },
+  "cycles.submit_all": {
+    "text": "Submit every draft",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the actions of <Button>."
+  },
+  "cycles.take_out": {
+    "text": "Take out of this cycle",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the rowActions of <DataTable>."
+  },
+  "cycles.thats_everyone_one": {
+    "text": "That’s everyone · {{count}} person",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the endLabel of <DataTable>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "cycles.thats_everyone_other": {
+    "text": "That’s everyone · {{count}} people",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the endLabel of <DataTable>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "cycles.the_requests": {
+    "text": "the pay change requests",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, Requests: the what of <Loaded>."
+  },
+  "cycles.the_review_cycles": {
+    "text": "the review cycles",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, Cycles: the what of <Loaded>."
+  },
+  "cycles.this_cycle": {
+    "text": "this review cycle",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, Cycle: the what of <Loaded>."
+  },
+  "cycles.title": {
+    "text": "Review cycles",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CyclesBody: the fallback of <Header>."
+  },
+  "cycles.trail_applied": {
+    "text": "Applied",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, Trail: text built in code."
+  },
+  "cycles.trail_approved": {
+    "text": "Approved",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, Trail: text built in code."
+  },
+  "cycles.trail_changed": {
+    "text": "Changed",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, Trail: text built in code."
+  },
+  "cycles.trail_draft": {
+    "text": "A draft: nobody else has seen it yet.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, TrailDialog: text inside <p>."
+  },
+  "cycles.trail_returned": {
+    "text": "Sent back",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, Trail: text built in code."
+  },
+  "cycles.trail_submitted": {
+    "text": "Submitted",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, Trail: text built in code."
+  },
+  "cycles.trail_title": {
+    "text": "What happened to {{name}}’s proposal",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, TrailDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "cycles.trail_waiting": {
+    "text": "Waiting for {{name}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, Trail: the title of <TimelineItem>. Filled in: {{name}}."
+  },
+  "cycles.trail_waiting_office": {
+    "text": "Waiting for the people who run compensation",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, Trail: the title of <TimelineItem>."
+  },
+  "cycles.trail_withdrawn": {
+    "text": "Withdrawn",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, Trail: text built in code."
+  },
+  "cycles.view_all": {
+    "text": "Everybody",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: text built in code."
+  },
+  "cycles.view_approved": {
+    "text": "Approved",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: text built in code."
+  },
+  "cycles.view_flagged": {
+    "text": "Flagged",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: text built in code."
+  },
+  "cycles.view_for_me": {
+    "text": "Waiting for me",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: text built in code."
+  },
+  "cycles.view_submitted": {
+    "text": "Waiting for approval",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: text built in code."
+  },
+  "cycles.view_todo": {
+    "text": "To propose",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx: text built in code."
+  },
+  "cycles.views": {
+    "text": "Views",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CycleBody: the aria-label of <ChipGroup>."
+  },
+  "cycles.waiting": {
+    "text": "Waiting for approval",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CyclesBody: a \"header\" value."
+  },
+  "cycles.waiting_for_you": {
+    "text": "{{count}}, {{mine}} for you",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. cycles.tsx, CyclesBody: a \"cell\" value. Filled in: {{count}}, {{mine}}."
+  },
+  "frame.back": {
+    "text": "Back",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. frame.tsx, ScreenFrame: the aria-label of <nav>."
+  },
+  "frame.compensation": {
+    "text": "Compensation",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. frame.tsx: a \"label\" value."
+  },
+  "frame.framed": {
+    "text": "Framed({{value}})",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. frame.tsx: text built in code. Filled in: {{value}}."
+  },
+  "frame.in": {
+    "text": "In {{section}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. frame.tsx, ScreenFrame: the groups of <BreadcrumbMenu>. Filled in: {{section}}."
+  },
+  "frame.more": {
+    "text": "More",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. frame.tsx, ScreenFrame: the aria-label of <Button>."
+  },
+  "frame.page_tabs": {
+    "text": "Page tabs",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. frame.tsx, ScreenFrame: the label of <TertiaryNav>."
+  },
+  "frame.sections": {
+    "text": "Sections",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. frame.tsx, ScreenFrame: text built in code."
+  },
+  "frame.showing_the_page_without_it": {
+    "text": "Showing the page without it.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. frame.tsx, ScreenFrame: text inside <Alert>."
+  },
+  "frame.switch": {
+    "text": "{{siblingsLabel}}, switch",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. frame.tsx, ScreenFrame: the menuLabel of <BreadcrumbMenu>. Filled in: {{siblingsLabel}}."
+  },
+  "frame.tabs": {
+    "text": "{{value}} tabs",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. frame.tsx, ScreenFrame: the label of <TertiaryNav>. Filled in: {{value}}."
+  },
+  "frame.tabs_2": {
+    "text": "{{section}} tabs",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. frame.tsx, ScreenFrame: the menuLabel of <BreadcrumbMenu>. Filled in: {{section}}."
+  },
+  "frame.waiting": {
+    "text": "waiting",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. frame.tsx: text inside <span>."
+  },
+  "load.could_not_load": {
+    "text": "Could not load {{what}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. load.tsx, Loaded: the title of <Alert>. Filled in: {{what}}."
+  },
+  "load.loading": {
+    "text": "Loading {{what}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. load.tsx, Loaded: the label of <Spinner>. Filled in: {{what}}."
+  },
+  "load.try_again": {
+    "text": "Try again",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. load.tsx, Loaded: the action of <Button>."
+  },
+  "nav./compensation/bands.description": {
+    "text": "What each grade is paid a year, at the least and at the most",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/bands): one sentence under its name in a menu or on a card."
+  },
+  "nav./compensation/bands.group": {
+    "text": "Compensation",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/bands): the heading of the group it is listed under."
+  },
+  "nav./compensation/bands.label": {
+    "text": "Pay bands",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/bands): its name in the sidebar, the breadcrumb and the menus."
+  },
+  "nav./compensation/bands.summary": {
+    "text": "Grades",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/bands): a short line under its name on a phone’s row."
+  },
+  "nav./compensation/cycles.description": {
+    "text": "Pay reviewed together: managers propose against a budget, the people above them approve",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/cycles): one sentence under its name in a menu or on a card."
+  },
+  "nav./compensation/cycles.group": {
+    "text": "Compensation",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/cycles): the heading of the group it is listed under."
+  },
+  "nav./compensation/cycles.label": {
+    "text": "Review cycles",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/cycles): its name in the sidebar, the breadcrumb and the menus."
+  },
+  "nav./compensation/cycles.summary": {
+    "text": "Reviews",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/cycles): a short line under its name on a phone’s row."
+  },
+  "nav./compensation/me.description": {
+    "text": "What you are paid, and how it got there",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/me): one sentence under its name in a menu or on a card."
+  },
+  "nav./compensation/me.group": {
+    "text": "Compensation",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/me): the heading of the group it is listed under."
+  },
+  "nav./compensation/me.label": {
+    "text": "My pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/me): its name in the sidebar, the breadcrumb and the menus."
+  },
+  "nav./compensation/me.summary": {
+    "text": "Yours",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/me): a short line under its name on a phone’s row."
+  },
+  "nav./compensation/overview.description": {
+    "text": "What everybody is paid, where it sits in their band and what is about to change",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/overview): one sentence under its name in a menu or on a card."
+  },
+  "nav./compensation/overview.group": {
+    "text": "Compensation",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/overview): the heading of the group it is listed under."
+  },
+  "nav./compensation/overview.label": {
+    "text": "Overview",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/overview): its name in the sidebar, the breadcrumb and the menus."
+  },
+  "nav./compensation/overview.summary": {
+    "text": "Where pay stands",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/overview): a short line under its name on a phone’s row."
+  },
+  "nav./compensation/people.description": {
+    "text": "Everybody’s pay today, with its history, their band and their performance score",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/people): one sentence under its name in a menu or on a card."
+  },
+  "nav./compensation/people.group": {
+    "text": "Compensation",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/people): the heading of the group it is listed under."
+  },
+  "nav./compensation/people.label": {
+    "text": "People",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/people): its name in the sidebar, the breadcrumb and the menus."
+  },
+  "nav./compensation/people.summary": {
+    "text": "Who is paid what",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/people): a short line under its name on a phone’s row."
+  },
+  "nav./compensation/requests.description": {
+    "text": "A change to one person’s pay outside a review, and where its approval stands",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/requests): one sentence under its name in a menu or on a card."
+  },
+  "nav./compensation/requests.group": {
+    "text": "Compensation",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/requests): the heading of the group it is listed under."
+  },
+  "nav./compensation/requests.label": {
+    "text": "Requests",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/requests): its name in the sidebar, the breadcrumb and the menus."
+  },
+  "nav./compensation/requests.summary": {
+    "text": "Outside a review",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a section of the area (/compensation/requests): a short line under its name on a phone’s row."
+  },
+  "nav./settings/compensation/components.description": {
+    "text": "What pay is made of beside the base: target bonuses, allowances and one-time awards.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a page of the area’s settings (/settings/compensation/components): one sentence under its name in a menu or on a card."
+  },
+  "nav./settings/compensation/components.label": {
+    "text": "Pay components",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a page of the area’s settings (/settings/compensation/components): its name in the sidebar, the breadcrumb and the menus."
+  },
+  "nav./settings/compensation/general.description": {
+    "text": "The currency, who runs compensation, who sees pay and how a performance score is read.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a page of the area’s settings (/settings/compensation/general): one sentence under its name in a menu or on a card."
+  },
+  "nav./settings/compensation/general.label": {
+    "text": "Compensation",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. Navigation, a page of the area’s settings (/settings/compensation/general): its name in the sidebar, the breadcrumb and the menus."
+  },
+  "overview.add_bands": {
+    "text": "Add pay bands",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the action of <a>."
+  },
+  "overview.also_paid_in": {
+    "text": "Also paid in other currencies:",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: text inside <p>."
+  },
+  "overview.base_a_year": {
+    "text": "Base pay a year",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the label of <Stat>."
+  },
+  "overview.base_by_department": {
+    "text": "Base pay a year by department, in {{currency}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the label of <BarChart>. Filled in: {{currency}}."
+  },
+  "overview.by_department": {
+    "text": "Pay by department",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the title of <Widget>."
+  },
+  "overview.by_department_description": {
+    "text": "Base pay a year in {{currency}}, the five largest.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the description of <Widget>. Filled in: {{currency}}."
+  },
+  "overview.changed": {
+    "text": "Changed lately",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the title of <Widget>."
+  },
+  "overview.compa": {
+    "text": "Compa-ratio, on average",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the label of <Stat>."
+  },
+  "overview.compensation": {
+    "text": "compensation",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, Overview: the what of <Loaded>."
+  },
+  "overview.count_people_one": {
+    "text": "{{count}} person",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the description of <Stat>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "overview.count_people_other": {
+    "text": "{{count}} people",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the description of <Stat>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "overview.cycle_from": {
+    "text": "New pay from {{date}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the description of <ListItem>. Filled in: {{date}}."
+  },
+  "overview.cycles": {
+    "text": "Review cycles",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the title of <Widget>."
+  },
+  "overview.description": {
+    "text": "What everybody is paid, where it sits in their band and what is about to change.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the fallback of <Header>."
+  },
+  "overview.in_bands": {
+    "text": "Where pay sits in the bands",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the title of <Widget>."
+  },
+  "overview.in_bands_description": {
+    "text": "Everybody with a band for their grade, by the third of it their pay falls in.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the description of <Widget>."
+  },
+  "overview.in_review": {
+    "text": "Waiting for a decision",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the label of <Stat>."
+  },
+  "overview.in_review_split": {
+    "text": "{{cycles}} in a review, {{requests}} requests",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the description of <Stat>. Filled in: {{cycles}}, {{requests}}."
+  },
+  "overview.needs_attention": {
+    "text": "Needs a look",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the label of <Stat>."
+  },
+  "overview.no_bands": {
+    "text": "No pay bands yet",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the description of <Stat>."
+  },
+  "overview.no_bands_description": {
+    "text": "With a band for a grade, pay shows where it sits and a review suggests an increase from it.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the description of <EmptyState>."
+  },
+  "overview.no_cycles": {
+    "text": "No review cycle yet",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the title of <EmptyState>."
+  },
+  "overview.no_cycles_description": {
+    "text": "A cycle gathers everybody’s proposed pay against one budget.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the description of <EmptyState>."
+  },
+  "overview.no_department": {
+    "text": "No department",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the data of <BarChart>."
+  },
+  "overview.no_pay_one": {
+    "text": "{{count}} person has no pay set",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the title of <Alert>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "overview.no_pay_other": {
+    "text": "{{count}} people have no pay set",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the title of <Alert>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "overview.no_pay_why": {
+    "text": "Until it is, they are in no review cycle and count towards no total.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: text inside <Alert>."
+  },
+  "overview.nobody_description": {
+    "text": "Set what each person is paid, or import it from a file. Their history starts with the first amount.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the description of <EmptyState>."
+  },
+  "overview.nobody_yet": {
+    "text": "Nobody’s pay is here yet",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the title of <EmptyState>."
+  },
+  "overview.nothing_changed": {
+    "text": "Nobody’s pay changed this year",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the title of <EmptyState>."
+  },
+  "overview.nothing_changed_description": {
+    "text": "A change shows here as it takes effect.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the description of <EmptyState>."
+  },
+  "overview.nothing_flagged": {
+    "text": "Nothing is flagged",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the title of <EmptyState>."
+  },
+  "overview.nothing_flagged_description": {
+    "text": "Everybody has pay, and nobody’s is outside their band.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the description of <EmptyState>."
+  },
+  "overview.nothing_upcoming": {
+    "text": "Nothing is recorded for a later day",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the title of <EmptyState>."
+  },
+  "overview.nothing_upcoming_description": {
+    "text": "Pay entered ahead of its day waits here until it applies.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the description of <EmptyState>."
+  },
+  "overview.open_people": {
+    "text": "Open everybody’s pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the actions of <a>."
+  },
+  "overview.outside_band_one": {
+    "text": "{{count}} outside their band",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the description of <Stat>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "overview.outside_band_other": {
+    "text": "{{count}} outside their band",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the description of <Stat>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "overview.people_by_zone": {
+    "text": "People by where their pay sits in the band",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the label of <BarChart>."
+  },
+  "overview.see_all": {
+    "text": "See all {{count}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, SeeAll: text inside <a>. Filled in: {{count}}."
+  },
+  "overview.set_it": {
+    "text": "Set it",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the action of <a>."
+  },
+  "overview.set_pay": {
+    "text": "Set people’s pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the action of <a>."
+  },
+  "overview.start_cycle": {
+    "text": "Start one",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the action of <a>."
+  },
+  "overview.title": {
+    "text": "Overview",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the fallback of <Header>."
+  },
+  "overview.unrated": {
+    "text": "{{count}} with no performance score",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the description of <Stat>. Filled in: {{count}}."
+  },
+  "overview.upcoming": {
+    "text": "Changes coming",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the title of <Widget>."
+  },
+  "overview.with_components": {
+    "text": "with components",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. overview.tsx, OverviewBody: the description of <span>."
+  },
+  "people.a_year": {
+    "text": "A year",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: a \"header\" value."
+  },
+  "people.add_person": {
+    "text": "Add a person",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonDialog: the title of <Ask>."
+  },
+  "people.add_recurring": {
+    "text": "Add a recurring component",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, RecurringDialog: the title of <Ask>."
+  },
+  "people.amount": {
+    "text": "Amount",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PayDialog: the label of <AmountField>."
+  },
+  "people.ask_for_change": {
+    "text": "Ask for a pay change",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the actions of <Button>."
+  },
+  "people.award_description": {
+    "text": "One payment on one day: a spot bonus, a signing bonus. Payroll adds it to that month.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, AwardDialog: the description of <Ask>."
+  },
+  "people.awards": {
+    "text": "One-time awards",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <CardTitle>."
+  },
+  "people.awards_card": {
+    "text": "Each paid once, on its day.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <CardDescription>."
+  },
+  "people.base_pay": {
+    "text": "Base pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: a \"header\" value."
+  },
+  "people.basis_hour": {
+    "text": "By the hour",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PayDialog: the options of <Pick>."
+  },
+  "people.basis_month": {
+    "text": "A salary a month",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PayDialog: the options of <Pick>."
+  },
+  "people.basis_year": {
+    "text": "A salary a year",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PayDialog: the options of <Pick>."
+  },
+  "people.change": {
+    "text": "Change",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <DataTable>."
+  },
+  "people.change_coming": {
+    "text": "A change is recorded for a later day",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the title of <Alert>."
+  },
+  "people.change_coming_description": {
+    "text": "From {{date}}: {{amount}} {{per}}.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <Alert>. Filled in: {{date}}, {{amount}}, {{per}}."
+  },
+  "people.change_pay": {
+    "text": "Change {{name}}’s pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PayDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "people.change_pay_short": {
+    "text": "Change pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the actions of <Button>."
+  },
+  "people.chart_label": {
+    "text": "Base pay a year at each change, in {{currency}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the label of <BarChart>. Filled in: {{currency}}."
+  },
+  "people.check_file": {
+    "text": "Check the file",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the confirm of <Ask>."
+  },
+  "people.chosen_file": {
+    "text": "{{name}}. Drop another to replace it.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the label of <Dropzone>. Filled in: {{name}}."
+  },
+  "people.coming": {
+    "text": "Coming",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: a \"header\" value."
+  },
+  "people.component": {
+    "text": "Component",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, RecurringDialog: the label of <Pick>."
+  },
+  "people.correct": {
+    "text": "Correct this",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <DataTable>."
+  },
+  "people.correct_description": {
+    "text": "What was recorded is kept and marked as replaced: a correction, never an edit.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PayDialog: the description of <Ask>."
+  },
+  "people.correct_pay": {
+    "text": "Correct the pay from {{date}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PayDialog: the title of <Ask>. Filled in: {{date}}."
+  },
+  "people.currency": {
+    "text": "Currency",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PayDialog: the label of <Pick>."
+  },
+  "people.department": {
+    "text": "Department",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonDialog: the label of <PickOrAdd>."
+  },
+  "people.description": {
+    "text": "What everybody is paid, where it sits in their band and when it last changed.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the fallback of <Header>."
+  },
+  "people.details": {
+    "text": "Details",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <CardTitle>."
+  },
+  "people.download": {
+    "text": "Download",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ExportDialog: the confirm of <Ask>."
+  },
+  "people.download_template": {
+    "text": "Download a template",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: text inside <Button>."
+  },
+  "people.drop_csv": {
+    "text": "Drop a CSV here, or choose one",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the label of <Dropzone>."
+  },
+  "people.drop_hint": {
+    "text": "Comma or semicolon separated. Up to 700 KB.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the hint of <Dropzone>."
+  },
+  "people.edit_details": {
+    "text": "Edit details",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the actions of <DropdownMenuItem>."
+  },
+  "people.edit_person": {
+    "text": "Edit {{name}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "people.edit_recurring": {
+    "text": "Change {{name}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, RecurringDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "people.email": {
+    "text": "Email",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonDialog: the label of <TextField>."
+  },
+  "people.end": {
+    "text": "Last day",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonDialog: the label of <DayField>."
+  },
+  "people.ended": {
+    "text": "Ended",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <Badge>."
+  },
+  "people.enter_score": {
+    "text": "Enter a performance score",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, RatingDialog: the title of <Ask>."
+  },
+  "people.entity": {
+    "text": "Legal entity",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonDialog: the label of <PickOrAdd>."
+  },
+  "people.everybodys_pay": {
+    "text": "everybody’s pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, People: the what of <Loaded>."
+  },
+  "people.export": {
+    "text": "Export",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the actions of <DropdownMenuItem>."
+  },
+  "people.export_description": {
+    "text": "The people this list shows, as it is narrowed now.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the description of <ExportDialog>."
+  },
+  "people.export_history": {
+    "text": "Every change, a row each",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the layouts of <ExportDialog>."
+  },
+  "people.export_people": {
+    "text": "Everybody’s pay today",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the layouts of <ExportDialog>."
+  },
+  "people.export_title": {
+    "text": "Export pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the title of <ExportDialog>."
+  },
+  "people.export_what": {
+    "text": "What to export",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ExportDialog: the label of <Pick>."
+  },
+  "people.fix_file": {
+    "text": "Fix these in the file, then drop it again",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the title of <Alert>."
+  },
+  "people.flagged": {
+    "text": "Worth a look",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the title of <Alert>."
+  },
+  "people.flags": {
+    "text": "Flags",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: a \"header\" value."
+  },
+  "people.format": {
+    "text": "Format",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ExportDialog: the label of <Pick>."
+  },
+  "people.format_csv": {
+    "text": "CSV",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ExportDialog: the options of <Pick>."
+  },
+  "people.format_xlsx": {
+    "text": "Excel workbook (.xlsx)",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ExportDialog: the options of <Pick>."
+  },
+  "people.from": {
+    "text": "From",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PayDialog: the label of <DayField>."
+  },
+  "people.from_date": {
+    "text": "From {{date}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <DataTable>. Filled in: {{date}}."
+  },
+  "people.from_where": {
+    "text": "From",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <DataTable>."
+  },
+  "people.give_award": {
+    "text": "Give {{name}} a one-time award",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, AwardDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "people.give_award_short": {
+    "text": "Give a one-time award",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the actions of <DropdownMenuItem>."
+  },
+  "people.grade": {
+    "text": "Grade",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonDialog: the label of <PickOrAdd>."
+  },
+  "people.history": {
+    "text": "Pay history",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <CardTitle>."
+  },
+  "people.history_description": {
+    "text": "Every change with the day it applies from.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <CardDescription>."
+  },
+  "people.import_bands": {
+    "text": "Pay bands",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the options of <Pick>."
+  },
+  "people.import_count_one": {
+    "text": "Import {{count}} row",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the confirm of <Ask>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "people.import_count_other": {
+    "text": "Import {{count}} rows",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the confirm of <Ask>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "people.import_description": {
+    "text": "One row a person, matched by email. Nothing is written until every row reads.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the description of <Ask>."
+  },
+  "people.import_from_csv": {
+    "text": "Import from a CSV",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the actions of <DropdownMenuItem>."
+  },
+  "people.import_pay": {
+    "text": "Base pay, with the day it applies from",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the options of <Pick>."
+  },
+  "people.import_scores": {
+    "text": "Performance scores",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the options of <Pick>."
+  },
+  "people.import_title": {
+    "text": "Import from a CSV",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the title of <Ask>."
+  },
+  "people.import_what": {
+    "text": "What the file holds",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the label of <Pick>."
+  },
+  "people.in_band": {
+    "text": "In their band",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: a \"header\" value."
+  },
+  "people.in_flight": {
+    "text": "A change to their pay is already proposed",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the title of <Alert>."
+  },
+  "people.in_flight_description": {
+    "text": "Changing pay here as well would leave the proposal reading against the wrong amount.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <Alert>."
+  },
+  "people.in_force": {
+    "text": "In force",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <Badge>."
+  },
+  "people.kept_here": {
+    "text": "Kept in Compensation.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <CardDescription>."
+  },
+  "people.kept_in_people": {
+    "text": "From People, where they are changed.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <CardDescription>."
+  },
+  "people.last_change": {
+    "text": "Last change",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: a \"header\" value."
+  },
+  "people.leave_out": {
+    "text": "Leave out of compensation",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the actions of <DropdownMenuItem>."
+  },
+  "people.left_out": {
+    "text": "Left out",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: text inside <Badge>."
+  },
+  "people.left_out_of_compensation": {
+    "text": "Left out of compensation",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the meta of <Badge>."
+  },
+  "people.location": {
+    "text": "Location",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonDialog: the label of <PickOrAdd>."
+  },
+  "people.manager": {
+    "text": "Manager",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonDialog: the label of <PersonPicker>."
+  },
+  "people.manager_description": {
+    "text": "Who proposes their pay in a review, and the first to approve a request.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonDialog: the description of <PersonPicker>."
+  },
+  "people.more": {
+    "text": "More",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the aria-label of <Button>."
+  },
+  "people.more_problems": {
+    "text": "and {{count}} more",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: text inside <li>. Filled in: {{count}}."
+  },
+  "people.my_pay": {
+    "text": "My pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <Header>."
+  },
+  "people.my_pay_description": {
+    "text": "What you are paid, and how it got there.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <Header>."
+  },
+  "people.name": {
+    "text": "Name",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonDialog: the label of <TextField>."
+  },
+  "people.no_awards": {
+    "text": "No awards",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the title of <EmptyState>."
+  },
+  "people.no_awards_description": {
+    "text": "A spot bonus or a signing bonus is recorded here.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the description of <EmptyState>."
+  },
+  "people.no_band": {
+    "text": "No band for their grade",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the description of <Stat>."
+  },
+  "people.no_pay": {
+    "text": "No pay set",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: text inside <Badge>."
+  },
+  "people.no_pay_description": {
+    "text": "Until it is, they are in no review cycle and count towards no total.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the description of <EmptyState>."
+  },
+  "people.no_pay_own": {
+    "text": "Nothing is recorded for you yet.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the description of <EmptyState>."
+  },
+  "people.no_recurring": {
+    "text": "Nothing beside the base",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the title of <EmptyState>."
+  },
+  "people.no_recurring_description": {
+    "text": "A target bonus or an allowance is added here.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the description of <EmptyState>."
+  },
+  "people.no_score": {
+    "text": "No score yet",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the description of <Stat>."
+  },
+  "people.no_score_description": {
+    "text": "A review then reads their pay as it would a middling score.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the description of <EmptyState>."
+  },
+  "people.nobody_matches": {
+    "text": "Nobody matches",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the title of <EmptyState>."
+  },
+  "people.nobody_matches_description": {
+    "text": "Change the view, the search or the filters.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the description of <EmptyState>."
+  },
+  "people.nobody_yet": {
+    "text": "Nobody here yet",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the title of <EmptyState>."
+  },
+  "people.nobody_yet_description": {
+    "text": "Add them one by one, then import everybody’s pay from a CSV.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the description of <EmptyState>."
+  },
+  "people.nobody_yet_people": {
+    "text": "People appear here as they are added in People.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the description of <EmptyState>."
+  },
+  "people.not_csv": {
+    "text": "That is not a CSV file",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the rejectMessage of <Dropzone>."
+  },
+  "people.not_yet": {
+    "text": "Not yet",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <Badge>."
+  },
+  "people.note": {
+    "text": "Note",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PayDialog: the label of <TextField>."
+  },
+  "people.now_paid": {
+    "text": "Now {{amount}} {{per}}.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PayDialog: text inside <AmountField>. Filled in: {{amount}}, {{per}}."
+  },
+  "people.of_it_base": {
+    "text": "Base",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the description of <span>."
+  },
+  "people.one_step": {
+    "text": "One amount so far. The second change draws the line.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <p>."
+  },
+  "people.open_it": {
+    "text": "Open it",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the action of <a>."
+  },
+  "people.over_time": {
+    "text": "Pay over time",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <CardTitle>."
+  },
+  "people.over_time_description": {
+    "text": "A year of base pay at each change.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <CardDescription>."
+  },
+  "people.paid": {
+    "text": "Paid",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PayDialog: the label of <Pick>."
+  },
+  "people.paid_on": {
+    "text": "Paid on",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, AwardDialog: the label of <DayField>."
+  },
+  "people.paid_per": {
+    "text": "Per",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, RecurringDialog: the label of <Pick>."
+  },
+  "people.pay_description": {
+    "text": "It applies from the day you choose, and what they were paid before stays in the history.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PayDialog: the description of <Ask>."
+  },
+  "people.pct_of_base": {
+    "text": "{{pct}}% of base",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <DataTable>. Filled in: {{pct}}."
+  },
+  "people.per_month": {
+    "text": "Month",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, RecurringDialog: the options of <Pick>."
+  },
+  "people.per_since": {
+    "text": "{{per}}, since {{date}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the description of <Stat>. Filled in: {{per}}, {{date}}."
+  },
+  "people.per_year": {
+    "text": "Year",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, RecurringDialog: the options of <Pick>."
+  },
+  "people.percent_of_base": {
+    "text": "Of base pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, RecurringDialog: the label of <TextField>."
+  },
+  "people.performance": {
+    "text": "Performance",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: a \"header\" value."
+  },
+  "people.period_ending": {
+    "text": "Period ending",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <DataTable>."
+  },
+  "people.period_to": {
+    "text": "For the period ending",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, RatingDialog: the label of <DayField>."
+  },
+  "people.person": {
+    "text": "Person",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: a \"header\" value."
+  },
+  "people.position_in_band": {
+    "text": "Where their pay sits in the band",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the label of <Progress>."
+  },
+  "people.problem_line": {
+    "text": "Line {{line}}: {{message}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: text inside <li>. Filled in: {{line}}, {{message}}."
+  },
+  "people.put_back": {
+    "text": "Put back into compensation",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the actions of <DropdownMenuItem>."
+  },
+  "people.reason": {
+    "text": "Reason",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PayDialog: the label of <Pick>."
+  },
+  "people.recurring": {
+    "text": "Recurring components",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <CardTitle>."
+  },
+  "people.recurring_card": {
+    "text": "Pay beside the base, while it runs.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <CardDescription>."
+  },
+  "people.recurring_description": {
+    "text": "Pay beside the base that runs between two days: a target bonus, an allowance.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, RecurringDialog: the description of <Ask>."
+  },
+  "people.remove": {
+    "text": "Remove",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <DataTable>."
+  },
+  "people.remove_recurring": {
+    "text": "Remove {{name}}?",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the title of <Ask>. Filled in: {{name}}."
+  },
+  "people.remove_recurring_description": {
+    "text": "To stop it from a day instead, change it and give it an end.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the description of <Ask>."
+  },
+  "people.replaced": {
+    "text": "Replaced",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <Badge>."
+  },
+  "people.revoke_description": {
+    "text": "Payroll drops it from the month it was in, unless that run is already with its approver.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the description of <Ask>."
+  },
+  "people.revoke_title": {
+    "text": "Take back {{name}}?",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the title of <Ask>. Filled in: {{name}}."
+  },
+  "people.rows_by_outcome": {
+    "text": "Rows by outcome",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the label of <ImportSummary>."
+  },
+  "people.rows_problems": {
+    "text": "Problems",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the tiles of <ImportSummary>."
+  },
+  "people.rows_read": {
+    "text": "Rows to write",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the tiles of <ImportSummary>."
+  },
+  "people.runs": {
+    "text": "Runs",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <DataTable>."
+  },
+  "people.save": {
+    "text": "Save",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonDialog: the confirm of <Ask>."
+  },
+  "people.scale": {
+    "text": "Scale",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <DataTable>."
+  },
+  "people.scale_from": {
+    "text": "Scale from",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, RatingDialog: the label of <TextField>."
+  },
+  "people.scale_to": {
+    "text": "Scale to",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, RatingDialog: the label of <TextField>."
+  },
+  "people.score": {
+    "text": "Score",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, RatingDialog: the label of <TextField>."
+  },
+  "people.score_description": {
+    "text": "For a company that scores performance elsewhere. A score from Performance arrives by itself.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, RatingDialog: the description of <Ask>."
+  },
+  "people.score_tier": {
+    "text": "{{tier}}, for the period to {{date}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the description of <Stat>. Filled in: {{tier}}, {{date}}."
+  },
+  "people.scores": {
+    "text": "Performance scores",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <CardTitle>."
+  },
+  "people.scores_card": {
+    "text": "What a review reads their pay against. From Performance, or entered here.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <CardDescription>."
+  },
+  "people.search": {
+    "text": "Search people",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the searchLabel of <ListToolbar>."
+  },
+  "people.set_grade": {
+    "text": "Set the grade",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the actions of <DropdownMenuItem>."
+  },
+  "people.set_grade_description": {
+    "text": "The grade decides which pay band their pay is read against.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, GradeDialog: the description of <Ask>."
+  },
+  "people.set_grade_title": {
+    "text": "Set {{name}}’s grade",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, GradeDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "people.set_in": {
+    "text": "Set in",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <DataTable>."
+  },
+  "people.set_pay": {
+    "text": "Set {{name}}’s pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PayDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "people.set_pay_short": {
+    "text": "Set pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the actions of <Button>."
+  },
+  "people.show_everybody": {
+    "text": "Show everybody",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the action of <Button>."
+  },
+  "people.sort_base_least": {
+    "text": "Pay, lowest first",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx: a \"label\" value."
+  },
+  "people.sort_base_most": {
+    "text": "Pay, highest first",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx: a \"label\" value."
+  },
+  "people.sort_changed": {
+    "text": "Longest since a change",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx: a \"label\" value."
+  },
+  "people.sort_compa_least": {
+    "text": "Compa-ratio, lowest first",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx: a \"label\" value."
+  },
+  "people.sort_compa_most": {
+    "text": "Compa-ratio, highest first",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx: a \"label\" value."
+  },
+  "people.sort_department": {
+    "text": "Department",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx: a \"label\" value."
+  },
+  "people.sort_name": {
+    "text": "Name",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx: a \"label\" value."
+  },
+  "people.sort_rating": {
+    "text": "Performance, highest first",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx: a \"label\" value."
+  },
+  "people.source_cycle": {
+    "text": "A review cycle",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <DataTable>."
+  },
+  "people.source_entered": {
+    "text": "Entered here",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <DataTable>."
+  },
+  "people.source_here": {
+    "text": "Compensation",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <DataTable>."
+  },
+  "people.source_people": {
+    "text": "People",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <DataTable>."
+  },
+  "people.source_performance": {
+    "text": "Performance",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <DataTable>."
+  },
+  "people.start": {
+    "text": "First day",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonDialog: the label of <DayField>."
+  },
+  "people.take_back": {
+    "text": "Take back",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: text inside <DataTable>."
+  },
+  "people.target": {
+    "text": "With components",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: a \"header\" value."
+  },
+  "people.target_a_year": {
+    "text": "A year, with components",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the label of <Stat>."
+  },
+  "people.thats_everyone_one": {
+    "text": "That’s everyone · {{count}} person",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the endLabel of <DataTable>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "people.thats_everyone_other": {
+    "text": "That’s everyone · {{count}} people",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the endLabel of <DataTable>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "people.this_persons_pay": {
+    "text": "this person’s pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, Person: the what of <Loaded>."
+  },
+  "people.title": {
+    "text": "People",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the fallback of <Header>."
+  },
+  "people.too_big": {
+    "text": "That file is over 700 KB. Split it in two.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, ImportDialog: the onFiles of <Dropzone>."
+  },
+  "people.total_a_year_one": {
+    "text": "a year for {{count}} person",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, TotalsLine: text inside <span>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "people.total_a_year_other": {
+    "text": "a year for {{count}} people",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, TotalsLine: text inside <span>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "people.total_compa": {
+    "text": ", compa-ratio {{compa}} on average",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, TotalsLine: text inside <span>. Filled in: {{compa}}."
+  },
+  "people.until": {
+    "text": "Until",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, RecurringDialog: the label of <DayField>."
+  },
+  "people.until_hint": {
+    "text": "Empty while it has no end.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, RecurringDialog: the description of <DayField>."
+  },
+  "people.upcoming": {
+    "text": "Upcoming",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PersonBody: the columns of <Badge>."
+  },
+  "people.view_all": {
+    "text": "Everybody",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx: text built in code."
+  },
+  "people.view_changed": {
+    "text": "Changed this year",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx: text built in code."
+  },
+  "people.view_no_pay": {
+    "text": "No pay set",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx: text built in code."
+  },
+  "people.view_out_of_band": {
+    "text": "Outside their band",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx: text built in code."
+  },
+  "people.view_upcoming": {
+    "text": "Change coming",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx: text built in code."
+  },
+  "people.views": {
+    "text": "Views",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PeopleBody: the aria-label of <ChipGroup>."
+  },
+  "people.weekly_hours": {
+    "text": "Hours a week",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PayDialog: the label of <TextField>."
+  },
+  "people.weekly_hours_hint": {
+    "text": "What turns an hourly rate into a year.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, PayDialog: the description of <TextField>."
+  },
+  "people.your_pay": {
+    "text": "your pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. people.tsx, Me: the what of <Loaded>."
+  },
+  "proposal.act_approve": {
+    "text": "Approve",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx: text built in code."
+  },
+  "proposal.act_edit": {
+    "text": "Change",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx: text built in code."
+  },
+  "proposal.act_return": {
+    "text": "Send back",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx: text built in code."
+  },
+  "proposal.act_submit": {
+    "text": "Submit",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx: text built in code."
+  },
+  "proposal.act_withdraw": {
+    "text": "Withdraw",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx: text built in code."
+  },
+  "proposal.award": {
+    "text": "One-time award",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the label of <Pick>."
+  },
+  "proposal.award_amount": {
+    "text": "Award amount",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the label of <AmountField>."
+  },
+  "proposal.compa": {
+    "text": "Compa-ratio",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the items of <KeyValues>."
+  },
+  "proposal.description": {
+    "text": "Saved as a draft until you submit it. Submitted, it waits for whoever is above you.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the description of <Ask>."
+  },
+  "proposal.from": {
+    "text": "Takes effect on",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the label of <DayField>."
+  },
+  "proposal.guideline": {
+    "text": "Guideline",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the items of <KeyValues>."
+  },
+  "proposal.guideline_range": {
+    "text": "{{min}}% to {{max}}%",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the items of <KeyValues>. Filled in: {{min}}, {{max}}."
+  },
+  "proposal.increase": {
+    "text": "Increase",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the label of <TextField>."
+  },
+  "proposal.new_grade": {
+    "text": "New grade",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the label of <PickOrAdd>."
+  },
+  "proposal.new_grade_from": {
+    "text": "New grade (now {{grade}})",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the label of <PickOrAdd>. Filled in: {{grade}}."
+  },
+  "proposal.new_pay": {
+    "text": "New pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the label of <AmountField>."
+  },
+  "proposal.new_pay_per": {
+    "text": "New pay, {{per}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the label of <AmountField>. Filled in: {{per}}."
+  },
+  "proposal.no_award": {
+    "text": "None",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the options of <Pick>."
+  },
+  "proposal.note": {
+    "text": "Note",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the label of <TextField>."
+  },
+  "proposal.note_hint": {
+    "text": "Needed for an increase outside the guideline, and for a decrease.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the description of <TextField>."
+  },
+  "proposal.note_request": {
+    "text": "Why now, outside a review. A request needs one.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the description of <TextField>."
+  },
+  "proposal.now": {
+    "text": "Pay now",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the items of <KeyValues>."
+  },
+  "proposal.reason": {
+    "text": "Reason",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the label of <Pick>."
+  },
+  "proposal.request_description": {
+    "text": "It goes up the management chain, then to the people who run compensation. Pay changes when they approve it.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the description of <Ask>."
+  },
+  "proposal.request_title": {
+    "text": "Ask for a change to {{name}}’s pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "proposal.return": {
+    "text": "Send back",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ReturnDialog: the confirm of <Ask>."
+  },
+  "proposal.return_description": {
+    "text": "Whoever proposed it changes it and submits it again.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ReturnDialog: the description of <Ask>."
+  },
+  "proposal.return_title": {
+    "text": "Send {{name}}’s proposal back",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ReturnDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "proposal.return_why": {
+    "text": "What to change",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ReturnDialog: the label of <TextField>."
+  },
+  "proposal.save_draft": {
+    "text": "Save as a draft",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the second of <Ask>."
+  },
+  "proposal.score": {
+    "text": "Performance score",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the items of <KeyValues>."
+  },
+  "proposal.sent_back": {
+    "text": "Sent back",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the title of <Alert>."
+  },
+  "proposal.submit": {
+    "text": "Submit",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the confirm of <Ask>."
+  },
+  "proposal.title": {
+    "text": "Propose {{name}}’s pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. proposal.tsx, ProposalDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "settings.add_component": {
+    "text": "Add a component",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentDialog: the title of <Ask>."
+  },
+  "settings.category_allowance": {
+    "text": "Allowance",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx: text built in code."
+  },
+  "settings.category_benefit": {
+    "text": "Benefit",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx: text built in code."
+  },
+  "settings.category_bonus": {
+    "text": "Bonus",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx: text built in code."
+  },
+  "settings.category_commission": {
+    "text": "Commission",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx: text built in code."
+  },
+  "settings.category_equity": {
+    "text": "Equity",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx: text built in code."
+  },
+  "settings.category_other": {
+    "text": "Other",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx: text built in code."
+  },
+  "settings.compensations_settings": {
+    "text": "Compensation’s settings",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, Settings: the what of <Loaded>."
+  },
+  "settings.component_active": {
+    "text": "In use",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentDialog: text inside <FieldLabel>."
+  },
+  "settings.component_active_description": {
+    "text": "Off, it can no longer be chosen; pay that already uses it stays.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentDialog: text inside <FieldDescription>."
+  },
+  "settings.component_category": {
+    "text": "Kind",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentDialog: the label of <Pick>."
+  },
+  "settings.component_frequency": {
+    "text": "It is paid",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentDialog: the label of <Pick>."
+  },
+  "settings.component_name": {
+    "text": "Name",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentDialog: the label of <TextField>."
+  },
+  "settings.component_people": {
+    "text": "People",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentsBody: a \"header\" value."
+  },
+  "settings.component_unit": {
+    "text": "Entered as",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentDialog: the label of <Pick>."
+  },
+  "settings.components_description": {
+    "text": "What pay is made of beside the base: what runs, like a target bonus, and what is paid once.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentsBody: the fallback of <Header>."
+  },
+  "settings.components_title": {
+    "text": "Pay components",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentsBody: the fallback of <Header>."
+  },
+  "settings.csv": {
+    "text": "CSV files are written with",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: the label of <Pick>."
+  },
+  "settings.csv_comma": {
+    "text": "Comma, decimal point (1,234.50)",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: the options of <Pick>."
+  },
+  "settings.csv_description": {
+    "text": "What a spreadsheet in your country opens cleanly.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: the description of <Pick>."
+  },
+  "settings.csv_semicolon": {
+    "text": "Semicolon, decimal comma (1.234,50)",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: the options of <Pick>."
+  },
+  "settings.currency": {
+    "text": "Currency",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: the label of <Pick>."
+  },
+  "settings.currency_description": {
+    "text": "What new pay is in, and the currency the overview leads with. Pay in another is added up apart.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: the description of <Pick>."
+  },
+  "settings.cut_high": {
+    "text": "A high score is from",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: the label of <NumberField>."
+  },
+  "settings.cut_high_description": {
+    "text": "Above the first. A review’s guideline reads low, middle and high from these.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: the hint of <NumberField>."
+  },
+  "settings.cut_low": {
+    "text": "A low score is below",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: the label of <NumberField>."
+  },
+  "settings.cut_low_description": {
+    "text": "In percent of the scale’s width, whatever the scale: 33.34 is the lowest third.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: the hint of <NumberField>."
+  },
+  "settings.description": {
+    "text": "How pay is read, and who may see it.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: the fallback of <Header>."
+  },
+  "settings.edit": {
+    "text": "Edit",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentsBody: text inside <DataTable>."
+  },
+  "settings.edit_component": {
+    "text": "Edit {{name}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "settings.employees_see_own": {
+    "text": "Employees see their own pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: text inside <FieldLabel>."
+  },
+  "settings.employees_see_own_description": {
+    "text": "Their pay and its history, without the notes or their band.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: text inside <FieldDescription>."
+  },
+  "settings.fixed_once_made": {
+    "text": "Fixed once made: pay already recorded was written with it.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentDialog: text built in code."
+  },
+  "settings.frequency_one_time": {
+    "text": "Once",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentDialog: the options of <Pick>."
+  },
+  "settings.frequency_recurring": {
+    "text": "While it runs",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentDialog: the options of <Pick>."
+  },
+  "settings.frequency_recurring_percent": {
+    "text": "While it runs, as a share of base pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentsBody: a \"cell\" value."
+  },
+  "settings.group_access": {
+    "text": "Who sees pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: text inside <CardTitle>."
+  },
+  "settings.group_export": {
+    "text": "Export",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: text inside <CardTitle>."
+  },
+  "settings.group_pay": {
+    "text": "Pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: text inside <CardTitle>."
+  },
+  "settings.group_scores": {
+    "text": "Performance scores",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: text inside <CardTitle>."
+  },
+  "settings.managers_see_team": {
+    "text": "Managers see their team’s pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: text inside <FieldLabel>."
+  },
+  "settings.managers_see_team_description": {
+    "text": "Everybody below them, outside a review as well. In a review a manager always sees who they propose for.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: text inside <FieldDescription>."
+  },
+  "settings.no_components": {
+    "text": "No components",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentsBody: the title of <EmptyState>."
+  },
+  "settings.not_in_use": {
+    "text": "Not in use",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentsBody: text inside <Badge>."
+  },
+  "settings.partners": {
+    "text": "Who runs compensation",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: text inside <FieldLabel>."
+  },
+  "settings.partners_description": {
+    "text": "They see everybody’s pay, change it, run review cycles and give the last approval. Administrators always can.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: text inside <FieldDescription>."
+  },
+  "settings.pay_components": {
+    "text": "pay components",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, Components: the what of <Loaded>."
+  },
+  "settings.read_only": {
+    "text": "Only an administrator changes these",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: the title of <Alert>."
+  },
+  "settings.save": {
+    "text": "Save",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentDialog: the confirm of <Ask>."
+  },
+  "settings.title": {
+    "text": "Compensation",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: the fallback of <Header>."
+  },
+  "settings.unit_amount": {
+    "text": "An amount",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentDialog: the options of <Pick>."
+  },
+  "settings.unit_percent": {
+    "text": "A percentage of base pay",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, ComponentDialog: the options of <Pick>."
+  },
+  "settings.weekly_hours": {
+    "text": "A full week",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: the label of <NumberField>."
+  },
+  "settings.weekly_hours_description": {
+    "text": "Hours a week for somebody with none of their own. It turns an hourly rate into a year.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. settings.tsx, SettingsBody: the hint of <NumberField>."
+  },
+  "shared.add_filter": {
+    "text": "Add filter",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, FilterChips: text inside <Chip>."
+  },
+  "shared.add_named": {
+    "text": "Add “{{name}}”",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, PickOrAdd: the options of <Combobox>. Filled in: {{name}}."
+  },
+  "shared.any_of": {
+    "text": "Any of:",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, FilterChips: text inside <span>."
+  },
+  "shared.apply": {
+    "text": "Apply",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, FilterChips: text inside <Button>."
+  },
+  "shared.cancel": {
+    "text": "Cancel",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, Ask: text inside <Button>."
+  },
+  "shared.check_above_band": {
+    "text": "Above the band",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_below_band": {
+    "text": "Below the band",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_decrease": {
+    "text": "A decrease",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_needs_note": {
+    "text": "Needs a note",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_no_band": {
+    "text": "No band for the grade",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_no_grade": {
+    "text": "No grade",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_no_hours": {
+    "text": "No weekly hours",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_no_pay": {
+    "text": "No pay set",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.check_outside_guideline": {
+    "text": "Outside the guideline",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, CHECK: a \"label\" value."
+  },
+  "shared.clear": {
+    "text": "Clear",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, FilterChips: text inside <Button>."
+  },
+  "shared.clear_all": {
+    "text": "Clear all",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, FilterChips: text inside <Button>."
+  },
+  "shared.close": {
+    "text": "Close",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, Ask: text inside <Button>."
+  },
+  "shared.columns": {
+    "text": "Columns",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, ListToolbar: the label of <ViewMenuSection>."
+  },
+  "shared.conditions": {
+    "text": "Conditions",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, FilterChips: the label of <FilterBuilder>."
+  },
+  "shared.count_people_one": {
+    "text": "{{count}} person",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, ListToolbar: the actions of <span>. Filled in: {{count}}. Plural: the words for a {{count}} of one."
+  },
+  "shared.count_people_other": {
+    "text": "{{count}} people",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, ListToolbar: the actions of <span>. Filled in: {{count}}. Plural: the words for any other {{count}}."
+  },
+  "shared.cycle_applied": {
+    "text": "Applied",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, CYCLE: a \"label\" value."
+  },
+  "shared.cycle_approved": {
+    "text": "Approved",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, CYCLE: a \"label\" value."
+  },
+  "shared.cycle_cancelled": {
+    "text": "Cancelled",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, CYCLE: a \"label\" value."
+  },
+  "shared.cycle_draft": {
+    "text": "Being set up",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, CYCLE: a \"label\" value."
+  },
+  "shared.cycle_open": {
+    "text": "Open for proposals",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, CYCLE: a \"label\" value."
+  },
+  "shared.cycle_review": {
+    "text": "In review",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, CYCLE: a \"label\" value."
+  },
+  "shared.field_check": {
+    "text": "Check",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.field_currency": {
+    "text": "Currency",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.field_department": {
+    "text": "Department",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.field_entity": {
+    "text": "Legal entity",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.field_grade": {
+    "text": "Grade",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.field_location": {
+    "text": "Location",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.field_manager": {
+    "text": "Manager",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.field_tier": {
+    "text": "Performance",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.field_zone": {
+    "text": "Position in band",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.filter_description": {
+    "text": "Who they are, where their pay sits and what was flagged. Nothing applies until you press Apply.",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, FilterChips: text inside <DialogDescription>."
+  },
+  "shared.filter_people": {
+    "text": "Filter people",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, FilterChips: text inside <DialogTitle>."
+  },
+  "shared.filters_in_force": {
+    "text": "Filters in force",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, FilterChips: the aria-label of <ChipRow>."
+  },
+  "shared.group_by": {
+    "text": "Group by",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, ListToolbar: the label of <ViewMenuSection>."
+  },
+  "shared.is_any_of": {
+    "text": "is any of",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: a \"label\" value."
+  },
+  "shared.is_none_of": {
+    "text": "is none of",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: a \"label\" value."
+  },
+  "shared.no_group_value": {
+    "text": "No {{field}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code. Filled in: {{field}}."
+  },
+  "shared.no_grouping": {
+    "text": "No grouping",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, ListToolbar: the actions of <SelectItem>."
+  },
+  "shared.none": {
+    "text": "None",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.not": {
+    "text": "not {{named}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, FilterChips: text inside <ChipRow>. Filled in: {{named}}."
+  },
+  "shared.not_available_here": {
+    "text": "Not available here",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, useAct: a \"message\" value."
+  },
+  "shared.per_hour": {
+    "text": "an hour",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.per_month": {
+    "text": "a month",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.per_year": {
+    "text": "a year",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.proposal_applied": {
+    "text": "Applied",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, PROPOSAL: a \"label\" value."
+  },
+  "shared.proposal_approved": {
+    "text": "Approved",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, PROPOSAL: a \"label\" value."
+  },
+  "shared.proposal_draft": {
+    "text": "Draft",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, PROPOSAL: a \"label\" value."
+  },
+  "shared.proposal_returned": {
+    "text": "Sent back",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, PROPOSAL: a \"label\" value."
+  },
+  "shared.proposal_submitted": {
+    "text": "Waiting",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, PROPOSAL: a \"label\" value."
+  },
+  "shared.proposal_waiting_for": {
+    "text": "Waiting for {{name}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, ProposalBadge: text inside <Badge>. Filled in: {{name}}."
+  },
+  "shared.proposal_withdrawn": {
+    "text": "Withdrawn",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, PROPOSAL: a \"label\" value."
+  },
+  "shared.reason_correction": {
+    "text": "Correction",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.reason_hire": {
+    "text": "Hired",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.reason_market": {
+    "text": "Market adjustment",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.reason_merit": {
+    "text": "Merit",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.reason_other": {
+    "text": "Other",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.reason_promotion": {
+    "text": "Promotion",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.remove_filter": {
+    "text": "Remove {{field}} {{text}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, FilterChips: the removeLabel of <Chip>. Filled in: {{field}}, {{text}}."
+  },
+  "shared.reset_columns": {
+    "text": "Reset columns",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, ListToolbar: the actions of <Button>."
+  },
+  "shared.shown_of": {
+    "text": "{{shown}} of {{all}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, ListToolbar: the actions of <span>. Filled in: {{shown}}, {{all}}."
+  },
+  "shared.sort_by": {
+    "text": "Sort by",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, ListToolbar: the label of <ViewMenuSection>."
+  },
+  "shared.that_did_not_go_through": {
+    "text": "That did not go through",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, Refusal: the title of <Alert>."
+  },
+  "shared.tier_high": {
+    "text": "High",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.tier_low": {
+    "text": "Low",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.tier_mid": {
+    "text": "Middle",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.tier_unrated": {
+    "text": "No score",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx: text built in code."
+  },
+  "shared.view_by": {
+    "text": "View · by {{value}}",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, ListToolbar: the actions of <ViewMenu>. Filled in: {{value}}."
+  },
+  "shared.zone_above": {
+    "text": "Above the band",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, ZONE: a \"label\" value."
+  },
+  "shared.zone_below": {
+    "text": "Below the band",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, ZONE: a \"label\" value."
+  },
+  "shared.zone_high": {
+    "text": "Upper third",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, ZONE: a \"label\" value."
+  },
+  "shared.zone_low": {
+    "text": "Lower third",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, ZONE: a \"label\" value."
+  },
+  "shared.zone_middle": {
+    "text": "Middle third",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. shared.tsx, ZONE: a \"label\" value."
+  },
+  "split.split": {
+    "text": "Split({{name}})",
+    "context": "Compensation: what each employee is paid and its history, pay bands, review cycles with proposed increases and their approval, bonuses. split.tsx: text built in code. Filled in: {{name}}."
+  }
+}

@@ -214,6 +214,30 @@ export function settingsModules(
     });
   }
 
+  // Compensation's settings, from its own manifest, where this viewer has any.
+  const compensationSettings = shell.remotes?.['compensation']?.settings ?? [];
+  if (compensationSettings.length > 0) {
+    modules.push({
+      key: 'compensation',
+      title: t('lib.settings-modules.compensation', 'Compensation'),
+      description: t(
+        'lib.settings-modules.how_pay_is_read_who_sees',
+        'How pay is read, who runs compensation and sees pay, and the pay components.',
+      ),
+      settings: [
+        ...compensationSettings.map((place) => ({
+          path: place.path,
+          label: place.label,
+          description: place.description,
+          icon: place.icon,
+          now: null,
+          attention: null,
+        })),
+        activityOf('compensation'),
+      ],
+    });
+  }
+
   // The company's activity log (`/settings/activity`): the shell's, across
   // modules, for whoever may read it — People administrators and HR.
   if (shell.roles.admin || shell.roles.hr) {

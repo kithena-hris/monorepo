@@ -42,6 +42,7 @@ export const NAMESPACES = [
   'onboarding',
   'performance',
   'payroll',
+  'compensation',
 ] as const;
 export type Namespace = (typeof NAMESPACES)[number];
 

@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { cache } from 'react';
-import { payroll, people, performance, timeOff } from './people';
+import { compensation, payroll, people, performance, timeOff } from './people';
 import { remoteNav } from './remote-manifest';
 import { AREAS, placesFor, type Area } from './remotes';
 import {
@@ -89,7 +89,7 @@ async function areaPlaces(
   area: Area,
   roles: Promise<ShellData['roles']>,
 ): Promise<AreaPlaces | null> {
-  const [found, held, viewer, performer, payer] = await Promise.all([
+  const [found, held, viewer, performer, payer, comp] = await Promise.all([
     remoteNav(area),
     roles,
     area === AREAS.timeoff
@@ -107,12 +107,19 @@ async function areaPlaces(
           a.ok ? a.data : null,
         )
       : null,
+    // Compensation says who the viewer is to it: its office, a manager, somebody
+    // who may see their own pay. Its keys are named for it (CMP-051).
+    area === AREAS.compensation
+      ? compensation<Readonly<Record<string, boolean>>>('CompensationViewer').then((a) =>
+          a.ok ? a.data : null,
+        )
+      : null,
   ]);
   if (found === null) return null;
   const places = placesFor(
     found.nav,
-    payer !== null
-      ? { ...held, ...payer }
+    payer !== null || comp !== null
+      ? { ...held, ...payer, ...comp }
       : performer === null
         ? timeOffRoles(held, viewer)
         : { ...held, ...performer, hr: held.hr || performer['hr'] === true },

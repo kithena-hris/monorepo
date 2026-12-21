@@ -21,6 +21,7 @@ import {
   saveCycle,
   saveProposal,
   SHEET_VIEWS,
+  inboxScreen,
   tasksScreen,
 } from '../application/cycles.js';
 import {
@@ -301,6 +302,13 @@ export const ROUTES: readonly Route[] = [
     path: `${V1}/tasks`,
     summary: 'What waits for the viewer, for their Inbox',
     run: (ctx) => tasksScreen(ctx),
+  }),
+  route({
+    name: 'compensationInbox',
+    method: 'GET',
+    path: `${V1}/inbox`,
+    summary: 'The Inbox: Compensation’s items for me',
+    run: (ctx) => inboxScreen(ctx),
   }),
   route({
     name: 'compensationOverview',
