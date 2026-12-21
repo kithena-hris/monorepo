@@ -176,6 +176,13 @@ function storesIn(tx: PostgresJsDatabase, T: string, sealer: Sealer | null): Tx 
             sql`SELECT body FROM payroll.time_input WHERE month >= ${from} AND month <= ${to}`,
           )
         ).map((r) => r['body'] as TimeRecord),
+      forPerson: async (personId, from, to) =>
+        (
+          await rows(
+            tx,
+            sql`SELECT body FROM payroll.time_input WHERE person_id = ${personId} AND month >= ${from} AND month <= ${to}`,
+          )
+        ).map((r) => r['body'] as TimeRecord),
       save: async (t) => {
         await tx.execute(sql`INSERT INTO payroll.time_input (tenant_id, month, person_id, source, body)
           VALUES (${T}, ${t.month}, ${t.personId}, ${t.source}, ${J(t)})

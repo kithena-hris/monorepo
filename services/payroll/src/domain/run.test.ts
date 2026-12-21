@@ -286,6 +286,9 @@ describe('the run as a table', () => {
     ]);
     expect(rows.filter((r) => inView(r, 'joiners')).map((r) => r.personId)).toEqual(['bob']);
     expect(rows.filter((r) => inView(r, 'changed')).map((r) => r.personId)).toEqual(['dee']);
+    // A row a change made after an approved month pays, and no other.
+    expect(rows.filter((r) => inView(r, 'retro'))).toEqual([]);
+    expect(inView({ ...(rows[0] as Row), checks: ['retro'] }, 'retro')).toBe(true);
   });
 
   it('narrows by search and by conditions, all or any', () => {
@@ -387,6 +390,56 @@ describe('export tables', () => {
     const total = rows[0]?.indexOf('Total') ?? -1;
     expect(rows[1]?.[total]).toEqual({ money: '3500.00' });
     expect(rows[3]?.[total]).toEqual({ money: '5500.50' });
+  });
+
+  it('marks what a change made after its month was approved pays, and says what Time Off counted', () => {
+    const [ada, bob] = statements as [Statement, Statement];
+    const back = {
+      ...(ada.lines[0] as Statement['lines'][number]),
+      itemKey: 'retro_pay',
+      source: 'retro' as const,
+      forMonth: '2026-11',
+      amountMinor: 10_000,
+    };
+    const late = {
+      ...input,
+      statements: [{ ...ada, lines: [...ada.lines, back] }, bob],
+      time: (id: string) =>
+        id === 'ada'
+          ? {
+              workedHours: '160',
+              overtimeHours: '0',
+              unpaidDays: '0',
+              leaveDays: '2',
+              leaveLeftDays: '12.5',
+              leavePendingDays: null,
+            }
+          : null,
+    };
+    const summary = summaryTable(late);
+    const at = summary.rows[0]?.indexOf('Retroactive pay') ?? -1;
+    // Her name and the amount; nothing of Bob's.
+    expect([...(summary.marked ?? [])].sort()).toEqual(['1:1', `1:${String(at)}`].sort());
+    expect(summary.rows[0]?.slice(-6)).toEqual([
+      'Hours worked',
+      'Overtime hours',
+      'Unpaid days',
+      'Leave taken (days)',
+      'Leave left (days)',
+      'Leave pending (days)',
+    ]);
+    expect(summary.rows[1]?.slice(-6)).toEqual(['160', '0', '0', '2', '12.5', null]);
+    // Where Time Off said nothing of anybody, the file has no such columns.
+    expect(summaryTable(input).rows[0]).not.toContain('Hours worked');
+    expect(summaryTable(input).marked?.size).toBe(0);
+
+    const lines = linesTable(late);
+    const retro = lines.rows.findIndex((r) => r.at(-1) === 'Yes');
+    expect(lines.rows[retro]).toContain('2026-11');
+    expect(lines.rows.filter((r) => r.at(-1) === 'Yes')).toHaveLength(1);
+    // The line whole, and no other.
+    expect(lines.marked?.size).toBe(lines.rows[0]?.length);
+    expect(lines.marked?.has(`${String(retro)}:0`)).toBe(true);
   });
 
   it('has a row a pay line, with the item’s code', () => {

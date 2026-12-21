@@ -17,7 +17,7 @@ import type { PeriodState } from '../domain/period.js';
 import { inView, sortRows, type Row } from '../domain/table.js';
 import { staff, type Ctx } from './context.js';
 import { runsScreen, workingMonth } from './runs.js';
-import { monthView } from './world.js';
+import { monthList } from './world.js';
 
 /**
  * Payroll's capabilities for the assistant (PRD §11), each a read of what the
@@ -132,7 +132,7 @@ export async function answer(
         };
       });
   } else {
-    const view = await monthView(ctx, await workingMonth(ctx));
+    const view = await monthList(ctx, await workingMonth(ctx));
     const rows = sortRows(view.rows, 'name', 'asc');
     if (name === PayrollAttention.name)
       items = rows

@@ -794,12 +794,16 @@ async function leaveFactsOf(
     negativeBalanceDays: DayAmount;
     /** Every absence that began in the period, paid or not, oldest first. */
     leave: LeaveTaken[];
+    /** What is left of the tracked types at the period's end, a type below zero counting for nothing. */
+    leaveLeftDays: DayAmount;
+    /** Working days asked for and not yet decided, whenever they fall. */
+    leavePendingDays: DayAmount;
   }
 > {
   const ids = members.map((m) => m.personId);
   // Every type, the deleted ones too: an absence taken under one still happened.
   const typeOf = new Map((await tx.leaveTypes.list()).map((t) => [t.definition.key, t.definition]));
-  const [policies, requests] = await Promise.all([
+  const [policies, requests, waiting] = await Promise.all([
     Promise.all(tracked.map((t) => tx.policies.forLeaveType(t.definition.key))),
     // Only what overlaps the period: unpaid days count a request starting in it.
     tx.requests.list({
@@ -808,6 +812,7 @@ async function leaveFactsOf(
       from: period.from,
       to: period.to,
     }),
+    tx.requests.list({ personIds: ids, statuses: ['pending'] }),
   ]);
   const byPerson = <T>(rows: readonly T[], id: (r: T) => string): Map<string, T[]> => {
     const out = new Map<string, T[]>();
@@ -835,11 +840,14 @@ async function leaveFactsOf(
     ),
   );
   const requestsOf = byPerson(requests, (r) => r.request.personId);
+  const waitingOf = byPerson(waiting, (r) => r.request.personId);
   return (m) => {
     let negative = dayCount('0.000');
+    let positive = dayCount('0.000');
     tracked.forEach((_, i) => {
       const left = dayCount(lefts[i]?.get(m.personId) ?? '0.000');
       if (left.lt(0)) negative = negative.plus(left.neg());
+      else positive = positive.plus(left);
     });
     const began = (requestsOf.get(m.personId) ?? [])
       .filter((r) => r.request.span.from >= period.from && r.request.span.from <= period.to)
@@ -853,6 +861,10 @@ async function leaveFactsOf(
       unpaidDays: amount(unpaid),
       negativeBalanceDays: amount(negative),
       leave: began.map((r) => leaveTaken(r.request, typeOf.get(r.request.leaveType.key))),
+      leaveLeftDays: amount(positive),
+      leavePendingDays: amount(
+        sum((waitingOf.get(m.personId) ?? []).map((r) => dayCount(r.request.span.workingDays))),
+      ),
     };
   };
 }
@@ -906,10 +918,7 @@ export const closePayPeriod =
       const rules = await tx.attendance.rules();
       const members = (await tx.members.list()).filter((m) => m.status !== 'left');
       const tracked = await trackedDays(tx);
-      const balances = new Map<
-        PersonId,
-        { unpaidDays: DayAmount; negativeBalanceDays: DayAmount; leave: LeaveTaken[] }
-      >();
+      const balances = new Map<PersonId, ReturnType<Awaited<ReturnType<typeof leaveFactsOf>>>>();
       const factsOf = await leaveFactsOf(tx, members, period, tracked);
       const kept = await workedDaysOf(tx, deps, members, { ...period, statuses: ['complete'] });
       const workedOf = new Map<PersonId, Map<CalendarDate, number>>();

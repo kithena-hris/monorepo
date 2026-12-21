@@ -89,6 +89,9 @@ export interface TimeRecord extends TimeInput {
   readonly source: 'timeoff' | 'payroll';
   /** Time Off's: each absence that began in the month. Absent on rows kept before it was sent. */
   readonly leave?: readonly Absence[];
+  /** Time Off's: what is left of their leave at the month's end, and what waits for a decision. */
+  readonly leaveLeftDays?: string | null;
+  readonly leavePendingDays?: string | null;
 }
 
 /** What a month came to in one currency, kept on the period so a list of months reads no rows. */
@@ -147,6 +150,8 @@ export interface Tx {
   };
   readonly time: {
     between(from: Month, to: Month): Promise<readonly TimeRecord[]>;
+    /** One employee's, the months from `from` to `to`, both counted. */
+    forPerson(personId: string, from: Month, to: Month): Promise<readonly TimeRecord[]>;
     save(record: TimeRecord): Promise<void>;
     remove(month: Month, personId: string, source: TimeRecord['source']): Promise<void>;
   };

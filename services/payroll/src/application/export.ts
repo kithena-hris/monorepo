@@ -90,6 +90,7 @@ export async function exportRun(
   if (shown.length === 0) return err(invalid('There is nobody to export'));
   const picked = new Set(shown.map((r) => r.personId));
   const banks = new Map(view.world.employees.map((e) => [e.personId, e.bank]));
+  const times = new Map(shown.map((r) => [r.personId, r.time]));
   const accounts = new Map(
     view.world.employees.flatMap((e) =>
       e.accountId === null ? [] : [[e.accountId, e.name] as const],
@@ -100,6 +101,7 @@ export async function exportRun(
     statements: view.current.map((f) => f.statement).filter((s) => picked.has(s.personId)),
     items: view.world.items,
     bank: (personId) => banks.get(personId) ?? null,
+    time: (personId) => times.get(personId) ?? null,
     month,
     t,
   };

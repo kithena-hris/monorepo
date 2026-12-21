@@ -87,6 +87,10 @@ export interface Absence {
   readonly days: string;
 }
 
+/** The working days of a list of absences, as a decimal. */
+export const daysAway = (leave: readonly Pick<Absence, 'days'>[]): string =>
+  leave.reduce((total, a) => total.plus(a.days), new Decimal(0)).toString();
+
 export const NO_TIME: TimeInput = {
   unpaidDays: '0',
   overtimeHours: '0',

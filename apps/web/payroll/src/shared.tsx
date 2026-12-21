@@ -287,7 +287,8 @@ const CHECK: Readonly<Record<Check, { readonly tone: Tone; readonly label: () =>
     label: () => t('shared.check_salary_changed', 'Salary changed'),
   },
   unpaid_leave: { tone: 'neutral', label: () => t('shared.check_unpaid_leave', 'Unpaid leave') },
-  retro: { tone: 'neutral', label: () => t('shared.check_retro', 'Back pay') },
+  // Yellow, as a file highlights it: a change made after its month was approved.
+  retro: { tone: 'warning', label: () => t('shared.check_retrospective', 'Retrospective') },
 };
 
 export const checkLabel = (check: string): string =>
@@ -336,7 +337,7 @@ export function categoryLabel(category: Category): string {
     case 'unpaid_leave':
       return t('shared.category_unpaid_leave', 'Unpaid leave');
     case 'retro':
-      return t('shared.category_retro', 'Back pay');
+      return t('shared.category_retrospective', 'Retrospective pay');
     case 'other':
       return t('shared.category_other', 'Other');
   }

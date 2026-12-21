@@ -128,6 +128,12 @@ function txOf(s: TenantState): Tx {
         Promise.resolve(
           [...s.time.values()].filter((t) => t.month >= from && t.month <= to).map(clone),
         ),
+      forPerson: (personId, from, to) =>
+        Promise.resolve(
+          [...s.time.values()]
+            .filter((t) => t.personId === personId && t.month >= from && t.month <= to)
+            .map(clone),
+        ),
       save: (t) => {
         s.time.set(`${t.month}:${t.personId}:${t.source}`, clone(t));
         return done();

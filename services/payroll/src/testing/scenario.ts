@@ -47,6 +47,7 @@ interface Row {
   readonly totalMinor: number;
   readonly lossMinor: number;
   readonly checks: readonly string[];
+  readonly time: unknown;
 }
 
 /** What the scenario reads of an answer's JSON, whichever screen it is. */
@@ -80,6 +81,10 @@ interface Body {
     readonly summary: readonly unknown[];
   }[];
   readonly trend: readonly unknown[];
+  readonly row: Row;
+  readonly counts: Readonly<Record<string, number>>;
+  readonly attention: readonly Row[];
+  readonly timed: boolean;
 }
 
 interface Answer {
@@ -286,6 +291,8 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
           compHours: '0.000',
           unpaidDays: '2.000',
           negativeBalanceDays: '0.000',
+          leaveLeftDays: '12.500',
+          leavePendingDays: '3.000',
           leave: [
             {
               leaveTypeKey: 'unpaid',
@@ -331,6 +338,19 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
   // 3,000.00 less 2 of 31 days.
   expect(rowOf(run, ada)).toMatchObject({ totalMinor: 280_645, department: 'Engineering' });
   expect(rowOf(run, ada).checks).toContain('unpaid_leave');
+  // What Time Off counted stands beside the pay: hours, days away, leave left and asked for.
+  expect(rowOf(run, ada).time).toEqual({
+    workedHours: '160.000',
+    overtimeHours: '0.000',
+    unpaidDays: '2.000',
+    leaveDays: '3',
+    leaveLeftDays: '12.500',
+    leavePendingDays: '3.000',
+  });
+  // A close written before it said what is left says nothing of it; nobody it left out has any.
+  expect(rowOf(run, bob).time).toMatchObject({ workedHours: '80.000', leaveLeftDays: null });
+  expect(rowOf(run, cy).time).toBeNull();
+  expect(run.timed).toBe(true);
   expect(rowOf(run, bob)).toMatchObject({ totalMinor: 200_000, payType: 'hourly' });
   expect(rowOf(run, bob).checks).toContain('joined');
   expect(rowOf(run, cy).checks).toContain('no_salary');
@@ -380,6 +400,8 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
     ['bonus', 50_000],
   ]);
   expect(adasMonth.adjustments).toHaveLength(1);
+  // Read for her alone, her row is the one the month's list holds.
+  expect(adasMonth.row).toEqual(rowOf(await good('admin', 'GET', '/runs/2026-12'), ada));
   // What the month pays less than a full one, and every absence it counted.
   expect(adasMonth.loss).toMatchObject({
     fullMinor: 300_000,
@@ -537,6 +559,26 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
     amountMinor: 28_065,
     forMonth: '2026-12',
   });
+  // A change made after its month was approved: its own view, counted on the overview.
+  const retro = await good('admin', 'GET', '/runs/2027-01?view=retro');
+  expect(retro.count).toMatchObject({ shown: 1 });
+  expect(rowOf(retro, ada).checks).toContain('retro');
+  expect(january.row).toEqual(rowOf(retro, ada));
+  // Yellow in a workbook (a filled money cell is style 10), a column of its own in a CSV.
+  const januaryBook = await good('admin', 'POST', '/runs/2027-01/export', { format: 'xlsx' });
+  expect(Buffer.from(januaryBook.base64, 'base64').toString('latin1')).toContain(
+    's="10"><v>280.65',
+  );
+  const januaryLines = await good('admin', 'POST', '/runs/2027-01/export', {
+    format: 'csv',
+    layout: 'lines',
+  });
+  expect(
+    Buffer.from(januaryLines.base64, 'base64')
+      .toString('utf8')
+      .split('\r\n')
+      .filter((l) => l.endsWith('"Yes"')),
+  ).toHaveLength(1);
   // December itself still reads as it was approved.
   expect(rowOf(await good('admin', 'GET', '/runs/2026-12'), ada).totalMinor).toBe(330_645);
   expect(
@@ -551,6 +593,9 @@ export async function decemberToJanuary(h: Harness): Promise<void> {
   expect(months.rows[1]?.summary[0]).toMatchObject({ employees: 3, totalMinor: 845_645 });
   const overview = await good('admin', 'GET', '/overview');
   expect(overview).toMatchObject({ month: '2027-01', currency: 'EUR', empty: false });
+  // The lists are cut to what a widget shows, and counted whole.
+  expect(overview.counts).toMatchObject({ movers: 3, joiners: 0 });
+  expect(overview.attention.length).toBe(Math.min(5, overview.counts['attention'] ?? 0));
   expect(overview.trend.at(-2)).toMatchObject({
     month: '2026-12',
     state: 'paid',

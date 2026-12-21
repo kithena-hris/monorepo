@@ -199,7 +199,12 @@ describe('closing September', () => {
         balances: new Map([
           [
             adam,
-            { unpaidDays: DayAmount.parse('1.000'), negativeBalanceDays: DayAmount.parse('0.500') },
+            {
+              unpaidDays: DayAmount.parse('1.000'),
+              negativeBalanceDays: DayAmount.parse('0.500'),
+              leaveLeftDays: DayAmount.parse('12.500'),
+              leavePendingDays: DayAmount.parse('3.000'),
+            },
           ],
         ]),
         eventId: nextId(),
@@ -210,7 +215,15 @@ describe('closing September', () => {
       }),
     );
     expect(event.payload).toMatchObject({
-      members: [{ unpaidDays: '1.000', negativeBalanceDays: '0.500' }],
+      members: [
+        {
+          unpaidDays: '1.000',
+          negativeBalanceDays: '0.500',
+          // What is left and what waits for a decision, for Payroll's table.
+          leaveLeftDays: '12.500',
+          leavePendingDays: '3.000',
+        },
+      ],
     });
   });
 

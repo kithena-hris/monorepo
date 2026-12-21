@@ -27,6 +27,7 @@ import {
   Textarea,
   WidgetGrid,
   icons,
+  numberFormat,
   type DataColumn,
 } from '@reach/ui';
 import { useState, type JSX } from 'react';
@@ -76,6 +77,7 @@ import type {
   RunData,
   RunEmployeeData,
   ScreenProps,
+  TimeFacts,
   Totals,
 } from './types';
 
@@ -86,7 +88,7 @@ import type {
  * the totals are Payroll's: the screen never adds two amounts.
  */
 
-const VIEWS = ['all', 'attention', 'changed', 'joiners', 'leavers'] as const;
+const VIEWS = ['all', 'attention', 'changed', 'retro', 'joiners', 'leavers'] as const;
 
 function viewLabel(view: string): string {
   switch (view) {
@@ -94,6 +96,8 @@ function viewLabel(view: string): string {
       return t('run.view_attention', 'Needs attention');
     case 'changed':
       return t('run.view_changed', 'Changed');
+    case 'retro':
+      return t('run.view_retrospective', 'Retrospective');
     case 'joiners':
       return t('run.view_joiners', 'Joiners');
     case 'leavers':
@@ -772,6 +776,26 @@ function RunBody({
     aggregate: (leaves) => sums(paged.totalsOf(leaves), sum),
     ...extra,
   });
+  /** Hours or days as Time Off counted them: "—" where it said nothing. */
+  const counted = (
+    id: string,
+    header: string,
+    pick: (time: TimeFacts) => string | null,
+  ): DataColumn<Row> => ({
+    id,
+    header,
+    numeric: true,
+    width: '6.5rem',
+    hideOnCard: true,
+    cell: (r) => {
+      const said = r.time == null ? null : pick(r.time);
+      return said === null ? (
+        <span className="text-fg-subtle">—</span>
+      ) : (
+        numberFormat({ maximumFractionDigits: 2 }).format(Number(said))
+      );
+    },
+  });
   const all: DataColumn<Row>[] = [
     {
       id: 'name',
@@ -800,12 +824,40 @@ function RunBody({
       width: '10rem',
       cell: (r) => r.department ?? <span className="text-fg-subtle">—</span>,
     },
+    // What Time Off counted for the month, once it has said anything of anybody.
+    ...(data.timed === true
+      ? [
+          counted('worked', t('run.hours_worked', 'Hours worked'), (x) => x.workedHours),
+          counted('overtime', t('run.overtime_hours', 'Overtime hours'), (x) => x.overtimeHours),
+          counted('unpaid', t('run.unpaid_days', 'Unpaid days'), (x) => x.unpaidDays),
+          counted('leave', t('run.leave_taken', 'Leave taken'), (x) => x.leaveDays),
+          counted('leave_left', t('run.leave_left', 'Leave left'), (x) => x.leaveLeftDays),
+          counted(
+            'leave_pending',
+            t('run.leave_pending', 'Leave pending'),
+            (x) => x.leavePendingDays,
+          ),
+        ]
+      : []),
     ...present.map((c: Category) =>
       money(
         `cat_${c}`,
         categoryLabel(c),
         (r) => r.byCategory[c] ?? 0,
         (x) => x.byCategory[c] ?? 0,
+        // A change made after its month was approved stands out, as it does in a file.
+        c === 'retro'
+          ? {
+              cell: (r) =>
+                (r.byCategory.retro ?? 0) === 0 ? (
+                  <span className="text-fg-subtle">—</span>
+                ) : (
+                  <Badge tone="warning">
+                    <Amount minor={r.byCategory.retro ?? 0} currency={r.currency} signed />
+                  </Badge>
+                ),
+            }
+          : {},
       ),
     ),
     // What the month pays less than a full one, when anybody's does.

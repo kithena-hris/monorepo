@@ -84,30 +84,6 @@ describe('the faces of the people a screen names', () => {
     expect(load).toEqual({ status: 'ready', data: rows });
   });
 
-  it('name the people the overview lists before the many it only counts', async () => {
-    const row = (i: number, deltaMinor = 0) => ({
-      personId: `p${String(i)}`,
-      name: `Person ${String(i)}`,
-      change: { deltaMinor },
-    });
-    const many = Array.from({ length: 150 }, (_, i) => row(i));
-    payroll.mockResolvedValue({
-      ok: true,
-      // The biggest mover is the last of them, and a joiner comes after 300 others.
-      data: {
-        attention: many,
-        movers: [...many, row(200, -900)],
-        joiners: [row(300)],
-        leavers: [],
-      },
-    });
-    await loadPage('Overview', { params: {}, search: {} }, null);
-    const asked = (people.mock.calls[0]?.[1] as { personIds: string[] } | undefined)?.personIds;
-    expect(asked).toHaveLength(100);
-    expect(asked).toContain('p200');
-    expect(asked).toContain('p300');
-  });
-
   it('name the settings’ preparers and approvers before a list too long for one ask', async () => {
     const everybody = Array.from({ length: 150 }, (_, i) => ({
       personId: `p${String(i)}`,

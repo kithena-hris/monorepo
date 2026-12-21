@@ -102,24 +102,6 @@ function chosen(load: ScreenLoad): readonly string[] {
 }
 
 /**
- * The people the overview's widgets list, five each (Reach's `WIDGET_LIMIT`),
- * as the screen picks them: the page names far more than one ask does.
- */
-function listed(load: ScreenLoad): readonly string[] {
-  if (load.status !== 'ready') return [];
-  type Row = { personId: string; change?: { deltaMinor?: number } | null };
-  const data = (load.data ?? {}) as Partial<
-    Record<'attention' | 'movers' | 'joiners' | 'leavers', readonly Row[]>
-  >;
-  const moved = (r: Row): number => Math.abs(r.change?.deltaMinor ?? 0);
-  return [
-    ...(data.attention ?? []).slice(0, 5),
-    ...[...(data.movers ?? [])].sort((a, b) => moved(b) - moved(a)).slice(0, 5),
-    ...[...(data.joiners ?? []), ...(data.leavers ?? [])].slice(0, 5),
-  ].map((r) => r.personId);
-}
-
-/**
  * The page a screen is drawn from. Two arguments and no more: the shell's
  * shared area hands every loader the route's path as a third, and a path
  * taken for a place in a list is refused by Payroll.
@@ -138,10 +120,7 @@ export async function loadPage(
   after: string | null,
 ): Promise<ScreenLoad> {
   const load = await page(component, query, after);
-  return withFaces(
-    load,
-    component === 'Settings' ? chosen(load) : component === 'Overview' ? listed(load) : [],
-  );
+  return withFaces(load, component === 'Settings' ? chosen(load) : []);
 }
 
 async function page(

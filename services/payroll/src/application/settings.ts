@@ -19,6 +19,7 @@ import {
   type Ctx,
   type Settings,
 } from './context.js';
+import { directoryOf } from './employees.js';
 import { t } from './reader-words.js';
 
 /** How the company runs payroll, and its pay items (PRD §4, §5; PAY-023). */
@@ -27,11 +28,11 @@ import { t } from './reader-words.js';
 export async function settingsScreen(ctx: Ctx): Promise<Result<unknown>> {
   const may = staff(ctx);
   if (!may.ok) return may;
-  const employees = await ctx.tx.employees.list();
+  const employees = (await directoryOf(ctx)).rows;
   return ok({
     settings: ctx.settings,
     people: employees
-      .filter((e) => e.accountId !== null)
+      .filter((e) => e.account)
       .map((e) => ({ personId: e.personId, name: e.name }))
       .sort((a, b) => a.name.localeCompare(b.name)),
     fromPeople: employees.some((e) => e.source === 'people'),
@@ -62,9 +63,7 @@ export async function itemsScreen(ctx: Ctx): Promise<Result<unknown>> {
   const may = staff(ctx);
   if (!may.ok) return may;
   const items = await itemsOf(ctx.tx);
-  const used = new Set(
-    (await ctx.tx.employees.list()).flatMap((e) => e.recurring.map((r) => r.itemKey)),
-  );
+  const used = new Set((await directoryOf(ctx)).recurring);
   return ok({
     items: items.map((i) => ({
       ...i,

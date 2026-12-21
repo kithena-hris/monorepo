@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { kept, noting } from './kept.js';
+import { kept, noting, wroteIn } from './kept.js';
 import type { Tx } from './ports.js';
 
 describe('an answer kept between reads', () => {
@@ -79,5 +79,42 @@ describe('stores that say when they write', () => {
     const admins = tx.admins as unknown as { somethingNew: () => Promise<string> };
     expect(await admins.somethingNew()).toBe('done');
     expect(wrote).toHaveBeenCalledTimes(2);
+  });
+
+  it('is made once for two readers asking at the same moment', async () => {
+    const answers = kept();
+    const make = vi.fn(
+      () =>
+        new Promise<string>((done) => {
+          setTimeout(() => {
+            done('rows');
+          }, 5);
+        }),
+    );
+    const both = await Promise.all([
+      answers.of('t', 'december', make),
+      answers.of('t', 'december', make),
+    ]);
+    expect(both).toEqual(['rows', 'rows']);
+    expect(make).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks again for what could not be made', async () => {
+    const answers = kept();
+    await expect(
+      answers.of('t', 'december', () => Promise.reject(new Error('down'))),
+    ).rejects.toThrow('down');
+    expect(await answers.of('t', 'december', () => Promise.resolve('rows'))).toBe('rows');
+  });
+
+  it('knows a transaction that has written, whose reads are its own', async () => {
+    const stores = {
+      employees: { list: () => Promise.resolve([]), save: () => Promise.resolve() },
+    } as unknown as Tx;
+    const tx = noting(stores, () => undefined);
+    await tx.employees.list();
+    expect(wroteIn(tx)).toBe(false);
+    await tx.employees.save({} as never);
+    expect(wroteIn(tx)).toBe(true);
   });
 });

@@ -17,7 +17,7 @@ import {
 import { activity, invalid, itemsOf, notFound, preparer, staff, type Ctx } from './context.js';
 import type { CompensationRecord, Employee } from './ports.js';
 import type { TableQuery } from './runs.js';
-import { personOf } from './world.js';
+import { keptOf, personOf } from './world.js';
 
 /**
  * Who is paid (PRD §4; PAY-021): the employees Payroll knows, from People's
@@ -62,10 +62,54 @@ function standingRow(
     lossMinor: 0,
     change: null,
     checks,
+    time: null,
   };
 }
 
-const inEmployeeView = (e: Employee, view: EmployeeView, today: Day): boolean => {
+/** An employee in the list: their row, and what only this list says of them. */
+type Listed = Row & {
+  readonly excluded: boolean;
+  readonly source: Employee['source'];
+  readonly amountMinor: number | null;
+  readonly unit: PayUnit | null;
+  /** Whether they sign in: who can be named to prepare or approve. */
+  readonly account: boolean;
+};
+
+/**
+ * Everybody Payroll holds as the lists show them, kept between reads
+ * (`keptOf`): no bank account, only whether there is one.
+ */
+export interface Directory {
+  readonly rows: readonly Listed[];
+  /** The pay items somebody is paid every month. */
+  readonly recurring: readonly string[];
+}
+
+export const directoryOf = (ctx: Ctx): Promise<Directory> =>
+  keptOf(ctx, `directory:${ctx.today}`, async () => {
+    const { employees, person } = await directory(ctx);
+    return {
+      rows: employees.map((e) => {
+        const paid = inForce(e.compensation).at(-1) ?? null;
+        return {
+          ...standingRow(e, person(e), ctx.today, ctx.settings.currency),
+          excluded: e.excluded,
+          source: e.source,
+          amountMinor: paid?.amountMinor ?? null,
+          unit: paid?.unit ?? null,
+          account: e.accountId !== null,
+        };
+      }),
+      recurring: [...new Set(employees.flatMap((e) => e.recurring.map((r) => r.itemKey)))],
+    };
+  });
+
+const inEmployeeView = (
+  e: Pick<Listed, 'end' | 'excluded'>,
+  view: EmployeeView,
+  today: Day,
+): boolean => {
   const gone = e.end !== null && e.end < today;
   switch (view) {
     case 'all':
@@ -95,33 +139,18 @@ export async function employeesScreen(
 ): Promise<Result<unknown>> {
   const may = staff(ctx);
   if (!may.ok) return may;
-  const { employees, person } = await directory(ctx);
-  const extra = new Map(employees.map((e) => [e.personId, e]));
-  const rowsIn = (view: EmployeeView) =>
-    employees
-      .filter((e) => inEmployeeView(e, view, ctx.today))
-      .map((e) => standingRow(e, person(e), ctx.today, ctx.settings.currency));
-  const all = rowsIn(query.view);
+  // Every page of the list and every way of narrowing it read the same rows.
+  const employees = (await directoryOf(ctx)).rows;
+  const all = employees.filter((e) => inEmployeeView(e, query.view, ctx.today));
   const shown = sortRows(
     all.filter((r) => matches(r, query.conds, query.match, query.q)),
     query.sort,
     query.dir,
   );
-  const withFacts = (r: Row) => {
-    const e = extra.get(r.personId);
-    const paid = e === undefined ? null : (inForce(e.compensation).at(-1) ?? null);
-    return {
-      ...r,
-      excluded: e?.excluded ?? false,
-      source: e?.source ?? 'payroll',
-      amountMinor: paid?.amountMinor ?? null,
-      unit: paid?.unit ?? null,
-    };
-  };
-  const page = pageOf(groupRows(shown, query.group), after);
-  const groups = page.groups.map((g) => ({ ...g, rows: g.rows.map(withFacts) }));
+  // The rows are the directory's own, so each still says what only this list does.
+  const { groups, next } = pageOf(groupRows(shown, query.group), after);
   // A later page is rows alone: the first read already said everything else.
-  if (after > 0) return ok({ groups, next: page.next });
+  if (after > 0) return ok({ groups, next });
   return ok({
     views: Object.fromEntries(
       EMPLOYEE_VIEWS.map((v) => [
@@ -130,7 +159,7 @@ export async function employeesScreen(
       ]),
     ),
     groups,
-    next: page.next,
+    next,
     totals: totalsOf(shown),
     options: optionsOf(all),
     count: { shown: shown.length, all: all.length },
@@ -144,16 +173,22 @@ export async function employeesScreen(
 export async function employeeScreen(ctx: Ctx, personId: string): Promise<Result<unknown>> {
   const may = staff(ctx);
   if (!may.ok) return may;
-  const { employees, person } = await directory(ctx);
-  const e = employees.find((x) => x.personId === personId);
-  if (e === undefined) return err(notFound('employee'));
+  // Their own record, read alone; everybody else only as what can be picked.
+  const [e, labels, everybody] = await Promise.all([
+    ctx.tx.employees.get(personId),
+    ctx.tx.labels.list(),
+    directoryOf(ctx),
+  ]);
+  if (e === null) return err(notFound('employee'));
+  const employees = everybody.rows;
+  const labelNames = new Map(labels.map((l) => [`${l.kind}:${l.id}`, l.name]));
+  const names = new Map(employees.map((x) => [x.personId, x.name]));
+  const person = (x: Employee) => personOf(x, labelNames, names);
   const items = await itemsOf(ctx.tx);
   const periods = new Map((await ctx.tx.periods.list()).map((p) => [p.month, p.state]));
   const current = onDay(e.compensation, ctx.today)?.id ?? null;
-  const distinct = (pick: (p: ReturnType<typeof personOf>) => string | null) =>
-    [
-      ...new Set(employees.map((x) => pick(person(x))).filter((v): v is string => v !== null)),
-    ].sort();
+  const distinct = (pick: (p: Row) => string | null) =>
+    [...new Set(employees.map(pick).filter((v): v is string => v !== null))].sort();
   return ok({
     employee: {
       ...person(e),
