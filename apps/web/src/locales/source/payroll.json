@@ -1777,11 +1777,11 @@
   },
   "settings.day_of_month": {
     "text": "Day of the month",
-    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldLabel>."
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the label of <NumberField>."
   },
   "settings.day_of_month_description": {
     "text": "1 to 31. A weekend moves to the Friday before; a month too short ends on its last working day.",
-    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldDescription>."
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the hint of <NumberField>."
   },
   "settings.description": {
     "text": "How a month is computed, and who may run it.",
@@ -1794,6 +1794,22 @@
   "settings.edit_item": {
     "text": "Edit {{name}}",
     "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemDialog: the title of <Ask>. Filled in: {{name}}."
+  },
+  "settings.group_approval": {
+    "text": "Checks and approval",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <CardTitle>."
+  },
+  "settings.group_export": {
+    "text": "Export",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <CardTitle>."
+  },
+  "settings.group_pay": {
+    "text": "Pay",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <CardTitle>."
+  },
+  "settings.group_rules": {
+    "text": "Part months and overtime",
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <CardTitle>."
   },
   "settings.item_active": {
     "text": "In use",
@@ -1853,11 +1869,11 @@
   },
   "settings.overtime": {
     "text": "Overtime is paid at",
-    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldLabel>."
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the label of <NumberField>."
   },
   "settings.overtime_description": {
     "text": "Times the hourly rate: 1.25 pays an overtime hour a quarter more. Between 1 and 9.99.",
-    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldDescription>."
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the hint of <NumberField>."
   },
   "settings.pay_day": {
     "text": "Pay day",
@@ -1925,7 +1941,7 @@
   },
   "settings.save": {
     "text": "Save",
-    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <Button>."
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, ItemDialog: the confirm of <Ask>."
   },
   "settings.second_approver": {
     "text": "A second person approves",
@@ -1937,11 +1953,11 @@
   },
   "settings.threshold": {
     "text": "Flag a change of more than",
-    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldLabel>."
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the label of <NumberField>."
   },
   "settings.threshold_description": {
     "text": "Somebody whose total moves by more than this on last month is flagged for a look. 1 to 100.",
-    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: text inside <FieldDescription>."
+    "context": "Payroll: each month’s preliminary pay for every employee, pay runs, pay items, exports for a payroll provider. settings.tsx, SettingsBody: the hint of <NumberField>."
   },
   "settings.title": {
     "text": "Payroll",
